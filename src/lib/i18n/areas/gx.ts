@@ -16,6 +16,7 @@ export const gx = defineArea("gx", {
     "gx.next.urgent": "Needs attention",
     "gx.next.why": "Why this matters:",
     "gx.next.or": "Or instead",
+    "gx.next.ask": "Discuss with the Growth Officer",
     "gx.next.loading": "Working out your next step…",
     "gx.next.basis": "Chosen from your business records. No AI was used and no credits were spent.",
     "gx.step.setup_business.title": "Tell us about your business",
@@ -121,6 +122,7 @@ export const gx = defineArea("gx", {
     "gx.next.urgent": "Vraagt aandacht",
     "gx.next.why": "Waarom dit belangrijk is:",
     "gx.next.or": "Of in plaats daarvan",
+    "gx.next.ask": "Bespreek met de Growth Officer",
     "gx.next.loading": "Je volgende stap wordt bepaald…",
     "gx.next.basis":
       "Gekozen op basis van de gegevens van je bedrijf. Er is geen AI gebruikt en er zijn geen credits verbruikt.",
@@ -231,6 +233,7 @@ export const gx = defineArea("gx", {
     "gx.next.urgent": "Demande votre attention",
     "gx.next.why": "Pourquoi c’est important :",
     "gx.next.or": "Ou plutôt",
+    "gx.next.ask": "En parler au Growth Officer",
     "gx.next.loading": "Recherche de votre prochaine étape…",
     "gx.next.basis":
       "Choisie à partir des données de votre entreprise. Aucune IA n’a été utilisée et aucun crédit n’a été consommé.",

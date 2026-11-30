@@ -127,11 +127,16 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
             <span className="sr-only">{t("gx.next.why")} </span>
             {why(primary)}
           </p>
-          <Button className="mt-4 min-h-11" asChild>
-            <Link to={primary.to}>
-              {cta(primary)} <ArrowRight />
-            </Link>
-          </Button>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button className="min-h-11" asChild>
+              <Link to={primary.to}>
+                {cta(primary)} <ArrowRight />
+              </Link>
+            </Button>
+            <Button variant="outline" className="min-h-11" asChild>
+              <Link to="/app/growth-officer">{t("gx.next.ask")}</Link>
+            </Button>
+          </div>
         </div>
       </div>
       {!!alternatives.length && (
