@@ -3,3 +3,4 @@
 - Quality reviews are explicit metered single requests (kind `content`) over user-chosen dimensions; claims stay verified only when they cite real verified fact keys, and suggestions edit only the working draft.
 - Repurposing is an explicit metered single request (kind `content`); each channel result becomes a new unapproved draft piece only on user action. The editorial calendar reads planned dates only and never schedules or publishes.
 - Draft saves are serialized and revision-checked; unconfirmed drafts block new versions and warn before navigation, so stale requests cannot overwrite acknowledged edits.
+- Campaign draft preparation refetches the scoped campaign/proposal, creates only on confirmation and recovers a stable insert ID through exact read-back; no upsert or inherited content approval.

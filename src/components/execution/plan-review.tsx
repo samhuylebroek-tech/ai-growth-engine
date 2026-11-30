@@ -29,7 +29,7 @@ export function PlanReview({ sourceId, content }: { sourceId: string; content: s
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [kind, setKind] = useState<"project" | "tasks" | "campaign">("project");
+  const [kind, setKind] = useState<"project" | "tasks" | "campaign">("campaign");
   const [plan, setPlan] = useState(() => draftExecutionPlan(content));
   const [busy, setBusy] = useState(false);
   const [request, setRequest] = useState("");
@@ -54,6 +54,12 @@ export function PlanReview({ sourceId, content }: { sourceId: string; content: s
     },
   });
   const selectedGoalId = pickConversionGoal(goalId, goals.data);
+  function startReview(next: "project" | "tasks" | "campaign") {
+    setKind(next);
+    setRequest(crypto.randomUUID());
+    setGoalId(null);
+    setOpen(true);
+  }
   async function create() {
     if (!o.workspace || busy) return;
     const valid = planSchema.safeParse(plan);
@@ -89,18 +95,20 @@ export function PlanReview({ sourceId, content }: { sourceId: string; content: s
   }
   return (
     <>
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => {
-          setRequest(crypto.randomUUID());
-          setGoalId(null);
-          setOpen(true);
-        }}
-      >
-        <FolderKanban />
-        {tr("officer.plan.turnInto")}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" size="sm" onClick={() => startReview("campaign")}>
+          <Megaphone />
+          {tr("officer.plan.prepareCampaign")}
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => startReview("tasks")}>
+          <CheckSquare />
+          {tr("officer.plan.prepareTasks")}
+        </Button>
+        <Button variant="ghost" size="sm" onClick={() => startReview("project")}>
+          <FolderKanban />
+          {tr("officer.plan.kind.project")}
+        </Button>
+      </div>
       <Dialog
         open={open}
         onOpenChange={(v) => {

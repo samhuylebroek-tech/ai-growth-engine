@@ -43,7 +43,10 @@ const money = (n: number, tag?: string, currency = "EUR") =>
     maximumFractionDigits: 0,
   }).format(n);
 
-export function Pipeline({ initialContact }: { initialContact?: string | undefined } = {}) {
+export function Pipeline({
+  initialContact,
+  initialSale,
+}: { initialContact?: string | undefined; initialSale?: boolean | undefined } = {}) {
   const { workspace, org, workspaceRole, loading } = useOrg();
   const { t: tx } = useI18n();
   if (loading) return <p className="p-6 text-muted-foreground">{tx("marketing.crm.loading")}</p>;
@@ -56,6 +59,7 @@ export function Pipeline({ initialContact }: { initialContact?: string | undefin
       wsId={workspace.id}
       canEdit={hasRole(workspaceRole, "member")}
       initialContact={initialContact}
+      initialSale={initialSale}
     />
   );
 }
@@ -65,11 +69,13 @@ function Board({
   wsId,
   canEdit,
   initialContact,
+  initialSale,
 }: {
   orgId: string;
   wsId: string;
   canEdit: boolean;
   initialContact?: string | undefined;
+  initialSale?: boolean | undefined;
 }) {
   const qc = useQueryClient();
   const { t: tx, tag } = useI18n();
@@ -127,19 +133,19 @@ function Board({
   });
   const refresh = () => qc.invalidateQueries({ queryKey: ["pipeline", orgId, wsId] });
   const [tab, setTab] = useState<"deals" | "contacts" | "care">(
-    initialContact ? "contacts" : "deals",
+    initialContact && !initialSale ? "contacts" : "deals",
   );
   const [contactScope, setContactScope] = useState(initialContact);
   const [loss, setLoss] = useState<{ id: string; title: string } | null>(null);
   const [lossReason, setLossReason] = useState("");
-  const [creating, setCreating] = useState(false);
+  const [creating, setCreating] = useState(!!initialSale && !!initialContact);
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("open");
   const [c, setC] = useState({ name: "", company: "", email: "", phone: "", source: "" });
   const [d, setD] = useState({
     title: "",
-    contact: "",
+    contact: initialSale ? (initialContact ?? "") : "",
     value: "",
     close: "",
     goal: "",
@@ -402,78 +408,80 @@ function Board({
         />
       ) : tab === "deals" ? (
         <>
-          {canEdit && creating && (
-            <form
-              className="grid gap-4 border-y border-border py-5 sm:grid-cols-2 lg:grid-cols-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void addDeal();
-              }}
-            >
-              <Field label={tx("marketing.crm.dealName")}>
-                <Input
-                  required
-                  maxLength={200}
-                  value={d.title}
-                  onChange={(e) => setD({ ...d, title: e.target.value })}
-                />
-              </Field>
-              <Field label={tx("marketing.crm.contact")}>
-                <select
-                  className={sel}
-                  value={d.contact}
-                  onChange={(e) => setD({ ...d, contact: e.target.value })}
-                >
-                  <option value="">{tx("marketing.crm.noContact")}</option>
-                  {contacts.map((x) => (
-                    <option key={x.id} value={x.id}>
-                      {x.name}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field label={tx("marketing.crm.value")}>
-                <Input
-                  inputMode="decimal"
-                  value={d.value}
-                  onChange={(e) => setD({ ...d, value: e.target.value })}
-                />
-              </Field>
-              <Field label={tx("marketing.crm.currency")}>
-                <Input
-                  required
-                  maxLength={3}
-                  value={d.currency}
-                  onChange={(e) => setD({ ...d, currency: e.target.value.toUpperCase() })}
-                />
-              </Field>
-              <Field label={tx("marketing.crm.expectedClose")}>
-                <Input
-                  type="date"
-                  value={d.close}
-                  onChange={(e) => setD({ ...d, close: e.target.value })}
-                />
-              </Field>
-              <Field label={tx("marketing.crm.goal")}>
-                <select
-                  className={sel}
-                  value={d.goal}
-                  onChange={(e) => setD({ ...d, goal: e.target.value })}
-                >
-                  <option value="">{tx("marketing.crm.noGoal")}</option>
-                  {goals.map((x) => (
-                    <option key={x.id} value={x.id}>
-                      {x.title}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Button disabled={busy} type="submit">
-                <Plus />
-                {tx("marketing.crm.addDeal")}
-              </Button>
-            </form>
-          )}
+          {canEdit &&
+            creating &&
+            (!contactScope || contacts.some((contact) => contact.id === contactScope)) && (
+              <form
+                className="grid gap-4 border-y border-border py-5 sm:grid-cols-2 lg:grid-cols-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void addDeal();
+                }}
+              >
+                <Field label={tx("marketing.crm.dealName")}>
+                  <Input
+                    required
+                    maxLength={200}
+                    value={d.title}
+                    onChange={(e) => setD({ ...d, title: e.target.value })}
+                  />
+                </Field>
+                <Field label={tx("marketing.crm.contact")}>
+                  <select
+                    className={sel}
+                    value={d.contact}
+                    onChange={(e) => setD({ ...d, contact: e.target.value })}
+                  >
+                    <option value="">{tx("marketing.crm.noContact")}</option>
+                    {contacts.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.name}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Field label={tx("marketing.crm.value")}>
+                  <Input
+                    inputMode="decimal"
+                    value={d.value}
+                    onChange={(e) => setD({ ...d, value: e.target.value })}
+                  />
+                </Field>
+                <Field label={tx("marketing.crm.currency")}>
+                  <Input
+                    required
+                    maxLength={3}
+                    value={d.currency}
+                    onChange={(e) => setD({ ...d, currency: e.target.value.toUpperCase() })}
+                  />
+                </Field>
+                <Field label={tx("marketing.crm.expectedClose")}>
+                  <Input
+                    type="date"
+                    value={d.close}
+                    onChange={(e) => setD({ ...d, close: e.target.value })}
+                  />
+                </Field>
+                <Field label={tx("marketing.crm.goal")}>
+                  <select
+                    className={sel}
+                    value={d.goal}
+                    onChange={(e) => setD({ ...d, goal: e.target.value })}
+                  >
+                    <option value="">{tx("marketing.crm.noGoal")}</option>
+                    {goals.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.title}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Button disabled={busy} type="submit">
+                  <Plus />
+                  {tx("marketing.crm.addDeal")}
+                </Button>
+              </form>
+            )}
           {!visibleDeals.length && (search || filter !== "all") && (
             <p role="status" className="text-sm text-muted-foreground">
               {tx("lead.noMatches")}

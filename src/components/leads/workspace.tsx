@@ -593,6 +593,13 @@ function LeadItem({
             {t("lead.contact")}
           </Link>
         </Button>
+        {canEdit && decision?.decision === "qualified" && (
+          <Button variant="outline" asChild>
+            <Link to="/app/pipeline" search={{ contact: s.contact_id, sale: true }}>
+              {t("lead.prepareSale")}
+            </Link>
+          </Button>
+        )}
         <CrmGuidance kind="crm_contacts" id={s.contact_id} />
         {followup && (
           <Button variant="outline" asChild>

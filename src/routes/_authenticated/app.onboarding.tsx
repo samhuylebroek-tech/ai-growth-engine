@@ -61,9 +61,12 @@ function Onboarding() {
     );
   if (data.isError || !data.data)
     return (
-      <p role="alert" className="mx-auto max-w-3xl py-10 text-sm text-destructive">
-        {t("ob.readFailed")}
-      </p>
+      <div role="alert" className="mx-auto max-w-3xl space-y-3 py-10 text-sm">
+        <p className="text-destructive">{t("ob.readFailed")}</p>
+        <Button variant="outline" onClick={() => void data.refetch()}>
+          {t("lead.retry")}
+        </Button>
+      </div>
     );
   // Only editors can save the basics, so everyone else opens the read-only overview instead of a form they cannot use.
   const startHere =
@@ -106,17 +109,30 @@ function BasicsFlow() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sources, setSources] = useState<string[]>([]);
+  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileError, setProfileError] = useState(false);
+  const [profileRetry, setProfileRetry] = useState(0);
   const editable = can(o.workspaceRole, "profile.confirm");
   useEffect(() => {
-    if (!o.workspace) return;
+    if (!o.workspace || !o.org) return;
     let active = true;
-    supabase
-      .from("business_profiles")
-      .select("*")
-      .eq("workspace_id", o.workspace.id)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!active || !data) return;
+    setProfileLoading(true);
+    setProfileError(false);
+    Promise.resolve(
+      supabase
+        .from("business_profiles")
+        .select("*")
+        .eq("org_id", o.org.id)
+        .eq("workspace_id", o.workspace.id)
+        .maybeSingle(),
+    )
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          setProfileError(true);
+          return;
+        }
+        if (!data) return;
         setWebsite(data.website ?? "");
         setGoals(Array.isArray(data.objectives) ? data.objectives.join("\n") : "");
         setBudget(data.monthly_budget_eur?.toString() ?? "");
@@ -142,11 +158,17 @@ function BasicsFlow() {
               : [];
           }),
         );
+      })
+      .catch(() => {
+        if (active) setProfileError(true);
+      })
+      .finally(() => {
+        if (active) setProfileLoading(false);
       });
     return () => {
       active = false;
     };
-  }, [o.workspace?.id]);
+  }, [o.org?.id, o.workspace?.id, profileRetry]);
 
   async function analyze(e: React.FormEvent) {
     e.preventDefault();
@@ -304,6 +326,21 @@ function BasicsFlow() {
     }
   }
 
+  if (profileLoading)
+    return (
+      <p role="status" className="mx-auto max-w-3xl py-10 text-sm text-muted-foreground">
+        {t("ob.loading")}
+      </p>
+    );
+  if (profileError)
+    return (
+      <div role="alert" className="mx-auto max-w-3xl space-y-3 py-10 text-sm">
+        <p className="text-destructive">{t("ob.readFailed")}</p>
+        <Button variant="outline" onClick={() => setProfileRetry((value) => value + 1)}>
+          {t("lead.retry")}
+        </Button>
+      </div>
+    );
   return (
     <div className="mx-auto max-w-4xl">
       <div className="mb-8 flex items-center gap-3 text-xs text-muted-foreground">

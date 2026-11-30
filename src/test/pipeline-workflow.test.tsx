@@ -78,6 +78,17 @@ describe("CRM workflows (mocked caller data, not authenticated E2E)", () => {
     db.single.mockReset().mockResolvedValue({ data: { id: "deal-a" }, error: null });
   });
   afterEach(cleanup);
+  it("opens sale preparation from a qualified enquiry without automatically saving", () => {
+    render(<Pipeline initialContact="contact-a" initialSale />);
+    expect(screen.getByLabelText("Contact")).toHaveValue("contact-a");
+    expect(screen.getByLabelText("Deal name")).toHaveValue("");
+    expect(db.insert).not.toHaveBeenCalled();
+  });
+  it("does not open sale creation for an unavailable enquiry contact", () => {
+    render(<Pipeline initialContact="unavailable-contact" initialSale />);
+    expect(screen.queryByLabelText("Deal name")).toBeNull();
+    expect(db.insert).not.toHaveBeenCalled();
+  });
   it("keeps a refused loss decision open with its reason and does not claim a saved change", async () => {
     db.single.mockResolvedValueOnce({ data: null, error: { message: "denied" } });
     render(<Pipeline />);

@@ -27,6 +27,7 @@ import { DraftPanel } from "@/components/content/draft-panel";
 import { ReviewPanel } from "@/components/content/review-panel";
 import { RepurposePanel } from "@/components/content/repurpose-panel";
 import { EditorialCalendar } from "@/components/content/calendar";
+import { CampaignDraft } from "@/components/content/campaign-draft";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/lib/i18n";
 import { MESSAGES, type MessageKey } from "@/lib/i18n/messages";
@@ -108,10 +109,15 @@ function Studio({
     },
   });
   const [creating, setCreating] = useState(false);
+  const [campaignDraftOpen, setCampaignDraftOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [libraryPage, setLibraryPage] = useState(1);
   const create = async () => {
     if (creating || !canEdit || dirty) return;
+    if (initialCampaign) {
+      setCampaignDraftOpen(true);
+      return;
+    }
     setCreating(true);
     try {
       const r = await supabase
@@ -153,6 +159,20 @@ function Studio({
           )
         }
       />
+      {campaignDraftOpen && initialCampaign && (
+        <CampaignDraft
+          orgId={orgId}
+          wsId={wsId}
+          campaignId={initialCampaign}
+          onClose={() => setCampaignDraftOpen(false)}
+          onCreated={(id) => {
+            setCampaignDraftOpen(false);
+            setSelected(id);
+            void qc.invalidateQueries({ queryKey: ["content-assets", wsId] });
+            void qc.invalidateQueries({ queryKey: ["campaign-content"] });
+          }}
+        />
+      )}
       <Tabs
         value={tab}
         onValueChange={(next) => {

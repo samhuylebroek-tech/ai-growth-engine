@@ -3,6 +3,16 @@ import { defineArea } from "../define";
 // Interface texts for business performance, revenue & attribution, improvements and experiments. Keys start with "bi.".
 export const bi = defineArea("bi", {
   en: {
+    "bi.hub.overview": "Overview",
+    "bi.hub.economics": "Profit & acquisition costs",
+    "bi.hub.metrics": "Marketing metrics",
+    "bi.hub.revenue": "Sales & attribution",
+    "bi.hub.costs": "Budget & spending",
+    "bi.hub.experiments": "Experiments",
+    "bi.hub.reports": "Reports",
+    "bi.hub.unitScope":
+      "This overview is filtered to the selected brand or unit. Other performance views cover the whole business.",
+    "bi.hub.allBusiness": "View whole business",
     "bi.chooseWs": "Choose a workspace to see its business performance.",
     "bi.notInstalled":
       "Business performance intelligence is not switched on for this workspace yet.",
@@ -654,6 +664,16 @@ export const bi = defineArea("bi", {
     "bi.exp.controlRate": "Conversion rate of the control group (%)",
   },
   nl: {
+    "bi.hub.overview": "Overzicht",
+    "bi.hub.economics": "Winst & acquisitiekosten",
+    "bi.hub.metrics": "Marketingmetingen",
+    "bi.hub.revenue": "Verkopen & toewijzing",
+    "bi.hub.costs": "Budget & uitgaven",
+    "bi.hub.experiments": "Experimenten",
+    "bi.hub.reports": "Rapporten",
+    "bi.hub.unitScope":
+      "Dit overzicht is gefilterd op het gekozen merk of de eenheid. Andere rendementsoverzichten gelden voor het hele bedrijf.",
+    "bi.hub.allBusiness": "Hele bedrijf bekijken",
     "bi.chooseWs": "Kies een werkruimte om de bedrijfsprestaties te zien.",
     "bi.notInstalled": "Bedrijfsprestaties zijn voor deze werkruimte nog niet ingeschakeld.",
     "bi.loading": "Laden…",
@@ -1319,6 +1339,16 @@ export const bi = defineArea("bi", {
     "bi.exp.controlRate": "Conversieratio controlegroep (%)",
   },
   fr: {
+    "bi.hub.overview": "Vue d’ensemble",
+    "bi.hub.economics": "Bénéfice & coûts d’acquisition",
+    "bi.hub.metrics": "Mesures marketing",
+    "bi.hub.revenue": "Ventes & attribution",
+    "bi.hub.costs": "Budget & dépenses",
+    "bi.hub.experiments": "Expériences",
+    "bi.hub.reports": "Rapports",
+    "bi.hub.unitScope":
+      "Cette vue est filtrée sur la marque ou l’unité choisie. Les autres vues de performance couvrent toute l’entreprise.",
+    "bi.hub.allBusiness": "Voir toute l’entreprise",
     "bi.chooseWs": "Choisissez un espace de travail pour voir la performance de l'entreprise.",
     "bi.notInstalled":
       "L'analyse de la performance n'est pas encore activée pour cet espace de travail.",

@@ -1,4 +1,13 @@
 # AI Growth OS — Task Queue
+## Complete product execution mandate (30 November 2026)
+- [x] Campaign briefing → editable Content Studio draft: scoped source reads, explicit creation, stable retry identity, exact read-back, no inherited approval; unit and mocked interaction tests pass, authenticated persistence NOT VERIFIED.
+- [x] Growth Officer recommendations now open campaign/task review directly through the existing atomic conversion; no copy/paste or new inference call. Mocked conversion tests pass; authenticated writes NOT VERIFIED.
+- [x] Qualified enquiry → exact-contact sale preparation shortcut; no automatic save and no fallback for unavailable contacts. Existing CRM persistence retained; public intake remains unavailable pending staging schema.
+- [x] Seven performance views share one entry with URL-addressable tabs; existing calculations/routes preserved; unit-filtered entry cannot silently broaden. Website-first onboarding profile-load failures now recover without treating failed reads as empty.
+- [ ] Complete remaining marketing, SEO, acquisition, lead-conversion and page-level UX workflows; no real provider writes or production changes.
+- [x] Fresh baseline 1,102 tests; final 1,120 tests / 146 files; lint zero errors / 58 existing warnings; platform typecheck/build OK; staging-only signed-out gates checked across 36 route/language/device cases with no overflow/runtime errors. Authenticated workflows NOT VERIFIED.
+- [ ] Latest commit sync/CI must be checked after saving; no earlier commit's CI is evidence for this round.
+- [ ] Operational lead persistence and authenticated E2E require safe staging-targeted migration/session access; do not bypass safeguards.
 ## Break the implementation bottleneck (26 November 2026)
 - [x] Authorized branch and staging identity verified; fresh 1,068-test baseline passes; saved HEAD 86009ec synchronized with all five CI checks passing.
 - [x] Migration/access investigation complete: staging connection and marker work, but the mandatory migration tool and auth-session CLI have no staging target. Existing scripts cannot override platform restrictions; no schema/auth changes attempted. Concrete requirements in docs/ux/IMPLEMENTATION_BOTTLENECK.md.

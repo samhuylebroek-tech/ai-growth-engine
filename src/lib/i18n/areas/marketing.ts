@@ -3,6 +3,16 @@ import { defineArea } from "../define";
 // Interface texts for the "marketing" area. Keys start with "marketing.".
 export const marketing = defineArea("marketing", {
   en: {
+    "marketing.bridge.title": "Prepare campaign content",
+    "marketing.bridge.description":
+      "Review the campaign briefing before creating a new content draft. No AI credits are used at this step.",
+    "marketing.bridge.proposal": "Campaign proposal · planning, not verified business facts",
+    "marketing.bridge.brief": "Editable campaign briefing",
+    "marketing.bridge.unapproved":
+      "This is a starting brief, not finished copy. The new piece has no content approval and is not published.",
+    "marketing.bridge.create": "Create draft and edit",
+    "marketing.bridge.unconfirmed":
+      "Creation is unconfirmed. Keep this window open and retry the same request; your briefing is preserved and an existing draft will not be overwritten.",
     "marketing.care.searchContent": "Search content",
     "marketing.care.keepDraft":
       "This draft is not confirmed saved. Stay to retry or wait for saving. If you leave, unsaved text can be lost and a pending save may still finish.",
@@ -457,6 +467,16 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.unplanned": "Not yet planned ({n})",
   },
   nl: {
+    "marketing.bridge.title": "Campagnecontent voorbereiden",
+    "marketing.bridge.description":
+      "Controleer de campagnebriefing voordat je een nieuw contentconcept maakt. Deze stap gebruikt geen AI-tegoed.",
+    "marketing.bridge.proposal": "Campagnevoorstel · planning, geen bevestigde bedrijfsfeiten",
+    "marketing.bridge.brief": "Aanpasbare campagnebriefing",
+    "marketing.bridge.unapproved":
+      "Dit is een startbriefing, geen afgewerkte tekst. Het nieuwe item is niet goedgekeurd of gepubliceerd.",
+    "marketing.bridge.create": "Concept maken en bewerken",
+    "marketing.bridge.unconfirmed":
+      "Het maken is onbevestigd. Houd dit venster open en probeer hetzelfde verzoek opnieuw; je briefing blijft bewaard en een bestaand concept wordt niet overschreven.",
     "marketing.care.searchContent": "Content zoeken",
     "marketing.care.keepDraft":
       "Dit concept is niet bevestigd opgeslagen. Blijf om opnieuw te proberen of op opslaan te wachten. Bij vertrek kan tekst verloren gaan en kan een lopende opslag nog afronden.",
@@ -916,6 +936,16 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.unplanned": "Nog niet gepland ({n})",
   },
   fr: {
+    "marketing.bridge.title": "Préparer le contenu de campagne",
+    "marketing.bridge.description":
+      "Vérifiez le brief de campagne avant de créer un nouveau brouillon. Cette étape ne consomme aucun crédit IA.",
+    "marketing.bridge.proposal": "Proposition de campagne · planification, pas des faits vérifiés",
+    "marketing.bridge.brief": "Brief de campagne modifiable",
+    "marketing.bridge.unapproved":
+      "Il s’agit d’un brief de départ, pas d’un texte final. Le nouveau contenu n’est ni approuvé ni publié.",
+    "marketing.bridge.create": "Créer et modifier le brouillon",
+    "marketing.bridge.unconfirmed":
+      "La création n’est pas confirmée. Gardez cette fenêtre ouverte et réessayez la même demande ; le brief est conservé et aucun brouillon existant ne sera écrasé.",
     "marketing.care.searchContent": "Rechercher du contenu",
     "marketing.care.keepDraft":
       "Ce brouillon n’est pas confirmé enregistré. Restez pour réessayer ou attendre. En partant, le texte non enregistré peut être perdu et un enregistrement en cours peut encore aboutir.",

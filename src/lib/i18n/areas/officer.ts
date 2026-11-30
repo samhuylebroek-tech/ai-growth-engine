@@ -3,6 +3,8 @@ import { defineArea } from "../define";
 // Interface texts for the "officer" area. Keys start with "officer.".
 export const officer = defineArea("officer", {
   en: {
+    "officer.plan.prepareCampaign": "Prepare a campaign",
+    "officer.plan.prepareTasks": "Prepare internal tasks",
     "officer.starter.opportunities": "Find my biggest growth opportunities",
     "officer.starter.plan30": "Create a 30-day action plan",
     "officer.starter.missing": "What information am I missing?",
@@ -184,6 +186,8 @@ export const officer = defineArea("officer", {
     "officer.cat.sales": "sales",
   },
   nl: {
+    "officer.plan.prepareCampaign": "Campagne voorbereiden",
+    "officer.plan.prepareTasks": "Interne taken voorbereiden",
     "officer.starter.opportunities": "Vind mijn grootste groeikansen",
     "officer.starter.plan30": "Maak een actieplan voor 30 dagen",
     "officer.starter.missing": "Welke informatie ontbreekt nog?",
@@ -370,6 +374,8 @@ export const officer = defineArea("officer", {
     "officer.cat.sales": "verkoop",
   },
   fr: {
+    "officer.plan.prepareCampaign": "Préparer une campagne",
+    "officer.plan.prepareTasks": "Préparer des tâches internes",
     "officer.starter.opportunities": "Trouver mes plus grandes opportunités de croissance",
     "officer.starter.plan30": "Créer un plan d’action sur 30 jours",
     "officer.starter.missing": "Quelles informations me manquent ?",

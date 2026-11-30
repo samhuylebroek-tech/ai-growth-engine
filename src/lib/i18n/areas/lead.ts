@@ -1,6 +1,7 @@
 import { defineArea } from "../define";
 export const lead = defineArea("lead", {
   en: {
+    "lead.prepareSale": "Prepare a sale",
     "lead.searchInbox": "Search enquiries",
     "lead.triage": "Follow-up status",
     "lead.allEnquiries": "All enquiries",
@@ -100,6 +101,7 @@ export const lead = defineArea("lead", {
     "lead.head.form.d": "Send an enquiry through a business's consent-based contact form.",
   },
   nl: {
+    "lead.prepareSale": "Verkoop voorbereiden",
     "lead.searchInbox": "Aanvragen zoeken",
     "lead.triage": "Opvolgstatus",
     "lead.allEnquiries": "Alle aanvragen",
@@ -201,6 +203,7 @@ export const lead = defineArea("lead", {
     "lead.head.form.d": "Verzend een aanvraag via een contactformulier met toestemming.",
   },
   fr: {
+    "lead.prepareSale": "Préparer une vente",
     "lead.searchInbox": "Rechercher des demandes",
     "lead.triage": "État du suivi",
     "lead.allEnquiries": "Toutes les demandes",
