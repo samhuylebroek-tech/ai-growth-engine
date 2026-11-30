@@ -80,20 +80,26 @@ export function PageHeader({
   meta?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-      <div className="min-w-0">
+    <div className="mb-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0 flex-1">
         {back && <div className="mb-2 text-xs text-muted-foreground">{back}</div>}
         {eyebrow && <p className="section-label mb-2">{eyebrow}</p>}
-        <h1 className="flex min-w-0 items-center gap-2 text-2xl font-semibold leading-tight">
+        <h1 className="flex min-w-0 items-center gap-2 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
           {icon}
           <span className="min-w-0 break-words">{title}</span>
         </h1>
         {description && (
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{description}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {description}
+          </p>
         )}
         {meta && <div className="mt-2 text-xs text-muted-foreground">{meta}</div>}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+      {actions && (
+        <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
+          {actions}
+        </div>
+      )}
     </div>
   );
 }
@@ -110,22 +116,27 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="border-y border-dashed border-border py-12 text-center">
+    <div className="rounded-lg border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
       {icon && (
-        <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
           {icon}
         </div>
       )}
       <h3 className="font-semibold">{title}</h3>
-      <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">{text}</p>
-      {action && <div className="mt-4">{action}</div>}
+      <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">{text}</p>
+      {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>
   );
 }
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("min-w-0 rounded-lg border border-border bg-card p-5", className)}>
+    <div
+      className={cn(
+        "min-w-0 rounded-lg border border-border bg-card p-4 shadow-xs sm:p-5",
+        className,
+      )}
+    >
       {children}
     </div>
   );
