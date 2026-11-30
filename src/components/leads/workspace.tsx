@@ -251,6 +251,7 @@ function Inbox({
             </section>
             <section className="space-y-4">
               <h2 className="text-lg font-semibold">{t("lead.inbox")}</h2>
+              <p className="text-sm text-muted-foreground">{t("lead.manualOnly")}</p>
               {result.data.submissions.length > 0 && (
                 <div className="flex flex-wrap items-end gap-4">
                   <Field label={t("lead.searchInbox")} className="w-full sm:max-w-sm">
@@ -261,20 +262,29 @@ function Inbox({
                       onChange={(e) => setSearch(e.target.value)}
                     />
                   </Field>
-                  <Field label={t("lead.triage")}>
-                    <select
-                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
-                      value={stage}
-                      onChange={(e) => setStage(e.target.value)}
-                    >
-                      <option value="all">{t("lead.allEnquiries")}</option>
-                      {LEAD_TRIAGE.map((value) => (
-                        <option key={value} value={value}>
-                          {t(`lead.${value}`)}
-                        </option>
-                      ))}
-                    </select>
-                  </Field>
+                  <div role="group" aria-label={t("lead.triage")} className="flex flex-wrap gap-2">
+                    {(["all", ...LEAD_TRIAGE] as const).map((value) => {
+                      const count =
+                        value === "all"
+                          ? result.data.submissions.length
+                          : result.data.submissions.filter(
+                              (s) =>
+                                leadTriage(s.id, result.data.decisions, result.data.followups) ===
+                                value,
+                            ).length;
+                      return (
+                        <Button
+                          key={value}
+                          size="sm"
+                          variant={stage === value ? "default" : "outline"}
+                          aria-pressed={stage === value}
+                          onClick={() => setStage(value)}
+                        >
+                          {value === "all" ? t("lead.allEnquiries") : t(`lead.${value}`)} ({count})
+                        </Button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
               {!result.data.submissions.length ? (

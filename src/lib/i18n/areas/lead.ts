@@ -5,6 +5,8 @@ export const lead = defineArea("lead", {
     "lead.triage": "Follow-up status",
     "lead.allEnquiries": "All enquiries",
     "lead.noEnquiriesMatch": "No enquiries match these filters.",
+    "lead.manualOnly":
+      "Follow-up is done by your team. This app prepares an internal task; it does not send emails or messages.",
     "lead.contactUnavailable": "This customer is unavailable in this business.",
     "lead.allCustomers": "Show all customers & sales",
     "lead.searchCrm": "Search customers or sales",
@@ -102,6 +104,8 @@ export const lead = defineArea("lead", {
     "lead.triage": "Opvolgstatus",
     "lead.allEnquiries": "Alle aanvragen",
     "lead.noEnquiriesMatch": "Geen aanvragen passen bij deze filters.",
+    "lead.manualOnly":
+      "Opvolging doet je team zelf. De app maakt een interne taak klaar; er worden geen e-mails of berichten verstuurd.",
     "lead.contactUnavailable": "Deze klant is niet beschikbaar in dit bedrijf.",
     "lead.allCustomers": "Alle klanten & verkoop tonen",
     "lead.searchCrm": "Klanten of verkoop zoeken",
@@ -201,6 +205,8 @@ export const lead = defineArea("lead", {
     "lead.triage": "État du suivi",
     "lead.allEnquiries": "Toutes les demandes",
     "lead.noEnquiriesMatch": "Aucune demande ne correspond à ces filtres.",
+    "lead.manualOnly":
+      "Le suivi est fait par votre équipe. L’application prépare une tâche interne ; elle n’envoie ni e-mails ni messages.",
     "lead.contactUnavailable": "Ce client n'est pas disponible dans cette entreprise.",
     "lead.allCustomers": "Afficher tous les clients & ventes",
     "lead.searchCrm": "Rechercher clients ou ventes",
