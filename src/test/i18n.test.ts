@@ -16,6 +16,12 @@ describe("interface languages", () => {
       for (const l of LOCALES)
         for (const k of Object.keys(a[l])) expect(k.startsWith(`${a.prefix}.`)).toBe(true);
   });
+  it("registers every area in the central dictionaries, so no implemented page loses its translations", () => {
+    for (const area of AREAS)
+      for (const locale of LOCALES)
+        for (const key of Object.keys(area[locale]))
+          expect(Object.hasOwn(MESSAGES[locale], key)).toBe(true);
+  });
   it("translates every navigation destination and group", () => {
     for (const g of NAVIGATION) {
       expect(MESSAGES.nl).toHaveProperty(navigationGroupKey(g.group));

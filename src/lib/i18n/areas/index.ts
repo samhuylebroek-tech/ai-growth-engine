@@ -52,6 +52,7 @@ import { ch } from "./ch";
 import { site } from "./site";
 import { lead } from "./lead";
 import { tg } from "./tg";
+import { mp } from "./mp";
 
 /** Every screen area; each keeps its own texts so areas can be translated independently. */
 export const AREAS = [
@@ -109,6 +110,7 @@ export const AREAS = [
   site,
   lead,
   tg,
+  mp,
 ] as const;
 export const AREA_EN = {
   ...account.en,
@@ -164,6 +166,8 @@ export const AREA_EN = {
   ...ch.en,
   ...site.en,
   ...lead.en,
+  ...mp.en,
+  ...tg.en,
 };
 export const AREA_NL = {
   ...account.nl,
@@ -219,6 +223,8 @@ export const AREA_NL = {
   ...ch.nl,
   ...site.nl,
   ...lead.nl,
+  ...mp.nl,
+  ...tg.nl,
 };
 export const AREA_FR = {
   ...account.fr,
@@ -274,4 +280,6 @@ export const AREA_FR = {
   ...ch.fr,
   ...site.fr,
   ...lead.fr,
+  ...mp.fr,
+  ...tg.fr,
 };

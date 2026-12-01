@@ -24,16 +24,26 @@ export function validatePublicUrl(
     return { ok: false, reason: "Credentials in URLs are not allowed" };
   if (url.port && !["80", "443"].includes(url.port))
     return { ok: false, reason: "Non-standard ports are not allowed" };
-  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  const host = url.hostname
+    .toLowerCase()
+    .replace(/^\[|\]$/g, "")
+    .replace(/\.$/, "");
   if (
     host === "localhost" ||
     host.endsWith(".localhost") ||
     host.endsWith(".local") ||
-    host.endsWith(".internal")
+    host.endsWith(".internal") ||
+    host.endsWith(".invalid") ||
+    host.endsWith(".onion")
   )
     return { ok: false, reason: "Private hosts are not allowed" };
-  if (/^\d+\.\d+\.\d+\.\d+$/.test(host) && PRIVATE_V4.some((r) => r.test(host)))
-    return { ok: false, reason: "Private IP ranges are not allowed" };
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(host))
+    return {
+      ok: false,
+      reason: PRIVATE_V4.some((r) => r.test(host))
+        ? "Private IP ranges are not allowed"
+        : "IP literal hosts are not allowed",
+    };
   if (host.includes(":")) return { ok: false, reason: "IP literal hosts are not allowed" };
   if (/^\d+$/.test(host)) return { ok: false, reason: "Numeric hosts are not allowed" };
   if (!host.includes(".")) return { ok: false, reason: "Host must be a public domain" };

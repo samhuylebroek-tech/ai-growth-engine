@@ -5,3 +5,4 @@
 - Context reads fail closed; only a not-installed table/column (PGRST205/PGRST204/42P01/42703) renders as "unavailable", never as empty, so a lagging database cannot masquerade as "no data".
 - Platform Owner operations pass `platformOwnerGate` (exact role + verified `aal2` claim) in server functions and `session_mfa_verified()` in SQL, so a stolen password or an organization role alone never reaches platform administration.
 - Outbound website fetches started by users must target a host registered for the business (`outbound.ts`), on top of `fetchPublic`'s public-host checks, so members cannot point the server at arbitrary sites.
+- Discovery/profile analysis allow editor-selected public websites for website-first setup; shared `fetch-public.ts` caps bytes and redirects, refuses IP literals, cross-host redirects and HTTPS downgrades, and never forwards caller credentials. DNS rebinding remains a deployment-network control, not a URL-validator guarantee.

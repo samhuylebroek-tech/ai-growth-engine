@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { CLAIM_RULE } from "@/lib/claims";
+import { planningWeeks } from "@/lib/onboarding/entry";
 import { questionFocus } from "@/lib/ai/question-focus";
 import { dbText, takeLimit } from "@/lib/rate-limit-server";
 import { z } from "zod";
@@ -8,6 +9,7 @@ import { CREDIT_RULES, creditsForTokens, estimateCostEur } from "@/lib/credits";
 import { capabilityByKey } from "@/lib/registry/capabilities";
 import { quoteUntrusted } from "@/lib/security/upload";
 import { validatePublicUrl } from "@/lib/security/url";
+import { fetchPublicPage } from "@/lib/security/fetch-public";
 import { parseDiscovery, type Discovery } from "@/lib/discovery";
 import {
   requireWorkspace,
@@ -751,62 +753,19 @@ export const extractDocumentFacts = createServerFn({ method: "POST" })
   });
 
 async function safeFetch(raw: string): Promise<{ text: string; url: string }> {
-  let current = raw;
-  for (let hop = 0; hop < 4; hop++) {
-    const v = validatePublicUrl(current);
-    if (!v.ok) throw new Error(v.reason);
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
-    try {
-      const res = await fetch(v.url.toString(), {
-        redirect: "manual",
-        signal: ctrl.signal,
-        headers: { "user-agent": "AIGrowthOS-Analyzer/1.0", accept: "text/html" },
-      });
-      if (res.status >= 300 && res.status < 400) {
-        const loc = res.headers.get("location");
-        if (!loc) throw new Error("Bad redirect");
-        current = new URL(loc, v.url).toString();
-        continue;
-      }
-      if (!res.ok) throw new Error(`The website responded with status ${res.status}.`);
-      const reader = res.body?.getReader();
-      if (!reader) return { text: "", url: v.url.toString() };
-      const chunks: Uint8Array[] = [];
-      let size = 0;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        size += value.length;
-        chunks.push(value);
-        if (size > 600_000) {
-          await reader.cancel();
-          break;
-        }
-      }
-      const html = new TextDecoder().decode(
-        chunks.reduce((a, c) => {
-          const n = new Uint8Array(a.length + c.length);
-          n.set(a);
-          n.set(c, a.length);
-          return n;
-        }, new Uint8Array()),
-      );
-      return {
-        url: v.url.toString(),
-        text: html
-          .replace(/<script[\s\S]*?<\/script>/gi, " ")
-          .replace(/<style[\s\S]*?<\/style>/gi, " ")
-          .replace(/<[^>]+>/g, " ")
-          .replace(/&nbsp;/g, " ")
-          .replace(/\s+/g, " ")
-          .trim(),
-      };
-    } finally {
-      clearTimeout(t);
-    }
-  }
-  throw new Error("Too many redirects.");
+  const page = await fetchPublicPage(raw, "text/html", 600000);
+  if (page.status < 200 || page.status >= 300)
+    throw new Error(`The website responded with status ${page.status}.`);
+  return {
+    url: page.url,
+    text: page.body
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim(),
+  };
 }
 
 export const analyzeWebsite = createServerFn({ method: "POST" })
@@ -1651,9 +1610,14 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
         goalId: z.guid(),
         requestKey: z.guid(),
         horizonWeeks: z.number().int().min(2).max(26),
+        horizonDays: z.union([z.literal(90), z.literal(180)]).optional(),
         // Interface language, so the strategy is written in it rather than in the language of the business facts.
         locale: z.enum(["en", "nl", "fr"]),
       })
+      .refine(
+        (v) => !v.horizonDays || planningWeeks(v.horizonDays) === v.horizonWeeks,
+        "Planning days and weeks must agree",
+      )
       .parse(input),
   )
   .handler(async ({ data, context }): Promise<Result<{ strategy: Strategy; credits: number }>> => {
@@ -1772,6 +1736,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
           request,
           goalId: data.goalId,
           horizonWeeks: data.horizonWeeks,
+          ...(data.horizonDays ? { horizonDays: data.horizonDays } : {}),
           locale: data.locale,
         },
         _proof: accountingProof(),
@@ -1785,7 +1750,10 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
           );
         return {
           ok: true,
-          data: { strategy: parseStrategy(attempt.reply), credits: attempt.credits ?? 0 },
+          data: {
+            strategy: parseStrategy(attempt.reply, data.horizonWeeks),
+            credits: attempt.credits ?? 0,
+          },
         };
       }
       runId = attempt.run_id;
@@ -1802,6 +1770,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
           actual: Number(b.actual),
         })),
         data.horizonWeeks,
+        data.horizonDays,
       );
       const result = await meteredGenerate(
         sb,
@@ -1831,7 +1800,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
         );
       let strategy: Strategy;
       try {
-        strategy = parseStrategy(result.text);
+        strategy = parseStrategy(result.text, data.horizonWeeks);
       } catch {
         throw new Error(
           "The strategy came back in an unexpected format. Usage is recorded; no automatic retry was made.",

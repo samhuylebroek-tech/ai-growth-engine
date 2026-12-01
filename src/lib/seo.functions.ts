@@ -5,57 +5,10 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { validatePublicUrl } from "@/lib/security/url";
 import { isRegisteredTarget, sameSite } from "@/lib/security/outbound";
 import { parsePage, parseRobots, parseSitemap, siteFindings, type SeoPage } from "@/lib/seo-audit";
+import { fetchPublicPage } from "@/lib/security/fetch-public";
 
 const MAX_PAGES = 15;
-type Fetched = { status: number; url: string; body: string; type: string };
-
-export async function fetchPublic(raw: string, accept: string, limit = 800_000): Promise<Fetched> {
-  let current = raw;
-  for (let hop = 0; hop < 4; hop++) {
-    const v = validatePublicUrl(current);
-    if (!v.ok) throw new Error(v.reason);
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
-    try {
-      const res = await fetch(v.url.toString(), {
-        redirect: "manual",
-        signal: ctrl.signal,
-        headers: { "user-agent": "AIGrowthEngine-SEO/1.0", accept },
-      });
-      if (res.status >= 300 && res.status < 400) {
-        const loc = res.headers.get("location");
-        if (!loc) throw new Error("Bad redirect");
-        current = new URL(loc, v.url).toString();
-        continue;
-      }
-      const reader = res.body?.getReader();
-      let body = "";
-      if (reader && res.ok) {
-        const dec = new TextDecoder();
-        let size = 0;
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          size += value.length;
-          body += dec.decode(value, { stream: true });
-          if (size > limit) {
-            await reader.cancel();
-            break;
-          }
-        }
-      }
-      return {
-        status: res.status,
-        url: v.url.toString(),
-        body,
-        type: res.headers.get("content-type") ?? "",
-      };
-    } finally {
-      clearTimeout(t);
-    }
-  }
-  throw new Error("Too many redirects.");
-}
+export const fetchPublic = fetchPublicPage;
 
 export const runSeoAudit = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -118,9 +71,10 @@ export const runSeoAudit = createServerFn({ method: "POST" })
         );
         const robotsFound =
           !!robotsRes && robotsRes.status === 200 && !/html/i.test(robotsRes.type);
-        const robots = robotsFound
-          ? parseRobots(robotsRes!.body)
-          : { blocksAll: false, sitemaps: [] };
+        const robots =
+          robotsFound && robotsRes
+            ? parseRobots(robotsRes.body)
+            : { blocksAll: false, sitemaps: [] };
         let sitemapUrls: string[] = [];
         let sitemapAt = "";
         for (const sm of [

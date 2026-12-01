@@ -1,7 +1,8 @@
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Check, Globe2, Loader2, Pencil, Sparkles, X, Bookmark } from "lucide-react";
@@ -25,14 +26,20 @@ import {
 } from "@/components/onboarding/guided";
 import { SECTIONS, type SectionId } from "@/lib/onboarding/questions";
 import { GrowthJourney } from "@/components/growth/growth-journey";
+import { PlanLaunch } from "@/components/onboarding/plan-launch";
+import { ensureSetupGoal, setupNumbers, type SetupGoal } from "@/lib/onboarding/goal";
 
-type Step = "basics" | SectionId | "summary";
-const STEPS: readonly string[] = ["basics", ...SECTIONS, "summary"];
+type Step = "basics" | SectionId | "summary" | "plan";
+const STEPS: readonly string[] = ["basics", ...SECTIONS, "summary", "plan"];
 export const Route = createFileRoute("/_authenticated/app/onboarding")({
-  validateSearch: (s: Record<string, unknown>): { section?: Step } =>
-    typeof s["section"] === "string" && STEPS.includes(s["section"])
+  validateSearch: (s: Record<string, unknown>): { section?: Step; goal?: string } => ({
+    ...(typeof s["section"] === "string" && STEPS.includes(s["section"])
       ? { section: s["section"] as Step }
-      : {},
+      : {}),
+    ...(typeof s["goal"] === "string" && z.guid().safeParse(s["goal"]).success
+      ? { goal: s["goal"] }
+      : {}),
+  }),
   head: () =>
     pageHead(
       translate(readLocale(), "account.discovery.headTitle"),
@@ -48,10 +55,12 @@ export const Route = createFileRoute("/_authenticated/app/onboarding")({
 function Onboarding() {
   const { t } = useI18n();
   const o = useOrg();
-  const { section } = Route.useSearch();
+  const { section, goal } = Route.useSearch();
   const data = useGuidedData();
   const scope = `${o.org?.id ?? ""}:${o.workspace?.id ?? ""}`;
   if (section === "basics") return <BasicsFlow key={scope} />;
+  if (section === "plan")
+    return <PlanLaunch key={`${scope}:${goal ?? "main"}`} {...(goal ? { goalId: goal } : {})} />;
   if (data.isPending)
     return (
       <p role="status" className="mx-auto max-w-3xl py-10 text-sm text-muted-foreground">
@@ -106,9 +115,12 @@ function BasicsFlow() {
   const [goals, setGoals] = useState("");
   const [budget, setBudget] = useState("");
   const [first, setFirst] = useState({ title: "", metric: "", target: "", due: "" });
+  const [alreadyCompleted, setAlreadyCompleted] = useState(false);
+  const goalAttempt = useRef<{ id: string; fingerprint: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sources, setSources] = useState<string[]>([]);
+  const [moreReview, setMoreReview] = useState(false);
   const [profileLoading, setProfileLoading] = useState(true);
   const [profileError, setProfileError] = useState(false);
   const [profileRetry, setProfileRetry] = useState(0);
@@ -133,6 +145,7 @@ function BasicsFlow() {
           return;
         }
         if (!data) return;
+        setAlreadyCompleted(!!data.onboarding_completed_at);
         setWebsite(data.website ?? "");
         setGoals(Array.isArray(data.objectives) ? data.objectives.join("\n") : "");
         setBudget(data.monthly_budget_eur?.toString() ?? "");
@@ -234,6 +247,11 @@ function BasicsFlow() {
   }
   async function confirm() {
     if (!o.org || !o.workspace || busy || !editable) return;
+    const numbers = setupNumbers(budget, first.target);
+    if (!numbers || (!alreadyCompleted && !goals.trim() && !first.title.trim())) {
+      setError(t("mp.invalid"));
+      return;
+    }
     const accepted = facts.filter((f) => f.accepted && f.value.trim());
     if (!accepted.length) {
       setError(t("account.discovery.confirmOne"));
@@ -254,7 +272,7 @@ function BasicsFlow() {
         markets: list(values["markets"] ?? ""),
         competitors: list(values["competitors"] ?? ""),
         objectives: list(goals),
-        monthly_budget_eur: budget ? Number(budget) : null,
+        monthly_budget_eur: numbers.monthly,
       };
       const rows = accepted.map((f) => ({
         org_id: o.org?.id ?? "",
@@ -288,37 +306,80 @@ function BasicsFlow() {
         _facts: [...rows, ...acceptedSuggestions],
       });
       if (saveError) throw new Error(t("account.discovery.saveFailedAtomic"));
-      if (first.title.trim()) {
-        const target = Number(first.target);
+      const goalTitle = first.title.trim() || (!alreadyCompleted ? (list(goals)[0] ?? "") : "");
+      let goalId: string | undefined;
+      if (goalTitle) {
         const existing = await supabase
           .from("growth_goals")
           .select("id", { count: "exact", head: true })
+          .eq("org_id", o.org.id)
           .eq("workspace_id", o.workspace.id)
           .eq("priority", "primary")
           .neq("status", "archived");
-        const g = await supabase.from("growth_goals").insert({
+        if (existing.error || existing.count === null)
+          throw new Error(t("account.discovery.goalFailed"));
+        const fields = {
           org_id: o.org.id,
           workspace_id: o.workspace.id,
-          title: first.title.trim().slice(0, 200),
-          objective: "leads",
-          metric: first.metric.trim().slice(0, 120) || "Result",
-          target: Number.isFinite(target) && first.target !== "" ? target : null,
+          title: goalTitle.slice(0, 200),
+          objective: "other",
+          metric: first.metric.trim().slice(0, 120),
+          target: numbers.goalTarget,
           due_date: first.due || null,
-          priority: (existing.count ?? 0) === 0 ? "primary" : "secondary",
+        };
+        const fingerprint = JSON.stringify(fields);
+        if (!goalAttempt.current || goalAttempt.current.fingerprint !== fingerprint)
+          goalAttempt.current = { id: crypto.randomUUID(), fingerprint };
+        const id = goalAttempt.current.id;
+        // Preserve priority on retries: once the row exists, the primary-goal count has changed.
+        const persisted = await supabase
+          .from("growth_goals")
+          .select("id,org_id,workspace_id,title,objective,metric,target,due_date,priority")
+          .eq("id", id)
+          .eq("org_id", o.org.id)
+          .eq("workspace_id", o.workspace.id)
+          .maybeSingle();
+        if (persisted.error) throw new Error(t("account.discovery.goalFailed"));
+        const input: SetupGoal = {
+          ...fields,
+          id,
+          priority:
+            persisted.data?.priority === "primary" || (existing.count === 0 && !persisted.data)
+              ? "primary"
+              : "secondary",
+        };
+        goalId = await ensureSetupGoal(input, {
+          read: async () => {
+            const r = await supabase
+              .from("growth_goals")
+              .select("id,org_id,workspace_id,title,objective,metric,target,due_date,priority")
+              .eq("id", id)
+              .eq("org_id", o.org?.id ?? "")
+              .eq("workspace_id", o.workspace?.id ?? "")
+              .maybeSingle();
+            if (r.error) throw new Error(t("account.discovery.goalFailed"));
+            return r.data
+              ? {
+                  ...r.data,
+                  target: r.data.target === null ? null : Number(r.data.target),
+                  priority: r.data.priority === "primary" ? "primary" : "secondary",
+                }
+              : null;
+          },
+          insert: async (row) => {
+            const r = await supabase.from("growth_goals").insert(row);
+            if (r.error) throw r.error;
+          },
         });
-        await qc.invalidateQueries();
-        if (g.error) {
-          toast.error(t("account.discovery.goalFailed"));
-          navigate({ to: "/app/goals" });
-          return;
-        }
-        toast.success(t("account.discovery.profileGoalSaved"));
-        navigate({ to: "/app/onboarding", search: { section: "customers" } });
-        return;
       }
       await qc.invalidateQueries();
-      toast.success(t("account.discovery.profileSaved"));
-      navigate({ to: "/app/onboarding", search: { section: "customers" } });
+      toast.success(
+        t(goalId ? "account.discovery.profileGoalSaved" : "account.discovery.profileSaved"),
+      );
+      navigate({
+        to: "/app/onboarding",
+        search: { section: "plan", ...(goalId ? { goal: goalId } : {}) },
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : t("account.discovery.saveFailed"));
     } finally {
@@ -415,7 +476,13 @@ function BasicsFlow() {
           <h1 className="text-3xl font-semibold">{t("account.discovery.confirmTitle")}</h1>
           <p className="mt-3 text-muted-foreground">{t("account.discovery.reviewHint")}</p>
           <div className="mt-8 divide-y divide-border border-y border-border">
-            {DISCOVERY_FIELDS.map((field) => {
+            {DISCOVERY_FIELDS.filter(
+              (field) =>
+                moreReview ||
+                ["description", "industry", "offerings", "audiences", "markets", "usps"].includes(
+                  field.key,
+                ),
+            ).map((field) => {
               const fact = facts.find((f) => f.key === field.key);
               return (
                 <div key={field.key} className="grid gap-3 py-5 sm:grid-cols-[180px_1fr]">
@@ -504,6 +571,14 @@ function BasicsFlow() {
               );
             })}
           </div>
+          <Button
+            variant="ghost"
+            className="mt-4"
+            aria-expanded={moreReview}
+            onClick={() => setMoreReview((v) => !v)}
+          >
+            {t(moreReview ? "ob.fewer" : "mp.more")}
+          </Button>
           {!!suggestions.length && (
             <section className="mt-10">
               <h2 className="text-xl font-semibold">{t("account.discovery.opportunities")}</h2>
@@ -609,52 +684,55 @@ function BasicsFlow() {
                 onChange={(e) => setBudget(e.target.value)}
               />
             </div>
-            <fieldset className="space-y-3 rounded-md border border-border p-4">
-              <legend className="px-1 text-sm font-medium">
-                {t("account.discovery.firstGoal")}
-              </legend>
-              <div className="space-y-2">
-                <Label htmlFor="first-goal">{t("account.goal")}</Label>
-                <Input
-                  id="first-goal"
-                  maxLength={200}
-                  placeholder={t("account.discovery.example")}
-                  value={first.title}
-                  onChange={(e) => setFirst((f) => ({ ...f, title: e.target.value }))}
-                />
-              </div>
-              <div className="grid gap-3 sm:grid-cols-3">
+            <details className="border-t border-border pt-4">
+              <summary className="cursor-pointer text-sm font-medium">{t("mp.details")}</summary>
+              <fieldset className="mt-4 space-y-3">
+                <legend className="px-1 text-sm font-medium">
+                  {t("account.discovery.firstGoal")}
+                </legend>
                 <div className="space-y-2">
-                  <Label htmlFor="first-metric">{t("account.discovery.measured")}</Label>
+                  <Label htmlFor="first-goal">{t("account.goal")}</Label>
                   <Input
-                    id="first-metric"
-                    maxLength={120}
-                    placeholder={t("account.discovery.metric")}
-                    value={first.metric}
-                    onChange={(e) => setFirst((f) => ({ ...f, metric: e.target.value }))}
+                    id="first-goal"
+                    maxLength={200}
+                    placeholder={t("account.discovery.example")}
+                    value={first.title}
+                    onChange={(e) => setFirst((f) => ({ ...f, title: e.target.value }))}
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="first-target">{t("account.target")}</Label>
-                  <Input
-                    id="first-target"
-                    type="number"
-                    min={0}
-                    value={first.target}
-                    onChange={(e) => setFirst((f) => ({ ...f, target: e.target.value }))}
-                  />
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="first-metric">{t("account.discovery.measured")}</Label>
+                    <Input
+                      id="first-metric"
+                      maxLength={120}
+                      placeholder={t("account.discovery.metric")}
+                      value={first.metric}
+                      onChange={(e) => setFirst((f) => ({ ...f, metric: e.target.value }))}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="first-target">{t("account.target")}</Label>
+                    <Input
+                      id="first-target"
+                      type="number"
+                      min={0}
+                      value={first.target}
+                      onChange={(e) => setFirst((f) => ({ ...f, target: e.target.value }))}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="first-due">{t("account.by")}</Label>
+                    <Input
+                      id="first-due"
+                      type="date"
+                      value={first.due}
+                      onChange={(e) => setFirst((f) => ({ ...f, due: e.target.value }))}
+                    />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="first-due">{t("account.by")}</Label>
-                  <Input
-                    id="first-due"
-                    type="date"
-                    value={first.due}
-                    onChange={(e) => setFirst((f) => ({ ...f, due: e.target.value }))}
-                  />
-                </div>
-              </div>
-            </fieldset>
+              </fieldset>
+            </details>
             <div className="border-t border-border pt-5 text-sm text-muted-foreground">
               {t("account.discovery.summary", {
                 details: facts.filter((f) => f.accepted).length,
@@ -669,7 +747,7 @@ function BasicsFlow() {
             </Button>
             <Button onClick={confirm} disabled={busy || !editable}>
               {busy ? <Loader2 className="animate-spin" /> : <Check />}
-              {busy ? t("account.saving") : t("account.discovery.confirm")}
+              {busy ? t("account.saving") : t("mp.confirm")}
             </Button>
           </div>
         </div>

@@ -39,11 +39,10 @@ const JOURNEYS = [
     status: "part" as const,
     steps: ["/app/costs", "/app/revenue", "/app/business", "/app/economics"] as const,
   },
-];
+] as const;
 
 function TestGuide() {
-  const { t: tx } = useI18n();
-  const t = tx as (k: string) => string;
+  const { t } = useI18n();
   return (
     <>
       <PageHeader title={t("tg.title")} description={t("tg.intro")} />
@@ -71,7 +70,7 @@ function TestGuide() {
                     >
                       {to === "/app/onboarding"
                         ? t("tg.onboardingStep")
-                        : tx(`nav.${to}` as MessageKey)}
+                        : t(`nav.${to}` as MessageKey)}
                     </Link>
                   </li>
                 ))}

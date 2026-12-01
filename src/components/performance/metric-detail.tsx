@@ -36,6 +36,7 @@ import {
 import { MetricChart, RecordValueForm, Reliability, sel, statusClass } from "./parts";
 import { PerformanceShell } from "./performance-board";
 import { KpiGoals } from "./kpi-goals";
+import { CsvEntry } from "./csv-entry";
 
 export function MetricDetail({ metricId }: { metricId: string }) {
   const { workspace, org, workspaceRole, loading } = useOrg();
@@ -191,6 +192,7 @@ function Detail({
           }}
         />
       )}
+      {canEdit && !metric.archived && <CsvEntry metric={metric} onSaved={refresh} />}
       {recording !== false && (
         <RecordValueForm
           key={recording?.id ?? "new"}

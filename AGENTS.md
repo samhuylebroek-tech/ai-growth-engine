@@ -85,3 +85,4 @@ use the editor.
 - GitHub sync is verified, never assumed: after each round run `bun scripts/ci/github-status.ts` (read-only, public API) and report Synchronized / Not synchronized / Unknown with the CI result per check; CI pins its Bun version to match local.
 - Campaign work uses stable IDs + human decisions to avoid false completion.
 - Paid features require `org_plan_active` (proposal 0094); inactive plans are refused in SQL.
+- Setup and planning rules live in `src/lib/AGENTS.md`.

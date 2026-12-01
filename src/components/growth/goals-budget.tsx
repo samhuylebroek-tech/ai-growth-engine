@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { BudgetSimulator } from "@/components/growth/budget-simulator";
 
 const sel = "h-9 rounded-md border border-input bg-background px-2 text-sm";
 const OBJECTIVES = [
@@ -372,6 +373,7 @@ function Planner({
   return (
     <div className="max-w-6xl space-y-8">
       <PageHeader title={tr("goals.title")} description={tr("goals.intro")} />
+      <BudgetSimulator />
 
       <section className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-medium">

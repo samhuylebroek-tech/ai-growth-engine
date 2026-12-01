@@ -3,7 +3,7 @@ import { defineArea } from "../define";
 // Interface texts for the test guide ("tg"). Keys start with "tg.".
 export const tg = defineArea("tg", {
   en: {
-    "tg.title": "Test guide",
+    "tg.title": "Getting started",
     "tg.onboardingStep": "Guided setup",
     "tg.intro":
       "Seven journeys to explore the product from start to finish. Each shows where to begin, which pages follow and what is honestly not available yet.",
@@ -46,7 +46,7 @@ export const tg = defineArea("tg", {
       "Figures come only from data you record or import; with no data, pages show what is missing.",
   },
   nl: {
-    "tg.title": "Testgids",
+    "tg.title": "Aan de slag",
     "tg.onboardingStep": "Begeleide start",
     "tg.intro":
       "Zeven trajecten om het product van begin tot eind te verkennen. Elk toont waar je begint, welke pagina's volgen en wat eerlijk gezegd nog niet beschikbaar is.",
@@ -91,7 +91,7 @@ export const tg = defineArea("tg", {
       "Cijfers komen alleen uit gegevens die je registreert of importeert; zonder gegevens tonen pagina's wat ontbreekt.",
   },
   fr: {
-    "tg.title": "Guide de test",
+    "tg.title": "Bien démarrer",
     "tg.onboardingStep": "Démarrage guidé",
     "tg.intro":
       "Sept parcours pour explorer le produit du début à la fin. Chacun indique où commencer, quelles pages suivent et ce qui n'est honnêtement pas encore disponible.",

@@ -28,10 +28,11 @@ describe("navigation", () => {
     expect(team?.items.map((i) => i.to)).toContain("/app/agents");
   });
 
-  it("keeps approvals with execution and makes campaigns the first destination", () => {
+  it("keeps approvals with execution and opens planning from My Growth Plan", () => {
     const execution = NAVIGATION.find((g) => g.group === "Execution");
     expect(execution?.items.map((i) => i.to)).toContain("/app/approvals");
-    expect(primaryNavigation.find((g) => g.domain === "campaigns")?.to).toBe("/app");
+    expect(primaryNavigation.find((g) => g.domain === "campaigns")?.to).toBe("/app/goals");
+    expect(navigationDomain("Plan")?.domain).toBe("campaigns");
     expect(NAVIGATION.find((g) => g.group === "Campaigns")?.items.map((i) => i.to)).toContain(
       "/app/campaigns",
     );

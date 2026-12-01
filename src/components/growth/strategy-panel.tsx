@@ -31,19 +31,21 @@ export function StrategyPanel({
   wsId,
   goalId,
   userId,
+  initialOpen = false,
 }: {
   orgId: string;
   wsId: string;
   goalId: string;
   goalTitle: string;
   userId: string;
+  initialOpen?: boolean;
 }) {
   const run = useServerFn(planGrowthStrategy);
   const qc = useQueryClient();
   const { t: tr, tag, locale } = useI18n();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [busy, setBusy] = useState(false);
-  const [weeks, setWeeks] = useState(12);
+  const [weeks, setWeeks] = useState(13);
   const [requestKey, setRequestKey] = useState(() => crypto.randomUUID());
   const [result, setResult] = useState<{
     strategy: Strategy;
@@ -76,7 +78,19 @@ export function StrategyPanel({
     setBusy(true);
     try {
       const r = await run({
-        data: { orgId, workspaceId: wsId, goalId, requestKey, horizonWeeks: weeks, locale },
+        data: {
+          orgId,
+          workspaceId: wsId,
+          goalId,
+          requestKey,
+          horizonWeeks: weeks,
+          locale,
+          ...(weeks === 13
+            ? { horizonDays: 90 as const }
+            : weeks === 26
+              ? { horizonDays: 180 as const }
+              : {}),
+        },
       });
       if (!r.ok) return void toast.error(serverErrorText(r.error));
       setResult({ strategy: r.data.strategy, key: requestKey, saved: false });
@@ -213,19 +227,24 @@ export function StrategyPanel({
           aria-label={tr("goals.s.horizon")}
           className={sel}
           value={weeks}
+          disabled={busy}
           onChange={(e) => {
             setWeeks(Number(e.target.value));
             setRequestKey(crypto.randomUUID());
           }}
         >
-          {[4, 8, 12, 26].map((w) => (
+          {[4, 8, 13, 26].map((w) => (
             <option key={w} value={w}>
-              {tr("goals.s.weeks", { n: w })}
+              {w === 13
+                ? tr("mp.days90")
+                : w === 26
+                  ? tr("mp.days180")
+                  : tr("goals.s.weeks", { n: w })}
             </option>
           ))}
         </select>
         <Button size="sm" disabled={busy} onClick={generate}>
-          {busy ? tr("goals.s.planning") : tr("goals.s.generate")}
+          {busy ? tr("goals.s.planning") : initialOpen ? tr("mp.generate") : tr("goals.s.generate")}
         </Button>
       </div>
       {view && (
@@ -401,11 +420,12 @@ export function StrategyPanel({
       {(saved.data ?? []).length > 0 && (
         <div className="space-y-1 border-t pt-2">
           <p className="text-xs font-medium text-muted-foreground">{tr("goals.s.savedList")}</p>
-          {saved.data!.map((s) => (
-            <button
+          {(saved.data ?? []).map((s) => (
+            <Button
               key={s.id}
               type="button"
-              className="block w-full truncate rounded px-1 text-left text-sm hover:bg-accent"
+              variant="ghost"
+              className="h-auto w-full justify-start whitespace-normal break-words px-1 text-left text-sm"
               onClick={() => {
                 const p = strategySchema.safeParse(s.body);
                 if (p.success) {
@@ -417,7 +437,7 @@ export function StrategyPanel({
               }}
             >
               {new Date(s.created_at).toLocaleDateString(tag)} — {s.summary}
-            </button>
+            </Button>
           ))}
         </div>
       )}

@@ -1,3 +1,24 @@
+# Master execution mandate — 1 December 2026
+
+This section is the active checklist. Historical sections below are evidence, not current completion claims.
+
+| Phase / work | Status | Implementation / verification | Dependencies and acceptance |
+| --- | --- | --- | --- |
+| Branch, staging identity, baseline, exact GitHub CI | Verified | Authorized branch; starting def5ed7 synchronized with five CI checks passed; staging marker, 109 tables, 1,130-test baseline verified | New commit CI remains a separate post-save check |
+| Security / active-plan 0094 / lead intake 0093 | Blocked by external dependency | Shared bounded website reader hardened; 58 staging rollback suites pass, active-plan suite expanded to 14/14 | 0093 requires a supported staging migration action; production 0094 awaits explicit authorization; outbound warnings remain open |
+| First-time routing and essential onboarding → growth plan | Implemented | Website/manual details → ambition → duplicate-safe scoped goal → explicit 90/180-day plan preparation; no automatic paid AI | Authenticated staging session required for real persistence/industry E2E |
+| Four simple primary destinations, advanced pages preserved | Tested | Today / My Growth Plan / Customers / Results; all URLs retained; navigation/i18n tests pass | Signed-in keyboard/mobile review requires staging session |
+| Industry/channel intelligence and modeled budgets | Implemented | Existing metered strategy extended with sector/channel references; interactive scenarios and explicit user assumptions tested | Real restaurant, fitness and B2B SaaS strategy quality remains unverified |
+| Strategy → campaign → content → tasks → approval | In progress | Existing conversion and Studio handoffs retained; review gaps | Atomic scoped creation, no external execution implied |
+| Analytics, Search Console, email, WordPress, ad integrations | Blocked by external dependency | Review existing read-only providers and honest statuses; no simulated live claims | Authorized provider credentials/accounts and real retrieval tests |
+| Stripe subscription lifecycle / commercial activation | Blocked by external dependency | Review existing billing/accounting before introducing any payment code | Test-mode credentials and role-checked accounting design; live activation requires authorization |
+| Legal rights, operations, recovery and help | In progress | Real help translation-registration bug fixed; no invented legal entity, support address or backup evidence | Rights/export/deletion and operations infrastructure remain unfinished; professional legal review required |
+| Actual performance fallback | Tested | Bounded CSV → explicit row review → existing RPC → exact scoped read-back; partial-failure retries and manual provenance tested | Authenticated staging persistence requires existing QA session |
+| Regression, UX/accessibility, security and complete journeys | In progress | 1,162-test full regression plus later targeted checks passed; latest complete run pending; 58 rollback SQL suites, 15 signed-out route gates and three viewport layouts pass | Signed-in E2E still not run; no security certification claimed |
+| Commit, exact-commit GitHub/CI and completion report | In progress | Final formatting/lint/tests and save pending; exact new commit CI to be read afterwards | Report pending checks as pending, not green |
+
+Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is not complete; resume at staging lead/session access, transactional campaign packages, provider/payment test-mode work and rights/operations, without repeating the baseline audit.
+
 # AI Growth OS — Task Queue
 ## Complete product execution mandate (30 November 2026)
 - [x] Campaign briefing → editable Content Studio draft: scoped source reads, explicit creation, stable retry identity, exact read-back, no inherited approval; unit and mocked interaction tests pass, authenticated persistence NOT VERIFIED.

@@ -131,9 +131,14 @@ export const primaryNavigation = [
     domain: "overview",
     to: "/app/overview",
     icon: LayoutDashboard,
-    groups: ["Overview", "Plan", "Business"],
+    groups: ["Overview", "Business"],
   },
-  { domain: "campaigns", to: "/app", icon: Megaphone, groups: ["Campaigns", "Execution"] },
+  {
+    domain: "campaigns",
+    to: "/app/goals",
+    icon: Megaphone,
+    groups: ["Plan", "Campaigns", "Execution"],
+  },
   { domain: "leads", to: "/app/leads", icon: Handshake, groups: ["Leads"] },
   { domain: "impact", to: "/app/business", icon: BarChart3, groups: ["Results", "Finance"] },
 ] as const;

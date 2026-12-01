@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MARKETING_FRAMEWORK_INSTRUCTIONS } from "@/lib/marketing-framework";
 
 // Over-long model fields are truncated rather than rejected so paid output is not lost.
 const text = (max: number) =>
@@ -133,12 +134,14 @@ export function normalizeSteps(strategy: Strategy): Strategy {
 }
 
 /** Parses model JSON (optionally fenced), validates it and normalises channel shares to at most 100%. */
-export function parseStrategy(raw: string): Strategy {
+export function parseStrategy(raw: string, horizonWeeks?: number): Strategy {
   const s = raw
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/```\s*$/, "");
   const parsed = strategySchema.parse(JSON.parse(s));
+  if (horizonWeeks !== undefined && parsed.actions.some((a) => a.week > horizonWeeks))
+    throw new Error("A strategy action is outside the requested planning horizon");
   const total = parsed.channels.reduce((a, c) => a + c.share, 0);
   if (total > 100)
     parsed.channels = parsed.channels.map((c) => ({
@@ -186,14 +189,16 @@ export function goalBrief(
   goal: GoalInput,
   budget: { channel: string; planned: number; actual: number }[],
   horizonWeeks: number,
+  horizonDays?: 90 | 180,
 ) {
   const lines = budget.length
     ? budget.map((b) => `- ${b.channel}: planned ${b.planned}, spent ${b.actual}`).join("\n")
     : "- No budget planned";
-  return `Goal: ${goal.title}\nObjective type: ${goal.objective}\nMetric: ${goal.metric || "not set"}\nBaseline: ${goal.baseline ?? "unknown"}; current: ${goal.current_value ?? "unknown"}; target: ${goal.target ?? "unknown"}\nDeadline: ${goal.due_date ?? "none"}\nPlanning horizon: ${horizonWeeks} weeks\nUser rationale: ${goal.rationale || "none"}\nCurrent month budget (EUR):\n${lines}`;
+  return `Goal: ${goal.title}\nObjective type: ${goal.objective}\nMetric: ${goal.metric || "not set"}\nBaseline: ${goal.baseline ?? "unknown"}; current: ${goal.current_value ?? "unknown"}; target: ${goal.target ?? "unknown"}\nDeadline: ${goal.due_date ?? "none"}\nPlanning horizon: ${horizonDays ? `${horizonDays} days (${horizonWeeks} weeks, last week may be partial)` : `${horizonWeeks} weeks`}\nUser rationale: ${goal.rationale || "none"}\nCurrent month budget (EUR):\n${lines}`;
 }
 
 export const STRATEGY_INSTRUCTIONS = `You are a pragmatic growth strategist for a small business. Build a concrete, actionable strategy to reach the goal, starting from the growth opportunity when one is given.
+${MARKETING_FRAMEWORK_INSTRUCTIONS}
 Rules: use only the business facts, goal, opportunity, budget, campaigns and initiatives provided; never invent statistics, customers, prices or results. Respect the planned budget; never propose spending beyond it. Do not duplicate existing campaigns or initiatives; build on them instead. Steps must be specific to this business and opportunity, not generic templates, each with a week number inside the planning horizon.
 Explain: which commercial opportunity is pursued ("opportunity"), why it is relevant ("relevance"), the intended commercial outcome ("outcome"), the target audience ("audience"), channels, required activities ("actions"), required budget ("budget": amount or null if unknown, currency, basis), expected timeline ("timeline"), how performance is measured ("measurement" and "kpis"), risks and dependencies.
 Keep evidence apart: "facts" only restate provided confirmed facts; "estimates" are your quantified guesses; "hypotheses" are untested assumptions to validate. Anything unknown goes into "assumptions".
