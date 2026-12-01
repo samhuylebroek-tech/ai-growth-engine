@@ -1,6 +1,7 @@
 // Guided "getting to know your business": an overview of short steps, one step at a time, and the summary.
 // Answers are confirmed business facts saved through save_business_answers (proposal 0091); nothing is stored twice.
 // Skipping is remembered per person and business in this browser only; it never hides a question for others.
+import { inferCustomerType, inferMarketReach } from "@/lib/onboarding/suggest";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -224,6 +225,29 @@ function StepMark({ done }: { done: boolean }) {
       {done ? <Check className="h-3.5 w-3.5" /> : null}
     </span>
   );
+}
+
+/** A confirm-only suggestion derived from what is already known (pure, see src/lib/onboarding/suggest.ts). */
+function suggestFor(
+  q: Question,
+  data: GuidedData,
+): { labelKey: MessageKey; choice?: string; signals: string[] } | null {
+  const known = { profile: data.profile, facts: data.facts };
+  if (q.id === "customer_type") {
+    const s = inferCustomerType(known);
+    return s
+      ? {
+          labelKey: `ob.o.customer_type.${s.value}` as MessageKey,
+          choice: s.value,
+          signals: s.signals,
+        }
+      : null;
+  }
+  if (q.id === "geography") {
+    const s = inferMarketReach(known);
+    return s ? { labelKey: `ob.suggest.reach.${s.value}` as MessageKey, signals: s.signals } : null;
+  }
+  return null;
 }
 
 function knownHint(q: Question, data: GuidedData): { value: string; status: SummaryStatus } | null {
@@ -452,6 +476,7 @@ function QuestionField({
   const label = t(`ob.q.${q.id}.label` as MessageKey);
   const why = t(`ob.q.${q.id}.why` as MessageKey);
   const hint = knownHint(q, data);
+  const suggestion = suggestFor(q, data);
   const source = q.optionsFrom ?? q.id;
   const opts = optionsOf(q, drafts);
   const toggle = (o: string) => {
@@ -494,6 +519,41 @@ function QuestionField({
             </Button>
           )}
         </div>
+      )}
+      {!hint && suggestion && !hasContent(q, draft) && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-dashed border-border bg-muted/30 p-2.5 text-sm">
+          <span className="min-w-0 flex-1 break-words">
+            {t("ob.suggest.label", { value: t(suggestion.labelKey) })}{" "}
+            <span className="text-xs text-muted-foreground">
+              ({t("ob.suggest.because", { signals: suggestion.signals.slice(0, 3).join(", ") })})
+            </span>
+          </span>
+          {!disabled && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                onChange(
+                  suggestion.choice
+                    ? { choices: [suggestion.choice] }
+                    : { text: t(suggestion.labelKey) },
+                )
+              }
+            >
+              {t("ob.useKnown")}
+            </Button>
+          )}
+        </div>
+      )}
+      {q.kind === "text" && !draft.text.trim() && !disabled && (
+        <Button
+          size="sm"
+          variant="link"
+          className="mt-1 h-auto px-0"
+          onClick={() => onChange({ text: t("ob.letAi.text") })}
+        >
+          {t("ob.letAi")}
+        </Button>
       )}
       {q.kind === "text" ? (
         <Textarea
