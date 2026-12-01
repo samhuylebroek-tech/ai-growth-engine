@@ -407,6 +407,13 @@
       "when": 1795271751197,
       "tag": "0057_document_plan_limits_0088a",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1796162428595,
+      "tag": "0058_0057_read_only_integration_imports",
+      "breakpoints": true
     }
   ]
 }
