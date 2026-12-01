@@ -2,6 +2,13 @@ import { defineArea } from "../define";
 /** Plain-language texts for the A–Z redesign: shell tools, identity card, recovery screens. */
 export const ux = defineArea("ux", {
   en: {
+    "ux.q.overview": "How is my business doing?",
+    "ux.q.campaigns": "What do we do to grow?",
+    "ux.q.leads": "Who needs a reply?",
+    "ux.q.impact": "What does it bring in?",
+    "ux.tab.ask": "Ask",
+    "ux.brand.sub": "Your growth partner",
+    "ux.tab.menu": "Menu",
     "ux.quick": "Quick actions",
     "ux.quick.ask": "Ask your assistant",
     "ux.quick.website": "Read my website",
@@ -54,6 +61,13 @@ export const ux = defineArea("ux", {
     "ux.404.home": "Back to the start",
   },
   nl: {
+    "ux.q.overview": "Hoe staat mijn zaak ervoor?",
+    "ux.q.campaigns": "Wat doen we om te groeien?",
+    "ux.q.leads": "Wie wacht op een antwoord?",
+    "ux.q.impact": "Wat levert het op?",
+    "ux.tab.ask": "Vraag het",
+    "ux.brand.sub": "Jouw groeipartner",
+    "ux.tab.menu": "Menu",
     "ux.quick": "Snelle acties",
     "ux.quick.ask": "Vraag het je assistent",
     "ux.quick.website": "Mijn website laten lezen",
@@ -109,6 +123,13 @@ export const ux = defineArea("ux", {
     "ux.404.home": "Terug naar het begin",
   },
   fr: {
+    "ux.q.overview": "Où en est mon entreprise ?",
+    "ux.q.campaigns": "Que faisons-nous pour grandir ?",
+    "ux.q.leads": "Qui attend une réponse ?",
+    "ux.q.impact": "Que cela rapporte-t-il ?",
+    "ux.tab.ask": "Demander",
+    "ux.brand.sub": "Votre partenaire de croissance",
+    "ux.tab.menu": "Menu",
     "ux.quick": "Actions rapides",
     "ux.quick.ask": "Demander à votre assistant",
     "ux.quick.website": "Faire lire mon site",

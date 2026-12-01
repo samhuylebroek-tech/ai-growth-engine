@@ -1,3 +1,7 @@
+## Rebuild master prompt (Dec 2026) — status
+- Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
+- Open: page-by-page redesign of Marketing, Klanten, Resultaten, Instellingen; 3-minute onboarding; hiding QA/test records; four sector journeys signed-in (needs staging browser login); full desktop/mobile audit.
+
 # UX A–Z redesign (1 December 2026)
 | Phase | Status |
 | --- | --- |

@@ -191,7 +191,7 @@ export function PublicExperience() {
       <section id="team" className="mx-auto max-w-7xl scroll-mt-6 px-5 py-12 md:px-10 md:py-16">
         <p className="mb-4 flex items-center gap-2 text-sm font-medium text-primary">
           <Sparkles className="size-5" />
-          Growth Officer
+          {t("ux.brand.sub")}
         </p>
         <h2 className="max-w-3xl text-2xl font-semibold sm:text-3xl">{t("site.team.title")}</h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
