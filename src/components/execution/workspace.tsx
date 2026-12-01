@@ -193,6 +193,9 @@ export function ExecutionWorkspace({
   const [priority, setPriority] = useState("all");
   const [goal, setGoal] = useState("all");
   const [channel, setChannel] = useState("all");
+  // Tasks open calm: a few everyday filters and one list; the rest waits behind "More filters and views".
+  const [advanced, setAdvanced] = useState(false);
+  const simple = kind === "tasks" && !advanced;
   const lifecycle = useCampaignLifecycle(kind === "campaigns");
   const statusList = kind === "campaigns" ? campaignStatusList(lifecycle) : STATUSES[kind];
   const campaignSpend = useQuery({
@@ -396,12 +399,18 @@ export function ExecutionWorkspace({
         {(kind === "tasks"
           ? [
               "mine",
-              "team",
               "all",
               "today",
-              "upcoming",
               "overdue",
-              ...(exec.data ? ["ai", "approval", "running", "failed", "blocked", "completed"] : []),
+              ...(simple
+                ? []
+                : [
+                    "team",
+                    "upcoming",
+                    ...(exec.data
+                      ? ["ai", "approval", "running", "failed", "blocked", "completed"]
+                      : []),
+                  ]),
             ]
           : kind === "campaigns"
             ? CAMPAIGN_FILTERS
@@ -437,8 +446,37 @@ export function ExecutionWorkspace({
                             : lbl(f)}
           </Button>
         ))}
+        {kind === "tasks" && (
+          <Button
+            variant="link"
+            size="sm"
+            className="shrink-0"
+            aria-expanded={advanced}
+            onClick={() => {
+              setAdvanced(!advanced);
+              if (advanced) {
+                setView("list");
+                setSearch("");
+                setStatus("all");
+                setPriority("all");
+                if (!["mine", "all", "today", "overdue"].includes(filter)) setFilter("all");
+              }
+            }}
+          >
+            {advanced ? tx("work.simple.less") : tx("work.simple.more")}
+          </Button>
+        )}
       </div>
-      {kind === "tasks" && <ExecutionBar />}
+      {kind === "tasks" && advanced && (
+        <details className="mb-5">
+          <summary className="cursor-pointer text-sm text-muted-foreground">
+            {tx("work.simple.assistant")}
+          </summary>
+          <div className="mt-3">
+            <ExecutionBar />
+          </div>
+        </details>
+      )}
       {kind === "tasks" && q.data && (
         <NextActions
           data={q.data}
@@ -450,7 +488,7 @@ export function ExecutionWorkspace({
           }}
         />
       )}
-      <div className="mb-5 flex flex-wrap items-center gap-2">
+      <div className={cn("mb-5 flex flex-wrap items-center gap-2", simple && "hidden")}>
         <div className="relative min-w-36 flex-1">
           <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
           <Input
@@ -1298,9 +1336,9 @@ export function WorkForm({
                   .map((p) => ({ value: p.id, label: p.title })) ?? []),
               ])}
               {field("labels", tx("work.f.labels"))}
-              {select("agent_key", "AI specialist", [
-                { value: "", label: "No AI assignment" },
-                { value: "growth_officer", label: "Growth Officer · research only" },
+              {select("agent_key", tx("work.f.agent"), [
+                { value: "", label: tx("work.f.noAgent") },
+                { value: "growth_officer", label: tx("work.f.agentResearch") },
               ])}
               {select("recurrence", tx("work.f.repeat"), [
                 { value: "none", label: tx("work.f.noRepeat") },
