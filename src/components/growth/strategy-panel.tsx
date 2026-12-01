@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { serverErrorText } from "@/lib/server-error";
 import { evidenceQuality, fromClassified } from "@/lib/evidence";
 import { QualityBadge } from "@/components/bi/evidence";
@@ -74,6 +74,16 @@ export function StrategyPanel({
     },
   });
 
+  // Returning to this goal reopens its latest saved strategy, so the next step is visible.
+  const latest = saved.data?.[0];
+  useEffect(() => {
+    if (result || !latest) return;
+    const p = strategySchema.safeParse(latest.body);
+    if (!p.success) return;
+    setResult({ strategy: p.data, key: latest.request_key, saved: true });
+    setStrategyId(latest.id);
+  }, [latest, result]);
+
   const generate = async () => {
     setBusy(true);
     try {
@@ -93,12 +103,17 @@ export function StrategyPanel({
         },
       });
       if (!r.ok) return void toast.error(serverErrorText(r.error));
-      setResult({ strategy: r.data.strategy, key: requestKey, saved: false });
+      const fresh = { strategy: r.data.strategy, key: requestKey, saved: false };
+      setResult(fresh);
       setStrategyId(null);
       setPlanDraftCreated(false);
       setRequestKey(crypto.randomUUID());
       toast.success(tr("goals.s.ready", { n: r.data.credits }));
       qc.invalidateQueries({ queryKey: ["credits"] });
+      // Keep the paid result right away (same request key, duplicate-safe), so leaving or
+      // reloading the page never loses it; nothing becomes work until the plan is approved.
+      setBusy(false);
+      await save(fresh);
     } catch {
       toast.error(tr("goals.s.unconfirmed"));
     } finally {
@@ -109,17 +124,19 @@ export function StrategyPanel({
     setResult((current) =>
       current ? { ...current, strategy: change(current.strategy), edited: true } : current,
     );
-  const save = async () => {
-    if (!result || busy) return;
+  const save = async (
+    current: { strategy: Strategy; key: string; saved: boolean } | null = result,
+  ) => {
+    if (!current) return;
     if (
-      !result.strategy.summary.trim() ||
-      !result.strategy.actions.length ||
-      result.strategy.actions.some((a) => !a.title.trim())
+      !current.strategy.summary.trim() ||
+      !current.strategy.actions.length ||
+      current.strategy.actions.some((a) => !a.title.trim())
     )
       return void toast.error(tr("goals.pd.oneStep"));
     // An edited saved strategy becomes a new strategy (and later a new plan version); saved ones are never changed.
-    const key = result.saved ? crypto.randomUUID() : result.key;
-    const body = normalizeSteps(result.strategy);
+    const key = current.saved ? crypto.randomUUID() : current.key;
+    const body = normalizeSteps(current.strategy);
     setBusy(true);
     try {
       const inserted = await supabase
@@ -152,9 +169,7 @@ export function StrategyPanel({
       }
       if (!id) throw new Error("Saved strategy ID is missing.");
       setStrategyId(id);
-      setResult((current) =>
-        current ? { strategy: body, key, saved: true, edited: false } : current,
-      );
+      setResult((prev) => (prev ? { strategy: body, key, saved: true, edited: false } : prev));
       setEditing(false);
       setPlanDraftCreated(false);
       toast.success(tr("goals.s.saved"));
@@ -370,7 +385,7 @@ export function StrategyPanel({
               size="sm"
               variant="outline"
               disabled={(result.saved && !result.edited) || busy || creating}
-              onClick={save}
+              onClick={() => save()}
             >
               {result.saved && result.edited
                 ? tr("goals.pd.saveAsNew")

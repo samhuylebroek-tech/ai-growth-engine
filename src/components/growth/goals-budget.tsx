@@ -1103,6 +1103,33 @@ function GrowthPlanPanel({
       setBusyAction(null);
     }
   };
+  // One click for the whole approved plan; each step still uses the same idempotent RPC,
+  // so a retry after a partial failure only adds the remaining steps.
+  const createAllWork = async (ids: string[]) => {
+    if (!canEdit || busyAction || !ids.length) return;
+    setBusyAction("all");
+    let added = 0;
+    let failed = 0;
+    for (const id of ids) {
+      const r = await supabase.rpc("create_growth_initiative_work", { _initiative: id });
+      if (r.error) failed++;
+      else added++;
+    }
+    if (failed) toast.error(tr("goals.someWorkFailed", { n: added, f: failed }));
+    else toast.success(tr("goals.allWorkAdded", { n: added }));
+    for (const key of [
+      ["growth-initiatives", orgId, wsId],
+      ["growth-initiatives", wsId],
+      ["goal-links", wsId],
+      ["execution"],
+      ["execution-growth-initiatives"],
+      ["command-center"],
+      ["command-center-approved-initiatives"],
+      ["overview"],
+    ])
+      await qc.invalidateQueries({ queryKey: key });
+    setBusyAction(null);
+  };
   const decide = async (id: string, decision: "rejected" | "changes_requested") => {
     if (!canApprove || busyAction) return;
     if (reason.trim().length < 3) return void toast.error(tr("goals.pd.reasonNeeded"));
@@ -1386,60 +1413,79 @@ function GrowthPlanPanel({
               </Button>
             </div>
           ) : (
-            <ol className="space-y-2">
-              {(initiatives.data ?? []).map((item, index) => (
-                <li key={item.id} className="rounded-md bg-muted/40 p-2 text-sm">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">
-                      {index + 1}. {item.title}
-                    </span>
-                    <Badge variant="outline">{tr("goals.week", { n: item.target_week })}</Badge>
-                    <Badge variant="outline">
-                      {tr(`goals.effort.${item.effort}` as MessageKey)}
-                    </Badge>
-                  </div>
-                  {item.detail && (
-                    <p className="mt-1 text-xs text-muted-foreground">{item.detail}</p>
-                  )}
-                  {item.channel && (
-                    <p className="text-xs text-muted-foreground">
-                      {tr("goals.channelX", { c: item.channel })}
-                    </p>
-                  )}
-                  {item.project_id ? (
-                    <p className="text-xs text-muted-foreground">{tr("goals.projectCreated")}</p>
-                  ) : ["completed", "cancelled"].includes(item.status) ? (
-                    <p className="text-xs text-muted-foreground">
-                      {tr("goals.noWork", { s: tr(statusKey(item.status)) })}
-                    </p>
-                  ) : current.status === "approved" && canEdit ? (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={!!busyAction}
-                      onClick={() => createWork(item.id)}
-                    >
-                      {busyAction === item.id ? tr("goals.creatingWork") : tr("goals.createWork")}
-                    </Button>
-                  ) : null}
-                  {current.status === "approved" && (
-                    <details className="group mt-1">
-                      <summary className="cursor-pointer select-none text-xs font-medium text-primary">
-                        {tr("goals.op.title")} · {tr(statusKey(item.status))}
-                      </summary>
-                      <InitiativeOperations
-                        initiativeId={item.id}
-                        orgId={orgId}
-                        workspaceId={wsId}
-                        userId={userId}
-                        canEdit={canEdit}
-                        status={item.status}
-                      />
-                    </details>
-                  )}
-                </li>
-              ))}
-            </ol>
+            <>
+              {(() => {
+                const open = (initiatives.data ?? []).filter(
+                  (i) => !i.project_id && !["completed", "cancelled"].includes(i.status),
+                );
+                return current.status === "approved" && canEdit && open.length > 1 ? (
+                  <Button
+                    size="sm"
+                    className="mb-2"
+                    disabled={!!busyAction}
+                    onClick={() => createAllWork(open.map((i) => i.id))}
+                  >
+                    {busyAction === "all"
+                      ? tr("goals.creatingWork")
+                      : tr("goals.createAllWork", { n: open.length })}
+                  </Button>
+                ) : null;
+              })()}
+              <ol className="space-y-2">
+                {(initiatives.data ?? []).map((item, index) => (
+                  <li key={item.id} className="rounded-md bg-muted/40 p-2 text-sm">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium">
+                        {index + 1}. {item.title}
+                      </span>
+                      <Badge variant="outline">{tr("goals.week", { n: item.target_week })}</Badge>
+                      <Badge variant="outline">
+                        {tr(`goals.effort.${item.effort}` as MessageKey)}
+                      </Badge>
+                    </div>
+                    {item.detail && (
+                      <p className="mt-1 text-xs text-muted-foreground">{item.detail}</p>
+                    )}
+                    {item.channel && (
+                      <p className="text-xs text-muted-foreground">
+                        {tr("goals.channelX", { c: item.channel })}
+                      </p>
+                    )}
+                    {item.project_id ? (
+                      <p className="text-xs text-muted-foreground">{tr("goals.projectCreated")}</p>
+                    ) : ["completed", "cancelled"].includes(item.status) ? (
+                      <p className="text-xs text-muted-foreground">
+                        {tr("goals.noWork", { s: tr(statusKey(item.status)) })}
+                      </p>
+                    ) : current.status === "approved" && canEdit ? (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={!!busyAction}
+                        onClick={() => createWork(item.id)}
+                      >
+                        {busyAction === item.id ? tr("goals.creatingWork") : tr("goals.createWork")}
+                      </Button>
+                    ) : null}
+                    {current.status === "approved" && (
+                      <details className="group mt-1">
+                        <summary className="cursor-pointer select-none text-xs font-medium text-primary">
+                          {tr("goals.op.title")} · {tr(statusKey(item.status))}
+                        </summary>
+                        <InitiativeOperations
+                          initiativeId={item.id}
+                          orgId={orgId}
+                          workspaceId={wsId}
+                          userId={userId}
+                          canEdit={canEdit}
+                          status={item.status}
+                        />
+                      </details>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </>
           )}
           {current.status === "draft" && canApprove && (
             <div className="flex flex-wrap gap-2">

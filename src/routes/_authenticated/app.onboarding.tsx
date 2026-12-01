@@ -498,14 +498,17 @@ function BasicsFlow() {
                       placeholder={t("account.discovery.notFound")}
                       disabled={!editable}
                       onChange={(e) => {
-                        if (fact) update(field.key, { value: e.target.value, accepted: false });
+                        // Text the owner types themselves is their own statement, so it counts as
+                        // confirmed; edits to a discovered finding still need an explicit confirm.
+                        if (fact)
+                          update(field.key, { value: e.target.value, accepted: !fact.source });
                         else
                           setFacts((current) => [
                             ...current,
                             {
                               key: field.key,
                               value: e.target.value,
-                              accepted: false,
+                              accepted: true,
                               source: "",
                               confidence: 1,
                               provenance: "assumption",

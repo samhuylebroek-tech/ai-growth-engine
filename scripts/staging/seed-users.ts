@@ -11,6 +11,10 @@ const USERS = [
   { key: "member", email: "qa-member@staging.example.com", name: "QA Member" },
   { key: "viewer", email: "qa-viewer@staging.example.com", name: "QA Viewer" },
   { key: "outsider", email: "qa-outsider@staging.example.com", name: "QA Outsider" },
+  // Industry journey owners start with no organization, so the UI journey begins at setup.
+  { key: "restaurant", email: "qa-restaurant@staging.example.com", name: "QA Restaurant" },
+  { key: "fitness", email: "qa-fitness@staging.example.com", name: "QA Fitness" },
+  { key: "saas", email: "qa-saas@staging.example.com", name: "QA SaaS" },
 ] as const;
 
 const { sql } = await connectStaging();

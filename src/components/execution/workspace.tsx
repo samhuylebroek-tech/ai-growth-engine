@@ -300,6 +300,12 @@ export function ExecutionWorkspace({
   useEffect(() => {
     setPage(1);
   }, [search, filter, status, priority, kind, goal, channel]);
+  // A solo owner whose new plan work is not assigned to anyone yet lands on all tasks instead of an
+  // empty "My tasks"; once they pick a filter themselves it is never overridden.
+  const [filterChosen, setFilterChosen] = useState(false);
+  useEffect(() => {
+    if (!filterChosen && onlyMineEmpty && filtered.length === 0) setFilter("all");
+  }, [filterChosen, onlyMineEmpty, filtered.length]);
   const paged = pageSlice(filtered, page);
   // With the campaign lifecycle the board groups campaigns by phase; status changes happen on the campaign page.
   const phaseBoard = kind === "campaigns" && lifecycle;
@@ -406,7 +412,10 @@ export function ExecutionWorkspace({
             variant={filter === f ? "secondary" : "ghost"}
             size="sm"
             className="shrink-0"
-            onClick={() => setFilter(f)}
+            onClick={() => {
+              setFilterChosen(true);
+              setFilter(f);
+            }}
             aria-pressed={filter === f}
           >
             {kind === "campaigns"

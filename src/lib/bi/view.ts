@@ -41,7 +41,8 @@ export const NO_FILTERS: Filters = {
   campaign: null,
   channel: null,
   plan: null,
-  period: "last_month",
+  // The running month, so work entered today is visible right away (a new business has no complete month yet).
+  period: "this_month",
 };
 
 export type BiMetric = {
