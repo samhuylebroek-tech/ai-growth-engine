@@ -1,5 +1,4 @@
--- Additive proposal only. NOT applied to production or staging in execution correction 2.
--- The current platform migration tool cannot target the owner-authorized staging instance.
+-- PROPOSED migration 0093: public lead intake (staging via apply-proposal.ts; production needs separate approval).
 -- Public visitors get narrow capability RPCs, never table access or CRM/tenant identifiers.
 CREATE TABLE IF NOT EXISTS public.lead_forms (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), org_id uuid NOT NULL REFERENCES public.organizations(id),
