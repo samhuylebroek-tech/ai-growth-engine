@@ -683,4 +683,4 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Owner approval: 0093/0094/0095 on Lovable Cloud database; real prices; legal texts.
 
 ## Live database catch-up (approved 1 Dec 2026)
-- Applied live: 0057, 0058. Next: 0059 → 0095 in order via the platform migration tool, stop at first error.
+- Applied live: 0057, 0058. STOPPED at 0059: the platform migration tool refuses SQL that touches the secrets vault ("Agent access to secrets is not allowed"). Later proposals depend on 0059, so the chain is paused.
