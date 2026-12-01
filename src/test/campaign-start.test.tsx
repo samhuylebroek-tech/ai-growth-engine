@@ -46,7 +46,7 @@ describe("guided campaign start (component interactions, not authenticated brows
     fireEvent.click(screen.getByRole("button", { name: "Verder" }));
     expect(context.navigate).not.toHaveBeenCalled();
     fireEvent.click(
-      screen.getByRole("button", { name: "Voorstel voorbereiden met de Growth Officer" }),
+      screen.getByRole("button", { name: "Voorstel voorbereiden met de groeiassistent" }),
     );
     expect(
       sessionStorage.getItem(growthDraftKey(context.org.id, context.workspace.id)),
@@ -61,7 +61,7 @@ describe("guided campaign start (component interactions, not authenticated brows
     render(<CampaignStart renderForm={() => <div />} />);
     fireEvent.click(screen.getByRole("button", { name: "Verder" }));
     fireEvent.click(
-      screen.getByRole("button", { name: "Voorstel voorbereiden met de Growth Officer" }),
+      screen.getByRole("button", { name: "Voorstel voorbereiden met de groeiassistent" }),
     );
     expect(context.navigate).not.toHaveBeenCalled();
     expect(sessionStorage.length).toBe(0);

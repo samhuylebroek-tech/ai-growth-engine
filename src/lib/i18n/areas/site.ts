@@ -5,13 +5,13 @@ export const site = defineArea("site", {
     "site.plans.loading": "Loading plan information…",
     "site.plans.failed": "Plan information could not load. No prices have been assumed.",
     "site.plans.empty": "No public plan information is available yet.",
-    "site.kicker": "Your AI growth team",
+    "site.kicker": "Your marketing partner",
     "site.promise": "More visibility. More enquiries. More sales.",
     "site.intro":
-      "An AI growth team that helps you find opportunities, prepare campaigns and improve your marketing. You decide what happens next.",
+      "Save hours every week on marketing, social media and customer follow-up. Your assistant prepares everything in plain language; nothing goes out without your approval.",
     "site.cta": "Prepare your first campaign",
     "site.see": "See a campaign take shape",
-    "site.nav.work": "The AI team",
+    "site.nav.work": "How it helps",
     "site.nav.journey": "A campaign in practice",
     "site.nav.faq": "Questions",
     "site.channels.title": "One objective. The right mix of activities.",
@@ -39,7 +39,7 @@ export const site = defineArea("site", {
     "site.step.0.out": "A clear business objective, not a stack of setup forms.",
     "site.step.1.t": "The proposal",
     "site.step.1.d":
-      "The Growth Officer can prepare an approach, audience, activities and measurement plan. Recommendations are labelled; missing information stays visible.",
+      "The growth assistant can prepare an approach, audience, activities and measurement plan. Recommendations are labelled; missing information stays visible.",
     "site.step.1.out":
       "For example: prepare a service page and content that addresses common customer questions.",
     "site.step.2.t": "Your review",
@@ -55,9 +55,9 @@ export const site = defineArea("site", {
       "Compare recorded measurements and costs. Results without data remain unknown. Use the evidence to decide what to improve next.",
     "site.step.4.out":
       "No invented forecasts or guaranteed customers — only recorded results and clearly labelled recommendations.",
-    "site.team.title": "A Growth Officer to connect the work.",
+    "site.team.title": "A growth assistant to connect the work.",
     "site.team.intro":
-      "Ask a business question, not a technical prompt. The Growth Officer uses your confirmed knowledge and recorded work to prepare recommendations. Specialist analyses and coordinated reviews can be started explicitly when needed.",
+      "Ask a business question, not a technical prompt. The growth assistant uses your confirmed knowledge and recorded work to prepare recommendations. Specialist analyses and coordinated reviews can be started explicitly when needed.",
     "site.team.marketing": "Marketing & content",
     "site.team.marketing.d": "Campaign approaches, messages and draft content.",
     "site.team.sales": "Sales & customer experience",
@@ -104,13 +104,13 @@ export const site = defineArea("site", {
     "site.plans.loading": "Abonnementsinformatie laden…",
     "site.plans.failed": "Abonnementsinformatie kon niet laden. Er zijn geen prijzen aangenomen.",
     "site.plans.empty": "Er is nog geen publieke abonnementsinformatie beschikbaar.",
-    "site.kicker": "Je AI-groeiteam",
+    "site.kicker": "Jouw marketingpartner",
     "site.promise": "Meer zichtbaarheid. Meer aanvragen. Meer verkopen.",
     "site.intro":
-      "Een AI-groeiteam dat kansen helpt vinden, campagnes voorbereidt en je marketing helpt verbeteren. Jij beslist wat er daarna gebeurt.",
+      "Bespaar elke week uren aan marketing, sociale media en klantopvolging. Je assistent zet alles klaar in gewone taal; er gaat niets de deur uit zonder jouw akkoord.",
     "site.cta": "Bereid je eerste campagne voor",
     "site.see": "Bekijk hoe een campagne ontstaat",
-    "site.nav.work": "Het AI-team",
+    "site.nav.work": "Hoe het helpt",
     "site.nav.journey": "Een campagne in de praktijk",
     "site.nav.faq": "Vragen",
     "site.channels.title": "Eén doel. De juiste mix van activiteiten.",
@@ -138,7 +138,7 @@ export const site = defineArea("site", {
     "site.step.0.out": "Een duidelijk bedrijfsdoel, geen stapel instelformulieren.",
     "site.step.1.t": "Het voorstel",
     "site.step.1.d":
-      "De Growth Officer kan een aanpak, doelgroep, activiteiten en meetplan voorbereiden. Advies krijgt een label; ontbrekende informatie blijft zichtbaar.",
+      "De groeiassistent kan een aanpak, doelgroep, activiteiten en meetplan voorbereiden. Advies krijgt een label; ontbrekende informatie blijft zichtbaar.",
     "site.step.1.out":
       "Bijvoorbeeld: bereid een dienstenpagina en content rond veelgestelde klantvragen voor.",
     "site.step.2.t": "Jouw beoordeling",
@@ -154,9 +154,9 @@ export const site = defineArea("site", {
       "Vergelijk vastgelegde metingen en kosten. Resultaten zonder gegevens blijven onbekend. Gebruik het bewijs om je volgende verbetering te kiezen.",
     "site.step.4.out":
       "Geen verzonnen prognoses of gegarandeerde klanten — alleen vastgelegde resultaten en herkenbaar advies.",
-    "site.team.title": "Een Growth Officer die het werk verbindt.",
+    "site.team.title": "Een groeiassistent die het werk verbindt.",
     "site.team.intro":
-      "Stel een bedrijfsvraag, geen technische opdracht. De Growth Officer gebruikt je bevestigde kennis en vastgelegd werk om advies voor te bereiden. Specialistische analyses en gezamenlijke beoordelingen kan je expliciet starten wanneer nodig.",
+      "Stel een bedrijfsvraag, geen technische opdracht. De groeiassistent gebruikt je bevestigde kennis en vastgelegd werk om advies voor te bereiden. Specialistische analyses en gezamenlijke beoordelingen kan je expliciet starten wanneer nodig.",
     "site.team.marketing": "Marketing & content",
     "site.team.marketing.d": "Campagneaanpak, boodschappen en contentconcepten.",
     "site.team.sales": "Verkoop & klantervaring",
@@ -204,13 +204,13 @@ export const site = defineArea("site", {
     "site.plans.loading": "Chargement des abonnements…",
     "site.plans.failed": "Les abonnements n’ont pas pu être chargés. Aucun prix n’a été supposé.",
     "site.plans.empty": "Aucune information publique sur les abonnements n’est encore disponible.",
-    "site.kicker": "Votre équipe de croissance IA",
+    "site.kicker": "Votre partenaire marketing",
     "site.promise": "Plus de visibilité. Plus de demandes. Plus de ventes.",
     "site.intro":
-      "Une équipe IA pour trouver des opportunités, préparer vos campagnes et améliorer votre marketing. Vous décidez de la suite.",
+      "Gagnez des heures chaque semaine sur le marketing, les réseaux sociaux et le suivi client. Votre assistant prépare tout en langage simple ; rien ne part sans votre accord.",
     "site.cta": "Préparez votre première campagne",
     "site.see": "Découvrez une campagne étape par étape",
-    "site.nav.work": "L’équipe IA",
+    "site.nav.work": "Comment ça aide",
     "site.nav.journey": "Une campagne en pratique",
     "site.nav.faq": "Questions",
     "site.channels.title": "Un objectif. Les bonnes activités.",
@@ -238,7 +238,7 @@ export const site = defineArea("site", {
     "site.step.0.out": "Un objectif clair, pas une pile de formulaires.",
     "site.step.1.t": "La proposition",
     "site.step.1.d":
-      "Le Growth Officer peut préparer approche, audience, activités et mesure. Les recommandations sont identifiées ; les données manquantes restent visibles.",
+      "L’assistant de croissance peut préparer approche, audience, activités et mesure. Les recommandations sont identifiées ; les données manquantes restent visibles.",
     "site.step.1.out":
       "Exemple : préparer une page de service et du contenu répondant aux questions des clients.",
     "site.step.2.t": "Votre validation",
@@ -254,9 +254,9 @@ export const site = defineArea("site", {
       "Comparez mesures et coûts enregistrés. Sans données, les résultats restent inconnus. Décidez de la prochaine amélioration à partir des preuves.",
     "site.step.4.out":
       "Aucune prévision inventée ni client garanti : résultats enregistrés et recommandations identifiées.",
-    "site.team.title": "Un Growth Officer pour relier le travail.",
+    "site.team.title": "Un assistant de croissance pour relier le travail.",
     "site.team.intro":
-      "Posez une question métier, pas une instruction technique. Le Growth Officer utilise connaissances confirmées et travail enregistré pour préparer ses conseils. Analyses spécialisées et revues coordonnées se lancent explicitement selon vos besoins.",
+      "Posez une question métier, pas une instruction technique. L’assistant de croissance utilise connaissances confirmées et travail enregistré pour préparer ses conseils. Analyses spécialisées et revues coordonnées se lancent explicitement selon vos besoins.",
     "site.team.marketing": "Marketing et contenu",
     "site.team.marketing.d": "Approches de campagne, messages et brouillons.",
     "site.team.sales": "Ventes et expérience client",

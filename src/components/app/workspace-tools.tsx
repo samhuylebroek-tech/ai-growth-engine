@@ -164,6 +164,7 @@ export function WorkspaceContext() {
 
 export function WorkspaceTools() {
   const o = useOrg();
+  const { t } = useI18n();
   const q = useQuery(growthSummaryOptions(o.org?.id, o.workspace?.id, o.role));
   const execution = useQuery(executionOptions(o.org?.id, o.workspace?.id, o.userId));
   const summary = execution.data
@@ -182,23 +183,23 @@ export function WorkspaceTools() {
     <div className="flex shrink-0 items-center gap-1">
       <Popover>
         <PopoverTrigger asChild>
-          <Button variant="ghost" size="icon" aria-label="Quick actions" title="Quick actions">
+          <Button variant="ghost" size="icon" aria-label={t("ux.quick")} title={t("ux.quick")}>
             <Plus />
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end" className="w-60">
-          <p className="mb-3 text-xs font-semibold">Quick actions</p>
+          <p className="mb-3 text-xs font-semibold">{t("ux.quick")}</p>
           {can(o.workspaceRole, "ai.use") && (
-            <Tool to="/app/growth-officer" label="New AI assignment" icon={<Sparkles />} />
+            <Tool to="/app/growth-officer" label={t("ux.quick.ask")} icon={<Sparkles />} />
           )}
           {can(o.workspaceRole, "profile.edit") && (
-            <Tool to="/app/onboarding" label="Research website" icon={<Target />} />
+            <Tool to="/app/onboarding" label={t("ux.quick.website")} icon={<Target />} />
           )}
           {can(o.workspaceRole, "documents.upload") && (
-            <Tool to="/app/documents" label="Add document" icon={<FileText />} />
+            <Tool to="/app/documents" label={t("ux.quick.document")} icon={<FileText />} />
           )}
           {can(o.role, "members.invite") && (
-            <Tool to="/app/settings" label="Team & settings" icon={<Settings />} />
+            <Tool to="/app/settings" label={t("ux.quick.team")} icon={<Settings />} />
           )}
         </PopoverContent>
       </Popover>
@@ -208,8 +209,8 @@ export function WorkspaceTools() {
             variant="ghost"
             size="icon"
             className="relative"
-            aria-label="Workspace notifications"
-            title="Notifications"
+            aria-label={t("ux.bell")}
+            title={t("ux.bell")}
           >
             <Bell />
             {count > 0 && (
@@ -218,41 +219,41 @@ export function WorkspaceTools() {
           </Button>
         </PopoverTrigger>
         <PopoverContent align="end">
-          <p className="mb-3 text-sm font-semibold">Workspace attention</p>
+          <p className="mb-3 text-sm font-semibold">{t("ux.bell.title")}</p>
           {q.isError ? (
             <p role="alert" className="text-xs text-destructive">
-              Notifications unavailable.
+              {t("ux.bell.error")}
             </p>
           ) : count ? (
             <>
               <p className="text-xs text-muted-foreground">
-                {q.data?.approvalCount ?? 0} recommendations await review.
+                {t("ux.bell.review", { n: q.data?.approvalCount ?? 0 })}
               </p>
               <Button variant="link" className="mt-2 px-0" size="sm" asChild>
                 <Link to="/app/approvals">
                   {can(o.workspaceRole, "approvals.decide")
-                    ? "Review decisions"
-                    : "View review queue"}
+                    ? t("ux.bell.decide")
+                    : t("ux.bell.view")}
                 </Link>
               </Button>
             </>
           ) : (
             <p className="text-xs text-muted-foreground">
-              {q.isLoading ? "Checking review queue…" : "No pending decisions."}
+              {q.isLoading ? t("ux.bell.checking") : t("ux.bell.none")}
             </p>
           )}
           {taskCount > 0 && (
             <Button variant="link" className="mt-2 px-0" size="sm" asChild>
-              <Link to="/app/tasks">{taskCount} tasks due today or overdue</Link>
+              <Link to="/app/tasks">{t("ux.bell.tasks", { n: taskCount })}</Link>
             </Button>
           )}
           <Button variant="ghost" className="mt-3 w-full justify-start px-0" size="sm" asChild>
-            <Link to="/app/notifications">Open notification center</Link>
+            <Link to="/app/notifications">{t("ux.bell.all")}</Link>
           </Button>
         </PopoverContent>
       </Popover>
-      <Button variant="ghost" size="icon" asChild title="Profile and settings">
-        <Link to="/app/settings" aria-label="Profile and settings">
+      <Button variant="ghost" size="icon" asChild title={t("ux.profile")}>
+        <Link to="/app/settings" aria-label={t("ux.profile")}>
           <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-secondary text-xs font-semibold">
             {o.email.slice(0, 1).toUpperCase()}
           </span>

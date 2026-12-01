@@ -131,7 +131,7 @@ function SettingsPage() {
       .update({ role: r })
       .eq("org_id", orgId!)
       .eq("user_id", userId);
-    if (error) toast.error("Not allowed");
+    if (error) toast.error(t("ux.notAllowed"));
     else
       await supabase.rpc("log_audit", {
         _org: orgId!,
@@ -148,7 +148,7 @@ function SettingsPage() {
       .delete()
       .eq("org_id", orgId!)
       .eq("user_id", userId);
-    if (error) toast.error("Not allowed");
+    if (error) toast.error(t("ux.notAllowed"));
     else
       await supabase.rpc("log_audit", {
         _org: orgId!,

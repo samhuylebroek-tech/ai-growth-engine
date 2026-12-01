@@ -3,7 +3,7 @@ import { defineArea } from "../define";
 // AI-written growth situation explanation. Keys start with "sn.".
 export const sn = defineArea("sn", {
   en: {
-    "sn.title": "Growth Officer explanation",
+    "sn.title": "Growth assistant explanation",
     "sn.intro":
       "A written explanation of the situation below. Each statement shows whether it is a fact, hypothesis, estimate or recommendation, and the findings it rests on. Costs credits (shown before and after); nothing is changed.",
     "sn.ask": "Explain (about 5 credits)",
@@ -33,7 +33,7 @@ export const sn = defineArea("sn", {
     "sn.q.why_next": "Why that priority?",
   },
   nl: {
-    "sn.title": "Toelichting van de Growth Officer",
+    "sn.title": "Toelichting van de groeiassistent",
     "sn.intro":
       "Een geschreven toelichting bij de situatie hieronder. Elke uitspraak toont of het een feit, hypothese, schatting of aanbeveling is, en op welke bevindingen ze steunt. Kost credits (vooraf en achteraf getoond); er wordt niets gewijzigd.",
     "sn.ask": "Toelichten (ongeveer 5 credits)",
@@ -65,7 +65,7 @@ export const sn = defineArea("sn", {
     "sn.q.why_next": "Waarom die prioriteit?",
   },
   fr: {
-    "sn.title": "Explication du Growth Officer",
+    "sn.title": "Explication de l’assistant de croissance",
     "sn.intro":
       "Une explication écrite de la situation ci-dessous. Chaque énoncé indique s’il s’agit d’un fait, d’une hypothèse, d’une estimation ou d’une recommandation, et les constats sur lesquels il repose. Coûte des crédits ; rien n’est modifié.",
     "sn.ask": "Expliquer (environ 5 crédits)",

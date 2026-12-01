@@ -1,3 +1,12 @@
+# UX A–Z redesign (1 December 2026)
+| Phase | Status |
+| --- | --- |
+| 1 Shell & navigation: 4 daily destinations, one tab row each; settings + expert tools apart | Done, tests pass |
+| 2 Overview: business identity card (name, sector, description, active goal, budget, control promise); extra figures folded | Done; signed-in browser check not run |
+| 3–5 Marketing / Customers / Results grouped into single tab rows per destination | Done (navigation level) |
+| 6 Public site promise rewritten in plain language (EN/NL/FR) | Done, browser-checked NL |
+| 7 Language: shell tools, notifications, password reset, invitation, 404 and errors translated; "Growth Officer" jargon replaced in all languages | Done; full suite run |
+
 # Master execution mandate — 1 December 2026
 
 This section is the active checklist. Historical sections below are evidence, not current completion claims.

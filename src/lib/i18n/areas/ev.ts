@@ -40,7 +40,7 @@ export const ev = defineArea("ev", {
       "Not every business fact could be read (more than 5,000). Conflicts among the rest may be missing.",
     "ev.cf.values": "{n} different values",
     "ev.cf.bothConfirmed":
-      "Several values are confirmed — the Growth Officer currently reads all of them",
+      "Several values are confirmed — the growth assistant currently reads all of them",
     "ev.cf.preferred": "Probably more reliable",
     "ev.cf.basis.confirmed": "confirmed by your team",
     "ev.cf.basis.source": "stronger source",
@@ -69,7 +69,7 @@ export const ev = defineArea("ev", {
     "ev.cf.chosen": "Chosen value",
     "ev.cf.impact": "Affects:",
     "ev.cf.impactOfficer":
-      "the Growth Officer reads both values and will not pick one; plans based on this topic stay uncertain.",
+      "the growth assistant reads both values and will not pick one; plans based on this topic stay uncertain.",
     "ev.cf.impactNone": "no saved decision relies on this topic yet.",
     "ev.cf.contextFailed": "The decision history could not be loaded; statuses may be incomplete.",
     "ev.qr.none": "no evidence recorded",
@@ -223,7 +223,7 @@ export const ev = defineArea("ev", {
       "Niet alle bedrijfsfeiten konden worden gelezen (meer dan 5.000). Tegenstrijdigheden in de rest kunnen ontbreken.",
     "ev.cf.values": "{n} verschillende waarden",
     "ev.cf.bothConfirmed":
-      "Meerdere waarden zijn bevestigd — de Growth Officer leest ze nu allemaal",
+      "Meerdere waarden zijn bevestigd — de groeiassistent leest ze nu allemaal",
     "ev.cf.preferred": "Waarschijnlijk betrouwbaarder",
     "ev.cf.basis.confirmed": "bevestigd door je team",
     "ev.cf.basis.source": "sterkere bron",
@@ -251,7 +251,7 @@ export const ev = defineArea("ev", {
     "ev.cf.chosen": "Gekozen waarde",
     "ev.cf.impact": "Gevolgen:",
     "ev.cf.impactOfficer":
-      "de Growth Officer leest beide waarden en kiest er geen; plannen die hierop steunen blijven onzeker.",
+      "de groeiassistent leest beide waarden en kiest er geen; plannen die hierop steunen blijven onzeker.",
     "ev.cf.impactNone": "nog geen opgeslagen beslissing steunt op dit onderwerp.",
     "ev.cf.contextFailed":
       "De beslissingsgeschiedenis kon niet worden geladen; statussen kunnen onvolledig zijn.",
@@ -410,7 +410,7 @@ export const ev = defineArea("ev", {
       "Tous les faits n'ont pas pu être lus (plus de 5 000). Des contradictions parmi les autres peuvent manquer.",
     "ev.cf.values": "{n} valeurs différentes",
     "ev.cf.bothConfirmed":
-      "Plusieurs valeurs sont confirmées — le Growth Officer les lit toutes actuellement",
+      "Plusieurs valeurs sont confirmées — l’assistant de croissance les lit toutes actuellement",
     "ev.cf.preferred": "Probablement plus fiable",
     "ev.cf.basis.confirmed": "confirmé par votre équipe",
     "ev.cf.basis.source": "source plus solide",
@@ -440,7 +440,7 @@ export const ev = defineArea("ev", {
     "ev.cf.chosen": "Valeur choisie",
     "ev.cf.impact": "Conséquences :",
     "ev.cf.impactOfficer":
-      "le Growth Officer lit les deux valeurs sans choisir ; les plans fondés sur ce sujet restent incertains.",
+      "l’assistant de croissance lit les deux valeurs sans choisir ; les plans fondés sur ce sujet restent incertains.",
     "ev.cf.impactNone": "aucune décision enregistrée ne repose encore sur ce sujet.",
     "ev.cf.contextFailed":
       "L'historique des décisions n'a pas pu être chargé ; les statuts peuvent être incomplets.",

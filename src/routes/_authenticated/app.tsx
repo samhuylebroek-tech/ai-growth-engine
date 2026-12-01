@@ -15,6 +15,7 @@ import {
   ChevronRight,
   Sparkles,
   Building2,
+  Wrench,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { OrgProvider, useOrg } from "@/lib/org-context";
@@ -352,9 +353,19 @@ function Shell() {
               asChild
               className="h-auto min-h-11 w-full justify-start whitespace-normal text-left text-xs"
             >
-              <Link to="/app/organization" onClick={() => setOpen(false)}>
+              <Link to="/app/settings" onClick={() => setOpen(false)}>
                 <Building2 />
                 {t("lead.domain.settings")}
+              </Link>
+            </Button>
+            <Button
+              variant="ghost"
+              asChild
+              className="h-auto min-h-11 w-full justify-start whitespace-normal text-left text-xs text-muted-foreground"
+            >
+              <Link to="/app/campaigns" onClick={() => setOpen(false)}>
+                <Wrench />
+                {t("ux.expert")}
               </Link>
             </Button>
           </div>

@@ -28,7 +28,7 @@ export const ci = defineArea("ci", {
     "ci.exp.unclassified": "Result source unclassified · not treated as verified evidence",
     "ci.moreAdvice": "More improvements ({n})",
     "ci.lessAdvice": "Show priorities only",
-    "ci.guide": "Prepare this improvement with the Growth Officer",
+    "ci.guide": "Prepare this improvement with the growth assistant",
     "ci.selectedCampaigns": "other recorded campaigns",
     "ci.guidePrompt":
       "Review this suggested improvement for the explicitly selected campaign: {action} The rule flagged: {problem}. Refetch current records; do not treat this suggestion as verified evidence or a confirmed cause. Recommend one practical next step, identify the specialist and internal preparation needed, explain missing inputs, costs and permissions, and define which recorded metric and comparable period should measure progress. If current evidence no longer supports it, say so. Prepare a proposal only; do not approve, publish, send, spend or execute anything.",
@@ -165,7 +165,7 @@ export const ci = defineArea("ci", {
     "ci.exp.unclassified": "Resultaatbron niet geclassificeerd · telt niet als geverifieerd bewijs",
     "ci.moreAdvice": "Meer verbeteringen ({n})",
     "ci.lessAdvice": "Alleen prioriteiten tonen",
-    "ci.guide": "Deze verbetering voorbereiden met de Growth Officer",
+    "ci.guide": "Deze verbetering voorbereiden met de groeiassistent",
     "ci.selectedCampaigns": "andere vastgelegde campagnes",
     "ci.guidePrompt":
       "Beoordeel deze voorgestelde verbetering voor de expliciet geselecteerde campagne: {action} De regel signaleerde: {problem}. Lees de huidige gegevens opnieuw; behandel deze suggestie niet als geverifieerd bewijs of een bevestigde oorzaak. Adviseer één praktische volgende stap, benoem de specialist en benodigde interne voorbereiding, leg ontbrekende informatie, kosten en rechten uit en bepaal welke vastgelegde meetwaarde en vergelijkbare periode de voortgang moeten meten. Zeg het als de huidige gegevens de suggestie niet meer ondersteunen. Bereid alleen een voorstel voor; keur niets goed, publiceer, verstuur, besteed of voer niets uit.",
@@ -305,7 +305,7 @@ export const ci = defineArea("ci", {
     "ci.exp.unclassified": "Source non classifiée · non considérée comme une preuve vérifiée",
     "ci.moreAdvice": "Autres améliorations ({n})",
     "ci.lessAdvice": "Afficher seulement les priorités",
-    "ci.guide": "Préparer cette amélioration avec le Growth Officer",
+    "ci.guide": "Préparer cette amélioration avec l’assistant de croissance",
     "ci.selectedCampaigns": "d’autres campagnes enregistrées",
     "ci.guidePrompt":
       "Examine cette amélioration suggérée pour la campagne explicitement sélectionnée : {action} La règle a signalé : {problem}. Relis les données actuelles ; ne traite pas cette suggestion comme une preuve vérifiée ou une cause confirmée. Propose une prochaine étape pratique, indique le spécialiste et la préparation interne nécessaires, précise les données manquantes, coûts et droits, et définis la métrique enregistrée et la période comparable pour mesurer le progrès. Si les données actuelles ne soutiennent plus cette suggestion, dis-le. Prépare seulement une proposition ; ne valide, publie, envoie, dépense ni exécute rien.",

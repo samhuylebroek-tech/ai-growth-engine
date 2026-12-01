@@ -16,7 +16,7 @@ export const gx = defineArea("gx", {
     "gx.next.urgent": "Needs attention",
     "gx.next.why": "Why this matters:",
     "gx.next.or": "Or instead",
-    "gx.next.ask": "Discuss with the Growth Officer",
+    "gx.next.ask": "Discuss with the growth assistant",
     "gx.next.loading": "Working out your next step…",
     "gx.next.basis": "Chosen from your business records. No AI was used and no credits were spent.",
     "gx.step.setup_business.title": "Tell us about your business",
@@ -36,7 +36,7 @@ export const gx = defineArea("gx", {
     "gx.step.overdue_tasks.cta": "See late tasks",
     "gx.step.set_goal.title": "Choose what you want to achieve",
     "gx.step.set_goal.why":
-      "With one clear goal (for example: 20 new customers in 3 months) the Growth Officer can plan work and measure whether it helps.",
+      "With one clear goal (for example: 20 new customers in 3 months) the growth assistant can plan work and measure whether it helps.",
     "gx.step.set_goal.cta": "Set a goal",
     "gx.step.decide_approvals.title": "Suggestions waiting for your decision: {n}",
     "gx.step.decide_approvals.why":
@@ -46,7 +46,7 @@ export const gx = defineArea("gx", {
     "gx.step.confirm_facts.why":
       "Only details you confirm are used as facts in advice. The others are treated as guesses.",
     "gx.step.confirm_facts.cta": "Check details",
-    "gx.step.ask_officer.title": "Ask the Growth Officer what to do next",
+    "gx.step.ask_officer.title": "Ask the growth assistant what to do next",
     "gx.step.ask_officer.why":
       "Everything looks in order. Ask a question in your own words, such as “How do I get more customers?”.",
     "gx.step.ask_officer.cta": "Ask a question",
@@ -65,7 +65,7 @@ export const gx = defineArea("gx", {
     "gx.guide.1.text": "From your website, documents and answers. You confirm what is right.",
     "gx.guide.2.title": "You set a goal",
     "gx.guide.2.text": "For example more customers or more sales, with a date.",
-    "gx.guide.3.title": "The Growth Officer makes a plan",
+    "gx.guide.3.title": "The growth assistant makes a plan",
     "gx.guide.3.text":
       "Ask in your own words. Behind the scenes, specialists for marketing, sales and content help.",
     "gx.guide.4.title": "You approve",
@@ -82,7 +82,7 @@ export const gx = defineArea("gx", {
 
     "gx.u.title": "What we know about your business",
     "gx.u.intro":
-      "The Growth Officer only treats confirmed details as facts. Everything else is used carefully, or not at all.",
+      "The growth assistant only treats confirmed details as facts. Everything else is used carefully, or not at all.",
     "gx.u.summary": "Confirmed: {confirmed} of {total}",
     "gx.u.incomplete": "Not all business details could be read, so some topics show “not checked”.",
     "gx.u.status.confirmed": "Confirmed",
@@ -122,7 +122,7 @@ export const gx = defineArea("gx", {
     "gx.next.urgent": "Vraagt aandacht",
     "gx.next.why": "Waarom dit belangrijk is:",
     "gx.next.or": "Of in plaats daarvan",
-    "gx.next.ask": "Bespreek met de Growth Officer",
+    "gx.next.ask": "Bespreek met de groeiassistent",
     "gx.next.loading": "Je volgende stap wordt bepaald…",
     "gx.next.basis":
       "Gekozen op basis van de gegevens van je bedrijf. Er is geen AI gebruikt en er zijn geen credits verbruikt.",
@@ -143,7 +143,7 @@ export const gx = defineArea("gx", {
     "gx.step.overdue_tasks.cta": "Late taken bekijken",
     "gx.step.set_goal.title": "Kies wat je wilt bereiken",
     "gx.step.set_goal.why":
-      "Met één duidelijk doel (bijvoorbeeld: 20 nieuwe klanten in 3 maanden) kan de Growth Officer werk plannen en meten of het helpt.",
+      "Met één duidelijk doel (bijvoorbeeld: 20 nieuwe klanten in 3 maanden) kan de groeiassistent werk plannen en meten of het helpt.",
     "gx.step.set_goal.cta": "Een doel instellen",
     "gx.step.decide_approvals.title": "Voorstellen die op je beslissing wachten: {n}",
     "gx.step.decide_approvals.why":
@@ -153,7 +153,7 @@ export const gx = defineArea("gx", {
     "gx.step.confirm_facts.why":
       "Alleen gegevens die jij bevestigt, gelden als feit in het advies. De rest wordt als vermoeden behandeld.",
     "gx.step.confirm_facts.cta": "Gegevens nakijken",
-    "gx.step.ask_officer.title": "Vraag de Growth Officer wat je nu best doet",
+    "gx.step.ask_officer.title": "Vraag de groeiassistent wat je nu best doet",
     "gx.step.ask_officer.why":
       "Alles ziet er in orde uit. Stel een vraag in je eigen woorden, zoals “Hoe krijg ik meer klanten?”.",
     "gx.step.ask_officer.cta": "Een vraag stellen",
@@ -172,7 +172,7 @@ export const gx = defineArea("gx", {
     "gx.guide.1.text": "Via je website, documenten en antwoorden. Jij bevestigt wat klopt.",
     "gx.guide.2.title": "Jij kiest een doel",
     "gx.guide.2.text": "Bijvoorbeeld meer klanten of meer verkoop, met een datum.",
-    "gx.guide.3.title": "De Growth Officer maakt een plan",
+    "gx.guide.3.title": "De groeiassistent maakt een plan",
     "gx.guide.3.text":
       "Vraag het in je eigen woorden. Achter de schermen helpen specialisten voor marketing, verkoop en content.",
     "gx.guide.4.title": "Jij keurt goed",
@@ -189,7 +189,7 @@ export const gx = defineArea("gx", {
 
     "gx.u.title": "Wat we over je bedrijf weten",
     "gx.u.intro":
-      "De Growth Officer behandelt alleen bevestigde gegevens als feit. Al het andere wordt voorzichtig gebruikt, of helemaal niet.",
+      "De groeiassistent behandelt alleen bevestigde gegevens als feit. Al het andere wordt voorzichtig gebruikt, of helemaal niet.",
     "gx.u.summary": "Bevestigd: {confirmed} van {total}",
     "gx.u.incomplete":
       "Niet alle bedrijfsgegevens konden gelezen worden, daarom tonen sommige onderwerpen “niet gecontroleerd”.",
@@ -233,7 +233,7 @@ export const gx = defineArea("gx", {
     "gx.next.urgent": "Demande votre attention",
     "gx.next.why": "Pourquoi c’est important :",
     "gx.next.or": "Ou plutôt",
-    "gx.next.ask": "En parler au Growth Officer",
+    "gx.next.ask": "En parler à l’assistant de croissance",
     "gx.next.loading": "Recherche de votre prochaine étape…",
     "gx.next.basis":
       "Choisie à partir des données de votre entreprise. Aucune IA n’a été utilisée et aucun crédit n’a été consommé.",
@@ -256,7 +256,7 @@ export const gx = defineArea("gx", {
     "gx.step.overdue_tasks.cta": "Voir les tâches en retard",
     "gx.step.set_goal.title": "Choisissez ce que vous voulez atteindre",
     "gx.step.set_goal.why":
-      "Avec un objectif clair (par exemple : 20 nouveaux clients en 3 mois), le Growth Officer peut planifier le travail et mesurer s’il est utile.",
+      "Avec un objectif clair (par exemple : 20 nouveaux clients en 3 mois), l’assistant de croissance peut planifier le travail et mesurer s’il est utile.",
     "gx.step.set_goal.cta": "Fixer un objectif",
     "gx.step.decide_approvals.title": "Propositions en attente de votre décision : {n}",
     "gx.step.decide_approvals.why":
@@ -266,7 +266,7 @@ export const gx = defineArea("gx", {
     "gx.step.confirm_facts.why":
       "Seules les informations que vous confirmez servent de faits dans les conseils. Les autres sont traitées comme des suppositions.",
     "gx.step.confirm_facts.cta": "Vérifier les informations",
-    "gx.step.ask_officer.title": "Demandez au Growth Officer quoi faire ensuite",
+    "gx.step.ask_officer.title": "Demandez à l’assistant de croissance quoi faire ensuite",
     "gx.step.ask_officer.why":
       "Tout semble en ordre. Posez une question avec vos mots, par exemple « Comment trouver plus de clients ? ».",
     "gx.step.ask_officer.cta": "Poser une question",
@@ -286,7 +286,7 @@ export const gx = defineArea("gx", {
       "Grâce à votre site, vos documents et vos réponses. Vous confirmez ce qui est juste.",
     "gx.guide.2.title": "Vous fixez un objectif",
     "gx.guide.2.text": "Par exemple plus de clients ou plus de ventes, avec une date.",
-    "gx.guide.3.title": "Le Growth Officer prépare un plan",
+    "gx.guide.3.title": "L’assistant de croissance prépare un plan",
     "gx.guide.3.text":
       "Demandez avec vos mots. En coulisses, des spécialistes du marketing, de la vente et du contenu l’aident.",
     "gx.guide.4.title": "Vous approuvez",
@@ -303,7 +303,7 @@ export const gx = defineArea("gx", {
 
     "gx.u.title": "Ce que nous savons de votre entreprise",
     "gx.u.intro":
-      "Le Growth Officer ne traite comme des faits que les informations confirmées. Le reste est utilisé avec prudence, ou pas du tout.",
+      "L’assistant de croissance ne traite comme des faits que les informations confirmées. Le reste est utilisé avec prudence, ou pas du tout.",
     "gx.u.summary": "Confirmé : {confirmed} sur {total}",
     "gx.u.incomplete":
       "Toutes les informations n’ont pas pu être lues ; certains sujets affichent donc « non vérifié ».",

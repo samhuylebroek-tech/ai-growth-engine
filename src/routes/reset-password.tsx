@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { localHead } from "@/lib/page-head";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -18,6 +19,7 @@ function ResetPassword() {
   const [busy, setBusy] = useState(false);
   const [state, setState] = useState<"checking" | "ready" | "invalid">("checking");
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (!isRecoveryHash(window.location.hash)) {
@@ -53,10 +55,10 @@ function ResetPassword() {
     const { error } = await supabase.auth.updateUser({ password: pw });
     setBusy(false);
     if (error) {
-      toast.error(error.message);
+      toast.error(t("ux.reset.failed"));
       return;
     }
-    toast.success("Password updated");
+    toast.success(t("ux.reset.done"));
     navigate({ to: "/app" });
   }
 
@@ -64,13 +66,11 @@ function ResetPassword() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4">
         <div className="w-full max-w-sm rounded-lg border border-border bg-card p-7 text-center">
-          <h1 className="text-xl font-bold">This reset link isn't valid</h1>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Request a new password-reset link and open it directly from your email.
-          </p>
+          <h1 className="text-xl font-bold">{t("ux.reset.invalid")}</h1>
+          <p className="mt-3 text-sm text-muted-foreground">{t("ux.reset.invalidText")}</p>
           <Button asChild className="mt-6 w-full">
             <Link to="/auth" search={{ redirect: undefined }}>
-              Request a new link
+              {t("ux.reset.request")}
             </Link>
           </Button>
         </div>
@@ -83,15 +83,15 @@ function ResetPassword() {
         onSubmit={submit}
         className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-7"
       >
-        <h1 className="text-xl font-bold">Set a new password</h1>
+        <h1 className="text-xl font-bold">{t("ux.reset.title")}</h1>
         {state === "checking" ? (
           <p role="status" className="text-sm text-muted-foreground">
-            Checking your recovery link…
+            {t("ux.reset.checking")}
           </p>
         ) : (
           <>
             <div className="space-y-1.5">
-              <Label htmlFor="pw">New password</Label>
+              <Label htmlFor="pw">{t("ux.reset.new")}</Label>
               <Input
                 id="pw"
                 type="password"
@@ -103,7 +103,7 @@ function ResetPassword() {
               />
             </div>
             <Button className="w-full" disabled={busy}>
-              {busy ? "Updating…" : "Update password"}
+              {busy ? t("ux.reset.busy") : t("ux.reset.save")}
             </Button>
           </>
         )}

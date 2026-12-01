@@ -16,7 +16,7 @@ export const orch = defineArea("orch", {
     "orch.resumedToast": "AI work resumed",
     "orch.runCycle": "Run a cycle",
     "orch.runCycleHint":
-      "The Growth Officer ranks ready tasks and runs at most {n} at a time within your limits.",
+      "The growth assistant ranks ready tasks and runs at most {n} at a time within your limits.",
     "orch.dueTitle": "A scheduled cycle is due",
     "orch.dueBody": "Due since {when}. Scheduled cycles start only when an admin confirms.",
     "orch.startScheduled": "Start scheduled cycle",
@@ -80,7 +80,7 @@ export const orch = defineArea("orch", {
     "orch.scheduleHour": "At",
     "orch.scheduleNote":
       "When a cycle is due, admins see it here and start it with one click. Nothing runs while nobody is signed in.",
-    "orch.nbaEyebrow": "Growth Officer",
+    "orch.nbaEyebrow": "Growth assistant",
     "orch.nbaTitle": "Next best actions",
     "orch.nbaNote":
       "Ranked from task priority, deadlines, goals, plan links and dependencies. No AI or credits used.",
@@ -118,7 +118,7 @@ export const orch = defineArea("orch", {
     "orch.resumedToast": "AI-werk hervat",
     "orch.runCycle": "Cyclus uitvoeren",
     "orch.runCycleHint":
-      "De Growth Officer rangschikt klaarstaande taken en voert er maximaal {n} tegelijk uit binnen je limieten.",
+      "De groeiassistent rangschikt klaarstaande taken en voert er maximaal {n} tegelijk uit binnen je limieten.",
     "orch.dueTitle": "Een geplande cyclus staat klaar",
     "orch.dueBody": "Klaar sinds {when}. Geplande cycli starten pas als een beheerder bevestigt.",
     "orch.startScheduled": "Geplande cyclus starten",
@@ -184,7 +184,7 @@ export const orch = defineArea("orch", {
     "orch.scheduleHour": "Om",
     "orch.scheduleNote":
       "Als een cyclus klaarstaat, zien beheerders dat hier en starten ze die met één klik. Er draait niets als niemand is aangemeld.",
-    "orch.nbaEyebrow": "Growth Officer",
+    "orch.nbaEyebrow": "Groeiassistent",
     "orch.nbaTitle": "Beste volgende stappen",
     "orch.nbaNote":
       "Gerangschikt op taakprioriteit, deadlines, doelen, planlinks en afhankelijkheden. Geen AI of tegoed gebruikt.",
@@ -222,7 +222,7 @@ export const orch = defineArea("orch", {
     "orch.resumedToast": "Travail IA repris",
     "orch.runCycle": "Lancer un cycle",
     "orch.runCycleHint":
-      "Le Growth Officer classe les tâches prêtes et en exécute au plus {n} à la fois dans vos limites.",
+      "L’assistant de croissance classe les tâches prêtes et en exécute au plus {n} à la fois dans vos limites.",
     "orch.dueTitle": "Un cycle planifié est dû",
     "orch.dueBody":
       "Dû depuis {when}. Les cycles planifiés ne démarrent qu’après confirmation d’un administrateur.",
@@ -289,7 +289,7 @@ export const orch = defineArea("orch", {
     "orch.scheduleHour": "À",
     "orch.scheduleNote":
       "Quand un cycle est dû, les administrateurs le voient ici et le lancent en un clic. Rien ne s’exécute si personne n’est connecté.",
-    "orch.nbaEyebrow": "Growth Officer",
+    "orch.nbaEyebrow": "Assistant de croissance",
     "orch.nbaTitle": "Prochaines meilleures actions",
     "orch.nbaNote":
       "Classées selon la priorité, les échéances, les objectifs, les liens au plan et les dépendances. Sans IA ni crédits.",

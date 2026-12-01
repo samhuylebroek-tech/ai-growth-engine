@@ -11,7 +11,7 @@ export const officer = defineArea("officer", {
     "officer.starter.strategy": "Draft a marketing strategy using confirmed facts",
     "officer.starter.prioritize": "Prioritize my next growth move",
     "officer.starter.tasksToday": "Which tasks need attention today?",
-    "officer.deepDone": "Growth Officer analysis completed · {n} credits used",
+    "officer.deepDone": "Growth assistant analysis completed · {n} credits used",
     "officer.proposalsSent": "{n} action(s) sent to Approvals",
     "officer.answerFailed": "The answer could not finish. Your question is preserved.",
     "officer.you": "You",
@@ -38,8 +38,8 @@ export const officer = defineArea("officer", {
     "officer.working": "Working on your question…",
     "officer.deepTitle": "Deep analysis",
     "officer.deepBody":
-      "Uses this conversation as context and saves the result in a separate analysis thread. Growth Officer chooses the specialist team automatically. Reserves {n} credits across three bounded calls; actual usage is charged and unused credits are returned. No external action is performed.",
-    "officer.questionLabel": "Question for Growth Officer",
+      "Uses this conversation as context and saves the result in a separate analysis thread. Growth assistant chooses the specialist team automatically. Reserves {n} credits across three bounded calls; actual usage is charged and unused credits are returned. No external action is performed.",
+    "officer.questionLabel": "Question for growth assistant",
     "officer.placeholder": "Ask a question or describe your next goal…",
     "officer.factsScoped": "{n} confirmed facts · this workspace only",
     "officer.send": "Send",
@@ -60,10 +60,10 @@ export const officer = defineArea("officer", {
     "officer.copied": "Result copied",
     "officer.copyFailed": "Could not copy this result",
     "officer.copy": "Copy result",
-    "officer.askLabel": "Ask Growth Officer",
+    "officer.askLabel": "Ask growth assistant",
     "officer.askPlaceholder": "What would you like to work on?",
     "officer.memberRequired": "Member access is required to ask a question",
-    "officer.askFooter": "Growth Officer · AI credits apply",
+    "officer.askFooter": "Growth assistant · AI credits apply",
     "officer.startQuestion": "Start question",
     "officer.analysisSaved": "Analysis saved",
     "officer.analysisFailed": "The analysis could not finish. Your assignment is preserved.",
@@ -84,8 +84,9 @@ export const officer = defineArea("officer", {
     "officer.coordinating": "Coordinating…",
     "officer.coordinateBtn": "Coordinate specialists",
     "officer.coordNote":
-      "Two specialist analyses + Growth Officer synthesis · maximum {n} credits reserved · unused credits returned · no external actions.",
-    "officer.coordBusy": "Specialists are analyzing, then Growth Officer compares their findings.",
+      "Two specialist analyses + growth assistant synthesis · maximum {n} credits reserved · unused credits returned · no external actions.",
+    "officer.coordBusy":
+      "Specialists are analyzing, then growth assistant compares their findings.",
     "officer.coordSaved": "Coordinated analysis saved",
     "officer.coordFailed":
       "The request could not finish. Check history before starting another analysis.",
@@ -110,7 +111,7 @@ export const officer = defineArea("officer", {
     "officer.status.cancelled": "cancelled",
     "officer.deep.title": "Saved deep analysis",
     "officer.deep.recovered":
-      "Saved Growth Officer analysis recovered. Open it from conversation history.",
+      "Saved growth assistant analysis recovered. Open it from conversation history.",
     "officer.deep.reconciling": "The analysis is still reconciling. No new AI request was started.",
     "officer.deep.checked": "Saved analysis checked. No duplicate AI request was started.",
     "officer.deep.unconfirmed": "Recovery could not be confirmed. No new AI request was started.",
@@ -194,7 +195,7 @@ export const officer = defineArea("officer", {
     "officer.starter.strategy": "Stel een marketingstrategie op met bevestigde feiten",
     "officer.starter.prioritize": "Bepaal mijn volgende groeistap",
     "officer.starter.tasksToday": "Welke taken vragen vandaag aandacht?",
-    "officer.deepDone": "Analyse van de Growth Officer klaar · {n} AI-tegoed gebruikt",
+    "officer.deepDone": "Analyse van de groeiassistent klaar · {n} AI-tegoed gebruikt",
     "officer.proposalsSent": "{n} actie(s) naar Goedkeuringen gestuurd",
     "officer.answerFailed": "Het antwoord kon niet afgerond worden. Je vraag is bewaard.",
     "officer.you": "Jij",
@@ -221,8 +222,8 @@ export const officer = defineArea("officer", {
     "officer.working": "Bezig met je vraag…",
     "officer.deepTitle": "Diepgaande analyse",
     "officer.deepBody":
-      "Gebruikt dit gesprek als context en bewaart het resultaat in een aparte analyse. De Growth Officer kiest zelf het team van specialisten. Reserveert {n} tegoed over drie begrensde oproepen; alleen het werkelijke verbruik wordt aangerekend en ongebruikt tegoed komt terug. Er wordt geen externe actie uitgevoerd.",
-    "officer.questionLabel": "Vraag voor de Growth Officer",
+      "Gebruikt dit gesprek als context en bewaart het resultaat in een aparte analyse. De groeiassistent kiest zelf het team van specialisten. Reserveert {n} tegoed over drie begrensde oproepen; alleen het werkelijke verbruik wordt aangerekend en ongebruikt tegoed komt terug. Er wordt geen externe actie uitgevoerd.",
+    "officer.questionLabel": "Vraag voor de groeiassistent",
     "officer.placeholder": "Stel een vraag of beschrijf je volgende doel…",
     "officer.factsScoped": "{n} bevestigde feiten · alleen deze werkruimte",
     "officer.send": "Versturen",
@@ -243,10 +244,10 @@ export const officer = defineArea("officer", {
     "officer.copied": "Resultaat gekopieerd",
     "officer.copyFailed": "Kon dit resultaat niet kopiëren",
     "officer.copy": "Resultaat kopiëren",
-    "officer.askLabel": "Vraag het de Growth Officer",
+    "officer.askLabel": "Vraag het de groeiassistent",
     "officer.askPlaceholder": "Waar wil je aan werken?",
     "officer.memberRequired": "Je hebt ledentoegang nodig om een vraag te stellen",
-    "officer.askFooter": "Growth Officer · AI-tegoed wordt gebruikt",
+    "officer.askFooter": "Groeiassistent · AI-tegoed wordt gebruikt",
     "officer.startQuestion": "Vraag starten",
     "officer.analysisSaved": "Analyse bewaard",
     "officer.analysisFailed": "De analyse kon niet afgerond worden. Je opdracht is bewaard.",
@@ -268,9 +269,9 @@ export const officer = defineArea("officer", {
     "officer.coordinating": "Coördineren…",
     "officer.coordinateBtn": "Specialisten laten samenwerken",
     "officer.coordNote":
-      "Twee analyses van specialisten + samenvatting door de Growth Officer · maximaal {n} tegoed gereserveerd · ongebruikt tegoed komt terug · geen externe acties.",
+      "Twee analyses van specialisten + samenvatting door de groeiassistent · maximaal {n} tegoed gereserveerd · ongebruikt tegoed komt terug · geen externe acties.",
     "officer.coordBusy":
-      "De specialisten analyseren, daarna vergelijkt de Growth Officer hun bevindingen.",
+      "De specialisten analyseren, daarna vergelijkt de groeiassistent hun bevindingen.",
     "officer.coordSaved": "Gecoördineerde analyse bewaard",
     "officer.coordFailed":
       "Het verzoek kon niet afgerond worden. Bekijk de geschiedenis voor je een nieuwe analyse start.",
@@ -295,7 +296,7 @@ export const officer = defineArea("officer", {
     "officer.status.cancelled": "geannuleerd",
     "officer.deep.title": "Bewaarde diepgaande analyse",
     "officer.deep.recovered":
-      "Bewaarde analyse van de Growth Officer hersteld. Open ze via je gesprekken.",
+      "Bewaarde analyse van de groeiassistent hersteld. Open ze via je gesprekken.",
     "officer.deep.reconciling":
       "De analyse wordt nog afgestemd. Er is geen nieuw AI-verzoek gestart.",
     "officer.deep.checked": "Bewaarde analyse gecontroleerd. Er is geen dubbel AI-verzoek gestart.",
@@ -382,7 +383,7 @@ export const officer = defineArea("officer", {
     "officer.starter.strategy": "Rédiger une stratégie marketing à partir de faits confirmés",
     "officer.starter.prioritize": "Prioriser ma prochaine action de croissance",
     "officer.starter.tasksToday": "Quelles tâches demandent de l’attention aujourd’hui ?",
-    "officer.deepDone": "Analyse du Growth Officer terminée · {n} crédits utilisés",
+    "officer.deepDone": "Analyse de l’assistant de croissance terminée · {n} crédits utilisés",
     "officer.proposalsSent": "{n} action(s) envoyée(s) aux validations",
     "officer.answerFailed": "La réponse n’a pas pu aboutir. Votre question est conservée.",
     "officer.you": "Vous",
@@ -409,8 +410,8 @@ export const officer = defineArea("officer", {
     "officer.working": "Traitement de votre question…",
     "officer.deepTitle": "Analyse approfondie",
     "officer.deepBody":
-      "Utilise cette conversation comme contexte et enregistre le résultat dans une analyse distincte. Le Growth Officer choisit automatiquement l’équipe de spécialistes. Réserve {n} crédits sur trois appels limités ; seule la consommation réelle est facturée et les crédits non utilisés sont restitués. Aucune action externe n’est effectuée.",
-    "officer.questionLabel": "Question pour le Growth Officer",
+      "Utilise cette conversation comme contexte et enregistre le résultat dans une analyse distincte. L’assistant de croissance choisit automatiquement l’équipe de spécialistes. Réserve {n} crédits sur trois appels limités ; seule la consommation réelle est facturée et les crédits non utilisés sont restitués. Aucune action externe n’est effectuée.",
+    "officer.questionLabel": "Question pour l’assistant de croissance",
     "officer.placeholder": "Posez une question ou décrivez votre prochain objectif…",
     "officer.factsScoped": "{n} faits confirmés · cet espace uniquement",
     "officer.send": "Envoyer",
@@ -431,10 +432,10 @@ export const officer = defineArea("officer", {
     "officer.copied": "Résultat copié",
     "officer.copyFailed": "Impossible de copier ce résultat",
     "officer.copy": "Copier le résultat",
-    "officer.askLabel": "Demander au Growth Officer",
+    "officer.askLabel": "Demander à l’assistant de croissance",
     "officer.askPlaceholder": "Sur quoi souhaitez-vous travailler ?",
     "officer.memberRequired": "Un accès membre est requis pour poser une question",
-    "officer.askFooter": "Growth Officer · des crédits IA s’appliquent",
+    "officer.askFooter": "Assistant de croissance · des crédits IA s’appliquent",
     "officer.startQuestion": "Lancer la question",
     "officer.analysisSaved": "Analyse enregistrée",
     "officer.analysisFailed": "L’analyse n’a pas pu aboutir. Votre demande est conservée.",
@@ -456,9 +457,9 @@ export const officer = defineArea("officer", {
     "officer.coordinating": "Coordination…",
     "officer.coordinateBtn": "Faire collaborer les spécialistes",
     "officer.coordNote":
-      "Deux analyses de spécialistes + synthèse du Growth Officer · {n} crédits réservés au maximum · crédits non utilisés restitués · aucune action externe.",
+      "Deux analyses de spécialistes + synthèse de l’assistant de croissance · {n} crédits réservés au maximum · crédits non utilisés restitués · aucune action externe.",
     "officer.coordBusy":
-      "Les spécialistes analysent, puis le Growth Officer compare leurs conclusions.",
+      "Les spécialistes analysent, puis l’assistant de croissance compare leurs conclusions.",
     "officer.coordSaved": "Analyse coordonnée enregistrée",
     "officer.coordFailed":
       "La demande n’a pas pu aboutir. Consultez l’historique avant de lancer une autre analyse.",
@@ -484,7 +485,7 @@ export const officer = defineArea("officer", {
     "officer.status.cancelled": "annulée",
     "officer.deep.title": "Analyse approfondie enregistrée",
     "officer.deep.recovered":
-      "Analyse du Growth Officer récupérée. Ouvrez-la depuis l’historique des conversations.",
+      "Analyse de l’assistant de croissance récupérée. Ouvrez-la depuis l’historique des conversations.",
     "officer.deep.reconciling":
       "L’analyse est encore en cours de rapprochement. Aucune nouvelle demande IA n’a été lancée.",
     "officer.deep.checked": "Analyse vérifiée. Aucune demande IA en double n’a été lancée.",

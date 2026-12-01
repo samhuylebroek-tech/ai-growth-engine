@@ -14,7 +14,7 @@ export const tg = defineArea("tg", {
     "tg.s.part": "Partly ready",
     "tg.onboarding.t": "1. Set up your business",
     "tg.onboarding.x":
-      "Answer the guided questions, check your business knowledge, then ask the Growth Officer a question about it.",
+      "Answer the guided questions, check your business knowledge, then ask the growth assistant a question about it.",
     "tg.onboarding.l": "Confirmed answers become facts; nothing is imported from outside systems.",
     "tg.strategy.t": "2. Build a growth strategy",
     "tg.strategy.x":
@@ -57,7 +57,7 @@ export const tg = defineArea("tg", {
     "tg.s.part": "Gedeeltelijk klaar",
     "tg.onboarding.t": "1. Je bedrijf instellen",
     "tg.onboarding.x":
-      "Beantwoord de begeleide vragen, controleer je bedrijfskennis en stel de Growth Officer er een vraag over.",
+      "Beantwoord de begeleide vragen, controleer je bedrijfskennis en stel de groeiassistent er een vraag over.",
     "tg.onboarding.l":
       "Bevestigde antwoorden worden feiten; er wordt niets uit externe systemen geïmporteerd.",
     "tg.strategy.t": "2. Een groeistrategie opbouwen",
@@ -102,7 +102,7 @@ export const tg = defineArea("tg", {
     "tg.s.part": "Partiellement prêt",
     "tg.onboarding.t": "1. Configurer votre entreprise",
     "tg.onboarding.x":
-      "Répondez aux questions guidées, vérifiez la connaissance de votre entreprise, puis posez une question au Growth Officer.",
+      "Répondez aux questions guidées, vérifiez la connaissance de votre entreprise, puis posez une question à l’assistant de croissance.",
     "tg.onboarding.l":
       "Les réponses confirmées deviennent des faits ; rien n'est importé de systèmes externes.",
     "tg.strategy.t": "2. Construire une stratégie de croissance",

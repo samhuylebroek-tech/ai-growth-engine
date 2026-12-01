@@ -35,21 +35,21 @@ export const ogo = defineArea("ogo", {
     "ogo.filter.all": "All, including closed",
     "ogo.single.title": "{name} is your only business",
     "ogo.single.text":
-      "Organization strategy, cross-business opportunities and shared initiatives appear once you run two or more businesses. Until then your business's own Growth Officer covers everything.",
-    "ogo.single.cta": "Open the Growth Officer",
-    "ogo.officer.title": "Organization Growth Officer",
+      "Organization strategy, cross-business opportunities and shared initiatives appear once you run two or more businesses. Until then your business's own growth assistant covers everything.",
+    "ogo.single.cta": "Open the growth assistant",
+    "ogo.officer.title": "Organization growth assistant",
     "ogo.officer.intro":
       "Coordinates the businesses and looks for what no single business sees. It analyses and proposes; people decide.",
     "ogo.officer.open": "Open strategy",
     "ogo.officer.approved": "Approved organization strategy · version {v} · {date}",
     "ogo.officer.draftWaiting": "A draft organization strategy waits for review.",
     "ogo.officer.none":
-      "No organization strategy yet. An organization admin can ask the Organization Growth Officer for a first draft.",
+      "No organization strategy yet. An organization admin can ask the Organization growth assistant for a first draft.",
     "ogo.officer.adminsOnly":
-      "Only organization administrators can ask the Organization Growth Officer for a strategy. You can read approved and draft strategies below.",
+      "Only organization administrators can ask the Organization growth assistant for a strategy. You can read approved and draft strategies below.",
     "ogo.officer.runTitle": "Ask for an organization strategy",
     "ogo.officer.runIntro":
-      "The Organization Growth Officer reads each selected business separately (profile, goals, budgets, costs, revenue, campaigns, experiments, specialists) plus the platform's own comparison, and drafts objectives, priorities per business, shared opportunities, resource proposals, risks and indicators. The draft changes nothing until an admin approves it, and approving never overrides a business's own approved strategy.",
+      "The Organization growth assistant reads each selected business separately (profile, goals, budgets, costs, revenue, campaigns, experiments, specialists) plus the platform's own comparison, and drafts objectives, priorities per business, shared opportunities, resource proposals, risks and indicators. The draft changes nothing until an admin approves it, and approving never overrides a business's own approved strategy.",
     "ogo.officer.businesses": "Businesses to include (at least two)",
     "ogo.officer.horizon": "Time horizon",
     "ogo.officer.months": "{n} months",
@@ -179,7 +179,7 @@ export const ogo = defineArea("ogo", {
       "No overlap found yet. Fill in audiences, offerings and markets in each business profile to find more.",
     "ogo.opp.tracked": "Tracked opportunities",
     "ogo.opp.trackedIntro":
-      "From detection or the Organization Growth Officer. Each stays a hypothesis until someone validates it.",
+      "From detection or the Organization growth assistant. Each stays a hypothesis until someone validates it.",
     "ogo.opp.noneTracked": "No opportunities tracked yet.",
     "ogo.opp.hypothesis": "Hypothesis, not a result",
     "ogo.opp.track": "Track opportunity",
@@ -262,7 +262,7 @@ export const ogo = defineArea("ogo", {
     "ogo.oppMove.dismissed": "Dismiss",
     "ogo.oppMove.hypothesis": "Back to hypothesis",
     "ogo.origin.rule": "Found by rules",
-    "ogo.origin.ai": "Suggested by the Organization Growth Officer",
+    "ogo.origin.ai": "Suggested by the Organization growth assistant",
     "ogo.ini.rule":
       "A shared initiative changes nothing in a business until that business's own administrator approves its part. Approval creates the project and tasks inside that business only.",
     "ogo.ini.title": "Shared initiatives",
@@ -444,7 +444,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.consumedNote": "All settled AI requests since the start",
     "ogo.cr.released": "Released",
     "ogo.cr.releasedNote": "Reserved but not needed, returned to the pool",
-    "ogo.cr.officer": "Organization Growth Officer",
+    "ogo.cr.officer": "Organization growth assistant",
     "ogo.cr.officerNote": "Total used by organization strategy requests",
     "ogo.cr.reconciles":
       "Checked: {granted} credits granted minus usage, reservations and other debits equals the balance.",
@@ -455,7 +455,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.col.total": "Total",
     "ogo.cr.col.pending": "Reserved",
     "ogo.cr.col.runs": "Requests",
-    "ogo.cr.officerRow": "Organization Growth Officer (not booked to a business)",
+    "ogo.cr.officerRow": "Organization growth assistant (not booked to a business)",
     "ogo.cr.hiddenRow": "Businesses you cannot open",
     "ogo.cr.directRow": "Earlier usage not linked to a request",
     "ogo.cr.totalRow": "Organization total",
@@ -468,7 +468,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.noSpecialists": "No specialist usage yet in the businesses you can open.",
     "ogo.cr.notMoney":
       "AI credits are platform usage units. They are never counted as revenue, advertising cost or any other money amount.",
-    "ogo.cr.businessOfficer": "Business Growth Officer",
+    "ogo.cr.businessOfficer": "Business growth assistant",
     "ogo.strat.namesReconstructed":
       "Business names were filled in from this draft's business list; the stored text is unchanged.",
     "ogo.tab.economics": "Economics",
@@ -563,21 +563,21 @@ export const ogo = defineArea("ogo", {
     "ogo.filter.all": "Alle, ook afgesloten",
     "ogo.single.title": "{name} is je enige bedrijf",
     "ogo.single.text":
-      "Organisatiestrategie, kansen tussen bedrijven en gedeelde initiatieven verschijnen zodra je twee of meer bedrijven hebt. Tot dan doet de Growth Officer van je bedrijf alles.",
-    "ogo.single.cta": "Growth Officer openen",
-    "ogo.officer.title": "Organisatie-Growth Officer",
+      "Organisatiestrategie, kansen tussen bedrijven en gedeelde initiatieven verschijnen zodra je twee of meer bedrijven hebt. Tot dan doet de groeiassistent van je bedrijf alles.",
+    "ogo.single.cta": "Groeiassistent openen",
+    "ogo.officer.title": "Organisatie-groeiassistent",
     "ogo.officer.intro":
       "Coördineert de bedrijven en zoekt wat geen enkel bedrijf alleen ziet. Het analyseert en stelt voor; mensen beslissen.",
     "ogo.officer.open": "Strategie openen",
     "ogo.officer.approved": "Goedgekeurde organisatiestrategie · versie {v} · {date}",
     "ogo.officer.draftWaiting": "Een ontwerp van de organisatiestrategie wacht op beoordeling.",
     "ogo.officer.none":
-      "Nog geen organisatiestrategie. Een organisatiebeheerder kan de Organisatie-Growth Officer om een eerste ontwerp vragen.",
+      "Nog geen organisatiestrategie. Een organisatiebeheerder kan de Organisatie-groeiassistent om een eerste ontwerp vragen.",
     "ogo.officer.adminsOnly":
-      "Alleen organisatiebeheerders kunnen de Organisatie-Growth Officer om een strategie vragen. Hieronder lees je goedgekeurde en ontwerpstrategieën.",
+      "Alleen organisatiebeheerders kunnen de Organisatie-groeiassistent om een strategie vragen. Hieronder lees je goedgekeurde en ontwerpstrategieën.",
     "ogo.officer.runTitle": "Vraag een organisatiestrategie",
     "ogo.officer.runIntro":
-      "De Organisatie-Growth Officer leest elk gekozen bedrijf apart (profiel, doelen, budgetten, kosten, omzet, campagnes, experimenten, specialisten) plus de vergelijking van het platform, en stelt doelen, prioriteiten per bedrijf, gedeelde kansen, voorstellen voor middelen, risico’s en indicatoren op. Het ontwerp verandert niets tot een beheerder het goedkeurt, en goedkeuren overschrijft nooit de goedgekeurde strategie van een bedrijf.",
+      "De Organisatie-groeiassistent leest elk gekozen bedrijf apart (profiel, doelen, budgetten, kosten, omzet, campagnes, experimenten, specialisten) plus de vergelijking van het platform, en stelt doelen, prioriteiten per bedrijf, gedeelde kansen, voorstellen voor middelen, risico’s en indicatoren op. Het ontwerp verandert niets tot een beheerder het goedkeurt, en goedkeuren overschrijft nooit de goedgekeurde strategie van een bedrijf.",
     "ogo.officer.businesses": "Bedrijven om op te nemen (minstens twee)",
     "ogo.officer.horizon": "Tijdshorizon",
     "ogo.officer.months": "{n} maanden",
@@ -707,7 +707,7 @@ export const ogo = defineArea("ogo", {
       "Nog geen overlap gevonden. Vul doelgroepen, aanbod en markten in elk bedrijfsprofiel in om meer te vinden.",
     "ogo.opp.tracked": "Gevolgde kansen",
     "ogo.opp.trackedIntro":
-      "Uit detectie of van de Organisatie-Growth Officer. Elke kans blijft een hypothese tot iemand ze bevestigt.",
+      "Uit detectie of van de Organisatie-groeiassistent. Elke kans blijft een hypothese tot iemand ze bevestigt.",
     "ogo.opp.noneTracked": "Nog geen kansen gevolgd.",
     "ogo.opp.hypothesis": "Hypothese, geen resultaat",
     "ogo.opp.track": "Kans opvolgen",
@@ -790,7 +790,7 @@ export const ogo = defineArea("ogo", {
     "ogo.oppMove.dismissed": "Verwerpen",
     "ogo.oppMove.hypothesis": "Terug naar hypothese",
     "ogo.origin.rule": "Gevonden door regels",
-    "ogo.origin.ai": "Voorgesteld door de Organisatie-Growth Officer",
+    "ogo.origin.ai": "Voorgesteld door de Organisatie-groeiassistent",
     "ogo.ini.rule":
       "Een gedeeld initiatief verandert niets in een bedrijf tot de eigen beheerder van dat bedrijf zijn deel goedkeurt. Goedkeuring maakt het project en de taken alleen in dat bedrijf aan.",
     "ogo.ini.title": "Gedeelde initiatieven",
@@ -978,7 +978,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.consumedNote": "Alle verrekende AI-verzoeken sinds het begin",
     "ogo.cr.released": "Vrijgegeven",
     "ogo.cr.releasedNote": "Gereserveerd maar niet nodig, teruggezet in de pot",
-    "ogo.cr.officer": "Organisatie-Growth Officer",
+    "ogo.cr.officer": "Organisatie-groeiassistent",
     "ogo.cr.officerNote": "Totaal gebruikt door organisatiestrategieverzoeken",
     "ogo.cr.reconciles":
       "Gecontroleerd: {granted} toegekende credits min gebruik, reservaties en andere afboekingen is gelijk aan het saldo.",
@@ -989,7 +989,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.col.total": "Totaal",
     "ogo.cr.col.pending": "Gereserveerd",
     "ogo.cr.col.runs": "Verzoeken",
-    "ogo.cr.officerRow": "Organisatie-Growth Officer (niet geboekt op een bedrijf)",
+    "ogo.cr.officerRow": "Organisatie-groeiassistent (niet geboekt op een bedrijf)",
     "ogo.cr.hiddenRow": "Bedrijven die je niet kunt openen",
     "ogo.cr.directRow": "Vroeger gebruik zonder gekoppeld verzoek",
     "ogo.cr.totalRow": "Totaal organisatie",
@@ -1002,7 +1002,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.noSpecialists": "Nog geen specialistengebruik in de bedrijven die je kunt openen.",
     "ogo.cr.notMoney":
       "AI-credits zijn gebruikseenheden van het platform. Ze tellen nooit als omzet, advertentiekosten of een ander geldbedrag.",
-    "ogo.cr.businessOfficer": "Growth Officer van het bedrijf",
+    "ogo.cr.businessOfficer": "Groeiassistent van het bedrijf",
     "ogo.strat.namesReconstructed":
       "Bedrijfsnamen zijn ingevuld op basis van de bedrijvenlijst van dit ontwerp; de bewaarde tekst is ongewijzigd.",
     "ogo.tab.economics": "Economie",
@@ -1097,21 +1097,21 @@ export const ogo = defineArea("ogo", {
     "ogo.filter.all": "Toutes, y compris clôturées",
     "ogo.single.title": "{name} est votre seule entreprise",
     "ogo.single.text":
-      "La stratégie d’organisation, les opportunités entre entreprises et les initiatives communes apparaissent dès que vous gérez deux entreprises ou plus. D’ici là, le Growth Officer de votre entreprise couvre tout.",
-    "ogo.single.cta": "Ouvrir le Growth Officer",
-    "ogo.officer.title": "Growth Officer de l’organisation",
+      "La stratégie d’organisation, les opportunités entre entreprises et les initiatives communes apparaissent dès que vous gérez deux entreprises ou plus. D’ici là, l’assistant de croissance de votre entreprise couvre tout.",
+    "ogo.single.cta": "Ouvrir l’assistant de croissance",
+    "ogo.officer.title": "Assistant de croissance de l’organisation",
     "ogo.officer.intro":
       "Coordonne les entreprises et cherche ce qu’aucune entreprise ne voit seule. Il analyse et propose ; les personnes décident.",
     "ogo.officer.open": "Ouvrir la stratégie",
     "ogo.officer.approved": "Stratégie d’organisation approuvée · version {v} · {date}",
     "ogo.officer.draftWaiting": "Un projet de stratégie d’organisation attend une revue.",
     "ogo.officer.none":
-      "Pas encore de stratégie d’organisation. Un administrateur peut demander un premier projet au Growth Officer de l’organisation.",
+      "Pas encore de stratégie d’organisation. Un administrateur peut demander un premier projet à l’assistant de croissance de l’organisation.",
     "ogo.officer.adminsOnly":
       "Seuls les administrateurs de l’organisation peuvent demander une stratégie. Vous pouvez lire ci-dessous les stratégies approuvées et les projets.",
     "ogo.officer.runTitle": "Demander une stratégie d’organisation",
     "ogo.officer.runIntro":
-      "Le Growth Officer de l’organisation lit chaque entreprise choisie séparément (profil, objectifs, budgets, coûts, chiffre d’affaires, campagnes, expériences, spécialistes) ainsi que la comparaison de la plateforme, et rédige objectifs, priorités par entreprise, opportunités communes, propositions de ressources, risques et indicateurs. Le projet ne change rien tant qu’un administrateur ne l’approuve pas, et l’approbation ne remplace jamais la stratégie approuvée d’une entreprise.",
+      "L’assistant de croissance de l’organisation lit chaque entreprise choisie séparément (profil, objectifs, budgets, coûts, chiffre d’affaires, campagnes, expériences, spécialistes) ainsi que la comparaison de la plateforme, et rédige objectifs, priorités par entreprise, opportunités communes, propositions de ressources, risques et indicateurs. Le projet ne change rien tant qu’un administrateur ne l’approuve pas, et l’approbation ne remplace jamais la stratégie approuvée d’une entreprise.",
     "ogo.officer.businesses": "Entreprises à inclure (au moins deux)",
     "ogo.officer.horizon": "Horizon",
     "ogo.officer.months": "{n} mois",
@@ -1242,7 +1242,7 @@ export const ogo = defineArea("ogo", {
       "Aucun recoupement pour l’instant. Renseignez publics, offres et marchés dans chaque profil pour en trouver davantage.",
     "ogo.opp.tracked": "Opportunités suivies",
     "ogo.opp.trackedIntro":
-      "Issues de la détection ou du Growth Officer de l’organisation. Chacune reste une hypothèse tant que personne ne la valide.",
+      "Issues de la détection ou de l’assistant de croissance de l’organisation. Chacune reste une hypothèse tant que personne ne la valide.",
     "ogo.opp.noneTracked": "Aucune opportunité suivie pour l’instant.",
     "ogo.opp.hypothesis": "Hypothèse, pas un résultat",
     "ogo.opp.track": "Suivre l’opportunité",
@@ -1325,7 +1325,7 @@ export const ogo = defineArea("ogo", {
     "ogo.oppMove.dismissed": "Écarter",
     "ogo.oppMove.hypothesis": "Revenir à l’hypothèse",
     "ogo.origin.rule": "Trouvée par des règles",
-    "ogo.origin.ai": "Suggérée par le Growth Officer de l’organisation",
+    "ogo.origin.ai": "Suggérée par l’assistant de croissance de l’organisation",
     "ogo.ini.rule":
       "Une initiative commune ne change rien dans une entreprise tant que son propre administrateur n’a pas approuvé sa partie. L’approbation crée le projet et les tâches uniquement dans cette entreprise.",
     "ogo.ini.title": "Initiatives communes",
@@ -1518,7 +1518,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.consumedNote": "Toutes les demandes IA ajustées depuis le début",
     "ogo.cr.released": "Libérés",
     "ogo.cr.releasedNote": "Réservés mais non utilisés, rendus à la réserve",
-    "ogo.cr.officer": "Growth Officer de l’organisation",
+    "ogo.cr.officer": "Assistant de croissance de l’organisation",
     "ogo.cr.officerNote": "Total utilisé par les demandes de stratégie d’organisation",
     "ogo.cr.reconciles":
       "Vérifié : {granted} crédits accordés moins utilisation, réservations et autres débits égalent le solde.",
@@ -1529,7 +1529,7 @@ export const ogo = defineArea("ogo", {
     "ogo.cr.col.total": "Total",
     "ogo.cr.col.pending": "Réservés",
     "ogo.cr.col.runs": "Demandes",
-    "ogo.cr.officerRow": "Growth Officer de l’organisation (non imputé à une entreprise)",
+    "ogo.cr.officerRow": "Assistant de croissance de l’organisation (non imputé à une entreprise)",
     "ogo.cr.hiddenRow": "Entreprises auxquelles vous n’avez pas accès",
     "ogo.cr.directRow": "Utilisation antérieure non liée à une demande",
     "ogo.cr.totalRow": "Total de l’organisation",
@@ -1543,7 +1543,7 @@ export const ogo = defineArea("ogo", {
       "Pas encore d’utilisation de spécialistes dans les entreprises accessibles.",
     "ogo.cr.notMoney":
       "Les crédits IA sont des unités d’usage de la plateforme. Ils ne comptent jamais comme chiffre d’affaires, coût publicitaire ou autre montant monétaire.",
-    "ogo.cr.businessOfficer": "Growth Officer de l’entreprise",
+    "ogo.cr.businessOfficer": "Assistant de croissance de l’entreprise",
     "ogo.strat.namesReconstructed":
       "Les noms d’entreprise ont été complétés à partir de la liste d’entreprises de ce projet ; le texte enregistré est inchangé.",
     "ogo.tab.economics": "Économie",

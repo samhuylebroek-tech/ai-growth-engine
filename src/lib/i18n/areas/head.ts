@@ -29,7 +29,7 @@ export const head = defineArea("head", {
       "Prepare, approve, execute and verify actions on connected platforms, each traced from task to verified result.",
     "head.organization.t": "Organization command center",
     "head.organization.d":
-      "The Organization Growth Officer, cross-business opportunities, shared initiatives, resource allocation, risks and decisions across all your businesses.",
+      "The Organization growth assistant, cross-business opportunities, shared initiatives, resource allocation, risks and decisions across all your businesses.",
     "head.tasks.t": "Tasks",
     "head.tasks.d": "Personal and team tasks, deadlines, dependencies and calendar planning.",
     "head.approvals.t": "Approvals",
@@ -92,7 +92,7 @@ export const head = defineArea("head", {
     "head.integrations.d": "Available research sources and integration configuration.",
     "head.projects.t": "Projects",
     "head.projects.d": "Workspace projects, milestones, teams and execution progress.",
-    "head.officer.t": "Growth Officer",
+    "head.officer.t": "Growth assistant",
     "head.officer.d": "Evidence-aware conversations and recommendations.",
     "head.pipeline.t": "Sales pipeline",
     "head.pipeline.d":
@@ -136,7 +136,7 @@ export const head = defineArea("head", {
       "Acties op gekoppelde platformen voorbereiden, goedkeuren, uitvoeren en controleren, elk gevolgd van taak tot geverifieerd resultaat.",
     "head.organization.t": "Commandocentrum van de organisatie",
     "head.organization.d":
-      "De Organization Growth Officer, kansen over bedrijven heen, gedeelde initiatieven, middelen, risico's en beslissingen voor al je bedrijven.",
+      "De Organization groeiassistent, kansen over bedrijven heen, gedeelde initiatieven, middelen, risico's en beslissingen voor al je bedrijven.",
     "head.tasks.t": "Taken",
     "head.tasks.d": "Persoonlijke en teamtaken, deadlines, afhankelijkheden en kalenderplanning.",
     "head.approvals.t": "Goedkeuringen",
@@ -199,7 +199,7 @@ export const head = defineArea("head", {
     "head.integrations.d": "Beschikbare onderzoeksbronnen en configuratie van koppelingen.",
     "head.projects.t": "Projecten",
     "head.projects.d": "Projecten, mijlpalen, teams en voortgang in je werkruimte.",
-    "head.officer.t": "Growth Officer",
+    "head.officer.t": "Groeiassistent",
     "head.officer.d": "Gesprekken en aanbevelingen die bewijs respecteren.",
     "head.pipeline.t": "Verkooppijplijn",
     "head.pipeline.d":
@@ -243,7 +243,7 @@ export const head = defineArea("head", {
       "Préparer, approuver, exécuter et vérifier des actions sur les plateformes connectées, chacune suivie de la tâche au résultat vérifié.",
     "head.organization.t": "Centre de pilotage de l'organisation",
     "head.organization.d":
-      "L'Organization Growth Officer, opportunités transversales, initiatives partagées, allocation des ressources, risques et décisions pour toutes vos entreprises.",
+      "L'Organization assistant de croissance, opportunités transversales, initiatives partagées, allocation des ressources, risques et décisions pour toutes vos entreprises.",
     "head.tasks.t": "Tâches",
     "head.tasks.d": "Tâches personnelles et d'équipe, échéances, dépendances et planification.",
     "head.approvals.t": "Approbations",
@@ -309,7 +309,7 @@ export const head = defineArea("head", {
     "head.integrations.d": "Sources de recherche disponibles et configuration des intégrations.",
     "head.projects.t": "Projets",
     "head.projects.d": "Projets, jalons, équipes et avancement de l'espace de travail.",
-    "head.officer.t": "Growth Officer",
+    "head.officer.t": "Assistant de croissance",
     "head.officer.d": "Conversations et recommandations fondées sur des preuves.",
     "head.pipeline.t": "Pipeline commercial",
     "head.pipeline.d":

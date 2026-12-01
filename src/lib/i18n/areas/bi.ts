@@ -203,7 +203,7 @@ export const bi = defineArea("bi", {
     "bi.actions.alsoSuggested": "Also suggested elsewhere ({n}×)",
     "bi.lever.title": "Growth levers",
     "bi.lever.intro":
-      "The fifteen levers the Growth Officer checks, with the data available for each. Available data is not a result; missing data is what would make advice specific.",
+      "The fifteen levers the growth assistant checks, with the data available for each. Available data is not a result; missing data is what would make advice specific.",
     "bi.lever.ready": "Data available",
     "bi.lever.partial": "Partly",
     "bi.lever.none": "No data",
@@ -406,9 +406,9 @@ export const bi = defineArea("bi", {
     "bi.assume.credits_not_money": "AI credits are not money and are not added to spend.",
     "bi.assume.manual_unverified":
       "Progress values entered by the team are not independently verified.",
-    "bi.und.title": "What the Growth Officer knows about the business",
+    "bi.und.title": "What the growth assistant knows about the business",
     "bi.und.gaps":
-      "{n} areas are missing. The Growth Officer names these gaps instead of assuming.",
+      "{n} areas are missing. The growth assistant names these gaps instead of assuming.",
     "bi.und.complete": "Every area has at least an indication.",
     "bi.und.open": "Complete business knowledge",
     "bi.und.verified": "Verified",
@@ -573,7 +573,7 @@ export const bi = defineArea("bi", {
     "bi.pstatus.withdrawn": "Withdrawn",
     "bi.origin.rule": "From data checks",
     "bi.origin.team": "From the team",
-    "bi.origin.growth_officer": "From the Growth Officer",
+    "bi.origin.growth_officer": "From the growth assistant",
     "bi.outcome.improved": "Improved",
     "bi.outcome.no_change": "No change",
     "bi.outcome.worse": "Worse",
@@ -608,7 +608,7 @@ export const bi = defineArea("bi", {
     "bi.exp.none": "No open experiments.",
     "bi.exp.learnings": "Learnings",
     "bi.exp.learningsIntro":
-      "Completed experiments are kept as business learning; the Growth Officer reads them with their evidence strength.",
+      "Completed experiments are kept as business learning; the growth assistant reads them with their evidence strength.",
     "bi.exp.noLearnings": "No completed experiments yet.",
     "bi.exp.days": "{n} days",
     "bi.exp.started": "started {d}",
@@ -867,7 +867,7 @@ export const bi = defineArea("bi", {
     "bi.actions.alsoSuggested": "Ook elders voorgesteld ({n}×)",
     "bi.lever.title": "Groeihefbomen",
     "bi.lever.intro":
-      "De vijftien hefbomen die de Growth Officer nagaat, met de beschikbare gegevens per hefboom. Beschikbare gegevens zijn geen resultaat; ontbrekende gegevens maken advies concreter.",
+      "De vijftien hefbomen die de groeiassistent nagaat, met de beschikbare gegevens per hefboom. Beschikbare gegevens zijn geen resultaat; ontbrekende gegevens maken advies concreter.",
     "bi.lever.ready": "Gegevens beschikbaar",
     "bi.lever.partial": "Gedeeltelijk",
     "bi.lever.none": "Geen gegevens",
@@ -1080,9 +1080,9 @@ export const bi = defineArea("bi", {
       "AI-credits zijn geen geld en worden niet bij uitgaven opgeteld.",
     "bi.assume.manual_unverified":
       "Door het team ingevoerde voortgang is niet onafhankelijk gecontroleerd.",
-    "bi.und.title": "Wat de Growth Officer weet over het bedrijf",
+    "bi.und.title": "Wat de groeiassistent weet over het bedrijf",
     "bi.und.gaps":
-      "{n} onderdelen ontbreken. De Growth Officer benoemt deze hiaten in plaats van aannames te maken.",
+      "{n} onderdelen ontbreken. De groeiassistent benoemt deze hiaten in plaats van aannames te maken.",
     "bi.und.complete": "Elk onderdeel heeft minstens een aanwijzing.",
     "bi.und.open": "Bedrijfskennis aanvullen",
     "bi.und.verified": "Bevestigd",
@@ -1247,7 +1247,7 @@ export const bi = defineArea("bi", {
     "bi.pstatus.withdrawn": "Ingetrokken",
     "bi.origin.rule": "Uit gegevenscontrole",
     "bi.origin.team": "Van het team",
-    "bi.origin.growth_officer": "Van de Growth Officer",
+    "bi.origin.growth_officer": "Van de groeiassistent",
     "bi.outcome.improved": "Verbeterd",
     "bi.outcome.no_change": "Geen verandering",
     "bi.outcome.worse": "Slechter",
@@ -1282,7 +1282,7 @@ export const bi = defineArea("bi", {
     "bi.exp.none": "Geen open experimenten.",
     "bi.exp.learnings": "Lessen",
     "bi.exp.learningsIntro":
-      "Afgeronde experimenten blijven bewaard als bedrijfskennis; de Growth Officer leest ze met hun bewijssterkte.",
+      "Afgeronde experimenten blijven bewaard als bedrijfskennis; de groeiassistent leest ze met hun bewijssterkte.",
     "bi.exp.noLearnings": "Nog geen afgeronde experimenten.",
     "bi.exp.days": "{n} dagen",
     "bi.exp.started": "gestart {d}",
@@ -1543,7 +1543,7 @@ export const bi = defineArea("bi", {
     "bi.actions.alsoSuggested": "Aussi proposé ailleurs ({n}×)",
     "bi.lever.title": "Leviers de croissance",
     "bi.lever.intro":
-      "Les quinze leviers que le Growth Officer examine, avec les données disponibles pour chacun. Des données disponibles ne sont pas un résultat ; celles qui manquent rendraient les conseils plus précis.",
+      "Les quinze leviers que l’assistant de croissance examine, avec les données disponibles pour chacun. Des données disponibles ne sont pas un résultat ; celles qui manquent rendraient les conseils plus précis.",
     "bi.lever.ready": "Données disponibles",
     "bi.lever.partial": "Partiel",
     "bi.lever.none": "Aucune donnée",
@@ -1756,9 +1756,9 @@ export const bi = defineArea("bi", {
       "Les crédits IA ne sont pas de l'argent et ne s'ajoutent pas aux dépenses.",
     "bi.assume.manual_unverified":
       "Les progressions saisies par l'équipe ne sont pas vérifiées de façon indépendante.",
-    "bi.und.title": "Ce que le Growth Officer sait de l'entreprise",
+    "bi.und.title": "Ce que l’assistant de croissance sait de l'entreprise",
     "bi.und.gaps":
-      "{n} domaines manquent. Le Growth Officer signale ces lacunes au lieu de supposer.",
+      "{n} domaines manquent. L’assistant de croissance signale ces lacunes au lieu de supposer.",
     "bi.und.complete": "Chaque domaine a au moins une indication.",
     "bi.und.open": "Compléter les connaissances",
     "bi.und.verified": "Vérifié",
@@ -1923,7 +1923,7 @@ export const bi = defineArea("bi", {
     "bi.pstatus.withdrawn": "Retirée",
     "bi.origin.rule": "Issue des contrôles",
     "bi.origin.team": "De l'équipe",
-    "bi.origin.growth_officer": "Du Growth Officer",
+    "bi.origin.growth_officer": "Du assistant de croissance",
     "bi.outcome.improved": "Amélioré",
     "bi.outcome.no_change": "Aucun changement",
     "bi.outcome.worse": "Moins bien",
@@ -1958,7 +1958,7 @@ export const bi = defineArea("bi", {
     "bi.exp.none": "Aucune expérience ouverte.",
     "bi.exp.learnings": "Enseignements",
     "bi.exp.learningsIntro":
-      "Les expériences terminées sont conservées comme enseignements ; le Growth Officer les lit avec leur force de preuve.",
+      "Les expériences terminées sont conservées comme enseignements ; l’assistant de croissance les lit avec leur force de preuve.",
     "bi.exp.noLearnings": "Aucune expérience terminée.",
     "bi.exp.days": "{n} jours",
     "bi.exp.started": "commencée le {d}",

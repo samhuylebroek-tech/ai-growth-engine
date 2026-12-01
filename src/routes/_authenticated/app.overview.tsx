@@ -62,6 +62,7 @@ import { ExternalTiles } from "@/components/integrations/external-tiles";
 import { HomeBusinessSummary, HomeGrowthActions } from "@/components/bi/home-summary";
 import { useI18n } from "@/lib/i18n";
 import { NextStep } from "@/components/app/next-step";
+import { BusinessIdentity } from "@/components/app/business-identity";
 import { GrowthJourney } from "@/components/growth/growth-journey";
 import { HowItWorks, useGuide } from "@/components/app/how-it-works";
 import { HelpCircle, BarChart3 } from "lucide-react";
@@ -530,6 +531,7 @@ function Overview() {
           </Button>
         </div>
       )}
+      <BusinessIdentity />
       {d && (
         <>
           <div className="mb-7 border-y border-border py-4">
@@ -566,10 +568,6 @@ function Overview() {
             }}
           />
           <HowItWorks userId={o.userId} open={guide} onOpenChange={setGuide} />
-          <div className="my-6">
-            <GrowthJourney compact />
-          </div>
-          {numbers && <HomeBusinessSummary />}
           {numbers && (
             <Button
               variant="outline"
@@ -584,6 +582,10 @@ function Overview() {
           )}
           {numbers && details && (
             <>
+              <div className="my-6">
+                <GrowthJourney compact />
+              </div>
+              <HomeBusinessSummary />
               <BusinessTiles />
               <ExecutionTiles />
               <ExternalTiles />

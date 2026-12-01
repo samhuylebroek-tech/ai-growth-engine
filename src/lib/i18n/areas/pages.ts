@@ -121,7 +121,7 @@ export const pages = defineArea("pages", {
     "pages.pub.f1":
       "Website research, private documents and business facts with traceable sources.",
     "pages.pub.f2t": "One growth partner",
-    "pages.pub.f2": "Your Growth Officer helps turn business context into priorities and plans.",
+    "pages.pub.f2": "Your growth assistant helps turn business context into priorities and plans.",
     "pages.pub.f3t": "Your decisions",
     "pages.pub.f3": "Review proposed actions, keep a record of work and follow AI credit usage.",
     "pages.pr.title": "Pricing that grows with you",
@@ -173,7 +173,7 @@ export const pages = defineArea("pages", {
     "pages.sh.recordsFailed": "Workspace records could not load.",
     "pages.sh.records": "Workspace records · up to 5 per category",
     "pages.sh.quick": "Quick actions",
-    "pages.sh.ask": "Ask the Growth Officer",
+    "pages.sh.ask": "Ask the growth assistant",
     "pages.sh.reviewProfile": "Review business profile",
     "pages.sh.kind.projects": "Project",
     "pages.sh.kind.tasks": "Task",
@@ -317,7 +317,7 @@ export const pages = defineArea("pages", {
     "pages.pub.f1": "Websiteonderzoek, privédocumenten en bedrijfsfeiten met traceerbare bronnen.",
     "pages.pub.f2t": "Eén groeipartner",
     "pages.pub.f2":
-      "Je Growth Officer helpt bedrijfscontext om te zetten in prioriteiten en plannen.",
+      "Je groeiassistent helpt bedrijfscontext om te zetten in prioriteiten en plannen.",
     "pages.pub.f3t": "Jouw beslissingen",
     "pages.pub.f3":
       "Beoordeel voorgestelde acties, houd het werk bij en volg het verbruik van AI-tegoed.",
@@ -371,7 +371,7 @@ export const pages = defineArea("pages", {
     "pages.sh.recordsFailed": "Items van de werkruimte konden niet laden.",
     "pages.sh.records": "Items in de werkruimte · tot 5 per soort",
     "pages.sh.quick": "Snelle acties",
-    "pages.sh.ask": "Vraag het de Growth Officer",
+    "pages.sh.ask": "Vraag het de groeiassistent",
     "pages.sh.reviewProfile": "Bedrijfsprofiel nakijken",
     "pages.sh.kind.projects": "Project",
     "pages.sh.kind.tasks": "Taak",
@@ -512,7 +512,7 @@ export const pages = defineArea("pages", {
       "Analyse du site, documents privés et faits de l’entreprise avec sources traçables.",
     "pages.pub.f2t": "Un partenaire de croissance",
     "pages.pub.f2":
-      "Votre Growth Officer transforme le contexte de l’entreprise en priorités et en plans.",
+      "Votre assistant de croissance transforme le contexte de l’entreprise en priorités et en plans.",
     "pages.pub.f3t": "Vos décisions",
     "pages.pub.f3":
       "Examinez les actions proposées, gardez une trace du travail et suivez l’utilisation des crédits IA.",
@@ -568,7 +568,7 @@ export const pages = defineArea("pages", {
     "pages.sh.recordsFailed": "Les éléments de l’espace n’ont pas pu se charger.",
     "pages.sh.records": "Éléments de l’espace · jusqu’à 5 par catégorie",
     "pages.sh.quick": "Actions rapides",
-    "pages.sh.ask": "Demander au Growth Officer",
+    "pages.sh.ask": "Demander à l’assistant de croissance",
     "pages.sh.reviewProfile": "Revoir le profil de l’entreprise",
     "pages.sh.kind.projects": "Projet",
     "pages.sh.kind.tasks": "Tâche",

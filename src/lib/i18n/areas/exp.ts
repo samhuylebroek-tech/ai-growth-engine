@@ -3,7 +3,7 @@ import { defineArea } from "../define";
 // Experiment management 2.0 (proposal 0079). Keys start with "exp.".
 export const exp = defineArea("exp", {
   en: {
-    "exp.ai.title": "Ask the Growth Officer to design experiments",
+    "exp.ai.title": "Ask the growth assistant to design experiments",
     "exp.ai.intro":
       "One AI request (about {c} credits reserved, the actual use is charged). It reads this business's records and saves up to three designs as drafts; people review and approve them before anything runs.",
     "exp.ai.focus": "Focus (optional), for example a goal or channel",
@@ -114,13 +114,13 @@ export const exp = defineArea("exp", {
     "exp.h.observation": "Results recorded",
     "exp.reviewedBySelf":
       "Reviewed by the person who designed it; a second pair of eyes is recommended.",
-    "exp.origin.growth_officer": "Designed by the Growth Officer",
+    "exp.origin.growth_officer": "Designed by the growth assistant",
     "exp.kpis": "KPIs",
   },
   nl: {
-    "exp.ai.title": "Laat de Growth Officer experimenten ontwerpen",
+    "exp.ai.title": "Laat de groeiassistent experimenten ontwerpen",
     "exp.ai.intro":
-      "Eén AI-aanvraag (ongeveer {c} credits gereserveerd, het werkelijke gebruik wordt aangerekend). De Growth Officer leest de gegevens van dit bedrijf en bewaart tot drie ontwerpen als concept; mensen beoordelen en keuren ze goed voordat er iets loopt.",
+      "Eén AI-aanvraag (ongeveer {c} credits gereserveerd, het werkelijke gebruik wordt aangerekend). De groeiassistent leest de gegevens van dit bedrijf en bewaart tot drie ontwerpen als concept; mensen beoordelen en keuren ze goed voordat er iets loopt.",
     "exp.ai.focus": "Focus (optioneel), bijvoorbeeld een doel of kanaal",
     "exp.ai.run": "Experimenten ontwerpen",
     "exp.ai.done": "{n} concept(en) bewaard, {c} credits gebruikt. Beoordeel ze hieronder.",
@@ -232,11 +232,11 @@ export const exp = defineArea("exp", {
     "exp.h.observation": "Resultaten vastgelegd",
     "exp.reviewedBySelf":
       "Beoordeeld door de ontwerper zelf; een tweede paar ogen is aan te raden.",
-    "exp.origin.growth_officer": "Ontworpen door de Growth Officer",
+    "exp.origin.growth_officer": "Ontworpen door de groeiassistent",
     "exp.kpis": "KPI’s",
   },
   fr: {
-    "exp.ai.title": "Demander au Growth Officer de concevoir des expériences",
+    "exp.ai.title": "Demander à l’assistant de croissance de concevoir des expériences",
     "exp.ai.intro":
       "Une requête IA (environ {c} crédits réservés, l’usage réel est facturé). Elle lit les données de cette entreprise et enregistre jusqu’à trois conceptions comme brouillons ; des personnes les revoient et les approuvent avant toute exécution.",
     "exp.ai.focus": "Orientation (facultatif), par exemple un objectif ou un canal",
@@ -350,7 +350,7 @@ export const exp = defineArea("exp", {
     "exp.h.revised": "Conception modifiée",
     "exp.h.observation": "Résultats enregistrés",
     "exp.reviewedBySelf": "Revue par la personne qui l’a conçue ; un second regard est recommandé.",
-    "exp.origin.growth_officer": "Conçue par le Growth Officer",
+    "exp.origin.growth_officer": "Conçue par l’assistant de croissance",
     "exp.kpis": "KPI",
   },
 });

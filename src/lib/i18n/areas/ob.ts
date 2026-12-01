@@ -14,7 +14,7 @@ export const ob = defineArea("ob", {
     "ob.path.situation.why":
       "What is going well, what is unknown and where the biggest opportunity is, from your own records. No credits.",
     "ob.path.situation.cta": "Open growth situation",
-    "ob.path.ask.title": "Ask the Growth Officer for the first step",
+    "ob.path.ask.title": "Ask the growth assistant for the first step",
     "ob.path.ask.why":
       "It uses only the confirmed parts and labels every statement. It costs a few credits; nothing changes without your approval.",
     "ob.path.ask.cta": "Prepare the question",
@@ -25,7 +25,7 @@ export const ob = defineArea("ob", {
       "A goal makes progress visible. You choose the target and date; nothing is created automatically.",
     "ob.path.goal.cta": "Set a goal",
     "ob.path.viewer":
-      "Editors and administrators can add details, ask the Growth Officer and set goals.",
+      "Editors and administrators can add details, ask the growth assistant and set goals.",
     "ob.sum.introRead":
       "Everything below comes from what was confirmed or found for this business.",
     "ob.area.horizon": "Time horizon",
@@ -66,14 +66,14 @@ export const ob = defineArea("ob", {
     "ob.suggest.reach.local": "Mainly customers close by (local catchment area)",
     "ob.suggest.reach.regional": "Customers across a region, such as a province or Flanders",
     "ob.suggest.reach.national": "Customers across the whole country or online",
-    "ob.letAi": "Let the Growth Officer recommend",
-    "ob.letAi.text": "No preference yet: let the Growth Officer recommend what fits best.",
+    "ob.letAi": "Let the growth assistant recommend",
+    "ob.letAi.text": "No preference yet: let the growth assistant recommend what fits best.",
     "ob.clear": "Clear answer",
     "ob.save": "Save and continue",
     "ob.saveLast": "Save and see the summary",
     "ob.skip": "Skip for now",
     "ob.back": "Back to overview",
-    "ob.saved": "Answers saved. The Growth Officer uses them from now on.",
+    "ob.saved": "Answers saved. The growth assistant uses them from now on.",
     "ob.unchanged": "Nothing changed.",
     "ob.changed":
       "Someone else changed these answers in the meantime. The latest answers are loaded; check them and save again.",
@@ -280,7 +280,7 @@ export const ob = defineArea("ob", {
     "ob.path.situation.why":
       "Wat goed gaat, wat onbekend is en waar de grootste kans ligt, uit je eigen gegevens. Kost geen credits.",
     "ob.path.situation.cta": "Groeisituatie openen",
-    "ob.path.ask.title": "Vraag de Growth Officer om de eerste stap",
+    "ob.path.ask.title": "Vraag de groeiassistent om de eerste stap",
     "ob.path.ask.why":
       "Hij gebruikt alleen de bevestigde delen en labelt elke uitspraak. Het kost een paar credits; er verandert niets zonder jouw goedkeuring.",
     "ob.path.ask.cta": "Vraag klaarzetten",
@@ -291,7 +291,7 @@ export const ob = defineArea("ob", {
       "Een doel maakt vooruitgang zichtbaar. Jij kiest het doel en de datum; er wordt niets automatisch aangemaakt.",
     "ob.path.goal.cta": "Doel instellen",
     "ob.path.viewer":
-      "Redacteurs en beheerders kunnen gegevens aanvullen, de Growth Officer vragen en doelen instellen.",
+      "Redacteurs en beheerders kunnen gegevens aanvullen, de groeiassistent vragen en doelen instellen.",
     "ob.sum.introRead": "Alles hieronder komt uit wat voor dit bedrijf bevestigd of gevonden werd.",
     "ob.area.horizon": "Termijn",
     "ob.how.missing": "Beantwoord een paar korte vragen bij “Je bedrijf leren kennen”.",
@@ -331,14 +331,14 @@ export const ob = defineArea("ob", {
     "ob.suggest.reach.local": "Vooral klanten uit de buurt (lokaal verzorgingsgebied)",
     "ob.suggest.reach.regional": "Klanten uit een hele regio, zoals een provincie of Vlaanderen",
     "ob.suggest.reach.national": "Klanten uit het hele land of online",
-    "ob.letAi": "Laat de Growth Officer aanraden",
-    "ob.letAi.text": "Nog geen voorkeur: laat de Growth Officer aanraden wat het best past.",
+    "ob.letAi": "Laat de groeiassistent aanraden",
+    "ob.letAi.text": "Nog geen voorkeur: laat de groeiassistent aanraden wat het best past.",
     "ob.clear": "Antwoord wissen",
     "ob.save": "Opslaan en verder",
     "ob.saveLast": "Opslaan en samenvatting bekijken",
     "ob.skip": "Nu overslaan",
     "ob.back": "Terug naar overzicht",
-    "ob.saved": "Antwoorden opgeslagen. De Growth Officer gebruikt ze vanaf nu.",
+    "ob.saved": "Antwoorden opgeslagen. De groeiassistent gebruikt ze vanaf nu.",
     "ob.unchanged": "Niets gewijzigd.",
     "ob.changed":
       "Iemand anders heeft deze antwoorden intussen gewijzigd. De nieuwste antwoorden zijn geladen; controleer ze en sla opnieuw op.",
@@ -548,7 +548,7 @@ export const ob = defineArea("ob", {
     "ob.path.situation.why":
       "Ce qui va bien, ce qui est inconnu et où se trouve la plus grande opportunité, à partir de vos propres données. Sans crédits.",
     "ob.path.situation.cta": "Ouvrir la situation de croissance",
-    "ob.path.ask.title": "Demandez la première étape au Growth Officer",
+    "ob.path.ask.title": "Demandez la première étape à l’assistant de croissance",
     "ob.path.ask.why":
       "Il n'utilise que les parties confirmées et étiquette chaque affirmation. Cela coûte quelques crédits ; rien ne change sans votre approbation.",
     "ob.path.ask.cta": "Préparer la question",
@@ -559,7 +559,7 @@ export const ob = defineArea("ob", {
       "Un objectif rend les progrès visibles. Vous choisissez la cible et la date ; rien n'est créé automatiquement.",
     "ob.path.goal.cta": "Définir un objectif",
     "ob.path.viewer":
-      "Les éditeurs et administrateurs peuvent compléter les informations, interroger le Growth Officer et définir des objectifs.",
+      "Les éditeurs et administrateurs peuvent compléter les informations, interroger l’assistant de croissance et définir des objectifs.",
     "ob.sum.introRead":
       "Tout ce qui suit provient de ce qui a été confirmé ou trouvé pour cette entreprise.",
     "ob.area.horizon": "Horizon de temps",
@@ -602,15 +602,15 @@ export const ob = defineArea("ob", {
     "ob.suggest.reach.regional":
       "Des clients dans toute une région, comme une province ou la Flandre",
     "ob.suggest.reach.national": "Des clients dans tout le pays ou en ligne",
-    "ob.letAi": "Laisser le Growth Officer recommander",
+    "ob.letAi": "Laisser l’assistant de croissance recommander",
     "ob.letAi.text":
-      "Pas encore de préférence : laisser le Growth Officer recommander ce qui convient le mieux.",
+      "Pas encore de préférence : laisser l’assistant de croissance recommander ce qui convient le mieux.",
     "ob.clear": "Effacer la réponse",
     "ob.save": "Enregistrer et continuer",
     "ob.saveLast": "Enregistrer et voir le résumé",
     "ob.skip": "Passer pour l'instant",
     "ob.back": "Retour à l'aperçu",
-    "ob.saved": "Réponses enregistrées. Le Growth Officer les utilise désormais.",
+    "ob.saved": "Réponses enregistrées. L’assistant de croissance les utilise désormais.",
     "ob.unchanged": "Rien n'a changé.",
     "ob.changed":
       "Quelqu'un d'autre a modifié ces réponses entre-temps. Les dernières réponses sont chargées ; vérifiez-les et enregistrez à nouveau.",

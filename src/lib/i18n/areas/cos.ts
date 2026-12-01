@@ -82,7 +82,7 @@ export const cos = defineArea("cos", {
       "That strategy or initiative belongs to another goal. Choose the matching goal first.",
     "cos.link.gaps": "What is missing",
     "cos.link.g.no_goal":
-      "Not linked to a business goal: the Growth Officer and reports cannot say what this campaign should contribute.",
+      "Not linked to a business goal: the growth assistant and reports cannot say what this campaign should contribute.",
     "cos.link.g.no_strategy":
       "Not linked to a strategy or initiative: it is unclear which approved plan this campaign carries out.",
     "cos.link.g.no_kpi": "No primary KPI: success can only be judged by activity, not by result.",
@@ -244,7 +244,7 @@ export const cos = defineArea("cos", {
       "Die strategie of dat initiatief hoort bij een ander doel. Kies eerst het bijbehorende doel.",
     "cos.link.gaps": "Wat ontbreekt",
     "cos.link.g.no_goal":
-      "Niet gekoppeld aan een bedrijfsdoel: de Growth Officer en rapporten kunnen niet zeggen wat deze campagne moet bijdragen.",
+      "Niet gekoppeld aan een bedrijfsdoel: de groeiassistent en rapporten kunnen niet zeggen wat deze campagne moet bijdragen.",
     "cos.link.g.no_strategy":
       "Niet gekoppeld aan een strategie of initiatief: het is onduidelijk welk goedgekeurd plan deze campagne uitvoert.",
     "cos.link.g.no_kpi":
@@ -411,7 +411,7 @@ export const cos = defineArea("cos", {
       "Cette stratégie ou initiative appartient à un autre objectif. Choisissez d'abord l'objectif correspondant.",
     "cos.link.gaps": "Ce qui manque",
     "cos.link.g.no_goal":
-      "Pas liée à un objectif : le Growth Officer et les rapports ne peuvent pas dire ce que cette campagne doit apporter.",
+      "Pas liée à un objectif : l’assistant de croissance et les rapports ne peuvent pas dire ce que cette campagne doit apporter.",
     "cos.link.g.no_strategy":
       "Pas liée à une stratégie ou initiative : on ne sait pas quel plan approuvé elle exécute.",
     "cos.link.g.no_kpi":
