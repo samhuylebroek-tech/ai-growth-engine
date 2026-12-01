@@ -52,6 +52,20 @@ BEGIN
  IF task IS DISTINCT FROM public.prepare_lead_followup(lead,'Review requested next step',NULL) THEN RAISE EXCEPTION 'duplicate follow-up';END IF;p:=p+1;
  SELECT count(*) INTO n FROM public.tasks WHERE id=task AND org_id=o AND workspace_id=w AND status='todo';IF n<>1 THEN RAISE EXCEPTION 'followup not safely scoped';END IF;p:=p+1;
  SELECT count(*) INTO n FROM public.task_runs WHERE task_id=task;IF n<>0 THEN RAISE EXCEPTION 'preparation ran AI';END IF;p:=p+1;
+ -- Lead -> customer -> sale: the owner opens a deal on the lead's own contact and wins it.
+ EXECUTE 'reset role';
+ PERFORM set_config('request.jwt.claims',json_build_object('sub',u,'role','authenticated')::text,true);EXECUTE 'set local role authenticated';
+ INSERT INTO public.crm_deals(org_id,workspace_id,title,contact_id,stage,value,currency) VALUES(o,w,'Lead sale',contact,'qualified',1200,'EUR');
+ UPDATE public.crm_deals SET stage='won' WHERE contact_id=contact;
+ SELECT count(*) INTO n FROM public.crm_deals WHERE contact_id=contact AND stage='won' AND closed_at IS NOT NULL AND value=1200;IF n<>1 THEN RAISE EXCEPTION 'lead not converted to a won sale';END IF;p:=p+1;
+ EXECUTE 'reset role';
+ PERFORM set_config('request.jwt.claims',json_build_object('sub',viewer,'role','authenticated')::text,true);EXECUTE 'set local role authenticated';
+ UPDATE public.crm_deals SET value=1 WHERE contact_id=contact;
+ SELECT count(*) INTO n FROM public.crm_deals WHERE contact_id=contact AND value=1200;IF n<>1 THEN RAISE EXCEPTION 'viewer changed a sale';END IF;p:=p+1;
+ EXECUTE 'reset role';
+ PERFORM set_config('request.jwt.claims',json_build_object('sub',outsider,'role','authenticated')::text,true);EXECUTE 'set local role authenticated';
+ SELECT count(*) INTO n FROM public.crm_deals WHERE contact_id=contact;IF n<>0 THEN RAISE EXCEPTION 'outsider sees the sale';END IF;
+ SELECT count(*) INTO n FROM public.lead_submissions WHERE id=lead;IF n<>0 THEN RAISE EXCEPTION 'outsider sees the lead';END IF;p:=p+1;
  EXECUTE 'reset role';
  RAISE EXCEPTION 'PUBLIC_LEAD_INTAKE_RESULT pass=% fail=0',p;
 END $$;

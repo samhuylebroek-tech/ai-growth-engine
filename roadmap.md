@@ -655,3 +655,14 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Test-mode subscriptions: built and staged (0095). Waiting on approval to add 0095 to the live Cloud database so preview checkouts are recorded; then a full card test in the preview.
 
 - Environments (2026-12-01): development sandbox and the preview both use the Lovable Cloud database (treated as production; the published app would too). Staging is the separate isolated project, used only via scripts/staging. Missing on the Cloud database: proposals 0093 (lead storage), 0094 (active-plan gate) and 0095 (subscription storage). Payments are now verified without touching it: `scripts/staging/payment-e2e.ts` runs a real Stripe test subscription, upgrade and cancellation through the app's signature check and sync logic on staging, 8/8 PASS (rolled back). Still open: Stripe delivering to a preview URL needs 0095 on the Cloud database (owner approval).
+
+## Delivery checklist — round 2026-12-01 (afternoon)
+- [x] GitHub sync verified: b06537d, e195348, 589935f on branch; CI Secret scan failed on the publishable payments test token in `.env.development` (public by design) → allowlisted that file only; full-history gitleaks clean locally.
+- [x] Environment separation investigated → `docs/ops/ENVIRONMENTS.md` (recommendation: separate production project before real customers).
+- [x] Lead → customer → sale: staging SQL suite now covers public enquiry → CRM contact → qualification → follow-up task → deal won, plus viewer/outsider isolation (24/24; 60/60 suites).
+- [x] Competitor checks now count against the website-check limit (guard test added). The three website/competitor warnings stay open: reading editor/member-chosen public sites is the intended feature; remaining risk is DNS rebinding without outbound network isolation.
+- [ ] Signed-in browser walk-through of lead → deal on staging app.
+- [ ] Industry journeys (restaurant, fitness, B2B SaaS) signed in on staging.
+- [ ] Campaigns/content/tasks/budget/reporting completion; real integrations (Mailchimp, WordPress, Meta/Google Ads write) need accounts.
+- [ ] Full deep security audit re-run; desktop/mobile UX pass.
+- [ ] Owner approval: 0093/0094/0095 on Lovable Cloud database; real prices; legal texts.

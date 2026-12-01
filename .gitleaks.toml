@@ -12,5 +12,6 @@ regexes = [
   '''rk_test_abcdefghijk''',
   '''sb_secret_DO_NOT_LEAK''',
 ]
-# The generated browser config holds only the public project address and publishable key (public by design).
-paths = ['''^\.env$''']
+# Generated browser configs hold only the public project address, publishable key and the publishable
+# payments token (pk_test_, public by design).
+paths = ['''^\.env$''', '''^\.env\.development$''']

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { validatePublicUrl } from "@/lib/security/url";
 import { fetchPublic } from "@/lib/seo.functions";
+import { takeLimit } from "@/lib/rate-limit-server";
 import {
   changeObservations,
   pageObservations,
@@ -38,6 +39,9 @@ export const checkCompetitor = createServerFn({ method: "POST" })
         /^https?:\/\//i.test(c.data.website) ? c.data.website : `https://${c.data.website}`,
       );
       if (!start.ok) return { ok: false, error: start.reason };
+      // Each competitor check reads outside pages, so it counts against the website-check limit first.
+      const limited = await takeLimit(sb, "seo", c.data.workspace_id);
+      if (limited) return { ok: false, error: limited };
       try {
         const home = await fetchPublic(start.url.toString(), "text/html");
         if (home.status >= 400)
