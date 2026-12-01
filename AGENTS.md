@@ -84,3 +84,4 @@ use the editor.
 - CI ESLint enforces Prettier on every source file: run `scripts/ci/format-changed.sh` before each commit (platform-generated `src/integrations/supabase/` is excluded via `.prettierignore`), so the pull-request check never accumulates formatting debt again.
 - GitHub sync is verified, never assumed: after each round run `bun scripts/ci/github-status.ts` (read-only, public API) and report Synchronized / Not synchronized / Unknown with the CI result per check; CI pins its Bun version to match local.
 - Campaign work uses stable IDs + human decisions to avoid false completion.
+- Paid features (uploads, documents, joining via invitation) require `org_plan_active` (proposal 0094): canceled, past-due and expired trials are refused in the database.
