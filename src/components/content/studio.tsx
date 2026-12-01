@@ -28,6 +28,7 @@ import { ReviewPanel } from "@/components/content/review-panel";
 import { RepurposePanel } from "@/components/content/repurpose-panel";
 import { EditorialCalendar } from "@/components/content/calendar";
 import { CampaignDraft } from "@/components/content/campaign-draft";
+import { PreviewGallery } from "@/components/content/preview-gallery";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/lib/i18n";
 import { MESSAGES, type MessageKey } from "@/lib/i18n/messages";
@@ -74,7 +75,7 @@ function Studio({
   initialCampaign?: string | undefined;
   initialAsset?: string | undefined;
 }) {
-  const [tab, setTab] = useState("library");
+  const [tab, setTab] = useState(initialAsset ? "library" : "preview");
   const { t: tx, tag } = useI18n();
   const canEdit = hasRole(role, "member");
   const [selected, setSelected] = useState<string | null>(initialAsset ?? null);
@@ -181,10 +182,23 @@ function Studio({
         }}
       >
         <TabsList>
+          <TabsTrigger value="preview">{tx("ux.pv.tab")}</TabsTrigger>
           <TabsTrigger value="library">{tx("marketing.cs.tab.library")}</TabsTrigger>
           <TabsTrigger value="calendar">{tx("marketing.cs.tab.calendar")}</TabsTrigger>
           <TabsTrigger value="profiles">{tx("marketing.cs.tab.profiles")}</TabsTrigger>
         </TabsList>
+        <TabsContent value="preview">
+          <PreviewGallery
+            orgId={orgId}
+            wsId={wsId}
+            userId={userId}
+            canEdit={canEdit}
+            onOpen={(id) => {
+              setSelected(id);
+              setTab("library");
+            }}
+          />
+        </TabsContent>
         <TabsContent value="library" className="grid gap-4 lg:grid-cols-[280px_1fr]">
           <aside className="space-y-1 rounded-lg border bg-card p-2">
             <Input
