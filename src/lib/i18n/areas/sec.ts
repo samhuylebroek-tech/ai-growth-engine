@@ -172,7 +172,7 @@ export const sec = defineArea("sec", {
       "Controles die lopen wanneer je deze pagina opent. Ze tonen signalen uit vastgelegde gegevens; ze bewijzen niet dat er wel of geen aanval was.",
     "sec.own.notInstalled": "De beveiligingscontroles staan in deze database nog niet aan.",
     "sec.own.failed": "Het beveiligingsoverzicht kon niet worden geladen.",
-    "sec.own.chain": "Integriteit van het auditlogboek",
+    "sec.own.chain": "Controleren of de wijzigingsgeschiedenis intact is",
     "sec.own.chainOk": "Alle {n} gekoppelde regels kloppen met hun vingerafdruk.",
     "sec.own.chainBad": "Probleem gevonden: {kind} bij regel {seq}.",
     "sec.own.problem.missing_entry": "er ontbreekt een regel",

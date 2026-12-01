@@ -219,8 +219,10 @@ export const pages = defineArea("pages", {
     "pages.int.cat.revenue": "Omzet",
     "pages.int.c.website": "Analyseer je publieke website.",
     "pages.int.c.documents": "PDF-, Word-, Excel-, CSV- en tekstbestanden.",
-    "pages.int.c.google_analytics": "Verkeer, conversies en doelgroepen.",
-    "pages.int.c.search_console": "Zoekopdrachten, posities en indexering.",
+    "pages.int.c.google_analytics":
+      "Websitebezoeken, gewenste acties van bezoekers en doelgroepen.",
+    "pages.int.c.search_console":
+      "Zoekopdrachten, plaatsen in zoekresultaten en opname van pagina's in Google.",
     "pages.int.c.meta_ads": "Facebook- en Instagramcampagnes.",
     "pages.int.c.google_ads": "Zoek- en displaycampagnes.",
     "pages.int.c.linkedin": "Berichten en cijfers van je bedrijfspagina.",
@@ -250,7 +252,7 @@ export const pages = defineArea("pages", {
     "pages.int.probe.key_format_stripe":
       "Dit lijkt geen beperkte Stripe-sleutel. Die begint met rk_live_ of rk_test_.",
     "pages.int.probe.key_format_hubspot":
-      "Dit lijkt geen HubSpot private app-token. Dat begint met pat-.",
+      "Deze toegangscode voor HubSpot lijkt niet te kloppen. De code moet beginnen met pat-.",
     "pages.int.probe.provider_unavailable":
       "{name} kon de sleutel nu niet controleren. Probeer het zo meteen opnieuw.",
     "pages.int.lacksRead": "{name} is gekoppeld maar mist leesrechten: {missing}.",
@@ -281,7 +283,8 @@ export const pages = defineArea("pages", {
     "pages.int.gaProperty": "Property-ID (alleen cijfers)",
     "pages.int.gscProperty": "Search Console-property (https://… of sc-domain:…)",
     "pages.int.stripeKey": "Beperkte sleutel met alleen-lezen toegang (rk_…)",
-    "pages.int.hubspotKey": "Private-app-token met leesrecht op deals (pat-…)",
+    "pages.int.hubspotKey":
+      "HubSpot-toegangscode waarmee verkoopkansen alleen gelezen kunnen worden (pat-…)",
     "pages.int.hubspotCurrency": "Munt voor deals zonder munt",
     "pages.int.keyNote":
       "De sleutel wordt gecontroleerd met één leesverzoek, versleuteld bewaard en nooit meer getoond.",

@@ -566,7 +566,7 @@ const nl: Dictionary = {
   "shell.search": "Pagina's zoeken",
   "shell.searchPlaceholder": "Zoek in je werkruimte…",
   "shell.noWorkspace": "Geen toegang tot een werkruimte",
-  "shell.staging": "Staging — testomgeving",
+  "shell.staging": "Testomgeving",
   "shell.searchActions": "Zoeken & acties",
   "shell.ownerCenter": "Eigenaarscentrum",
   "shell.discovery": "Bedrijf ontdekken",

@@ -192,7 +192,7 @@ export const head = defineArea("head", {
     "head.reports.t": "Bedrijfsrapporten",
     "head.reports.d":
       "Week-, maand-, financiële, campagne-, AI-uitvoerings- en experimentrapporten uit geregistreerde gegevens, met de vorige periode en wat ontbreekt.",
-    "head.revenue.t": "Omzet & attributie",
+    "head.revenue.t": "Omzet en herkomst",
     "head.revenue.d":
       "Verkopen, terugbetalingen en correcties vastleggen, koppelen aan campagnes en kanalen, en attributiemodellen vergelijken zonder dubbeltellingen.",
     "head.integrations.t": "Gegevensbronnen",

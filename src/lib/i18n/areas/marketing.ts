@@ -521,7 +521,7 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.guideNote":
       "AI start pas als je de voorbereide vraag verstuurt. Er wordt niets naar het contact verzonden.",
     "marketing.crm.loading": "Laden…",
-    "marketing.crm.chooseWs": "Kies een werkruimte om je pipeline te beheren.",
+    "marketing.crm.chooseWs": "Kies een werkruimte om je verkoopkansen te beheren.",
     "marketing.crm.nameContact": "Geef het contact een naam.",
     "marketing.crm.contactFailed": "Kon het contact niet bewaren.",
     "marketing.crm.nameDeal": "Geef de deal een naam.",
@@ -530,9 +530,9 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.lostWhy": "Waarom ging deze deal verloren? (optioneel)",
     "marketing.crm.updateFailed": "Kon de deal niet bijwerken.",
     "marketing.crm.archiveFailed": "Kon niet archiveren.",
-    "marketing.crm.loadingPipe": "Pipeline laden…",
-    "marketing.crm.loadFailed": "Kon de pipeline niet laden.",
-    "marketing.crm.title": "Verkooppipeline",
+    "marketing.crm.loadingPipe": "Verkoopkansen laden…",
+    "marketing.crm.loadFailed": "Kon de verkoopkansen niet laden.",
+    "marketing.crm.title": "Verkoopkansen per fase",
     "marketing.crm.intro":
       "Contacten en deals die je zelf invult. Er is geen CRM gekoppeld, dus er wordt niets geïmporteerd of verstuurd.",
     "marketing.crm.openValue": "Open waarde",
@@ -872,7 +872,7 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.dim.quality": "Kwaliteit van de content",
     "marketing.cs.dimm.quality":
       "Structuur, tussenkoppen, leesbaarheid, duidelijkheid, grammatica, herhaling en volledigheid.",
-    "marketing.cs.dim.conversion": "Conversiekracht",
+    "marketing.cs.dim.conversion": "Hoe goed de tekst aanzet tot actie",
     "marketing.cs.dimm.conversion":
       "Sterkte van de boodschap, oproep tot actie, overtuigende opbouw, bezwaren en duidelijkheid van de volgende stap.",
     "marketing.cs.dim.channel": "Geschiktheid voor het kanaal",

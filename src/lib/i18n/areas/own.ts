@@ -145,7 +145,7 @@ export const own = defineArea("own", {
       "Ik bevestig deze prijs, het starttijdstip en dat ze achteraf niet kan worden bewerkt of verwijderd.",
     "own.cp.save": "Prijsversie opslaan",
     "own.cp.saving": "Opslaan…",
-    "own.cp.saved": "Prijsversie opgeslagen en vastgelegd in het auditlogboek.",
+    "own.cp.saved": "Prijsversie opgeslagen en opgenomen in de wijzigingsgeschiedenis.",
     "own.cp.history": "Prijsgeschiedenis",
     "own.cp.none":
       "Er is geen creditprijs ingesteld. Al het AI-werk wordt alleen in credits getoond.",

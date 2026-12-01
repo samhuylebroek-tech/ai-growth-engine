@@ -197,7 +197,7 @@ export const ci = defineArea("ci", {
     "ci.s.tasks": "campagnetaken",
     "ci.s.spend_ledger": "uitgavenregister",
     "ci.s.metric": "ingevoerde of geïmporteerde meetwaarden",
-    "ci.s.attribution": "omzetregister, lineaire toewijzing",
+    "ci.s.attribution": "vastgelegde omzet, gelijk verdeeld over de contacten vóór de verkoop",
     "ci.s.computed": "berekend",
     "ci.m.no_budget": "geen budget ingesteld",
     "ci.m.no_ledger": "uitgavenregistratie niet beschikbaar",

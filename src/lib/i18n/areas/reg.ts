@@ -133,8 +133,9 @@ export const reg = defineArea("reg", {
       "Een campagnebudget wijzigen op een gekoppeld advertentieaccount.",
     "reg.cap.email.send_campaign.name": "E-mailcampagne versturen",
     "reg.cap.email.send_campaign.desc": "Een campagne versturen via een gekoppelde e-mailprovider.",
-    "reg.cap.crm.create_lead.name": "CRM-lead aanmaken",
-    "reg.cap.crm.create_lead.desc": "Een lead aanmaken in een gekoppeld CRM.",
+    "reg.cap.crm.create_lead.name": "Mogelijke klant toevoegen aan klantenbeheer",
+    "reg.cap.crm.create_lead.desc":
+      "Een mogelijke klant toevoegen aan het gekoppelde klantenbeheer.",
     "reg.ext.growth_officer.name": "AI Growth Officer",
     "reg.ext.business_intelligence.name": "Bedrijfsinzicht",
     "reg.ext.approvals.name": "Goedkeuringen",
