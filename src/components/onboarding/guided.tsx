@@ -1,7 +1,12 @@
 // Guided "getting to know your business": an overview of short steps, one step at a time, and the summary.
 // Answers are confirmed business facts saved through save_business_answers (proposal 0091); nothing is stored twice.
 // Skipping is remembered per person and business in this browser only; it never hides a question for others.
-import { inferCustomerType, inferMarketReach } from "@/lib/onboarding/suggest";
+import {
+  inferCustomerType,
+  inferMarketReach,
+  inferRepeat,
+  inferSalesCycle,
+} from "@/lib/onboarding/suggest";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -241,6 +246,12 @@ function suggestFor(
           choice: s.value,
           signals: s.signals,
         }
+      : null;
+  }
+  if (q.id === "sales_cycle" || q.id === "repeat") {
+    const s = q.id === "sales_cycle" ? inferSalesCycle(known) : inferRepeat(known);
+    return s
+      ? { labelKey: `ob.o.${q.id}.${s.value}` as MessageKey, choice: s.value, signals: s.signals }
       : null;
   }
   if (q.id === "geography") {

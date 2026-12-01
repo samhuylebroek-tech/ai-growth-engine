@@ -186,3 +186,42 @@ export function inferCustomerType(k: KnownText): Suggestion<CustomerTypeGuess> |
   const reach = inferMarketReach(k);
   return reach?.value === "local" ? { value: "b2c", signals: reach.signals } : null;
 }
+
+export type SalesCycleGuess = "same_day" | "days" | "weeks";
+export type RepeatGuess = "often" | "subscription";
+const SUBSCRIPTION = ["abonnement", "subscription", "maandelijks", "monthly", "mensuel", "saas"];
+const OFTEN = [
+  "restaurant",
+  "brasserie",
+  "bistro",
+  "café",
+  "bakker",
+  "bakery",
+  "boulangerie",
+  "kapper",
+  "coiffeur",
+  "hairdresser",
+  "fitness",
+];
+
+/** Typical sales cycle: walk-in/booking businesses decide the same day; B2B decides in weeks; local services in days. */
+export function inferSalesCycle(k: KnownText): Suggestion<SalesCycleGuess> | null {
+  const text = corpus(k);
+  if (!text.trim()) return null;
+  const b2b = hits(text, B2B);
+  if (b2b.length) return { value: "weeks", signals: b2b };
+  const often = hits(text, OFTEN);
+  if (often.length) return { value: "same_day", signals: often };
+  const local = hits(text, LOCAL);
+  if (local.length) return { value: "days", signals: local };
+  return null;
+}
+
+/** Repeat purchases: explicit subscription wording, or businesses customers typically return to. */
+export function inferRepeat(k: KnownText): Suggestion<RepeatGuess> | null {
+  const text = corpus(k);
+  const sub = hits(text, SUBSCRIPTION);
+  if (sub.length) return { value: "subscription", signals: sub };
+  const often = hits(text, OFTEN);
+  return often.length ? { value: "often", signals: often } : null;
+}

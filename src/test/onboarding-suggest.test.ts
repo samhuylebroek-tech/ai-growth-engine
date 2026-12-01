@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { inferCustomerType, inferMarketReach } from "@/lib/onboarding/suggest";
+import {
+  inferCustomerType,
+  inferMarketReach,
+  inferRepeat,
+  inferSalesCycle,
+} from "@/lib/onboarding/suggest";
 
 const of = (description: string) => ({ profile: { description } });
 
@@ -29,5 +34,21 @@ describe("onboarding suggestions", () => {
   });
   it("recognises business customers", () => {
     expect(inferCustomerType(of("Boekhouding voor kmo en bedrijven"))?.value).toBe("b2b");
+  });
+});
+
+describe("sales cycle and repeat suggestions", () => {
+  const k = (d: string) => ({ profile: { description: d } });
+  it("restaurant decides same day and returns often", () => {
+    expect(inferSalesCycle(k("Restaurant in Ternat"))?.value).toBe("same_day");
+    expect(inferRepeat(k("Restaurant in Ternat"))?.value).toBe("often");
+  });
+  it("B2B takes weeks; subscription is detected", () => {
+    expect(inferSalesCycle(k("Software voor kmo"))?.value).toBe("weeks");
+    expect(inferRepeat(k("SaaS met maandelijks abonnement"))?.value).toBe("subscription");
+  });
+  it("practice takes days; unknown gives nothing", () => {
+    expect(inferSalesCycle(k("Osteopathie praktijk Meise"))?.value).toBe("days");
+    expect(inferSalesCycle({})).toBeNull();
   });
 });
