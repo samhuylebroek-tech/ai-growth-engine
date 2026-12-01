@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Campaign home/workspace share ExecutionWorkspace; command center stays at /app/overview. Cards reuse spendSummary/unknown states. Public demos are labelled illustrations; question-bound session references use the existing scoped AI reader, avoiding duplicate accounting or stale context.
+- Campaign home/workspace share ExecutionWorkspace; command center at /app/overview; public demos are labelled illustrations.
 - Route-load recovery is eagerly shared by the router default and root boundary; failed module imports require a user-triggered document reload, not a cached-import retry, so recovery remains available when a page chunk is missing.
 - Tenant data is isolated by `org_id` + RLS; app code never uses the service-role client — privileged changes go through SECURITY DEFINER SQL functions with explicit role checks.
 - Platform roles (`platform_roles`) and org roles (`organization_members.role`) are separate tables; never derive one from the other.
@@ -84,4 +84,4 @@ use the editor.
 - CI ESLint enforces Prettier on every source file: run `scripts/ci/format-changed.sh` before each commit (platform-generated `src/integrations/supabase/` is excluded via `.prettierignore`), so the pull-request check never accumulates formatting debt again.
 - GitHub sync is verified, never assumed: after each round run `bun scripts/ci/github-status.ts` (read-only, public API) and report Synchronized / Not synchronized / Unknown with the CI result per check; CI pins its Bun version to match local.
 - Campaign work uses stable IDs + human decisions to avoid false completion.
-- Paid features (uploads, documents, joining via invitation) require `org_plan_active` (proposal 0094): canceled, past-due and expired trials are refused in the database.
+- Paid features require `org_plan_active` (proposal 0094); inactive plans are refused in SQL.
