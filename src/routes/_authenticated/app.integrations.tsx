@@ -17,6 +17,7 @@ import { integrationsAvailability } from "@/lib/integrations.functions";
 import { useI18n } from "@/lib/i18n";
 import { MESSAGES, type MessageKey } from "@/lib/i18n/messages";
 import { IntegrationHub } from "@/components/integrations/integration-hub";
+import { ChannelHub } from "@/components/integrations/channel-hub";
 import {
   ReadOnlyConnection,
   type ConnectionInfo,
@@ -133,6 +134,18 @@ function Integrations() {
   return (
     <>
       <PageHeader title={tx("pages.int.title")} description={tx("pages.int.desc")} />
+      <ChannelHub
+        connected={
+          new Set(
+            [...(connections.data?.rows.values() ?? [])]
+              .filter((c) => c.status === "connected")
+              .map((c) => c.connector_key),
+          )
+        }
+      />
+      <h2 id="integration-tech" className="mb-4 scroll-mt-24 text-sm font-semibold">
+        {tx("kh.tech")}
+      </h2>
       <IntegrationHub />
       <div className="mb-8 grid gap-6 border-y border-border py-6 md:grid-cols-2">
         {CONNECTORS.filter((c) => c.status === "implemented").map((c) => (

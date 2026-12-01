@@ -55,6 +55,7 @@ import { tg } from "./tg";
 import { ux } from "./ux";
 import { tl } from "./tl";
 import { st } from "./st";
+import { kh } from "./kh";
 import { mp } from "./mp";
 
 /** Every screen area; each keeps its own texts so areas can be translated independently. */
@@ -115,6 +116,7 @@ export const AREAS = [
   tg,
   ux,
   tl,
+  kh,
   st,
   mp,
 ] as const;
@@ -177,6 +179,7 @@ export const AREA_EN = {
   ...ux.en,
   ...tl.en,
   ...st.en,
+  ...kh.en,
 };
 export const AREA_NL = {
   ...account.nl,
@@ -237,6 +240,7 @@ export const AREA_NL = {
   ...ux.nl,
   ...tl.nl,
   ...st.nl,
+  ...kh.nl,
 };
 export const AREA_FR = {
   ...account.fr,
@@ -297,4 +301,5 @@ export const AREA_FR = {
   ...ux.fr,
   ...tl.fr,
   ...st.fr,
+  ...kh.fr,
 };
