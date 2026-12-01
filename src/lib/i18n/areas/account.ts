@@ -2,6 +2,20 @@ import { defineArea } from "../define";
 
 export const account = defineArea("account", {
   en: {
+    "account.checkout.choose": "Choose {plan}",
+    "account.checkout.monthly": "Monthly",
+    "account.checkout.yearly": "Yearly (2 months free)",
+    "account.checkout.title": "Subscribe to {plan}",
+    "account.checkout.ownerOnly": "Only the organization owner can change the subscription.",
+    "account.checkout.manage": "Manage subscription",
+    "account.checkout.manageHint":
+      "Change plan, update your card, see invoices or cancel. Plan changes apply right away with a prorated price; after cancelling you keep access until the paid period ends.",
+    "account.checkout.test": "Test mode: no real money is charged. Use card 4242 4242 4242 4242.",
+    "account.checkout.notConfigured": "Online payment is not available in this version yet.",
+    "account.checkout.done": "Payment received. Your plan updates within a minute.",
+    "account.checkout.cancelAt": "Cancelled: access until {date}.",
+    "account.checkout.renews": "Renews on {date}.",
+    "account.checkout.failed": "Could not start payment: {error}",
     "account.billing.title": "Plan & credits",
     "account.billing.description": "Your subscription, usage and credit ledger.",
     "account.billing.loading": "Loading plan and usage…",
@@ -194,6 +208,22 @@ export const account = defineArea("account", {
     "account.billing.reason.refund": "returned to balance",
   },
   nl: {
+    "account.checkout.choose": "Kies {plan}",
+    "account.checkout.monthly": "Maandelijks",
+    "account.checkout.yearly": "Jaarlijks (2 maanden gratis)",
+    "account.checkout.title": "Abonneren op {plan}",
+    "account.checkout.ownerOnly":
+      "Alleen de eigenaar van de organisatie kan het abonnement wijzigen.",
+    "account.checkout.manage": "Abonnement beheren",
+    "account.checkout.manageHint":
+      "Wijzig je plan, betaalkaart, bekijk facturen of zeg op. Planwijzigingen gelden meteen met verrekening; na opzeggen behoud je toegang tot het einde van de betaalde periode.",
+    "account.checkout.test":
+      "Testmodus: er wordt geen echt geld afgeschreven. Gebruik kaart 4242 4242 4242 4242.",
+    "account.checkout.notConfigured": "Online betalen is in deze versie nog niet beschikbaar.",
+    "account.checkout.done": "Betaling ontvangen. Je plan wordt binnen een minuut bijgewerkt.",
+    "account.checkout.cancelAt": "Opgezegd: toegang tot {date}.",
+    "account.checkout.renews": "Wordt verlengd op {date}.",
+    "account.checkout.failed": "Betalen kon niet starten: {error}",
     "account.billing.title": "Abonnement en credits",
     "account.billing.description": "Je abonnement, verbruik en creditoverzicht.",
     "account.billing.loading": "Abonnement en verbruik laden…",
@@ -389,6 +419,23 @@ export const account = defineArea("account", {
     "account.billing.reason.refund": "teruggezet op saldo",
   },
   fr: {
+    "account.checkout.choose": "Choisir {plan}",
+    "account.checkout.monthly": "Mensuel",
+    "account.checkout.yearly": "Annuel (2 mois offerts)",
+    "account.checkout.title": "S’abonner à {plan}",
+    "account.checkout.ownerOnly":
+      "Seul le propriétaire de l’organisation peut modifier l’abonnement.",
+    "account.checkout.manage": "Gérer l’abonnement",
+    "account.checkout.manageHint":
+      "Changez de formule, de carte, consultez vos factures ou résiliez. Les changements s’appliquent immédiatement au prorata ; après résiliation, l’accès reste actif jusqu’à la fin de la période payée.",
+    "account.checkout.test":
+      "Mode test : aucun argent réel n’est débité. Utilisez la carte 4242 4242 4242 4242.",
+    "account.checkout.notConfigured":
+      "Le paiement en ligne n’est pas encore disponible dans cette version.",
+    "account.checkout.done": "Paiement reçu. Votre formule est mise à jour en moins d’une minute.",
+    "account.checkout.cancelAt": "Résilié : accès jusqu’au {date}.",
+    "account.checkout.renews": "Renouvellement le {date}.",
+    "account.checkout.failed": "Impossible de lancer le paiement : {error}",
     "account.billing.title": "Abonnement et crédits",
     "account.billing.description":
       "Votre abonnement, votre utilisation et votre historique de crédits.",

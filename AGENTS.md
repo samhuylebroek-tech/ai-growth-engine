@@ -81,8 +81,9 @@ use the editor.
 - IDs are validated with `z.guid()` (Zod 4), not the strict RFC UUID check, because the database derives some keys from md5; `src/test/zod-upgrade.test.ts` guards this and the minimum Zod version.
 - Guided onboarding (proposal 0091): questions are a code manifest in `src/lib/onboarding/questions.ts` whose keys the SQL allowlist must equal; answers are confirmed business facts (source "Onboarding answer") saved only through `save_business_answers`, so Business Knowledge, the Growth Officer and the next step read one store.
 - AI answers label each statement (fact, calculated, estimate, hypothesis, recommendation, missing) via the shared `CLAIM_RULE` and render through `AiMarkdown`; a 'fact' worded as uncertain is shown as a hypothesis and untagged text is never upgraded.
-- CI ESLint enforces Prettier on every source file: run `scripts/ci/format-changed.sh` before each commit (platform-generated `src/integrations/supabase/` is excluded via `.prettierignore`), so the pull-request check never accumulates formatting debt again.
-- GitHub sync is verified, never assumed: after each round run `bun scripts/ci/github-status.ts` (read-only, public API) and report Synchronized / Not synchronized / Unknown with the CI result per check; CI pins its Bun version to match local.
+- CI ESLint enforces Prettier: run `scripts/ci/format-changed.sh` before each commit (generated Supabase files excluded).
+- Verify GitHub sync after each round with `bun scripts/ci/github-status.ts` (read-only) and report its status per CI check; CI pins local Bun.
 - Campaign work uses stable IDs + human decisions to avoid false completion.
 - Paid features require `org_plan_active` (proposal 0094); inactive plans are refused in SQL.
 - Setup and planning rules live in `src/lib/AGENTS.md`.
+- Payments (0095): test mode; only the signed webhook uses service role, solely for `apply_stripe_subscription`, so browsers cannot change billing.

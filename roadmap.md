@@ -651,3 +651,5 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [x] Stream B: approved campaign proposal becomes internal campaign tasks, once per approved version.
 - [ ] Signed-in staging browser check of stream B (blocked: no staging QA credentials in this sandbox).
 - [ ] Streams C-F remain open for following rounds.
+
+- [ ] Test-mode subscriptions: built and staged (0095). Waiting on approval to add 0095 to the live Cloud database so preview checkouts are recorded; then a full card test in the preview.

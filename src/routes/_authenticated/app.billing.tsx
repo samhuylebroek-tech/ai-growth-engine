@@ -12,6 +12,14 @@ import { PageHeader, Panel, StatusChip } from "@/components/app/status";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  ManageSubscriptionButton,
+  PaymentModeNote,
+  PlanCheckoutButton,
+} from "@/components/billing/plan-checkout";
+import { PAID_PLANS, type PaidPlan, type StripeSubFields } from "@/lib/billing";
+
+const isPaidPlan = (k: string): k is PaidPlan => (PAID_PLANS as readonly string[]).includes(k);
 
 export const Route = createFileRoute("/_authenticated/app/billing")({
   head: () =>
@@ -68,7 +76,7 @@ function Billing() {
       for (const result of [sub, bal, ledger, usage, plans, ents])
         if (result.error) throw result.error;
       return {
-        sub: sub.data,
+        sub: sub.data as (NonNullable<typeof sub.data> & StripeSubFields) | null,
         balance: bal.data ?? 0,
         ledger: ledger.data ?? [],
         used30: (usage.data ?? []).reduce((a, u) => a + u.credits_charged, 0),
@@ -159,9 +167,33 @@ function Billing() {
           </div>
           <h2 className="mb-3 mt-10 font-semibold">{t("account.billing.change")}</h2>
           <p className="mb-3 text-xs text-muted-foreground">{t("account.billing.indicative")}</p>
-          <Panel className="border-warning/30 bg-warning/5 text-sm">
-            {t("account.billing.payment")}
-          </Panel>
+          <PaymentModeNote />
+          {new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get(
+            "checkout",
+          ) === "done" && (
+            <p role="status" className="mt-3 text-sm text-success">
+              {t("account.checkout.done")}
+            </p>
+          )}
+          {d.sub?.provider === "stripe" && d.sub.current_period_end && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              {t(
+                d.sub.cancel_at_period_end
+                  ? "account.checkout.cancelAt"
+                  : "account.checkout.renews",
+                {
+                  date: new Date(d.sub.current_period_end).toLocaleDateString(tag),
+                },
+              )}
+            </p>
+          )}
+          {orgId &&
+            can(o.role, "billing.manage") &&
+            d.sub?.provider === "stripe" &&
+            d.sub.status !== "canceled" && <ManageSubscriptionButton orgId={orgId} />}
+          {!can(o.role, "billing.manage") && (
+            <p className="mt-3 text-sm text-muted-foreground">{t("account.checkout.ownerOnly")}</p>
+          )}
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             {d?.plans
               .filter((p) => p.key !== "trial")
@@ -183,6 +215,12 @@ function Billing() {
                         })
                       : t("account.billing.customCredits")}
                   </div>
+                  {orgId &&
+                    can(o.role, "billing.manage") &&
+                    isPaidPlan(p.key) &&
+                    !(d.sub?.provider === "stripe" && d.sub.status !== "canceled") && (
+                      <PlanCheckoutButton orgId={orgId} plan={p.key} name={p.name} />
+                    )}
                 </Panel>
               ))}
           </div>

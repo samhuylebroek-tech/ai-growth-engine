@@ -25,10 +25,10 @@ const generatedClient = (p: string) => p.startsWith("integrations/supabase/");
 describe("security boundaries in app code", () => {
   it("has source files to check", () => expect(SRC.length).toBeGreaterThan(100));
 
-  it("never imports the privileged (service-role) database client", () => {
+  it("imports the privileged database client only in the signature-verified payments webhook", () => {
     expect(
       using(/integrations\/supabase\/client\.server/).filter((p) => !generatedClient(p)),
-    ).toEqual([]);
+    ).toEqual(["routes/api/public/payments/webhook.ts"]);
   });
 
   it("never reads staging-only secrets, so the live app cannot use staging credentials", () => {
@@ -52,7 +52,13 @@ describe("security boundaries in app code", () => {
         ),
       ),
     ];
-    expect(names.filter((n) => /SECRET|TOKEN|PASSWORD|SERVICE|PRIVATE/.test(n ?? ""))).toEqual([]);
+    // The payments client token is a publishable pk_ key, safe in the browser by design.
+    const publishable = new Set(["VITE_PAYMENTS_CLIENT_TOKEN"]);
+    expect(
+      names.filter(
+        (n) => /SECRET|TOKEN|PASSWORD|SERVICE|PRIVATE/.test(n ?? "") && !publishable.has(n ?? ""),
+      ),
+    ).toEqual([]);
   });
 
   it("reads server settings only in server-only modules", () => {
@@ -72,6 +78,8 @@ describe("security boundaries in app code", () => {
       // Reviewed publishable-key RPC transport, guarded to the authorized staging runtime; no provider calls.
       "lib/lead.functions.ts",
       "lib/seo.functions.ts",
+      // Reviewed payment transport: only to the connector gateway.
+      "lib/stripe.server.ts",
       "server.ts",
     ];
     expect(
