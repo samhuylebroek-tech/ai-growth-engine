@@ -41,3 +41,45 @@ describe("billing rules", () => {
     await expect(verifySignature(body, `t=${t},v1=${sig}`, secret, t + 600)).rejects.toThrow();
   });
 });
+
+import { subscriptionSyncArgs } from "@/lib/billing-sync";
+describe("subscriptionSyncArgs", () => {
+  const sub = (over: object = {}) => ({
+    id: "evt_1",
+    type: "customer.subscription.updated",
+    created: 1_700_000_000,
+    data: {
+      object: {
+        id: "sub_1",
+        status: "active",
+        customer: "cus_1",
+        cancel_at_period_end: true,
+        metadata: { orgId: "11111111-1111-4111-8111-111111111111" },
+        items: {
+          data: [
+            { current_period_end: 1_702_000_000, price: { lookup_key: "professional_yearly" } },
+          ],
+        },
+        ...over,
+      },
+    },
+  });
+  it("maps plan, cycle, cancellation and period end", () => {
+    const a = subscriptionSyncArgs(sub(), "sandbox")!;
+    expect([a._plan, a._cycle, a._status, a._cancel_at_end]).toEqual([
+      "professional",
+      "yearly",
+      "active",
+      true,
+    ]);
+    expect(a._period_end).toBe(new Date(1_702_000_000_000).toISOString());
+  });
+  it("treats a deleted subscription as canceled", () => {
+    expect(
+      subscriptionSyncArgs({ ...sub(), type: "customer.subscription.deleted" }, "sandbox")!._status,
+    ).toBe("canceled");
+  });
+  it("refuses events without a valid organization", () => {
+    expect(subscriptionSyncArgs(sub({ metadata: { orgId: "x" } }), "sandbox")).toBeNull();
+  });
+});

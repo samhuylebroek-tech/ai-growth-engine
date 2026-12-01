@@ -653,3 +653,5 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Streams C-F remain open for following rounds.
 
 - [ ] Test-mode subscriptions: built and staged (0095). Waiting on approval to add 0095 to the live Cloud database so preview checkouts are recorded; then a full card test in the preview.
+
+- Environments (2026-12-01): development sandbox and the preview both use the Lovable Cloud database (treated as production; the published app would too). Staging is the separate isolated project, used only via scripts/staging. Missing on the Cloud database: proposals 0093 (lead storage), 0094 (active-plan gate) and 0095 (subscription storage). Payments are now verified without touching it: `scripts/staging/payment-e2e.ts` runs a real Stripe test subscription, upgrade and cancellation through the app's signature check and sync logic on staging, 8/8 PASS (rolled back). Still open: Stripe delivering to a preview URL needs 0095 on the Cloud database (owner approval).
