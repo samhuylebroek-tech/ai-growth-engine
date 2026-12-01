@@ -332,14 +332,14 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 ## Afronding staging en verdere ontwikkeling — 2026-11-19
 - [x] Staging reference confirmed by owner; branch and commits 045b82a/9facd9f verified on GitHub.
 - [x] Platform Owner: direct staging insert investigated, retired with audit, re-initialized via the one-time procedure (proposal 0058, append-only audit).
-- [x] Proposals 0057–0059 applied to staging only with a recorded ledger; SQL suites 23/23.
+- [x] Proposals 0057–0059 applied to staging only with a recorded ledger; SQL suites 23/23. (0059 split applied live without vault; key storage off)
 - [x] Read-only connections: Stripe/HubSpot token check, Google OAuth flow, encrypted credentials, health states, import runs + history, Track-as-metric; error path tested on staging.
 - [x] Performance: imported values show their source and cannot be corrected by hand.
 - [x] Growth Officer: coordinator rules, outcomes of completed initiatives, imported-source labels.
 - [x] Command Center: approved plan/initiative summary; connection problems counted.
 - [x] Full re-test on latest code: journey, roles, desktop light + phone dark; staging QA data cleaned up.
 - [B] Reachable staging URL: Cloudflare API token for a protected staging Worker.
-- [B] Live migrations and proposals 0057–0059: owner approval.
+- [B] Live migrations and proposals 0057–0059: owner approval. (0059 split applied live without vault; key storage off)
 - [B] Real integration reads: owner's read-only credentials and Google OAuth client, plus permission.
 ## Continue master build (phase B/C) — 2026-11-19
 - [x] Separate sandbox-local staging app with allowlisted environment; staging test accounts, Platform Owner and growth seed.
@@ -683,4 +683,4 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Owner approval: 0093/0094/0095 on Lovable Cloud database; real prices; legal texts.
 
 ## Live database catch-up (approved 1 Dec 2026)
-- Applied live: 0057, 0058. STOPPED at 0059: the platform migration tool refuses SQL that touches the secrets vault ("Agent access to secrets is not allowed"). Later proposals depend on 0059, so the chain is paused.
+- Applied live: 0057, 0058. STOPPED at 0059: the platform migration tool refuses SQL that touches the secrets vault ("Agent access to secrets is not allowed"). Later proposals depend on 0059, so the chain is paused. (0059 split applied live without vault; key storage off)

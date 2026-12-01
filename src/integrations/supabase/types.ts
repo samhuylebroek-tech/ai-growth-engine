@@ -963,30 +963,48 @@ export type Database = {
       }
       connector_connections: {
         Row: {
+          account_label: string | null
           config: NonNullable<Json>
           connector_key: string
           created_at: string
+          expires_at: string | null
           id: string
+          last_checked_at: string | null
+          last_error: string | null
+          last_sync_at: string | null
           org_id: string
+          scopes: string[]
           status: string
           workspace_id: string | null
         }
         ComputedFields: never
         Insert: {
+          account_label?: string | null
           config?: NonNullable<Json>
           connector_key: string
           created_at?: string
+          expires_at?: string | null
           id?: string
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_sync_at?: string | null
           org_id: string
+          scopes?: string[]
           status?: string
           workspace_id?: string | null
         }
         Update: {
+          account_label?: string | null
           config?: NonNullable<Json>
           connector_key?: string
           created_at?: string
+          expires_at?: string | null
           id?: string
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_sync_at?: string | null
           org_id?: string
+          scopes?: string[]
           status?: string
           workspace_id?: string | null
         }
@@ -1000,6 +1018,109 @@ export type Database = {
           },
           {
             foreignKeyName: "connector_connections_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      connector_credentials: {
+        Row: {
+          connection_id: string
+          created_at: string
+          created_by: string
+          secret_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          created_by: string
+          secret_id: string
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          created_by?: string
+          secret_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "connector_credentials_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: true
+            referencedRelation: "connector_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      connector_import_runs: {
+        Row: {
+          connector_key: string
+          corrected_count: number
+          created_count: number
+          error: string | null
+          finished_at: string | null
+          id: string
+          months: number
+          org_id: string
+          request_key: string
+          skipped_count: number
+          started_at: string
+          started_by: string
+          status: string
+          unchanged_count: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          connector_key: string
+          corrected_count?: number
+          created_count?: number
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          months: number
+          org_id: string
+          request_key: string
+          skipped_count?: number
+          started_at?: string
+          started_by: string
+          status?: string
+          unchanged_count?: number
+          workspace_id: string
+        }
+        Update: {
+          connector_key?: string
+          corrected_count?: number
+          created_count?: number
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          months?: number
+          org_id?: string
+          request_key?: string
+          skipped_count?: number
+          started_at?: string
+          started_by?: string
+          status?: string
+          unchanged_count?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "connector_import_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "connector_import_runs_workspace_id_fkey"
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
@@ -3273,6 +3394,16 @@ export type Database = {
         Returns: undefined
       }
       approve_growth_plan: { Args: { _plan: string }; Returns: Json }
+      begin_connector_import_verified: {
+        Args: {
+          _connector: string
+          _months: number
+          _proof: string
+          _request: string
+          _workspace: string
+        }
+        Returns: Json
+      }
       begin_coordinated_analysis: {
         Args: {
           _input: Json
@@ -3330,6 +3461,10 @@ export type Database = {
       confirm_business_profile: {
         Args: { _facts: Json; _profile: Json; _workspace: string }
         Returns: undefined
+      }
+      connector_required_scopes: {
+        Args: { _connector: string }
+        Returns: string[]
       }
       consume_credits: {
         Args: { _amount: number; _org: string; _ref: string }
@@ -3393,6 +3528,10 @@ export type Database = {
         }
         Returns: Json
       }
+      disconnect_connector_verified: {
+        Args: { _connector: string; _proof: string; _workspace: string }
+        Returns: undefined
+      }
       document_capacity: { Args: { _org: string }; Returns: Json }
       document_path_access: {
         Args: { _min: Database["public"]["Enums"]["org_role"]; _path: string }
@@ -3417,6 +3556,19 @@ export type Database = {
       }
       fail_coordinated_analysis_verified: {
         Args: { _error: string; _id: string; _proof: string }
+        Returns: undefined
+      }
+      finish_connector_import_verified: {
+        Args: {
+          _corrected: number
+          _created: number
+          _error: string
+          _proof: string
+          _run: string
+          _skipped: number
+          _status: string
+          _unchanged: number
+        }
         Returns: undefined
       }
       finish_coordinated_analysis: {
@@ -3479,6 +3631,10 @@ export type Database = {
         Args: { _feature: string; _org: string }
         Returns: number
       }
+      read_connector_credential_verified: {
+        Args: { _connector: string; _proof: string; _workspace: string }
+        Returns: Json
+      }
       reconcile_ai_receipt_verified: {
         Args: { _proof: string; _run: string }
         Returns: number
@@ -3533,6 +3689,16 @@ export type Database = {
         Returns: number
       }
       repeat_execution_task: { Args: { _task: string }; Returns: string }
+      report_connector_health_verified: {
+        Args: {
+          _connector: string
+          _error: string
+          _proof: string
+          _status: string
+          _workspace: string
+        }
+        Returns: undefined
+      }
       request_platform_owner_initialization: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -3583,6 +3749,19 @@ export type Database = {
         Returns: number
       }
       shares_org_with: { Args: { _user: string }; Returns: boolean }
+      store_connector_credential_verified: {
+        Args: {
+          _account_label: string
+          _config: Json
+          _connector: string
+          _expires: string
+          _proof: string
+          _scopes: string[]
+          _secret: string
+          _workspace: string
+        }
+        Returns: Json
+      }
       update_growth_initiative_operations: {
         Args: { _initiative: string; _patch: Json }
         Returns: Json

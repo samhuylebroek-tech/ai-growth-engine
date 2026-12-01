@@ -421,6 +421,13 @@
       "when": 1796162496688,
       "tag": "0059_0058_platform_owner_initialization",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1796162809773,
+      "tag": "0060_connector_imports_without_vault",
+      "breakpoints": true
     }
   ]
 }
