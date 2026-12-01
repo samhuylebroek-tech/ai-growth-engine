@@ -681,3 +681,6 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Campaigns/content/tasks/budget/reporting completion; real integrations (Mailchimp, WordPress, Meta/Google Ads write) need accounts.
 - [ ] Full deep security audit re-run; desktop/mobile UX pass.
 - [ ] Owner approval: 0093/0094/0095 on Lovable Cloud database; real prices; legal texts.
+
+## Live database catch-up (approved 1 Dec 2026)
+- Applied live: 0057, 0058. Next: 0059 → 0095 in order via the platform migration tool, stop at first error.

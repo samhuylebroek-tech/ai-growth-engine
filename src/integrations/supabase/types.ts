@@ -2525,6 +2525,70 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_owner_initialization: {
+        Row: {
+          audit_id: number
+          initialized_at: string
+          initialized_by: string
+          owner_id: string
+          request_id: string
+          singleton: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          audit_id: number
+          initialized_at?: string
+          initialized_by: string
+          owner_id: string
+          request_id: string
+          singleton?: boolean
+        }
+        Update: {
+          audit_id?: number
+          initialized_at?: string
+          initialized_by?: string
+          owner_id?: string
+          request_id?: string
+          singleton?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "platform_owner_initialization_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "platform_owner_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      platform_owner_requests: {
+        Row: {
+          completed_at: string | null
+          email: string
+          expires_at: string
+          id: string
+          requested_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          email: string
+          expires_at?: string
+          id?: string
+          requested_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          email?: string
+          expires_at?: string
+          id?: string
+          requested_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       platform_roles: {
         Row: {
           created_at: string
@@ -3255,6 +3319,14 @@ export type Database = {
         Args: { _id: string; _proof: string }
         Returns: string
       }
+      complete_platform_owner_initialization: {
+        Args: {
+          _confirm_email: string
+          _confirm_user: string
+          _request: string
+        }
+        Returns: Json
+      }
       confirm_business_profile: {
         Args: { _facts: Json; _profile: Json; _workspace: string }
         Returns: undefined
@@ -3461,6 +3533,10 @@ export type Database = {
         Returns: number
       }
       repeat_execution_task: { Args: { _task: string }; Returns: string }
+      request_platform_owner_initialization: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       reserve_ai_credits: {
         Args: { _amount: number; _run: string }
         Returns: number

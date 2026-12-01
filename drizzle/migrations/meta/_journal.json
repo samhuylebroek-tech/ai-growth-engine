@@ -414,6 +414,13 @@
       "when": 1796162428595,
       "tag": "0058_0057_read_only_integration_imports",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1796162496688,
+      "tag": "0059_0058_platform_owner_initialization",
+      "breakpoints": true
     }
   ]
 }
