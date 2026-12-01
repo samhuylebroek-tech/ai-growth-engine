@@ -78,6 +78,8 @@ describe("security boundaries in app code", () => {
       // Reviewed publishable-key RPC transport, guarded to the authorized staging runtime; no provider calls.
       "lib/lead.functions.ts",
       "lib/seo.functions.ts",
+      // Reviewed DNS-over-HTTPS lookup to one fixed resolver host; sends only the hostname.
+      "lib/security/dns-guard.ts",
       // Reviewed payment transport: only to the connector gateway.
       "lib/stripe.server.ts",
       "server.ts",

@@ -1,4 +1,5 @@
 import { validatePublicUrl } from "./url";
+import { assertPublicHost, dohResolver, type DnsResolver } from "./dns-guard";
 
 export type FetchedPublicPage = { status: number; url: string; body: string; type: string };
 export type PublicFetcher = (url: string, init: RequestInit) => Promise<Response>;
@@ -14,6 +15,7 @@ export async function fetchPublicPage(
   accept: string,
   limit = 800000,
   fetcher: PublicFetcher = fetch,
+  resolve: DnsResolver = dohResolver,
 ): Promise<FetchedPublicPage> {
   const initial = validatePublicUrl(raw);
   if (!initial.ok) throw new Error(initial.reason);
@@ -28,6 +30,7 @@ export async function fetchPublicPage(
       (initial.url.protocol === "https:" && checked.url.protocol !== "https:")
     )
       throw new Error("Website redirect is outside the allowed site");
+    await assertPublicHost(checked.url.hostname.replace(/\.$/, ""), resolve);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {

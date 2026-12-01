@@ -661,6 +661,8 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [x] Environment separation investigated → `docs/ops/ENVIRONMENTS.md` (recommendation: separate production project before real customers).
 - [x] Lead → customer → sale: staging SQL suite now covers public enquiry → CRM contact → qualification → follow-up task → deal won, plus viewer/outsider isolation (24/24; 60/60 suites).
 - [x] Competitor checks now count against the website-check limit (guard test added). The three website/competitor warnings stay open: reading editor/member-chosen public sites is the intended feature; remaining risk is DNS rebinding without outbound network isolation.
+- [x] 1 Dec 15:45: DNS guard on every website hop (`dns-guard.ts`, DNS-over-HTTPS, refuses private/loopback/link-local/IPv6-ULA/mapped addresses, re-checked after redirects); 9 tests; live check: `localtest.me` (→127.0.0.1) refused, example.com allowed. Residual: a record flipping between lookup and fetch (needs egress isolation); warnings stay open until a rescan confirms. GitHub CI on 030a8dc: all 5 checks green; secret-scan exception is limited to `.env`/`.env.development` paths.
+- [ ] Signed-in industry journeys (restaurant, fitness, B2B SaaS), full marketing chain, reporting, full security re-audit, production-project plan: open.
 - [ ] Signed-in browser walk-through of lead → deal on staging app.
 - [ ] Industry journeys (restaurant, fitness, B2B SaaS) signed in on staging.
 - [ ] Campaigns/content/tasks/budget/reporting completion; real integrations (Mailchimp, WordPress, Meta/Google Ads write) need accounts.
