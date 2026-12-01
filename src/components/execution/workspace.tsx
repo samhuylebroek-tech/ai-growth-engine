@@ -1,5 +1,6 @@
 import { campaignHealth } from "@/lib/campaign-health";
 import { CampaignContent } from "@/components/execution/campaign-content";
+import { CampaignTimeline } from "@/components/execution/campaign-timeline";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -1400,7 +1401,7 @@ function WorkDetails({
   const navigate = useWorkNavigate();
   const qc = useQueryClient();
   const q = useQuery(executionOptions(o.org?.id, o.workspace?.id, o.userId));
-  const [tab, setTab] = useState("overview");
+  const [tab, setTab] = useState(kind === "campaigns" ? "timeline" : "overview");
   const { t: tx, tag } = useI18n();
   const lbl = (s: string) =>
     `work.l.${s}` in MESSAGES.en ? tx(`work.l.${s}` as MessageKey) : label(s);
@@ -1534,16 +1535,18 @@ function WorkDetails({
   ];
   const tabs =
     kind === "campaigns"
-      ? ["overview", "plan", "content", "budget", "tasks", "results", "approvals"]
+      ? ["timeline", "overview", "plan", "content", "budget", "tasks", "results", "approvals"]
       : normalTabs;
   const tabLabel = (value: string) =>
     kind === "campaigns" && ["plan", "content", "budget", "tasks", "results"].includes(value)
       ? tx(`ch.tab.${value}` as MessageKey)
-      : value === "ai"
-        ? tx("run.tab")
-        : value === "replan"
-          ? tx("rp.tab")
-          : lbl(value);
+      : value === "timeline"
+        ? tx("tl.tab")
+        : value === "ai"
+          ? tx("run.tab")
+          : value === "replan"
+            ? tx("rp.tab")
+            : lbl(value);
   return (
     <>
       <div className="flex flex-wrap gap-1" role="group" aria-label={tx("work.kind.campaigns")}>
@@ -1961,6 +1964,11 @@ function WorkDetails({
             </label>
           )}
         </>
+      )}
+      {tab === "timeline" && kind === "campaigns" && "budget_eur" in item && (
+        <CampaignTimeline
+          campaign={{ id: item.id, start_date: item.start_date, end_date: item.end_date }}
+        />
       )}
       {tab === "content" && (
         <>

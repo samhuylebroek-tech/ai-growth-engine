@@ -235,7 +235,7 @@ export const ev = defineArea("ev", {
     "ev.cf.notInstalled": "Conflicten oplossen is in deze omgeving nog niet ingeschakeld.",
     "ev.cf.confirmed": "Bevestigd",
     "ev.cf.review": "Te controleren",
-    "ev.cf.status.open": "Open conflict",
+    "ev.cf.status.open": "Openstaand conflict",
     "ev.cf.status.in_review": "In beoordeling",
     "ev.cf.status.resolved": "Opgelost",
     "ev.cf.status.redisputed": "Opnieuw betwist",

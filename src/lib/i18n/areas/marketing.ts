@@ -536,7 +536,7 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.intro":
       "Contacten en deals die je zelf invult. Er is geen CRM gekoppeld, dus er wordt niets geïmporteerd of verstuurd.",
     "marketing.crm.openValue": "Open waarde",
-    "marketing.crm.openDeals": "Open deals: {n}",
+    "marketing.crm.openDeals": "Lopende verkoopkansen: {n}",
     "marketing.crm.wonValue": "Gewonnen waarde",
     "marketing.crm.wonN": "Gewonnen: {n}",
     "marketing.crm.lost": "Verloren",
@@ -570,7 +570,7 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.addContact": "Contact toevoegen",
     "marketing.crm.noContacts": "Nog geen contacten.",
     "marketing.crm.noDetails": "Geen gegevens",
-    "marketing.crm.openDealsBadge": "Open deals: {n}",
+    "marketing.crm.openDealsBadge": "Lopende verkoopkansen: {n}",
     "marketing.crm.archive": "Archiveren",
     "marketing.crm.stage.lead": "Lead",
     "marketing.crm.stage.qualified": "Gekwalificeerd",

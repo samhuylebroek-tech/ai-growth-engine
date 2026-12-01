@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { feedbackObjective, previewStyle } from "@/lib/content-preview";
 
-type Asset = {
+export type PreviewAsset = {
   id: string;
   title: string;
   channel: string;
@@ -67,7 +67,7 @@ export function PreviewGallery({
         .order("updated_at", { ascending: false })
         .limit(24);
       if (r.error) throw r.error;
-      return r.data as Asset[];
+      return r.data as PreviewAsset[];
     },
   });
   if (q.isLoading) return <p className="text-sm text-muted-foreground">{t("ux.pv.loading")}</p>;
@@ -100,7 +100,7 @@ export function PreviewGallery({
   );
 }
 
-function PreviewCard({
+export function PreviewCard({
   asset,
   orgId,
   wsId,
@@ -109,7 +109,7 @@ function PreviewCard({
   canEdit,
   onOpen,
 }: {
-  asset: Asset;
+  asset: PreviewAsset;
   orgId: string;
   wsId: string;
   userId: string | null;

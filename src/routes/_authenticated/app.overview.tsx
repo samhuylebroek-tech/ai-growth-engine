@@ -63,6 +63,7 @@ import { HomeBusinessSummary, HomeGrowthActions } from "@/components/bi/home-sum
 import { useI18n } from "@/lib/i18n";
 import { NextStep } from "@/components/app/next-step";
 import { BusinessIdentity } from "@/components/app/business-identity";
+import { HomeThisWeek } from "@/components/app/home-this-week";
 import { GrowthJourney } from "@/components/growth/growth-journey";
 import { HowItWorks, useGuide } from "@/components/app/how-it-works";
 import { HelpCircle, BarChart3 } from "lucide-react";
@@ -534,29 +535,6 @@ function Overview() {
       <BusinessIdentity />
       {d && (
         <>
-          <div className="mb-7 border-y border-border py-4">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs">
-              <Link to="/app/activity" className="flex min-h-6 items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-primary" />
-                <strong className="text-foreground">{w ? w.activeCount : "—"}</strong>{" "}
-                {t("home.aiActive")}
-              </Link>
-              <Link to="/app/approvals" className="flex min-h-6 items-center gap-2">
-                <CheckSquare className="h-3.5 w-3.5 text-warning" />
-                <strong>{d.approvalCount}</strong> {t("home.awaiting")}
-              </Link>
-              <Link to="/app/profile" className="flex min-h-6 items-center gap-2">
-                <Check className="h-3.5 w-3.5 text-primary" />
-                <strong>{confirmed.length}</strong> {t("home.facts")}
-              </Link>
-              <Link
-                to="/app/billing"
-                className="flex min-h-6 items-center text-muted-foreground sm:ml-auto"
-              >
-                {d.balance?.toLocaleString(tag) ?? "—"} {t("home.credits")}
-              </Link>
-            </div>
-          </div>
           <NextStep
             counts={{
               onboardingDone: !!d.profile?.onboarding_completed_at,
@@ -568,7 +546,7 @@ function Overview() {
             }}
           />
           <HowItWorks userId={o.userId} open={guide} onOpenChange={setGuide} />
-          {numbers && (
+          {
             <Button
               variant="outline"
               size="sm"
@@ -579,8 +557,8 @@ function Overview() {
               <BarChart3 />
               {details ? t("gx.more.hide") : t("gx.more.show")}
             </Button>
-          )}
-          {numbers && details && (
+          }
+          {details && (
             <>
               <div className="my-6">
                 <GrowthJourney compact />
@@ -589,6 +567,15 @@ function Overview() {
               <BusinessTiles />
               <ExecutionTiles />
               <ExternalTiles />
+              <div className="my-8 space-y-8">
+                <section>
+                  <SectionHeading title={t("home.priorities")} />
+                  <HomeWork section="priorities" />
+                </section>
+                <GrowthSignals growth={<HomeGrowthActions />} />
+                <BusinessCheck />
+                <HomeOpportunities />
+              </div>
             </>
           )}
           <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
@@ -664,11 +651,8 @@ function Overview() {
                   </Button>
                 )}
               </section>
+              <HomeThisWeek />
               <PrimaryGrowthFocus />
-              <section>
-                <SectionHeading title={t("home.priorities")} />
-                <HomeWork section="priorities" />
-              </section>
               <section>
                 <SectionHeading
                   eyebrow={t("home.underway")}
@@ -745,45 +729,43 @@ function Overview() {
                   </Button>
                 </div>
               )}
-              <GrowthSignals growth={<HomeGrowthActions />} />
-              <BusinessCheck />
-              <HomeOpportunities />
-              {order
-                .filter((s) => !hidden.includes(s))
-                .map((s) => {
-                  const body =
-                    work.isLoading && ["activity", "results"].includes(s) ? (
-                      <p role="status" className="text-sm text-muted-foreground">
-                        {t("home.loadingSec", { s: t(`home.sec.${s}`).toLowerCase() })}
-                      </p>
-                    ) : work.isError && ["activity", "results"].includes(s) ? (
-                      <p className="text-sm text-muted-foreground">
-                        {t("home.secUnavailable", { s: t(`home.sec.${s}`) })}
-                      </p>
+              {details &&
+                order
+                  .filter((s) => !hidden.includes(s))
+                  .map((s) => {
+                    const body =
+                      work.isLoading && ["activity", "results"].includes(s) ? (
+                        <p role="status" className="text-sm text-muted-foreground">
+                          {t("home.loadingSec", { s: t(`home.sec.${s}`).toLowerCase() })}
+                        </p>
+                      ) : work.isError && ["activity", "results"].includes(s) ? (
+                        <p className="text-sm text-muted-foreground">
+                          {t("home.secUnavailable", { s: t(`home.sec.${s}`) })}
+                        </p>
+                      ) : (
+                        sectionContent[s]
+                      );
+                    const head = sectionHead[s];
+                    return head ? (
+                      <CollapsibleSection
+                        key={s}
+                        id={`home-section-${s}`}
+                        eyebrow={head.eyebrow}
+                        title={t(`home.sec.${s}`)}
+                        action={head.action}
+                        open={expanded.includes(s)}
+                        onOpenChange={(v) =>
+                          setExpanded((e) => (v ? [...e, s] : e.filter((x) => x !== s)))
+                        }
+                      >
+                        {body}
+                      </CollapsibleSection>
                     ) : (
-                      sectionContent[s]
+                      <section key={s} className="min-w-0 border-t border-border pt-7">
+                        {body}
+                      </section>
                     );
-                  const head = sectionHead[s];
-                  return head ? (
-                    <CollapsibleSection
-                      key={s}
-                      id={`home-section-${s}`}
-                      eyebrow={head.eyebrow}
-                      title={t(`home.sec.${s}`)}
-                      action={head.action}
-                      open={expanded.includes(s)}
-                      onOpenChange={(v) =>
-                        setExpanded((e) => (v ? [...e, s] : e.filter((x) => x !== s)))
-                      }
-                    >
-                      {body}
-                    </CollapsibleSection>
-                  ) : (
-                    <section key={s} className="min-w-0 border-t border-border pt-7">
-                      {body}
-                    </section>
-                  );
-                })}
+                  })}
             </div>
             <aside className="min-w-0 space-y-7 border-t border-border pt-7 xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
               <section>
@@ -813,19 +795,6 @@ function Overview() {
                   )}
                   <Quick to="/app/integrations" icon={<Plug />} label={t("home.q.sources")} />
                 </div>
-              </section>
-              <section className="border-t border-border pt-5">
-                <div className="flex items-center gap-2 text-2xs text-muted-foreground">
-                  <RefreshCw className="h-3 w-3" />
-                  {work.isFetching ? t("home.syncing") : t("home.every30")}
-                </div>
-                {work.dataUpdatedAt > 0 && (
-                  <p className="mt-2 text-2xs text-muted-foreground">
-                    {t("home.lastChecked", {
-                      t: time(new Date(work.dataUpdatedAt).toISOString(), tag),
-                    })}
-                  </p>
-                )}
               </section>
             </aside>
           </div>
