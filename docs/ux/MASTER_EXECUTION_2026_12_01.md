@@ -23,11 +23,12 @@
 
 - Start: authorized feature branch; exact starting GitHub commit `def5ed78ce41e4241c3e8d30d483b60eac7939c8` synchronized, all five CI checks successful. This is not evidence for the new commit.
 - Fresh baseline: **1,130 tests / 147 files passed**.
-- Full regression after the connected product changes: **1,162 tests / 154 files passed**. Later help registration changes also passed targeted dictionary, CSV and setup tests; the final help reference correction must pass the platform check before completion is reported.
+- Final complete regression: **1,163 tests / 154 files passed**. Formatting passed; ESLint reported **0 errors / 58 existing warnings**; the platform's latest check reported **build OK**, including the help reference correction.
 - Staging identity marker confirmed, 109 public tables; public lead storage absent; active-plan gate present.
 - All **58 existing staging SQL suites passed** and rolled back. Expanded active-plan and RLS suites rerun separately: **14/14** and **39/39** assertions; user/org/workspace counts unchanged.
 - Browser: desktop 1280×1800, tablet 823×698 and phone 390×844; 15 private route gates and public/sign-in layouts checked, no page errors or horizontal page overflow. Screenshots inspected. **These were signed-out tests, not authenticated product-flow tests.**
 - Initial workspace balance: **93.66 Lovable credits**; this is a snapshot, not the final request cost.
+- Implementation commit: **5f93b19b8e97607aab10eee7b4d445f4f7f5c9ec**. Exact post-save GitHub check: **Not synchronized**, remote still at starting `def5ed7`; **no CI run for the implementation commit yet**. Saving is not publishing. This documentation update is a later checkpoint, not evidence that either new commit has already reached GitHub.
 
 ## Security findings — not silently closed
 
