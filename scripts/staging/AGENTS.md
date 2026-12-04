@@ -1,0 +1,6 @@
+- Staging database work runs only through these scripts (target guard + in-database marker, inherited PG* stripped), never the platform migration tool or bare psql; this keeps the live database untouched.
+- The staging app runs only via `app.ts` with the allowlisted environment from `app-env.ts`; the platform preview is never pointed at staging, so live users and secrets stay separate.
+- Schema changes awaiting live approval live in `docs/proposals/` (idempotent): verify with `try-proposal.ts` (always rolled back), then apply to staging only with `apply-proposal.ts`, which records them in `ops_staging.applied_proposals`; new migration files can only come from the platform migration tool, which also applies them live.
+- The Platform Owner is never inserted by a script; `owner-init.ts` runs the one-time session-request plus controlled-administration completion, so the audit trail matches the live procedure.
+- Proposal files must begin with `-- PROPOSED migration NNNN`; apply-proposal.ts refuses others (this alone blocked 0093 for several rounds).
+- Payments are verified on staging with `payment-e2e.ts` (real Stripe test events, the webhook's own mapping in `src/lib/billing-sync.ts`, rolled back), so billing is tested without changing the live database.

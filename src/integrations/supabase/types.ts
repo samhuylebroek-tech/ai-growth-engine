@@ -22,10 +22,11 @@ export type Database = {
           entity_id: string
           entity_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           org_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -33,7 +34,7 @@ export type Database = {
           entity_id: string
           entity_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           org_id: string
           workspace_id: string
         }
@@ -44,7 +45,7 @@ export type Database = {
           entity_id?: string
           entity_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           org_id?: string
           workspace_id?: string
         }
@@ -79,6 +80,7 @@ export type Database = {
           user_id: string
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           agent_key: string
           created_at?: string
@@ -128,7 +130,7 @@ export type Database = {
           cost_estimate_eur: number | null
           created_at: string
           delivered_at: string | null
-          diagnostic_ids: Json
+          diagnostic_ids: NonNullable<Json>
           dispatch_key: string
           input_tokens: number | null
           lease_expires_at: string
@@ -143,12 +145,13 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_credits?: number | null
           cost_estimate_eur?: number | null
           created_at?: string
           delivered_at?: string | null
-          diagnostic_ids?: Json
+          diagnostic_ids?: NonNullable<Json>
           dispatch_key?: string
           input_tokens?: number | null
           lease_expires_at?: string
@@ -168,7 +171,7 @@ export type Database = {
           cost_estimate_eur?: number | null
           created_at?: string
           delivered_at?: string | null
-          diagnostic_ids?: Json
+          diagnostic_ids?: NonNullable<Json>
           dispatch_key?: string
           input_tokens?: number | null
           lease_expires_at?: string
@@ -218,6 +221,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           charged?: number | null
           created_at?: string
@@ -269,6 +273,7 @@ export type Database = {
           run_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cost_estimate_eur?: number
           created_at?: string
@@ -322,7 +327,7 @@ export type Database = {
           expected_impact: string | null
           id: string
           org_id: string
-          payload: Json
+          payload: NonNullable<Json>
           reasoning: string | null
           requested_by: string
           risk: string
@@ -331,6 +336,7 @@ export type Database = {
           title: string
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
           capability_key: string
           created_at?: string
@@ -340,7 +346,7 @@ export type Database = {
           expected_impact?: string | null
           id?: string
           org_id: string
-          payload?: Json
+          payload?: NonNullable<Json>
           reasoning?: string | null
           requested_by: string
           risk?: string
@@ -358,7 +364,7 @@ export type Database = {
           expected_impact?: string | null
           id?: string
           org_id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           reasoning?: string | null
           requested_by?: string
           risk?: string
@@ -397,17 +403,18 @@ export type Database = {
           actor_id: string | null
           created_at: string
           id: number
-          metadata: Json
+          metadata: NonNullable<Json>
           org_id: string | null
           target_id: string | null
           target_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
           id?: never
-          metadata?: Json
+          metadata?: NonNullable<Json>
           org_id?: string | null
           target_id?: string | null
           target_type?: string | null
@@ -417,7 +424,7 @@ export type Database = {
           actor_id?: string | null
           created_at?: string
           id?: never
-          metadata?: Json
+          metadata?: NonNullable<Json>
           org_id?: string | null
           target_id?: string | null
           target_type?: string | null
@@ -435,6 +442,7 @@ export type Database = {
           vat_id: string | null
           vat_validated: boolean
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           country?: string | null
@@ -475,6 +483,7 @@ export type Database = {
           goal_id: string | null
           hard_cap: number | null
           id: string
+          initiative_id: string | null
           note: string
           org_id: string
           period_month: string
@@ -482,6 +491,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           actual?: number
           channel: string
@@ -491,6 +501,7 @@ export type Database = {
           goal_id?: string | null
           hard_cap?: number | null
           id?: string
+          initiative_id?: string | null
           note?: string
           org_id: string
           period_month: string
@@ -507,6 +518,7 @@ export type Database = {
           goal_id?: string | null
           hard_cap?: number | null
           id?: string
+          initiative_id?: string | null
           note?: string
           org_id?: string
           period_month?: string
@@ -520,6 +532,13 @@ export type Database = {
             columns: ["goal_id", "org_id", "workspace_id"]
             isOneToOne: false
             referencedRelation: "growth_goals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "budget_lines_initiative_scope_fk"
+            columns: ["initiative_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_initiatives"
             referencedColumns: ["id", "org_id", "workspace_id"]
           },
           {
@@ -551,6 +570,7 @@ export type Database = {
           verified: boolean
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string
@@ -594,31 +614,32 @@ export type Database = {
       }
       business_profiles: {
         Row: {
-          audiences: Json
+          audiences: NonNullable<Json>
           business_model: string | null
-          competitors: Json
+          competitors: NonNullable<Json>
           description: string | null
           industry: string | null
-          markets: Json
+          markets: NonNullable<Json>
           monthly_budget_eur: number | null
-          objectives: Json
-          offerings: Json
+          objectives: NonNullable<Json>
+          offerings: NonNullable<Json>
           onboarding_completed_at: string | null
           org_id: string
           updated_at: string
           website: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
-          audiences?: Json
+          audiences?: NonNullable<Json>
           business_model?: string | null
-          competitors?: Json
+          competitors?: NonNullable<Json>
           description?: string | null
           industry?: string | null
-          markets?: Json
+          markets?: NonNullable<Json>
           monthly_budget_eur?: number | null
-          objectives?: Json
-          offerings?: Json
+          objectives?: NonNullable<Json>
+          offerings?: NonNullable<Json>
           onboarding_completed_at?: string | null
           org_id: string
           updated_at?: string
@@ -626,15 +647,15 @@ export type Database = {
           workspace_id: string
         }
         Update: {
-          audiences?: Json
+          audiences?: NonNullable<Json>
           business_model?: string | null
-          competitors?: Json
+          competitors?: NonNullable<Json>
           description?: string | null
           industry?: string | null
-          markets?: Json
+          markets?: NonNullable<Json>
           monthly_budget_eur?: number | null
-          objectives?: Json
-          offerings?: Json
+          objectives?: NonNullable<Json>
+          offerings?: NonNullable<Json>
           onboarding_completed_at?: string | null
           org_id?: string
           updated_at?: string
@@ -682,6 +703,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           budget_eur?: number
@@ -776,6 +798,7 @@ export type Database = {
           statement: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           competitor_id: string
@@ -839,17 +862,18 @@ export type Database = {
           created_by: string
           id: string
           org_id: string
-          pages: Json
+          pages: NonNullable<Json>
           site_url: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           competitor_id: string
           created_at?: string
           created_by?: string
           id?: string
           org_id: string
-          pages?: Json
+          pages?: NonNullable<Json>
           site_url: string
           workspace_id: string
         }
@@ -859,7 +883,7 @@ export type Database = {
           created_by?: string
           id?: string
           org_id?: string
-          pages?: Json
+          pages?: NonNullable<Json>
           site_url?: string
           workspace_id?: string
         }
@@ -889,6 +913,7 @@ export type Database = {
           website: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -938,29 +963,48 @@ export type Database = {
       }
       connector_connections: {
         Row: {
-          config: Json
+          account_label: string | null
+          config: NonNullable<Json>
           connector_key: string
           created_at: string
+          expires_at: string | null
           id: string
+          last_checked_at: string | null
+          last_error: string | null
+          last_sync_at: string | null
           org_id: string
+          scopes: string[]
           status: string
           workspace_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          config?: Json
+          account_label?: string | null
+          config?: NonNullable<Json>
           connector_key: string
           created_at?: string
+          expires_at?: string | null
           id?: string
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_sync_at?: string | null
           org_id: string
+          scopes?: string[]
           status?: string
           workspace_id?: string | null
         }
         Update: {
-          config?: Json
+          account_label?: string | null
+          config?: NonNullable<Json>
           connector_key?: string
           created_at?: string
+          expires_at?: string | null
           id?: string
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_sync_at?: string | null
           org_id?: string
+          scopes?: string[]
           status?: string
           workspace_id?: string | null
         }
@@ -974,6 +1018,109 @@ export type Database = {
           },
           {
             foreignKeyName: "connector_connections_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      connector_credentials: {
+        Row: {
+          connection_id: string
+          created_at: string
+          created_by: string
+          secret_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_id: string
+          created_at?: string
+          created_by: string
+          secret_id: string
+          updated_at?: string
+        }
+        Update: {
+          connection_id?: string
+          created_at?: string
+          created_by?: string
+          secret_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "connector_credentials_connection_id_fkey"
+            columns: ["connection_id"]
+            isOneToOne: true
+            referencedRelation: "connector_connections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      connector_import_runs: {
+        Row: {
+          connector_key: string
+          corrected_count: number
+          created_count: number
+          error: string | null
+          finished_at: string | null
+          id: string
+          months: number
+          org_id: string
+          request_key: string
+          skipped_count: number
+          started_at: string
+          started_by: string
+          status: string
+          unchanged_count: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          connector_key: string
+          corrected_count?: number
+          created_count?: number
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          months: number
+          org_id: string
+          request_key: string
+          skipped_count?: number
+          started_at?: string
+          started_by: string
+          status?: string
+          unchanged_count?: number
+          workspace_id: string
+        }
+        Update: {
+          connector_key?: string
+          corrected_count?: number
+          created_count?: number
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          months?: number
+          org_id?: string
+          request_key?: string
+          skipped_count?: number
+          started_at?: string
+          started_by?: string
+          status?: string
+          unchanged_count?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "connector_import_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "connector_import_runs_workspace_id_fkey"
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
@@ -997,6 +1144,7 @@ export type Database = {
           workspace_id: string
           writing_profile_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           channel?: string
@@ -1070,6 +1218,7 @@ export type Database = {
           version_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           body_hash: string
           decided_at?: string
@@ -1116,6 +1265,7 @@ export type Database = {
           version_no: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           asset_id: string
           body: string
@@ -1168,6 +1318,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1208,11 +1359,11 @@ export type Database = {
           error: string | null
           finished_at: string | null
           id: string
-          input: Json
+          input: NonNullable<Json>
           lease_expires_at: string
           message_id: string | null
           org_id: string
-          partial_results: Json
+          partial_results: NonNullable<Json>
           receipt_protocol: boolean
           request_key: string
           run_ids: string[]
@@ -1220,17 +1371,18 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id?: string | null
           created_at?: string
           error?: string | null
           finished_at?: string | null
           id?: string
-          input: Json
+          input: NonNullable<Json>
           lease_expires_at?: string
           message_id?: string | null
           org_id: string
-          partial_results?: Json
+          partial_results?: NonNullable<Json>
           receipt_protocol?: boolean
           request_key: string
           run_ids: string[]
@@ -1244,11 +1396,11 @@ export type Database = {
           error?: string | null
           finished_at?: string | null
           id?: string
-          input?: Json
+          input?: NonNullable<Json>
           lease_expires_at?: string
           message_id?: string | null
           org_id?: string
-          partial_results?: Json
+          partial_results?: NonNullable<Json>
           receipt_protocol?: boolean
           request_key?: string
           run_ids?: string[]
@@ -1297,6 +1449,7 @@ export type Database = {
           reason: string
           ref: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1341,6 +1494,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           company?: string
           created_at?: string
@@ -1406,6 +1560,7 @@ export type Database = {
           value: number
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           contact_id?: string | null
@@ -1485,6 +1640,7 @@ export type Database = {
           uploaded_by: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           extracted_text?: string | null
@@ -1536,10 +1692,11 @@ export type Database = {
           kind: string
           org_id: string
           request_key: string
-          result: Json
+          result: NonNullable<Json>
           source_message_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
@@ -1547,7 +1704,7 @@ export type Database = {
           kind: string
           org_id: string
           request_key: string
-          result: Json
+          result: NonNullable<Json>
           source_message_id: string
           workspace_id: string
         }
@@ -1558,7 +1715,7 @@ export type Database = {
           kind?: string
           org_id?: string
           request_key?: string
-          result?: Json
+          result?: NonNullable<Json>
           source_message_id?: string
           workspace_id?: string
         }
@@ -1605,6 +1762,7 @@ export type Database = {
           user_id: string | null
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           completed?: boolean
@@ -1677,6 +1835,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           baseline?: number | null
           created_at?: string
@@ -1730,9 +1889,249 @@ export type Database = {
           },
         ]
       }
+      growth_initiative_operations: {
+        Row: {
+          baseline_value: number | null
+          blocker_note: string
+          current_value: number | null
+          due_date: string | null
+          initiative_id: string
+          org_id: string
+          owner_id: string | null
+          success_metric: string
+          target_value: number | null
+          updated_at: string
+          updated_by: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          baseline_value?: number | null
+          blocker_note?: string
+          current_value?: number | null
+          due_date?: string | null
+          initiative_id: string
+          org_id: string
+          owner_id?: string | null
+          success_metric?: string
+          target_value?: number | null
+          updated_at?: string
+          updated_by?: string
+          workspace_id: string
+        }
+        Update: {
+          baseline_value?: number | null
+          blocker_note?: string
+          current_value?: number | null
+          due_date?: string | null
+          initiative_id?: string
+          org_id?: string
+          owner_id?: string | null
+          success_metric?: string
+          target_value?: number | null
+          updated_at?: string
+          updated_by?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_initiative_operations_initiative_id_org_id_workspac_fkey"
+            columns: ["initiative_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_initiatives"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "growth_initiative_operations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_initiative_operations_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      growth_initiatives: {
+        Row: {
+          channel: string
+          created_at: string
+          detail: string
+          effort: string
+          goal_id: string
+          id: string
+          org_id: string
+          plan_version_id: string
+          project_id: string | null
+          sort_order: number
+          status: string
+          target_week: number
+          title: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel?: string
+          created_at?: string
+          detail?: string
+          effort?: string
+          goal_id: string
+          id?: string
+          org_id: string
+          plan_version_id: string
+          project_id?: string | null
+          sort_order: number
+          status?: string
+          target_week?: number
+          title: string
+          workspace_id: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          detail?: string
+          effort?: string
+          goal_id?: string
+          id?: string
+          org_id?: string
+          plan_version_id?: string
+          project_id?: string | null
+          sort_order?: number
+          status?: string
+          target_week?: number
+          title?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_initiatives_goal_id_org_id_workspace_id_fkey"
+            columns: ["goal_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_goals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "growth_initiatives_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_initiatives_plan_version_id_org_id_workspace_id_fkey"
+            columns: ["plan_version_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_plan_versions"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "growth_initiatives_project_scope_fk"
+            columns: ["project_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "growth_initiatives_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      growth_plan_versions: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string
+          goal_id: string
+          id: string
+          org_id: string
+          plan_snapshot: NonNullable<Json>
+          status: string
+          strategic_thesis: string
+          strategy_id: string
+          summary: string
+          title: string
+          version: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string
+          goal_id: string
+          id?: string
+          org_id: string
+          plan_snapshot: NonNullable<Json>
+          status?: string
+          strategic_thesis?: string
+          strategy_id: string
+          summary: string
+          title: string
+          version: number
+          workspace_id: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string
+          goal_id?: string
+          id?: string
+          org_id?: string
+          plan_snapshot?: NonNullable<Json>
+          status?: string
+          strategic_thesis?: string
+          strategy_id?: string
+          summary?: string
+          title?: string
+          version?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_plan_versions_goal_id_org_id_workspace_id_fkey"
+            columns: ["goal_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_goals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "growth_plan_versions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_plan_versions_strategy_id_fkey"
+            columns: ["strategy_id"]
+            isOneToOne: true
+            referencedRelation: "growth_strategies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_plan_versions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       growth_strategies: {
         Row: {
-          body: Json
+          body: NonNullable<Json>
           created_at: string
           created_by: string
           goal_id: string
@@ -1742,8 +2141,9 @@ export type Database = {
           summary: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
-          body: Json
+          body: NonNullable<Json>
           created_at?: string
           created_by?: string
           goal_id: string
@@ -1754,7 +2154,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
-          body?: Json
+          body?: NonNullable<Json>
           created_at?: string
           created_by?: string
           goal_id?: string
@@ -1788,6 +2188,69 @@ export type Database = {
           },
         ]
       }
+      growth_strategy_conversions: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          org_id: string
+          project_id: string
+          result: NonNullable<Json>
+          strategy_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          org_id: string
+          project_id: string
+          result: NonNullable<Json>
+          strategy_id: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          org_id?: string
+          project_id?: string
+          result?: NonNullable<Json>
+          strategy_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "growth_strategy_conversions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_strategy_conversions_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: true
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_strategy_conversions_strategy_id_fkey"
+            columns: ["strategy_id"]
+            isOneToOne: true
+            referencedRelation: "growth_strategies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_strategy_conversions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invitations: {
         Row: {
           accepted_at: string | null
@@ -1800,6 +2263,7 @@ export type Database = {
           role: Database["public"]["Enums"]["org_role"]
           token: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -1841,6 +2305,7 @@ export type Database = {
           org_id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -1874,6 +2339,87 @@ export type Database = {
           },
         ]
       }
+      metric_definitions: {
+        Row: {
+          archived: boolean
+          created_at: string
+          created_by: string
+          currency: string | null
+          direction: string
+          goal_id: string | null
+          id: string
+          initiative_id: string | null
+          key: string
+          label: string
+          org_id: string
+          unit: string
+          updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived?: boolean
+          created_at?: string
+          created_by?: string
+          currency?: string | null
+          direction?: string
+          goal_id?: string | null
+          id?: string
+          initiative_id?: string | null
+          key: string
+          label: string
+          org_id: string
+          unit: string
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          archived?: boolean
+          created_at?: string
+          created_by?: string
+          currency?: string | null
+          direction?: string
+          goal_id?: string | null
+          id?: string
+          initiative_id?: string | null
+          key?: string
+          label?: string
+          org_id?: string
+          unit?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "metric_definitions_goal_id_org_id_workspace_id_fkey"
+            columns: ["goal_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_goals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "metric_definitions_initiative_id_org_id_workspace_id_fkey"
+            columns: ["initiative_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_initiatives"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "metric_definitions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "metric_definitions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_members: {
         Row: {
           created_at: string
@@ -1881,6 +2427,7 @@ export type Database = {
           role: Database["public"]["Enums"]["org_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           org_id: string
@@ -1914,6 +2461,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -1944,12 +2492,97 @@ export type Database = {
           },
         ]
       }
+      performance_measurements: {
+        Row: {
+          corrects_id: string | null
+          created_at: string
+          created_by: string
+          id: string
+          kind: string
+          metric_id: string
+          note: string
+          org_id: string
+          period_end: string
+          period_start: string
+          request_key: string
+          source: string
+          source_ref: string
+          value: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          corrects_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          kind: string
+          metric_id: string
+          note?: string
+          org_id: string
+          period_end: string
+          period_start: string
+          request_key: string
+          source: string
+          source_ref?: string
+          value: number
+          workspace_id: string
+        }
+        Update: {
+          corrects_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          kind?: string
+          metric_id?: string
+          note?: string
+          org_id?: string
+          period_end?: string
+          period_start?: string
+          request_key?: string
+          source?: string
+          source_ref?: string
+          value?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "performance_measurements_corrects_id_org_id_workspace_id_fkey"
+            columns: ["corrects_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "performance_measurements"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "performance_measurements_metric_id_org_id_workspace_id_fkey"
+            columns: ["metric_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "metric_definitions"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "performance_measurements_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_measurements_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plan_entitlements: {
         Row: {
           feature_key: string
           limit_value: number | null
           plan_key: string
         }
+        ComputedFields: never
         Insert: {
           feature_key: string
           limit_value?: number | null
@@ -1984,6 +2617,7 @@ export type Database = {
           tier: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -2012,6 +2646,70 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_owner_initialization: {
+        Row: {
+          audit_id: number
+          initialized_at: string
+          initialized_by: string
+          owner_id: string
+          request_id: string
+          singleton: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          audit_id: number
+          initialized_at?: string
+          initialized_by: string
+          owner_id: string
+          request_id: string
+          singleton?: boolean
+        }
+        Update: {
+          audit_id?: number
+          initialized_at?: string
+          initialized_by?: string
+          owner_id?: string
+          request_id?: string
+          singleton?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "platform_owner_initialization_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "platform_owner_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      platform_owner_requests: {
+        Row: {
+          completed_at: string | null
+          email: string
+          expires_at: string
+          id: string
+          requested_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          email: string
+          expires_at?: string
+          id?: string
+          requested_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          email?: string
+          expires_at?: string
+          id?: string
+          requested_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       platform_roles: {
         Row: {
           created_at: string
@@ -2019,6 +2717,7 @@ export type Database = {
           role: Database["public"]["Enums"]["platform_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2040,6 +2739,7 @@ export type Database = {
           org_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capability_key: string
           mode: string
@@ -2071,6 +2771,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -2109,6 +2810,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -2182,40 +2884,41 @@ export type Database = {
         Row: {
           created_at: string
           created_by: string
-          findings: Json
+          findings: NonNullable<Json>
           id: string
           org_id: string
           page_count: number
-          pages: Json
-          robots: Json
+          pages: NonNullable<Json>
+          robots: NonNullable<Json>
           site_url: string
-          sitemap: Json
+          sitemap: NonNullable<Json>
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string
-          findings?: Json
+          findings?: NonNullable<Json>
           id?: string
           org_id: string
           page_count?: number
-          pages?: Json
-          robots?: Json
+          pages?: NonNullable<Json>
+          robots?: NonNullable<Json>
           site_url: string
-          sitemap?: Json
+          sitemap?: NonNullable<Json>
           workspace_id: string
         }
         Update: {
           created_at?: string
           created_by?: string
-          findings?: Json
+          findings?: NonNullable<Json>
           id?: string
           org_id?: string
           page_count?: number
-          pages?: Json
-          robots?: Json
+          pages?: NonNullable<Json>
+          robots?: NonNullable<Json>
           site_url?: string
-          sitemap?: Json
+          sitemap?: NonNullable<Json>
           workspace_id?: string
         }
         Relationships: [
@@ -2242,7 +2945,7 @@ export type Database = {
           credits: number | null
           finished_at: string | null
           id: string
-          input: Json
+          input: NonNullable<Json>
           kind: string
           message_id: string | null
           org_id: string
@@ -2254,13 +2957,14 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id?: string | null
           created_at?: string
           credits?: number | null
           finished_at?: string | null
           id?: string
-          input: Json
+          input: NonNullable<Json>
           kind: string
           message_id?: string | null
           org_id: string
@@ -2278,7 +2982,7 @@ export type Database = {
           credits?: number | null
           finished_at?: string | null
           id?: string
-          input?: Json
+          input?: NonNullable<Json>
           kind?: string
           message_id?: string | null
           org_id?: string
@@ -2341,6 +3045,7 @@ export type Database = {
           trial_ends_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billing_cycle?: string
           created_at?: string
@@ -2406,6 +3111,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           agent_key?: string | null
           campaign_id?: string | null
@@ -2506,15 +3212,16 @@ export type Database = {
       }
       workspace_extensions: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           enabled: boolean
           extension_key: string
           org_id: string
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
-          config?: Json
+          config?: NonNullable<Json>
           enabled?: boolean
           extension_key: string
           org_id: string
@@ -2522,7 +3229,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           enabled?: boolean
           extension_key?: string
           org_id?: string
@@ -2553,6 +3260,7 @@ export type Database = {
           user_id: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role: Database["public"]["Enums"]["org_role"]
@@ -2584,6 +3292,7 @@ export type Database = {
           org_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2626,6 +3335,7 @@ export type Database = {
           updated_at: string
           workspace_id: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           channels?: string[]
@@ -2683,6 +3393,17 @@ export type Database = {
         Args: { _amount: number; _note: string; _org: string }
         Returns: undefined
       }
+      approve_growth_plan: { Args: { _plan: string }; Returns: Json }
+      begin_connector_import_verified: {
+        Args: {
+          _connector: string
+          _months: number
+          _proof: string
+          _request: string
+          _workspace: string
+        }
+        Returns: Json
+      }
       begin_coordinated_analysis: {
         Args: {
           _input: Json
@@ -2729,9 +3450,21 @@ export type Database = {
         Args: { _id: string; _proof: string }
         Returns: string
       }
+      complete_platform_owner_initialization: {
+        Args: {
+          _confirm_email: string
+          _confirm_user: string
+          _request: string
+        }
+        Returns: Json
+      }
       confirm_business_profile: {
         Args: { _facts: Json; _profile: Json; _workspace: string }
         Returns: undefined
+      }
+      connector_required_scopes: {
+        Args: { _connector: string }
+        Returns: string[]
       }
       consume_credits: {
         Args: { _amount: number; _org: string; _ref: string }
@@ -2739,12 +3472,22 @@ export type Database = {
       }
       convert_execution_plan: {
         Args: {
+          _goal?: string
           _kind: string
           _plan: Json
           _request: string
           _source: string
           _workspace: string
         }
+        Returns: Json
+      }
+      create_growth_initiative_work: {
+        Args: { _initiative: string }
+        Returns: Json
+      }
+      create_growth_plan_draft: { Args: { _strategy: string }; Returns: Json }
+      create_growth_strategy_project: {
+        Args: { _selected: Json; _strategy: string }
         Returns: Json
       }
       create_invitation: {
@@ -2772,10 +3515,29 @@ export type Database = {
         Args: { _decision: string; _note?: string; _version: string }
         Returns: string
       }
+      define_metric: {
+        Args: {
+          _currency: string
+          _direction: string
+          _goal: string
+          _initiative: string
+          _key: string
+          _label: string
+          _unit: string
+          _workspace: string
+        }
+        Returns: Json
+      }
+      disconnect_connector_verified: {
+        Args: { _connector: string; _proof: string; _workspace: string }
+        Returns: undefined
+      }
+      document_capacity: { Args: { _org: string }; Returns: Json }
       document_path_access: {
         Args: { _min: Database["public"]["Enums"]["org_role"]; _path: string }
         Returns: boolean
       }
+      document_upload_allowed: { Args: { _path: string }; Returns: boolean }
       ensure_monthly_credit_grant: { Args: { _org: string }; Returns: number }
       execution_user_allowed: {
         Args: { _user: string; _workspace: string }
@@ -2794,6 +3556,19 @@ export type Database = {
       }
       fail_coordinated_analysis_verified: {
         Args: { _error: string; _id: string; _proof: string }
+        Returns: undefined
+      }
+      finish_connector_import_verified: {
+        Args: {
+          _corrected: number
+          _created: number
+          _error: string
+          _proof: string
+          _run: string
+          _skipped: number
+          _status: string
+          _unchanged: number
+        }
         Returns: undefined
       }
       finish_coordinated_analysis: {
@@ -2827,8 +3602,21 @@ export type Database = {
         }
         Returns: boolean
       }
+      import_measurement_verified: {
+        Args: {
+          _connector: string
+          _metric: string
+          _period_end: string
+          _period_start: string
+          _proof: string
+          _request: string
+          _source_ref: string
+          _value: number
+        }
+        Returns: Json
+      }
       is_org_member: { Args: { _org: string }; Returns: boolean }
-      is_platform_staff: { Args: never; Returns: boolean }
+      is_platform_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       log_audit: {
         Args: {
           _action: string
@@ -2842,6 +3630,10 @@ export type Database = {
       org_entitlement: {
         Args: { _feature: string; _org: string }
         Returns: number
+      }
+      read_connector_credential_verified: {
+        Args: { _connector: string; _proof: string; _workspace: string }
+        Returns: Json
       }
       reconcile_ai_receipt_verified: {
         Args: { _proof: string; _run: string }
@@ -2873,6 +3665,20 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_measurement: {
+        Args: {
+          _corrects: string
+          _kind: string
+          _metric: string
+          _note: string
+          _period_end: string
+          _period_start: string
+          _request: string
+          _source_ref: string
+          _value: number
+        }
+        Returns: Json
+      }
       recover_coordinated_analysis_verified: {
         Args: { _close: boolean; _id: string; _proof: string }
         Returns: Json
@@ -2883,6 +3689,20 @@ export type Database = {
         Returns: number
       }
       repeat_execution_task: { Args: { _task: string }; Returns: string }
+      report_connector_health_verified: {
+        Args: {
+          _connector: string
+          _error: string
+          _proof: string
+          _status: string
+          _workspace: string
+        }
+        Returns: undefined
+      }
+      request_platform_owner_initialization: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       reserve_ai_credits: {
         Args: { _amount: number; _run: string }
         Returns: number
@@ -2929,6 +3749,27 @@ export type Database = {
         Returns: number
       }
       shares_org_with: { Args: { _user: string }; Returns: boolean }
+      store_connector_credential_verified: {
+        Args: {
+          _account_label: string
+          _config: Json
+          _connector: string
+          _expires: string
+          _proof: string
+          _scopes: string[]
+          _secret: string
+          _workspace: string
+        }
+        Returns: Json
+      }
+      update_growth_initiative_operations: {
+        Args: { _initiative: string; _patch: Json }
+        Returns: Json
+      }
+      update_metric_definition: {
+        Args: { _metric: string; _patch: Json }
+        Returns: Json
+      }
       verify_ai_accounting: { Args: { _proof: string }; Returns: undefined }
       ws_org: { Args: { _ws: string }; Returns: string }
     }
