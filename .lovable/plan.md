@@ -1,70 +1,89 @@
-# Masterplan AI Growth System — van onderzoek naar verkoopbaar product
+# Masterplan AI Growth System (herzien, definitief ter goedkeuring)
 
-Doel: een ondernemer zonder technische kennis heeft binnen 5 minuten een groeiplan, begeleid door Nova, in één taal, en kan aanvragen tot verkoop opvolgen en betalen voor een abonnement. Productie, publiceren, sleutelkluis en externe accounts blijven elk aparte toestemming.
+Doel: een volledig herontworpen product waarin Nova een ondernemer zonder technische kennis begeleidt door de hele groeicyclus: bedrijf begrijpen → kansen → strategie → plan → voorbereiden → goedkeuren → uitvoeren → meten → optimaliseren. De fases zijn een werkvolgorde, geen eindpunten: ik werk door tot alles af is wat zonder jouw aparte toestemming kan, en documenteer wat blokkeert.
 
-## Fase 1 — Fundament live zetten
-- Databasestappen 0061–0095 op de gedeelde database toepassen, in vaste volgorde en in kleine pakketten; stoppen bij de eerste fout en melden.
-- Na elk pakket: beveiligingstest per bedrijf (isolatie) en de volledige testsuite.
-- Daarmee werken live: aanvragen, abonnementen, actief-abonnement-controle en de drie beveiligingsfouten (uploads, genodigden, documenten) zijn opgelost.
-- Securityscan opnieuw draaien; de drie fouten pas als opgelost markeren na een schone scan.
-- Stand van GitHub en automatische controles vastleggen per check.
+## Grenzen (gelden voor elke fase)
+- Geen wijzigingen aan de gedeelde database, productie, live betalingen, externe publicaties of advertentie-uitgaven zonder aparte, expliciete toestemming per voorstel.
+- Databasestappen 0061–0095 worden niet automatisch toegepast (zie fase 1).
+- Tests met gevolgen draaien alleen op aantoonbaar geïsoleerde staging.
+- Externe acties: altijd expliciete goedkeuring, of een vooraf ingestelde, beperkte autorisatie (kanaal, bedrag, periode) die je zelf instelt en kunt intrekken.
 
-## Fase 2 — Schoon en in één taal
-- Testdata (zoals "QA first goal 390") verbergen voor gewone gebruikers.
-- Taalkeuze bij eerste bezoek en in het profiel; elke tekst uit één vertaalbron; automatische controle die ontbrekende of Engelse teksten in NL/FR blokkeert.
-- Technische woorden vervangen door ondernemerstaal in alle 39 pagina's.
+## Definitie van "klaar"
+Elke taak in de centrale checklist heeft: gewenst resultaat · huidige status · implementatie · afhankelijkheden · testmethode · acceptatiecriteria · bewijs (testrun, ingelogde browsertest met schermafbeelding, SQL-test of scanresultaat). Code die bestaat of een scherm dat er goed uitziet is niet klaar; een losse unit test is nooit voldoende bewijs voor een gebruikersstap.
 
-## Fase 3 — Nova, de groeicollega
-- Gezicht: één vaste illustratie met enkele uitdrukkingen (welkom, denkt na, klaar, let op).
-- Plaats: welkom op Vandaag, kleine Nova-knop rechtsonder op elke pagina, Nova-zin bij elk voorstel ("Nova heeft dit voorbereid — jij beslist").
-- Werkwijze: Nova stelt voor, de ondernemer keurt goed; Nova toont altijd waarop een advies gebaseerd is en wat ontbreekt; nooit verzonnen cijfers.
-- "groeiassistent" wordt overal Nova.
+## Fase 0 — Inventaris en nulmeting
+- Elke route, pagina en workflow (publiek en ingelogd, desktop en mobiel) krijgt een regel met een redesignbeslissing: opnieuw ontwerpen, samenvoegen, naar expertzone, of verwijderen uit het zicht (adres blijft werken).
+- Nova-functiekaart: per stap van de groeicyclus wat bestaat, wat verbeterd moet worden en wat nieuw is.
+- Integratiematrix (zie fase 5) en stand van GitHub/CI per check.
+- Bewijs: checklist met één regel per route/flow, gekoppeld aan schermafbeeldingen van de huidige stand.
 
-## Fase 4 — Nieuwe structuur en schermen
+## Fase 1 — Databasevoorstel (geen uitvoering)
+- Inventaris van 0061–0095: wat elke stap doet, afhankelijkheden, risico's, terugdraaiplan, en wat in de app stuk blijft zonder.
+- Afzonderlijk wijzigingsvoorstel aan jou; toepassen pas na jouw expliciete akkoord, in kleine pakketten met isolatietest en volledige testsuite na elk pakket.
+- Tot dan: ontwikkelen en testen op staging.
+
+## Fase 2 — Nieuw ontwerpsysteem (niet vanuit de huidige interface)
+- Opnieuw vanaf nul: informatiearchitectuur, componenten, typografie, kleur, iconen, lege staten, fout- en hersteltoestanden, mobiel-eerst.
+- Eén taalbron met NL/EN/FR; automatische controle blokkeert ontbrekende of Engelse resten in NL/FR; ondernemerstaal, geen technische woorden.
+- Structuur:
 ```text
 Vandaag      Nova, goed te keuren, één volgende stap
-Groeiplan    strategie, campagnes, tijdlijn, content
+Groeiplan    strategie, campagnes, tijdlijn, content, budget
 Klanten      aanvragen, opvolging, verkopen
-Resultaten   één pagina (omzet, kosten, rapporten, metingen)
-Instellingen bedrijf, koppelingen, team, abonnement
+Resultaten   één pagina: omzet, kosten, rapporten, metingen
+Instellingen bedrijf, koppelingen, team, abonnement, facturatie, meldingen, privacy
+Help         uitleg, Nova vragen, contact
 ```
-- Onboarding in 4 vragen (±3 minuten) met voorstellen per branche, eindigt op een groeiplan.
-- Vandaag, Klanten en Resultaten opnieuw ontworpen; Koppelingen, Abonnement en Instellingen cosmetisch.
-- Expertpagina's (agents, modules, acties, activiteit, verbeteringen) alleen voor experts; alle oude adressen blijven werken.
-- Lege schermen leggen uit wat je moet doen, met één knop.
 
-## Fase 5 — Koppelingen eerlijk en bruikbaar
-- Per kanaal duidelijk: verbonden, test, nog niet beschikbaar.
-- Leesverbindingen (Google Analytics, Search Console, HubSpot, Stripe) live zodra de sleutelkluis gebruikt mag worden.
-- Eén echte publicatiekoppeling als bewijs (voorstel: Meta), pas na ontwikkelaarsaccount en goedkeuring door Meta.
-- Eigen koppelingen blijven als aanvraag, zonder sleutels op te slaan.
+## Fase 3 — Alles opnieuw ontwerpen en bouwen
+Elk onderdeel volledig, geen cosmetische uitzonderingen: publieke website, registratie, login, wachtwoordherstel, onboarding (±3 min, 4 vragen, branchevoorstellen), Vandaag, Groeiplan, campagnes en tijdlijn, content met preview/feedback/upload, Klanten/CRM, goedkeuringen, koppelingen, resultaten, instellingen, teambeheer en uitnodigingen, abonnementen, facturatie, meldingen, help en ondersteuning, alle mobiele pagina's. Testdata is onzichtbaar voor gewone gebruikers. Expertpagina's alleen in een expertzone.
 
-## Fase 6 — Grote test
-- Ingelogde end-to-endtests voor restaurant, fitness, B2B-software, webshop en lokale dienstverlening, op desktop en mobiel.
-- Publiek aanvraagformulier → Klanten → verkoop, en testabonnement, beide live in testmodus.
-- Gevonden fouten meteen oplossen; resultaten in één centrale checklist.
+## Fase 4 — Nova als functionele groeipartner
+- Per cyclusstap een concrete Nova-functie: bedrijf samenvatten uit bevestigde feiten; kansen uit regels en metingen; strategie en 90/180-dagenplan; campagnes en content voorbereiden; goedkeuringsvoorstellen; uitvoering via goedgekeurde koppelingen; meten; optimalisatievoorstellen na resultaten.
+- Betrouwbaarheid: elke uitspraak gelabeld (feit, berekend, schatting, hypothese, aanbeveling, ontbreekt); bij ontbrekende info vraagt Nova eerst; bronnen zichtbaar; nooit verzonnen cijfers.
+- Budget en ROI altijd als bandbreedte met aannames, nooit als garantie; uitgaven alleen binnen goedgekeurde grenzen.
+- Gezicht en plaats: vaste illustratie met enkele uitdrukkingen, welkom op Vandaag, Nova-knop op elke pagina, "Nova heeft dit voorbereid — jij beslist".
 
-## Fase 7 — Veiligheid en vrijgave
-- Volledige beveiligingsaudit; websitescan-waarschuwingen afzonderlijk behandelen (adrescontrole blijft, restrisico benoemd).
-- Basis privacy: privacyverklaring, verwerkersinfo en dataverwijderingsverzoek (tekst door jou of je jurist te bevestigen).
-- Advies externe pentest vóór verkoop.
-- Eindrapport met wat gebouwd en getest is; publiceren pas na jouw akkoord.
+## Fase 5 — Integraties die echt werken
+Matrix per kanaal: authenticatie · lezen · synchroniseren · analyseren · voorbereiden · uitvoeren · foutafhandeling · teststatus, met status bestaand / gedeeltelijk / simulatie / toekomstig. In de app staat een simulatie nooit als "verbonden".
+- Leesverbindingen (Google Analytics, Search Console, HubSpot, Stripe) live na toestemming voor de sleutelkluis.
+- Eerste echte publicatiekoppeling (voorstel Meta) na ontwikkelaarsaccount en Meta-goedkeuring; daarna LinkedIn, Google Ads, e-mail.
+- Eigen koppelingen (webhooks, Zapier/Make/n8n) met ondertekende verzoeken en logboek.
 
-## Acceptatiecriteria
-- Nieuwe ondernemer: groeiplan binnen 5 minuten, geen Engelse woorden in NL.
-- Aanvraag via formulier verschijnt in Klanten en is tot verkoop te volgen.
-- Testabonnement werkt live.
-- Securityscan zonder fouten.
-- End-to-endtests slagen voor 5 branches op desktop en mobiel.
+## Fase 6 — Commerciële levenscyclus end-to-end
+Elke stap getest in een ingelogde browser op staging, desktop en mobiel, voor restaurant, fitness, B2B-software, webshop en lokale dienstverlening. Acceptatiecriteria:
+- Registratie en login: nieuw account, bevestiging, herstel werken zonder hulp.
+- Onboarding → bedrijfsprofiel → strategie: groeiplan binnen 5 minuten, in één taal.
+- Campagnes en budget: plan met tijdlijn en bandbreedte, aanpasbaar.
+- Goedkeuring → uitvoering: niets gaat extern zonder goedkeuring; afgewezen = niets verstuurd.
+- Aanvraag via publiek formulier → Klanten → deal → verkoop, zonder fouten of dubbels.
+- Resultaten: cijfers herleidbaar tot bron, handmatig ingevoerd duidelijk gemarkeerd.
+- Abonnement, betaling, wijziging, opzegging en factuur werken in testmodus.
 
-## Wat aparte toestemming of input van jou vraagt
-- Gebruik van de sleutelkluis (voor echte leesverbindingen).
-- Ontwikkelaarsaccounts bij Meta, LinkedIn, Google.
+## Fase 7 — Kwaliteit, veiligheid en vrijgave
+Verplichte oplevercriteria:
+- Toegankelijkheid WCAG 2.2 AA (toetsenbord, contrast, schermlezer).
+- Performance: snelle eerste weergave op mobiel, geen verspringende pagina's.
+- Responsief op telefoon, tablet en desktop.
+- Foutafhandeling en herstel op elke pagina; geen lege of vastgelopen schermen.
+- Privacy: privacyverklaring, verwerkersinfo, export en verwijdering van gegevens (juridische tekst door jou te bevestigen).
+- Auditlog van goedkeuringen, uitvoeringen, rolwijzigingen en betalingen.
+- AI-beveiliging: onbetrouwbare inhoud afgeschermd, AI kan alleen voorstellen.
+- Multi-tenancy: isolatietests tussen bedrijven en werkruimtes slagen.
+- Securityscan zonder fouten; websitescan-restrisico benoemd; externe pentest geadviseerd.
+- Eindrapport: per checklistregel het bewijs. Publiceren pas na jouw akkoord.
+
+## Wat jouw aparte toestemming of input vraagt
+- Wijzigingsvoorstel gedeelde database (0061–0095).
+- Gebruik van de sleutelkluis.
+- Ontwikkelaarsaccounts Meta, LinkedIn, Google.
 - Juridische teksten en bedrijfsgegevens.
-- Publiceren en live betalingen.
+- Publiceren, live betalingen, advertentie-uitgaven.
+Ontbreekt iets, dan noteer ik het en werk ik verder aan alles wat ervan los staat.
 
 ## Technische details
-- Migraties via de migratietool per voorstel, met `tests/sql/rls_isolation.sql` en `bunx vitest run` na elk pakket; migratiebestandsnamen rechttrekken naar voorstelnummers in de journal-documentatie.
-- Vertalingen: lint-test die NL/FR-sleutels vergelijkt en Engelse restteksten detecteert.
-- Navigatie blijft bewaakt door `src/test/navigation.test.ts` (≤7 tabs per groep); Nova-teksten via één persona-module, AI-aanroepen blijven via `meteredGenerate`.
-- E2E met Playwright tegen staging-accounts per branche.
+- Checklist in `roadmap.md`, één regel per taak met de zeven velden.
+- Ingelogde E2E met Playwright tegen staging-accounts per branche; isolatie aangetoond via `tests/sql/rls_isolation.sql`; `bunx vitest run` en formatcontrole voor elke commit.
+- Vertaalcontrole als test over NL/FR-sleutels; navigatie bewaakt door `src/test/navigation.test.ts`.
+- Nova-teksten via één persona-module; AI-aanroepen blijven via `meteredGenerate` en de labels via `CLAIM_RULE`.
+- Toegankelijkheid via automatische axe-controles in de E2E-tests.
