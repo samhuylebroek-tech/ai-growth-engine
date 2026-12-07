@@ -1,6 +1,17 @@
 # Masterplan AI Growth System (herzien, definitief ter goedkeuring)
 
-Doel: een volledig herontworpen product waarin Nova een ondernemer zonder technische kennis begeleidt door de hele groeicyclus: bedrijf begrijpen → kansen → strategie → plan → voorbereiden → goedkeuren → uitvoeren → meten → optimaliseren. De fases zijn een werkvolgorde, geen eindpunten: ik werk door tot alles af is wat zonder jouw aparte toestemming kan, en documenteer wat blokkeert.
+Doel: een volledig herontworpen product waarin Nova een ondernemer zonder technische kennis begeleidt door de hele groeicyclus: bedrijf begrijpen → kansen → strategie → plan → voorbereiden → goedkeuren → uitvoeren → meten → optimaliseren. Eindresultaat: één samenhangend, professioneel en verkoopbaar SaaS-product, geen verzameling losse modules.
+
+## Werkwijze per fase
+- Binnen een goedgekeurde fase werk ik volledig autonoom: onderzoeken, beslissen, bouwen, testen, fouten oplossen, herhalen tot de acceptatiecriteria gehaald zijn. Geen vragen over gewone technische, ontwerp- of tekstkeuzes.
+- Vragen en blokkades worden gebundeld en alleen gesteld bij: aparte toestemming nodig, ontbrekend account/sleutel/gegeven, een fundamentele productbeslissing, of een niet veilig oplosbaar risico. Intussen werk ik door aan wat niet geblokkeerd is.
+- Een fase is pas klaar als de hele fase klaar is: volledige ervaring, samenhang tussen modules, belangrijkste flows, desktop en mobiel. Wat echt geblokkeerd is, staat met reden, afhankelijkheid, impact en resterende stappen in het rapport; de fase heet dan niet "afgerond".
+- Bestaande waarde blijft: architectuur, logica, database, beveiliging, AI en werkende koppelingen worden behouden. Niets wordt vervangen of verwijderd zonder inventaris, motivering en behoudplan. Dit is een product- en UX-transformatie, geen technische herbouw.
+- Eén oplevermoment per fase: één rapport met wat gerealiseerd is, wat verbeterd/vervangen is, wat behouden is, testen en resultaten, bewijs van ingelogde flows op desktop en mobiel, blokkades, risico's en voorgestelde volgende fase. Daarna stop ik en wacht op jouw goedkeuring voor de volgende fase.
+- Goedkeuring van een fase is nooit toestemming voor gedeelde database, productie, live betalingen, externe publicaties of advertentie-uitgaven.
+
+## Commerciële toets (bij elke fase)
+Elke keuze wordt getoetst op: begrijpt een ondernemer dit onmiddellijk, vertrouwt hij het, gebruikt hij het graag, en wil hij ervoor betalen? Elke fase-rapport bevat een korte beoordeling op ervaren waarde, gebruiksgemak, vertrouwen, conversie (bezoeker → proef → betalend), klantbehoud en onderscheidend vermogen, met wat daarvoor is aangepast.
 
 ## Grenzen (gelden voor elke fase)
 - Geen wijzigingen aan de gedeelde database, productie, live betalingen, externe publicaties of advertentie-uitgaven zonder aparte, expliciete toestemming per voorstel.
