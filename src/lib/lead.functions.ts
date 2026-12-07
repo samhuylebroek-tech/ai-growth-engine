@@ -130,7 +130,7 @@ export const prepareLeadFollowup = createServerFn({ method: "POST" })
     const result = await client.rpc("prepare_lead_followup", {
       _submission: data.submissionId,
       _title: data.title,
-      _due: data.due,
+      _due: data.due as string, // null is valid: the SQL parameter defaults to NULL
     });
     if (result.error || !result.data) return unavailable;
     return { ok: true as const, id: result.data };

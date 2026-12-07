@@ -14,7 +14,7 @@
 | Ingelogde screenshots desktop/mobiel | Geblokkeerd | Database gepauzeerd; staging-wachtwoorden ontbreken |
 | Commerciële toets per fase | Niet gestart | Vanaf fase 1 in elk rapport |
 
-## Fase 1 — databasevoorstellen: dossiers klaar (docs/phase-1), niets toegepast; wacht op goedkeuring per pakket
+## Fase 1 — databasevoorstellen: pakket 1 (0090, 0094) en pakket 2 (0061–0066, 0093, 0095) live 7 dec; overige pakketten wachten op goedkeuring
 
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
