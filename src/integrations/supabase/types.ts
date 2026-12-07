@@ -2880,6 +2880,59 @@ export type Database = {
           },
         ]
       }
+      rate_limit_events: {
+        Row: {
+          action: string
+          created_at: string
+          detail: string
+          id: number
+          org_id: string | null
+          user_id: string
+          workspace_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          detail?: string
+          id?: never
+          org_id?: string | null
+          user_id: string
+          workspace_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          detail?: string
+          id?: never
+          org_id?: string | null
+          user_id?: string
+          workspace_id?: string | null
+        }
+        Relationships: []
+      }
+      rate_limit_policies: {
+        Row: {
+          action: string
+          max_count: number
+          scope: string
+          window_seconds: number
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          max_count: number
+          scope: string
+          window_seconds: number
+        }
+        Update: {
+          action?: string
+          max_count?: number
+          scope?: string
+          window_seconds?: number
+        }
+        Relationships: []
+      }
       seo_audits: {
         Row: {
           created_at: string
@@ -3470,6 +3523,10 @@ export type Database = {
         Args: { _amount: number; _org: string; _ref: string }
         Returns: number
       }
+      consume_rate_limit: {
+        Args: { _action: string; _workspace: string }
+        Returns: Json
+      }
       convert_execution_plan: {
         Args: {
           _goal?: string
@@ -3533,6 +3590,7 @@ export type Database = {
         Returns: undefined
       }
       document_capacity: { Args: { _org: string }; Returns: Json }
+      document_file_unrecorded: { Args: { _name: string }; Returns: boolean }
       document_path_access: {
         Args: { _min: Database["public"]["Enums"]["org_role"]; _path: string }
         Returns: boolean
@@ -3631,6 +3689,7 @@ export type Database = {
         Args: { _feature: string; _org: string }
         Returns: number
       }
+      org_plan_active: { Args: { _org: string }; Returns: boolean }
       read_connector_credential_verified: {
         Args: { _connector: string; _proof: string; _workspace: string }
         Returns: Json
@@ -3663,6 +3722,10 @@ export type Database = {
           _proof: string
           _run: string
         }
+        Returns: undefined
+      }
+      record_failed_attempt: {
+        Args: { _action: string; _workspace: string }
         Returns: undefined
       }
       record_measurement: {
@@ -3705,6 +3768,25 @@ export type Database = {
       }
       reserve_ai_credits: {
         Args: { _amount: number; _run: string }
+        Returns: number
+      }
+      rl_take: {
+        Args: {
+          _action: string
+          _org: string
+          _user: string
+          _workspace: string
+        }
+        Returns: Json
+      }
+      rl_wait: {
+        Args: {
+          _action: string
+          _id: string
+          _max: number
+          _scope: string
+          _window: number
+        }
         Returns: number
       }
       role_rank: {
