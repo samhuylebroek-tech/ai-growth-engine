@@ -615,6 +615,7 @@ export type Database = {
           org_id: string
           period_month: string
           planned: number
+          unit_id: string | null
           updated_at: string
           workspace_id: string
         }
@@ -633,6 +634,7 @@ export type Database = {
           org_id: string
           period_month: string
           planned?: number
+          unit_id?: string | null
           updated_at?: string
           workspace_id: string
         }
@@ -650,6 +652,7 @@ export type Database = {
           org_id?: string
           period_month?: string
           planned?: number
+          unit_id?: string | null
           updated_at?: string
           workspace_id?: string
         }
@@ -674,6 +677,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_lines_unit_scope_fk"
+            columns: ["unit_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "business_units"
+            referencedColumns: ["id", "org_id", "workspace_id"]
           },
           {
             foreignKeyName: "budget_lines_workspace_id_fkey"
@@ -752,6 +762,7 @@ export type Database = {
           offerings: NonNullable<Json>
           onboarding_completed_at: string | null
           org_id: string
+          reporting_currency: string
           updated_at: string
           website: string | null
           workspace_id: string
@@ -769,6 +780,7 @@ export type Database = {
           offerings?: NonNullable<Json>
           onboarding_completed_at?: string | null
           org_id: string
+          reporting_currency?: string
           updated_at?: string
           website?: string | null
           workspace_id: string
@@ -785,6 +797,7 @@ export type Database = {
           offerings?: NonNullable<Json>
           onboarding_completed_at?: string | null
           org_id?: string
+          reporting_currency?: string
           updated_at?: string
           website?: string | null
           workspace_id?: string
@@ -886,6 +899,7 @@ export type Database = {
           start_date: string | null
           status: string
           title: string
+          unit_id: string | null
           updated_at: string
           workspace_id: string
         }
@@ -910,6 +924,7 @@ export type Database = {
           start_date?: string | null
           status?: string
           title: string
+          unit_id?: string | null
           updated_at?: string
           workspace_id: string
         }
@@ -933,6 +948,7 @@ export type Database = {
           start_date?: string | null
           status?: string
           title?: string
+          unit_id?: string | null
           updated_at?: string
           workspace_id?: string
         }
@@ -957,6 +973,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "messages"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaigns_unit_scope_fk"
+            columns: ["unit_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "business_units"
+            referencedColumns: ["id", "org_id", "workspace_id"]
           },
           {
             foreignKeyName: "campaigns_workspace_id_fkey"
@@ -1882,6 +1905,54 @@ export type Database = {
           },
         ]
       }
+      exchange_rates: {
+        Row: {
+          base_currency: string
+          created_at: string
+          created_by: string
+          id: string
+          kind: string
+          org_id: string
+          quote_currency: string
+          rate: number
+          rate_date: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_currency: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          kind?: string
+          org_id: string
+          quote_currency: string
+          rate: number
+          rate_date: string
+          source: string
+        }
+        Update: {
+          base_currency?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          kind?: string
+          org_id?: string
+          quote_currency?: string
+          rate?: number
+          rate_date?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exchange_rates_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       execution_conversions: {
         Row: {
           created_at: string
@@ -2568,6 +2639,7 @@ export type Database = {
           status: string
           target: number | null
           title: string
+          unit_id: string | null
           updated_at: string
           workspace_id: string
         }
@@ -2587,6 +2659,7 @@ export type Database = {
           status?: string
           target?: number | null
           title: string
+          unit_id?: string | null
           updated_at?: string
           workspace_id: string
         }
@@ -2605,6 +2678,7 @@ export type Database = {
           status?: string
           target?: number | null
           title?: string
+          unit_id?: string | null
           updated_at?: string
           workspace_id?: string
         }
@@ -2615,6 +2689,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "growth_goals_unit_scope_fk"
+            columns: ["unit_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "business_units"
+            referencedColumns: ["id", "org_id", "workspace_id"]
           },
           {
             foreignKeyName: "growth_goals_workspace_id_fkey"
@@ -4485,6 +4566,55 @@ export type Database = {
           },
         ]
       }
+      specialist_allocations: {
+        Row: {
+          enabled: boolean
+          monthly_credit_cap: number | null
+          org_id: string
+          priority: number
+          specialist_key: string
+          updated_at: string
+          updated_by: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          monthly_credit_cap?: number | null
+          org_id: string
+          priority?: number
+          specialist_key: string
+          updated_at?: string
+          updated_by?: string
+          workspace_id: string
+        }
+        Update: {
+          enabled?: boolean
+          monthly_credit_cap?: number | null
+          org_id?: string
+          priority?: number
+          specialist_key?: string
+          updated_at?: string
+          updated_by?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "specialist_allocations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "specialist_allocations_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           billing_cycle: string
@@ -5405,6 +5535,10 @@ export type Database = {
         }
         Returns: Json
       }
+      import_official_rates_verified: {
+        Args: { _date: string; _org: string; _proof: string; _rates: Json }
+        Returns: number
+      }
       import_revenue_event_verified: {
         Args: {
           _amount: number
@@ -5547,6 +5681,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_exchange_rate: {
+        Args: {
+          _base: string
+          _date: string
+          _org: string
+          _quote: string
+          _rate: number
+          _source: string
+        }
+        Returns: string
+      }
       record_external_verification_verified: {
         Args: {
           _action: string
@@ -5684,6 +5829,10 @@ export type Database = {
         Args: { _asset: string; _note?: string; _restore_from?: string }
         Returns: string
       }
+      set_business_currency: {
+        Args: { _currency: string; _workspace: string }
+        Returns: string
+      }
       set_execution_governance: {
         Args: { _g: Json; _workspace: string }
         Returns: Json
@@ -5708,6 +5857,16 @@ export type Database = {
       set_simulated_integration_health: {
         Args: { _connection: string; _status: string }
         Returns: undefined
+      }
+      set_specialist_allocation: {
+        Args: {
+          _cap: number
+          _enabled: boolean
+          _priority: number
+          _specialist: string
+          _workspace: string
+        }
+        Returns: Json
       }
       set_workspace_member: {
         Args: {
@@ -5757,6 +5916,10 @@ export type Database = {
           _type: string
         }
         Returns: Json
+      }
+      specialist_credits_since: {
+        Args: { _since: string; _specialist: string; _workspace: string }
+        Returns: number
       }
       specialist_external_actions: {
         Args: { _specialist: string }
@@ -5872,7 +6035,7 @@ export type Database = {
         | "website"
         | "ai_assumption"
         | "external"
-      org_role: "owner" | "admin" | "member" | "viewer"
+      org_role: "owner" | "admin" | "editor" | "member" | "viewer"
       platform_role: "platform_owner" | "support" | "finance"
     }
     CompositeTypes: {
@@ -6010,7 +6173,7 @@ export const Constants = {
         "expired",
       ],
       fact_source: ["user", "document", "website", "ai_assumption", "external"],
-      org_role: ["owner", "admin", "member", "viewer"],
+      org_role: ["owner", "admin", "editor", "member", "viewer"],
       platform_role: ["platform_owner", "support", "finance"],
     },
   },
