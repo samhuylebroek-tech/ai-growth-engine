@@ -1,100 +1,63 @@
-# Masterplan AI Growth System (herzien, definitief ter goedkeuring)
+# Masterplan AI Growth System — uitvoering volgens het definitieve mandaat
 
-Doel: een volledig herontworpen product waarin Nova een ondernemer zonder technische kennis begeleidt door de hele groeicyclus: bedrijf begrijpen → kansen → strategie → plan → voorbereiden → goedkeuren → uitvoeren → meten → optimaliseren. Eindresultaat: één samenhangend, professioneel en verkoopbaar SaaS-product, geen verzameling losse modules.
+Leidend document: de definitieve master execution prompt. Doel: één werkend, veilig, intuïtief en verkoopbaar platform waarin Nova een ondernemer zonder technische kennis door de hele groeicyclus leidt (begrijpen → analyseren → kansen → strategie → plan → voorbereiden → goedkeuren → uitvoeren → meten → optimaliseren), voor horeca, fitness, lokale dienstverleners, praktijken, webshops, B2B/SaaS en bedrijven met meerdere locaties of merken.
 
-## Werkwijze per fase
-- Binnen een goedgekeurde fase werk ik volledig autonoom: onderzoeken, beslissen, bouwen, testen, fouten oplossen, herhalen tot de acceptatiecriteria gehaald zijn. Geen vragen over gewone technische, ontwerp- of tekstkeuzes.
-- Vragen en blokkades worden gebundeld en alleen gesteld bij: aparte toestemming nodig, ontbrekend account/sleutel/gegeven, een fundamentele productbeslissing, of een niet veilig oplosbaar risico. Intussen werk ik door aan wat niet geblokkeerd is.
-- Een fase is pas klaar als de hele fase klaar is: volledige ervaring, samenhang tussen modules, belangrijkste flows, desktop en mobiel. Wat echt geblokkeerd is, staat met reden, afhankelijkheid, impact en resterende stappen in het rapport; de fase heet dan niet "afgerond".
-- Bestaande waarde blijft: architectuur, logica, database, beveiliging, AI en werkende koppelingen worden behouden. Niets wordt vervangen of verwijderd zonder inventaris, motivering en behoudplan. Dit is een product- en UX-transformatie, geen technische herbouw.
-- Eén oplevermoment per fase: één rapport met wat gerealiseerd is, wat verbeterd/vervangen is, wat behouden is, testen en resultaten, bewijs van ingelogde flows op desktop en mobiel, blokkades, risico's en voorgestelde volgende fase. Daarna stop ik en wacht op jouw goedkeuring voor de volgende fase.
-- Goedkeuring van een fase is nooit toestemming voor gedeelde database, productie, live betalingen, externe publicaties of advertentie-uitgaven.
+## Werkwijze
+- Acht fases (0–7), strikt na elkaar. Binnen een fase werk ik volledig autonoom van A tot Z: onderzoeken, beslissen, bouwen, integreren, testen, fouten oplossen, opnieuw testen, roadmap bijwerken.
+- Geen tussentijdse vragen of voortgangsrapporten. Vragen alleen gebundeld bij: aparte toestemming, ontbrekend account/sleutel, fundamentele productkeuze, onoplosbaar veiligheidsrisico of onomkeerbare impact. Intussen werk ik door aan wat niet geblokkeerd is.
+- Na elke fase één geconsolideerd rapport (12 punten uit het mandaat, inclusief commerciële beoordeling en status van alle checklistregels), met duidelijk "volledig afgerond" of "bevat geblokkeerde essentiële onderdelen". Daarna stop ik en wacht op jouw goedkeuring.
+- Bestaande investering blijft: architectuur, data, logica, beveiliging, AI, integraties, abonnementen en credits. Niets vervangen of verwijderen zonder inventaris, motivering en behoudplan.
+- Commerciële toets bij elke keuze: begrijpt, vertrouwt, gebruikt en betaalt de ondernemer?
 
-## Commerciële toets (bij elke fase)
-Elke keuze wordt getoetst op: begrijpt een ondernemer dit onmiddellijk, vertrouwt hij het, gebruikt hij het graag, en wil hij ervoor betalen? Elke fase-rapport bevat een korte beoordeling op ervaren waarde, gebruiksgemak, vertrouwen, conversie (bezoeker → proef → betalend), klantbehoud en onderscheidend vermogen, met wat daarvoor is aangepast.
+## Absolute grenzen (zonder aparte toestemming nooit)
+Gedeelde database wijzigen of 0061–0095 toepassen · productie wijzigen · live betalingen · advertentie-uitgaven · extern publiceren · marketingmails versturen · onomkeerbare of financiële externe acties · productieklanten raken. Preview deelt de database en wordt als beschermd behandeld. Stripe alleen testmodus. Sleutelkluis en ontwikkelaarsaccounts vergen aparte toestemming. Externe acties alleen na goedkeuring of een intrekbare autorisatie met kanaal, bedrag en periode.
 
-## Grenzen (gelden voor elke fase)
-- Geen wijzigingen aan de gedeelde database, productie, live betalingen, externe publicaties of advertentie-uitgaven zonder aparte, expliciete toestemming per voorstel.
-- Databasestappen 0061–0095 worden niet automatisch toegepast (zie fase 1).
-- Tests met gevolgen draaien alleen op aantoonbaar geïsoleerde staging.
-- Externe acties: altijd expliciete goedkeuring, of een vooraf ingestelde, beperkte autorisatie (kanaal, bedrag, periode) die je zelf instelt en kunt intrekken.
+## Centrale checklist (roadmap.md)
+Per taak: gewenst resultaat · status (niet gestart / in uitvoering / geblokkeerd / geïmplementeerd / getest / goedgekeurd) · implementatie · afhankelijkheden · testmethode · acceptatiecriteria · bewijs (testrun, ingelogde browsertest, screenshot, SQL-isolatietest, scan, CI, commit). Bestaande code alleen is nooit "klaar".
 
-## Definitie van "klaar"
-Elke taak in de centrale checklist heeft: gewenst resultaat · huidige status · implementatie · afhankelijkheden · testmethode · acceptatiecriteria · bewijs (testrun, ingelogde browsertest met schermafbeelding, SQL-test of scanresultaat). Code die bestaat of een scherm dat er goed uitziet is niet klaar; een losse unit test is nooit voldoende bewijs voor een gebruikersstap.
+## Fase 0 — Volledige inventaris en nulmeting (start na goedkeuring)
+1. Routekaart: alle publieke en ingelogde routes, met screenshot desktop, tablet en mobiel, en per route een beslissing: opnieuw ontwerpen / samenvoegen / expertzone / behouden / uit het zicht (adres blijft).
+2. Flowkaart: alle bestaande gebruikersflows met waar ze werken en waar ze breken.
+3. Componentenoverzicht en UX-problemeninventaris (taalmenging, jargon, testdata, lege staten, fouttoestanden, mobiel).
+4. Nova-functiekaart: per stap van de groeicyclus bestaat / verbeteren / nieuw, met codeverwijzing.
+5. Integratiematrix: per kanaal authenticatie, lezen, sync, analyse, voorbereiden, uitvoeren, foutafhandeling, teststatus; status bestaand / gedeeltelijk / simulatie / toekomstig.
+6. Technische afhankelijkhedenkaart: database en migraties (live vs staging), serverfuncties, rollen en rechten, abonnementen en credits, CRM/leads/campagnes/content/resultaten.
+7. Beveiligingsoverzicht: openstaande scanbevindingen, SSRF/DNS-rebinding, multi-tenancy en RLS.
+8. Nulmeting GitHub en CI per check, build, typecheck, volledige testsuite en RLS-isolatietest.
+9. Oplosbare problemen binnen het mandaat (zonder database of productie te raken) meteen oplossen en hertesten.
+10. Rapport fase 0, daarna stoppen.
 
-## Fase 0 — Inventaris en nulmeting
-- Elke route, pagina en workflow (publiek en ingelogd, desktop en mobiel) krijgt een regel met een redesignbeslissing: opnieuw ontwerpen, samenvoegen, naar expertzone, of verwijderen uit het zicht (adres blijft werken).
-- Nova-functiekaart: per stap van de groeicyclus wat bestaat, wat verbeterd moet worden en wat nieuw is.
-- Integratiematrix (zie fase 5) en stand van GitHub/CI per check.
-- Bewijs: checklist met één regel per route/flow, gekoppeld aan schermafbeeldingen van de huidige stand.
+## Fase 1 — Databasevoorstel en technische stabilisatie
+Per migratie 0061–0095: wat ze wijzigt, betrokken tabellen/policies/functies, afhankelijkheden, afhankelijke functionaliteit, risico's, impact bij niet toepassen, rollback, benodigde tests. Eén apart wijzigingsvoorstel; niets uitvoeren. Stabiliseren: build, types, tests, CI, beveiliging, toegangscontrole, foutafhandeling. Tests met gevolgen alleen op aantoonbaar geïsoleerde staging.
 
-## Fase 1 — Databasevoorstel (geen uitvoering)
-- Inventaris van 0061–0095: wat elke stap doet, afhankelijkheden, risico's, terugdraaiplan, en wat in de app stuk blijft zonder.
-- Afzonderlijk wijzigingsvoorstel aan jou; toepassen pas na jouw expliciete akkoord, in kleine pakketten met isolatietest en volledige testsuite na elk pakket.
-- Tot dan: ontwikkelen en testen op staging.
-
-## Fase 2 — Nieuw ontwerpsysteem (niet vanuit de huidige interface)
-- Opnieuw vanaf nul: informatiearchitectuur, componenten, typografie, kleur, iconen, lege staten, fout- en hersteltoestanden, mobiel-eerst.
-- Eén taalbron met NL/EN/FR; automatische controle blokkeert ontbrekende of Engelse resten in NL/FR; ondernemerstaal, geen technische woorden.
-- Structuur:
+## Fase 2 — Nieuwe productarchitectuur en ontwerpsysteem
+Vanuit de ondernemer, niet vanuit de huidige interface: informatiearchitectuur, navigatie, typografie, kleur, componenten, formulieren, lege en fouttoestanden, desktop/tablet/mobiel, volledige NL/FR/EN.
 ```text
-Vandaag      Nova, goed te keuren, één volgende stap
+Vandaag      Nova, prioriteiten, goedkeuringen, volgende stap
 Groeiplan    strategie, campagnes, tijdlijn, content, budget
 Klanten      aanvragen, opvolging, verkopen
-Resultaten   één pagina: omzet, kosten, rapporten, metingen
+Resultaten   omzet, kosten, prestaties, metingen
 Instellingen bedrijf, koppelingen, team, abonnement, facturatie, meldingen, privacy
-Help         uitleg, Nova vragen, contact
+Help         uitleg, Nova, ondersteuning
 ```
+Rustig, premium, geen technische dashboards; elke bestaande waardevolle functie krijgt een plek.
 
-## Fase 3 — Alles opnieuw ontwerpen en bouwen
-Elk onderdeel volledig, geen cosmetische uitzonderingen: publieke website, registratie, login, wachtwoordherstel, onboarding (±3 min, 4 vragen, branchevoorstellen), Vandaag, Groeiplan, campagnes en tijdlijn, content met preview/feedback/upload, Klanten/CRM, goedkeuringen, koppelingen, resultaten, instellingen, teambeheer en uitnodigingen, abonnementen, facturatie, meldingen, help en ondersteuning, alle mobiele pagina's. Testdata is onzichtbaar voor gewone gebruikers. Expertpagina's alleen in een expertzone.
+## Fase 3 — Volledige website- en applicatieredesign
+Alle onderdelen uit het mandaat, van publieke site, registratie, login en herstel tot onboarding (~3 minuten eerste waarde), Vandaag, Groeiplan, campagnes en tijdlijn, contentstudio, CRM, leads, goedkeuringen, koppelingen, resultaten, instellingen, team, abonnement, facturatie, meldingen, help en alle mobiele flows. Geen schijnfunctionaliteit; testdata en experimenten onzichtbaar; expertzone voor geavanceerde functies.
 
-## Fase 4 — Nova als functionele groeipartner
-- Per cyclusstap een concrete Nova-functie: bedrijf samenvatten uit bevestigde feiten; kansen uit regels en metingen; strategie en 90/180-dagenplan; campagnes en content voorbereiden; goedkeuringsvoorstellen; uitvoering via goedgekeurde koppelingen; meten; optimalisatievoorstellen na resultaten.
-- Betrouwbaarheid: elke uitspraak gelabeld (feit, berekend, schatting, hypothese, aanbeveling, ontbreekt); bij ontbrekende info vraagt Nova eerst; bronnen zichtbaar; nooit verzonnen cijfers.
-- Budget en ROI altijd als bandbreedte met aannames, nooit als garantie; uitgaven alleen binnen goedgekeurde grenzen.
-- Gezicht en plaats: vaste illustratie met enkele uitdrukkingen, welkom op Vandaag, Nova-knop op elke pagina, "Nova heeft dit voorbereid — jij beslist".
+## Fase 4 — Nova als volledige groeipartner
+Alle Nova-taken uit het mandaat (bedrijf begrijpen, website/documenten analyseren, concurrentie, strategie, 90/180-dagenplan, budgetscenario's, campagnes/content/taken, goedkeuringen, uitvoering via echte koppelingen, interpretatie, verbetervoorstellen). Elke uitspraak gelabeld (feit, berekend, schatting, hypothese, aanbeveling, ontbreekt), met bronnen en aannames; budget en ROI als bandbreedte; nooit verzonnen cijfers of acties.
 
-## Fase 5 — Integraties die echt werken
-Matrix per kanaal: authenticatie · lezen · synchroniseren · analyseren · voorbereiden · uitvoeren · foutafhandeling · teststatus, met status bestaand / gedeeltelijk / simulatie / toekomstig. In de app staat een simulatie nooit als "verbonden".
-- Leesverbindingen (Google Analytics, Search Console, HubSpot, Stripe) live na toestemming voor de sleutelkluis.
-- Eerste echte publicatiekoppeling (voorstel Meta) na ontwikkelaarsaccount en Meta-goedkeuring; daarna LinkedIn, Google Ads, e-mail.
-- Eigen koppelingen (webhooks, Zapier/Make/n8n) met ondertekende verzoeken en logboek.
+## Fase 5 — Echte integraties en automatisering
+Google Analytics, Search Console, HubSpot, Stripe, Meta, LinkedIn, Google Ads, e-mail, webhooks, Zapier/Make/n8n, voor zover accounts en toestemmingen er zijn. Testen van verlopen tokens, opnieuw verbinden, ingetrokken rechten, syncfouten, storingen, limieten, dubbels en veilig verbreken. Simulatie nooit als "verbonden".
 
-## Fase 6 — Commerciële levenscyclus end-to-end
-Elke stap getest in een ingelogde browser op staging, desktop en mobiel, voor restaurant, fitness, B2B-software, webshop en lokale dienstverlening. Acceptatiecriteria:
-- Registratie en login: nieuw account, bevestiging, herstel werken zonder hulp.
-- Onboarding → bedrijfsprofiel → strategie: groeiplan binnen 5 minuten, in één taal.
-- Campagnes en budget: plan met tijdlijn en bandbreedte, aanpasbaar.
-- Goedkeuring → uitvoering: niets gaat extern zonder goedkeuring; afgewezen = niets verstuurd.
-- Aanvraag via publiek formulier → Klanten → deal → verkoop, zonder fouten of dubbels.
-- Resultaten: cijfers herleidbaar tot bron, handmatig ingevoerd duidelijk gemarkeerd.
-- Abonnement, betaling, wijziging, opzegging en factuur werken in testmodus.
+## Fase 6 — Commerciële end-to-endvalidatie
+Vijf scenario's (restaurant, fitness, B2B-software, webshop, lokale dienstverlening) door alle 16 stappen van registratie tot optimalisatie, ingelogd op desktop en mobiel, op geïsoleerde staging. Volledig Stripe-testproces inclusief downgrade, mislukte betalingen, webhook-herhaling en -dubbels, heractivering, facturen en herstel.
 
 ## Fase 7 — Kwaliteit, veiligheid en vrijgave
-Verplichte oplevercriteria:
-- Toegankelijkheid WCAG 2.2 AA (toetsenbord, contrast, schermlezer).
-- Performance: snelle eerste weergave op mobiel, geen verspringende pagina's.
-- Responsief op telefoon, tablet en desktop.
-- Foutafhandeling en herstel op elke pagina; geen lege of vastgelopen schermen.
-- Privacy: privacyverklaring, verwerkersinfo, export en verwijdering van gegevens (juridische tekst door jou te bevestigen).
-- Auditlog van goedkeuringen, uitvoeringen, rolwijzigingen en betalingen.
-- AI-beveiliging: onbetrouwbare inhoud afgeschermd, AI kan alleen voorstellen.
-- Multi-tenancy: isolatietests tussen bedrijven en werkruimtes slagen.
-- Securityscan zonder fouten; websitescan-restrisico benoemd; externe pentest geadviseerd.
-- Eindrapport: per checklistregel het bewijs. Publiceren pas na jouw akkoord.
-
-## Wat jouw aparte toestemming of input vraagt
-- Wijzigingsvoorstel gedeelde database (0061–0095).
-- Gebruik van de sleutelkluis.
-- Ontwikkelaarsaccounts Meta, LinkedIn, Google.
-- Juridische teksten en bedrijfsgegevens.
-- Publiceren, live betalingen, advertentie-uitgaven.
-Ontbreekt iets, dan noteer ik het en werk ik verder aan alles wat ervan los staat.
+WCAG 2.2 AA, toetsenbord, schermlezer, contrast, mobiele prestaties, foutafhandeling, privacy, export en verwijdering, auditlogs, AI-beveiliging, multi-tenancy, SSRF/DNS-rebinding, integratiebeveiliging, logging en monitoring, back-ups, e-mailaflevering, operationele betrouwbaarheid. Volledige securityscan met documentatie, advies externe pentest, eindrapport met bewijs per checklistregel. Publiceren pas na jouw akkoord.
 
 ## Technische details
-- Checklist in `roadmap.md`, één regel per taak met de zeven velden.
-- Ingelogde E2E met Playwright tegen staging-accounts per branche; isolatie aangetoond via `tests/sql/rls_isolation.sql`; `bunx vitest run` en formatcontrole voor elke commit.
-- Vertaalcontrole als test over NL/FR-sleutels; navigatie bewaakt door `src/test/navigation.test.ts`.
-- Nova-teksten via één persona-module; AI-aanroepen blijven via `meteredGenerate` en de labels via `CLAIM_RULE`.
-- Toegankelijkheid via automatische axe-controles in de E2E-tests.
+- Tests: Playwright E2E (staging-accounts per scenario), `tests/sql/rls_isolation.sql`, `bunx vitest run`, format- en typecontroles, vertaaltests NL/FR/EN, `src/test/navigation.test.ts`, axe-controles.
+- Behouden afspraken: AI via `meteredGenerate`, centrale Nova-personamodule, `CLAIM_RULE`.
+- Fase 0 levert zijn kaarten als documenten onder `docs/phase-0/` met screenshots, gekoppeld aan regels in `roadmap.md`.
