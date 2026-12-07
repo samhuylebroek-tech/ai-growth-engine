@@ -1,3 +1,19 @@
+# Masterplan — fase 0 (7 dec 2026) — status: opgeleverd, wacht op goedkeuring fase 1
+
+| Taak | Status | Bewijs |
+| --- | --- | --- |
+| Omgevingen aantonen | Getest | docs/phase-0/01 (preflight staging, .env, cloud-status) |
+| Routekaart + redesignbeslissing (43 routes) | Geïmplementeerd | docs/phase-0/02 + 18 screenshots |
+| Flowkaart | Geïmplementeerd | docs/phase-0/03 |
+| Nova-functiekaart | Geïmplementeerd | docs/phase-0/04 |
+| Integratiematrix | Geïmplementeerd | docs/phase-0/05 |
+| Afhankelijkhedenkaart | Geïmplementeerd | docs/phase-0/06 |
+| UX-problemen | Geïmplementeerd | docs/phase-0/07 |
+| Beveiliging nulmeting | Getest | docs/phase-0/08 (60/60 staging) |
+| GitHub/CI-nulmeting + CI-fouten (lint, audit) | Getest lokaal | docs/phase-0/09; CI na sync te bevestigen |
+| Ingelogde screenshots desktop/mobiel | Geblokkeerd | Database gepauzeerd; staging-wachtwoorden ontbreken |
+| Commerciële toets per fase | Niet gestart | Vanaf fase 1 in elk rapport |
+
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
 - Open: page-by-page redesign of Marketing, Klanten, Resultaten, Instellingen; 3-minute onboarding; hiding QA/test records; four sector journeys signed-in (needs staging browser login); full desktop/mobile audit.

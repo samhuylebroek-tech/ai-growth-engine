@@ -87,3 +87,4 @@ use the editor.
 - Paid features require `org_plan_active` (proposal 0094); inactive plans are refused in SQL.
 - Setup and planning rules live in `src/lib/AGENTS.md`.
 - Payments (0095): test mode; only the signed webhook uses service role, solely for `apply_stripe_subscription`, so browsers cannot change billing.
+- Masterplan phases (0–7) are documented under `docs/phase-<n>/` and tracked at the top of `roadmap.md`; each phase ends with one report and waits for owner approval.

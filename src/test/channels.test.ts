@@ -8,7 +8,8 @@ describe("channel catalogue", () => {
     for (const g of CHANNEL_GROUPS) expect(CHANNELS.some((c) => c.group === g)).toBe(true);
   });
   it("only offers test mode for simulated providers that exist", () => {
-    for (const c of CHANNELS.filter((x) => x.sim)) expect(providerByKey(c.sim!)?.simulated).toBe(true);
+    for (const c of CHANNELS.filter((x) => x.sim))
+      expect(providerByKey(c.sim!)?.simulated).toBe(true);
   });
   it("is connected only with a stored live connection", () => {
     const ga = CHANNELS.find((c) => c.key === "google_analytics")!;
