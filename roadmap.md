@@ -14,6 +14,8 @@
 | Ingelogde screenshots desktop/mobiel | Geblokkeerd | Database gepauzeerd; staging-wachtwoorden ontbreken |
 | Commerciële toets per fase | Niet gestart | Vanaf fase 1 in elk rapport |
 
+## Fase 1 — databasevoorstellen: dossiers klaar (docs/phase-1), niets toegepast; wacht op goedkeuring per pakket
+
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
 - Open: page-by-page redesign of Marketing, Klanten, Resultaten, Instellingen; 3-minute onboarding; hiding QA/test records; four sector journeys signed-in (needs staging browser login); full desktop/mobile audit.
