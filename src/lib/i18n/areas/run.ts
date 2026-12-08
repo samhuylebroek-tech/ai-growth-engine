@@ -19,9 +19,9 @@ export const run = defineArea("run", {
       "Specialists may also prepare drafts, content and plans. Each run is started by a team member.",
     "run.modeHint.3": "Every AI run waits for an admin's approval before it starts.",
     "run.modeHint.4":
-      "The growth assistant may run up to 3 ready tasks at a time within the credit limits, stopping at the first problem.",
+      "Nova may run up to 3 ready tasks at a time within the credit limits, stopping at the first problem.",
     "run.modeLabel": "How much the AI may do",
-    "run.suggested": "Growth assistant suggests: {s}",
+    "run.suggested": "Nova suggests: {s}",
     "run.specialist": "Specialist",
     "run.typeLabel": "Kind of work",
     "run.type.analysis": "Analysis",
@@ -72,7 +72,7 @@ export const run = defineArea("run", {
     "run.st.cancelled": "Cancelled",
     "run.st.rejected": "Rejected",
     "run.result": "Specialist result",
-    "run.reviewTitle": "Growth assistant check",
+    "run.reviewTitle": "Nova check",
     "run.next.accept": "Ready for your review. Accept it to complete the task.",
     "run.next.fill_gaps": "Fill the listed information gaps before relying on it.",
     "run.next.approve_external":
@@ -180,9 +180,9 @@ export const run = defineArea("run", {
       "Specialisten mogen ook concepten, content en plannen voorbereiden. Een teamlid start elke opdracht.",
     "run.modeHint.3": "Elke AI-opdracht wacht op goedkeuring van een beheerder voordat hij start.",
     "run.modeHint.4":
-      "De groeiassistent mag tot 3 klaarstaande taken tegelijk uitvoeren binnen de tegoedlimieten en stopt bij het eerste probleem.",
+      "Nova mag tot 3 klaarstaande taken tegelijk uitvoeren binnen de tegoedlimieten en stopt bij het eerste probleem.",
     "run.modeLabel": "Hoeveel de AI mag doen",
-    "run.suggested": "Groeiassistent stelt voor: {s}",
+    "run.suggested": "Nova stelt voor: {s}",
     "run.specialist": "Specialist",
     "run.typeLabel": "Soort werk",
     "run.type.analysis": "Analyse",
@@ -233,7 +233,7 @@ export const run = defineArea("run", {
     "run.st.cancelled": "Geannuleerd",
     "run.st.rejected": "Afgewezen",
     "run.result": "Resultaat van de specialist",
-    "run.reviewTitle": "Controle door groeiassistent",
+    "run.reviewTitle": "Controle door Nova",
     "run.next.accept": "Klaar voor jouw beoordeling. Aanvaard het om de taak af te ronden.",
     "run.next.fill_gaps": "Vul de genoemde ontbrekende informatie aan voordat je erop vertrouwt.",
     "run.next.approve_external":
@@ -346,9 +346,9 @@ export const run = defineArea("run", {
     "run.modeHint.3":
       "Chaque exécution IA attend la validation d’un administrateur avant de démarrer.",
     "run.modeHint.4":
-      "L’assistant de croissance peut exécuter jusqu’à 3 tâches prêtes à la fois dans les limites de crédits, et s’arrête au premier problème.",
+      "Nova peut exécuter jusqu’à 3 tâches prêtes à la fois dans les limites de crédits, et s’arrête au premier problème.",
     "run.modeLabel": "Ce que l’IA peut faire",
-    "run.suggested": "L’assistant de croissance propose : {s}",
+    "run.suggested": "Nova propose : {s}",
     "run.specialist": "Spécialiste",
     "run.typeLabel": "Type de travail",
     "run.type.analysis": "Analyse",
@@ -400,7 +400,7 @@ export const run = defineArea("run", {
     "run.st.cancelled": "Annulée",
     "run.st.rejected": "Refusée",
     "run.result": "Résultat du spécialiste",
-    "run.reviewTitle": "Contrôle de l’assistant de croissance",
+    "run.reviewTitle": "Contrôle de Nova",
     "run.next.accept": "Prêt pour votre relecture. Acceptez-le pour terminer la tâche.",
     "run.next.fill_gaps": "Complétez les informations manquantes avant de vous y fier.",
     "run.next.approve_external":

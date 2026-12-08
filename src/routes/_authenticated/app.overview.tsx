@@ -67,6 +67,7 @@ import { HomeThisWeek } from "@/components/app/home-this-week";
 import { GrowthJourney } from "@/components/growth/growth-journey";
 import { HowItWorks, useGuide } from "@/components/app/how-it-works";
 import { HelpCircle, BarChart3 } from "lucide-react";
+import { NovaWelcome } from "@/components/app/nova";
 
 export const Route = createFileRoute("/_authenticated/app/overview")({
   head: () => localHead("command"),
@@ -516,6 +517,7 @@ function Overview() {
           </>
         }
       />
+      <NovaWelcome />
       {q.isLoading && (
         <p role="status" className="py-8 text-sm text-muted-foreground">
           {t("home.loading")}
@@ -768,11 +770,7 @@ function Overview() {
                   })}
             </div>
             <aside className="min-w-0 space-y-7 border-t border-border pt-7 xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
-              <section>
-                <div className="mb-4 flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-primary" />
-                  <h2 className="text-base font-semibold">{t("home.officer")}</h2>
-                </div>
+              <section aria-label={t("home.officer")}>
                 <GrowthQuestion />
                 <p className="mt-3 text-2xs text-muted-foreground">
                   {t("home.confirmedFacts", { n: confirmed.length, ws: o.workspace?.name ?? "" })}

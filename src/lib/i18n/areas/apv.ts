@@ -26,7 +26,7 @@ export const apv = defineArea("apv", {
     "apv.decidedAt": "Decided {d}",
     "apv.emptyPending": "Nothing waiting",
     "apv.emptyDecided": "No decisions yet",
-    "apv.emptyText": "When the growth assistant recommends an action, it appears here for review.",
+    "apv.emptyText": "When Nova recommends an action, it appears here for review.",
     "apv.policyIntro":
       "Block capabilities your organization does not want proposed. Every external action still requires approval.",
     "apv.policyFailed": "Policies could not load.",
@@ -69,8 +69,7 @@ export const apv = defineArea("apv", {
     "apv.decidedAt": "Beslist op {d}",
     "apv.emptyPending": "Niets in afwachting",
     "apv.emptyDecided": "Nog geen beslissingen",
-    "apv.emptyText":
-      "Wanneer de groeiassistent een actie aanbeveelt, verschijnt ze hier ter beoordeling.",
+    "apv.emptyText": "Wanneer Nova een actie aanbeveelt, verschijnt ze hier ter beoordeling.",
     "apv.policyIntro":
       "Blokkeer mogelijkheden die je organisatie niet voorgesteld wil zien. Elke externe actie vraagt nog steeds goedkeuring.",
     "apv.policyFailed": "Het beleid kon niet laden.",
@@ -113,8 +112,7 @@ export const apv = defineArea("apv", {
     "apv.decidedAt": "Décidé le {d}",
     "apv.emptyPending": "Rien en attente",
     "apv.emptyDecided": "Aucune décision pour l'instant",
-    "apv.emptyText":
-      "Quand l’assistant de croissance recommande une action, elle apparaît ici pour examen.",
+    "apv.emptyText": "Quand Nova recommande une action, elle apparaît ici pour examen.",
     "apv.policyIntro":
       "Bloquez les capacités que votre organisation ne veut pas voir proposées. Chaque action externe reste soumise à approbation.",
     "apv.policyFailed": "Les politiques n'ont pas pu être chargées.",

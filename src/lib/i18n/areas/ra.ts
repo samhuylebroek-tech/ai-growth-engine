@@ -3,11 +3,11 @@ import { defineArea } from "../define";
 // AI re-planning analysis (proposal 0082). Keys start with "ra.".
 export const ra = defineArea("ra", {
   en: {
-    "ra.title": "Growth assistant analysis",
+    "ra.title": "Nova analysis",
     "ra.intro":
-      "The growth assistant can explain this proposal from the task's own records: cause, consequences, the effect on other tasks and which option fits best. This uses AI credits; nothing changes until an editor approves.",
+      "Nova can explain this proposal from the task's own records: cause, consequences, the effect on other tasks and which option fits best. This uses AI credits; nothing changes until an editor approves.",
     "ra.ask": "Ask for an analysis (uses AI credits)",
-    "ra.asking": "The growth assistant is analysing…",
+    "ra.asking": "Nova is analysing…",
     "ra.done": "Analysis saved: {c} credits used.",
     "ra.unconfirmed":
       "The analysis could not be confirmed. Recover saved work before trying again; it will not be charged twice.",
@@ -21,8 +21,8 @@ export const ra = defineArea("ra", {
     "ra.option": "Option {k}",
     "ra.riskOf": "risk: {r}",
     "ra.recommended": "Recommended: option {k}",
-    "ra.recommendedNone": "The growth assistant does not recommend any of these options.",
-    "ra.badge": "recommended by the growth assistant",
+    "ra.recommendedNone": "Nova does not recommend any of these options.",
+    "ra.badge": "recommended by Nova",
     "ra.extra": "Further ideas (not applied by approving an option)",
     "ra.x.split": "Split the task",
     "ra.x.merge": "Merge with another task",
@@ -41,11 +41,11 @@ export const ra = defineArea("ra", {
     "ra.history": "AI analysis recommended option {k}",
   },
   nl: {
-    "ra.title": "Analyse van de groeiassistent",
+    "ra.title": "Analyse van Nova",
     "ra.intro":
-      "De groeiassistent kan dit voorstel uitleggen op basis van de eigen gegevens van de taak: oorzaak, gevolgen, het effect op andere taken en welke optie het best past. Dit gebruikt AI-credits; er verandert niets tot een editor goedkeurt.",
+      "Nova kan dit voorstel uitleggen op basis van de eigen gegevens van de taak: oorzaak, gevolgen, het effect op andere taken en welke optie het best past. Dit gebruikt AI-credits; er verandert niets tot een editor goedkeurt.",
     "ra.ask": "Analyse vragen (gebruikt AI-credits)",
-    "ra.asking": "De groeiassistent analyseert…",
+    "ra.asking": "Nova analyseert…",
     "ra.done": "Analyse bewaard: {c} credits gebruikt.",
     "ra.unconfirmed":
       "De analyse kon niet bevestigd worden. Herstel bewaard werk voordat je het opnieuw probeert; er wordt niet dubbel aangerekend.",
@@ -59,8 +59,8 @@ export const ra = defineArea("ra", {
     "ra.option": "Optie {k}",
     "ra.riskOf": "risico: {r}",
     "ra.recommended": "Aanbevolen: optie {k}",
-    "ra.recommendedNone": "De groeiassistent beveelt geen van deze opties aan.",
-    "ra.badge": "aanbevolen door de groeiassistent",
+    "ra.recommendedNone": "Nova beveelt geen van deze opties aan.",
+    "ra.badge": "aanbevolen door Nova",
     "ra.extra": "Verdere ideeën (worden niet toegepast door een optie goed te keuren)",
     "ra.x.split": "Taak opsplitsen",
     "ra.x.merge": "Samenvoegen met een andere taak",
@@ -79,11 +79,11 @@ export const ra = defineArea("ra", {
     "ra.history": "AI-analyse adviseerde optie {k}",
   },
   fr: {
-    "ra.title": "Analyse de l’assistant de croissance",
+    "ra.title": "Analyse de Nova",
     "ra.intro":
-      "L’assistant de croissance peut expliquer cette proposition à partir des données de la tâche : cause, conséquences, effet sur les autres tâches et l’option la plus adaptée. Cela utilise des crédits IA ; rien ne change avant l’approbation d’un éditeur.",
+      "Nova peut expliquer cette proposition à partir des données de la tâche : cause, conséquences, effet sur les autres tâches et l’option la plus adaptée. Cela utilise des crédits IA ; rien ne change avant l’approbation d’un éditeur.",
     "ra.ask": "Demander une analyse (utilise des crédits IA)",
-    "ra.asking": "L’assistant de croissance analyse…",
+    "ra.asking": "Nova analyse…",
     "ra.done": "Analyse enregistrée : {c} crédits utilisés.",
     "ra.unconfirmed":
       "L’analyse n’a pas pu être confirmée. Récupérez le travail enregistré avant de réessayer ; rien ne sera facturé deux fois.",
@@ -97,8 +97,8 @@ export const ra = defineArea("ra", {
     "ra.option": "Option {k}",
     "ra.riskOf": "risque : {r}",
     "ra.recommended": "Recommandée : option {k}",
-    "ra.recommendedNone": "L’assistant de croissance ne recommande aucune de ces options.",
-    "ra.badge": "recommandée par l’assistant de croissance",
+    "ra.recommendedNone": "Nova ne recommande aucune de ces options.",
+    "ra.badge": "recommandée par Nova",
     "ra.extra": "Autres idées (non appliquées en approuvant une option)",
     "ra.x.split": "Scinder la tâche",
     "ra.x.merge": "Fusionner avec une autre tâche",

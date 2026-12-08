@@ -68,7 +68,7 @@ export const ch = defineArea("ch", {
     "ch.cp.separation":
       "Approving this plan does not spend money, publish, send or contact anyone. Each external action needs its own approval and a configured connection.",
     "ch.cp.placeholder":
-      "Paste the growth assistant’s proposal or write your own: opportunity, audience, offer, message, channels, work, timeline, budget, costs, KPIs, risks.",
+      "Paste Nova’s proposal or write your own: opportunity, audience, offer, message, channels, work, timeline, budget, costs, KPIs, risks.",
     "ch.cp.saveDraft": "Save as draft",
     "ch.cp.cancel": "Cancel",
     "ch.cp.tasksTitle": "Turn the approved plan into tasks",
@@ -85,7 +85,7 @@ export const ch = defineArea("ch", {
     "ch.cp.modify": "Modify proposal",
     "ch.cp.needsAdmin": "A business admin decides on this proposal.",
     "ch.cp.none":
-      "No proposal recorded for this campaign yet. Ask the growth assistant for one, or write it yourself.",
+      "No proposal recorded for this campaign yet. Ask Nova for one, or write it yourself.",
     "ch.cp.add": "Add proposal",
     "ch.cp.failed": "The proposal could not be saved. Nothing changed.",
     "ch.cp.empty": "Write the proposal before saving.",
@@ -99,7 +99,7 @@ export const ch = defineArea("ch", {
     "ch.continue": "Continue",
     "ch.back": "Change the objective",
     "ch.manual": "Create the draft yourself",
-    "ch.ask": "Prepare a proposal with the growth assistant",
+    "ch.ask": "Prepare a proposal with Nova",
     "ch.aiCost":
       "Opens an editable question. AI credits are used only when you send it; no campaign is started or money spent.",
     "ch.prompt":
@@ -204,7 +204,7 @@ export const ch = defineArea("ch", {
     "ch.cp.separation":
       "Dit plan goedkeuren geeft geen geld uit, publiceert, verstuurt of contacteert niets. Elke externe actie vraagt een eigen goedkeuring en een ingestelde koppeling.",
     "ch.cp.placeholder":
-      "Plak het voorstel van de groeiassistent of schrijf het zelf: kans, doelgroep, aanbod, boodschap, kanalen, werk, planning, budget, kosten, KPI's, risico's.",
+      "Plak het voorstel van Nova of schrijf het zelf: kans, doelgroep, aanbod, boodschap, kanalen, werk, planning, budget, kosten, KPI's, risico's.",
     "ch.cp.saveDraft": "Opslaan als concept",
     "ch.cp.cancel": "Annuleren",
     "ch.cp.tasksTitle": "Zet het goedgekeurde plan om in taken",
@@ -223,7 +223,7 @@ export const ch = defineArea("ch", {
     "ch.cp.modify": "Voorstel aanpassen",
     "ch.cp.needsAdmin": "Een beheerder van het bedrijf beslist over dit voorstel.",
     "ch.cp.none":
-      "Er is nog geen voorstel voor deze campagne. Vraag er een aan de groeiassistent of schrijf het zelf.",
+      "Er is nog geen voorstel voor deze campagne. Vraag er een aan Nova of schrijf het zelf.",
     "ch.cp.add": "Voorstel toevoegen",
     "ch.cp.failed": "Het voorstel kon niet worden opgeslagen. Er is niets veranderd.",
     "ch.cp.empty": "Schrijf eerst het voorstel.",
@@ -237,7 +237,7 @@ export const ch = defineArea("ch", {
     "ch.continue": "Verder",
     "ch.back": "Doelstelling wijzigen",
     "ch.manual": "Zelf het concept aanmaken",
-    "ch.ask": "Voorstel voorbereiden met de groeiassistent",
+    "ch.ask": "Voorstel voorbereiden met Nova",
     "ch.aiCost":
       "Opent een bewerkbare vraag. Pas wanneer je die verstuurt, gebruik je AI-credits; er start geen campagne en er wordt geen geld uitgegeven.",
     "ch.prompt":
@@ -342,7 +342,7 @@ export const ch = defineArea("ch", {
     "ch.cp.separation":
       "Approuver ce plan ne dépense rien, ne publie, n’envoie et ne contacte rien. Chaque action externe exige sa propre approbation et une connexion configurée.",
     "ch.cp.placeholder":
-      "Collez la proposition de l’assistant de croissance ou rédigez-la : opportunité, audience, offre, message, canaux, travail, calendrier, budget, coûts, KPI, risques.",
+      "Collez la proposition de Nova ou rédigez-la : opportunité, audience, offre, message, canaux, travail, calendrier, budget, coûts, KPI, risques.",
     "ch.cp.saveDraft": "Enregistrer comme brouillon",
     "ch.cp.cancel": "Annuler",
     "ch.cp.tasksTitle": "Transformer le plan approuvé en tâches",
@@ -360,7 +360,7 @@ export const ch = defineArea("ch", {
     "ch.cp.modify": "Modifier la proposition",
     "ch.cp.needsAdmin": "Un administrateur de l’entreprise décide de cette proposition.",
     "ch.cp.none":
-      "Aucune proposition pour cette campagne. Demandez-en une à l’assistant de croissance ou rédigez-la vous-même.",
+      "Aucune proposition pour cette campagne. Demandez-en une à Nova ou rédigez-la vous-même.",
     "ch.cp.add": "Ajouter une proposition",
     "ch.cp.failed": "La proposition n’a pas pu être enregistrée. Rien n’a changé.",
     "ch.cp.empty": "Rédigez d’abord la proposition.",
@@ -374,7 +374,7 @@ export const ch = defineArea("ch", {
     "ch.continue": "Continuer",
     "ch.back": "Modifier l’objectif",
     "ch.manual": "Créer le brouillon vous-même",
-    "ch.ask": "Préparer une proposition avec l’assistant de croissance",
+    "ch.ask": "Préparer une proposition avec Nova",
     "ch.aiCost":
       "Ouvre une question modifiable. Les crédits IA sont utilisés uniquement quand vous l’envoyez ; aucune campagne ne démarre et rien n’est dépensé.",
     "ch.prompt":

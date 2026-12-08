@@ -6,7 +6,7 @@ export const rp = defineArea("rp", {
     "rp.tab": "Re-plan",
     "rp.title": "Re-planning",
     "rp.intro":
-      "The growth assistant's planning rules look at this task's deadline, what it waits on and what waits on it. This costs no credits and changes nothing until someone with editor rights approves.",
+      "Nova's planning rules look at this task's deadline, what it waits on and what waits on it. This costs no credits and changes nothing until someone with editor rights approves.",
     "rp.none": "This task is on track: no re-planning is needed.",
     "rp.closed": "This task is closed.",
     "rp.why": "Why re-plan",
@@ -116,7 +116,7 @@ export const rp = defineArea("rp", {
     "rp.tab": "Herplannen",
     "rp.title": "Herplanning",
     "rp.intro":
-      "De planningsregels van de groeiassistent bekijken de deadline van deze taak, waar ze op wacht en wat erop wacht. Dit kost geen credits en verandert niets tot iemand met editorrechten goedkeurt.",
+      "De planningsregels van Nova bekijken de deadline van deze taak, waar ze op wacht en wat erop wacht. Dit kost geen credits en verandert niets tot iemand met editorrechten goedkeurt.",
     "rp.none": "Deze taak ligt op schema: herplannen is niet nodig.",
     "rp.closed": "Deze taak is afgesloten.",
     "rp.why": "Waarom herplannen",
@@ -230,7 +230,7 @@ export const rp = defineArea("rp", {
     "rp.tab": "Replanifier",
     "rp.title": "Replanification",
     "rp.intro":
-      "Les règles de planification de l’assistant de croissance examinent l’échéance de cette tâche, ce qu’elle attend et ce qui l’attend. Cela ne coûte aucun crédit et rien ne change avant l’approbation d’un éditeur.",
+      "Les règles de planification de Nova examinent l’échéance de cette tâche, ce qu’elle attend et ce qui l’attend. Cela ne coûte aucun crédit et rien ne change avant l’approbation d’un éditeur.",
     "rp.none": "Cette tâche est dans les temps : aucune replanification n’est nécessaire.",
     "rp.closed": "Cette tâche est clôturée.",
     "rp.why": "Pourquoi replanifier",

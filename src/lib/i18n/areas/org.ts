@@ -33,7 +33,7 @@ export const org = defineArea("org", {
     "org.reportIn": "Reporting currency",
     "org.reportInCur": "Combined in {cur}",
     "org.isolation":
-      "Each business keeps its own profile, goals, budget, connections, team and growth assistant. This page only reads the businesses you can open and never moves data between them. Amounts stay in their own currency; a combined total appears only when an official ECB rate covers every currency.",
+      "Each business keeps its own profile, goals, budget, connections, team and Nova. This page only reads the businesses you can open and never moves data between them. Amounts stay in their own currency; a combined total appears only when an official ECB rate covers every currency.",
     "org.tile.revenue": "Recorded net revenue (sales minus refunds, estimates excluded)",
     "org.revenueOff": "Revenue tracking is not switched on for these businesses yet.",
     "org.financeAdminsOnly":
@@ -202,7 +202,7 @@ export const org = defineArea("org", {
     "org.reportIn": "Rapportagevaluta",
     "org.reportInCur": "Samengevoegd in {cur}",
     "org.isolation":
-      "Elk bedrijf houdt zijn eigen profiel, doelen, budget, koppelingen, team en groeiassistent. Deze pagina leest alleen de bedrijven die jij kunt openen en verplaatst nooit gegevens tussen bedrijven. Bedragen blijven in hun eigen valuta; een samengevoegd totaal verschijnt alleen als een officiële ECB-koers elke valuta dekt.",
+      "Elk bedrijf houdt zijn eigen profiel, doelen, budget, koppelingen, team en Nova. Deze pagina leest alleen de bedrijven die jij kunt openen en verplaatst nooit gegevens tussen bedrijven. Bedragen blijven in hun eigen valuta; een samengevoegd totaal verschijnt alleen als een officiële ECB-koers elke valuta dekt.",
     "org.tile.revenue":
       "Geregistreerde netto-omzet (verkopen min terugbetalingen, zonder schattingen)",
     "org.revenueOff": "Omzetregistratie is voor deze bedrijven nog niet ingeschakeld.",
@@ -373,7 +373,7 @@ export const org = defineArea("org", {
     "org.reportIn": "Devise de reporting",
     "org.reportInCur": "Regroupé en {cur}",
     "org.isolation":
-      "Chaque entreprise garde son propre profil, ses objectifs, son budget, ses connexions, son équipe et son assistant de croissance. Cette page ne lit que les entreprises que vous pouvez ouvrir et ne déplace jamais de données entre elles. Les montants restent dans leur devise ; un total regroupé n’apparaît que si un taux officiel BCE couvre chaque devise.",
+      "Chaque entreprise garde son propre profil, ses objectifs, son budget, ses connexions, son équipe et son Nova. Cette page ne lit que les entreprises que vous pouvez ouvrir et ne déplace jamais de données entre elles. Les montants restent dans leur devise ; un total regroupé n’apparaît que si un taux officiel BCE couvre chaque devise.",
     "org.tile.revenue":
       "Chiffre d’affaires net enregistré (ventes moins remboursements, hors estimations)",
     "org.revenueOff":

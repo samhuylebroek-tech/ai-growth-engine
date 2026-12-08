@@ -35,6 +35,8 @@ import { PlanReview } from "@/components/execution/plan-review";
 import { ExecutionContextPicker } from "@/components/execution/context-picker";
 import type { ExecutionRef } from "@/lib/execution-context";
 import { consumeGrowthDraft, consumeGrowthContext, growthDraftKey } from "@/lib/growth-draft";
+import { NovaAvatar } from "@/components/app/nova-avatar";
+import { NOVA_NAME } from "@/lib/nova";
 
 export const Route = createFileRoute("/_authenticated/app/growth-officer")({
   head: () => localHead("officer"),
@@ -234,7 +236,7 @@ function GrowthOfficer() {
   async function exportConversation() {
     if (!list.length) return;
     const text = list
-      .map((m) => `## ${m.role === "user" ? t("officer.you") : "Growth Officer"}\n\n${m.content}`)
+      .map((m) => `## ${m.role === "user" ? t("officer.you") : NOVA_NAME}\n\n${m.content}`)
       .join("\n\n---\n\n");
     const url = URL.createObjectURL(
       new Blob([`# ${title ?? t("officer.conversationFallback")}\n\n${text}`], {
@@ -251,7 +253,7 @@ function GrowthOfficer() {
     <div>
       <PageHeader
         eyebrow={t("officer.workspaceLabel", { name: o.workspace?.name ?? "" })}
-        title="Growth Officer"
+        title={NOVA_NAME}
         description={t("ph.officer")}
         actions={
           <>
@@ -363,7 +365,7 @@ function GrowthOfficer() {
             )}
             {!conv && !pending ? (
               <div className="py-4 sm:py-10">
-                <Sparkles className="mb-4 h-7 w-7 text-primary sm:mb-6" />
+                <NovaAvatar size="lg" className="mb-4 sm:mb-6" />
                 <h2 className="max-w-lg text-xl font-semibold leading-snug sm:text-2xl">
                   {t("officer.heroA")}
                   <br />
@@ -597,8 +599,8 @@ function Bubble({ role, content, at }: { role: string; content: string; at?: str
             t("officer.you")
           ) : (
             <>
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              Growth Officer
+              <NovaAvatar size="sm" decorative />
+              {NOVA_NAME}
             </>
           )}
         </span>

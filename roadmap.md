@@ -14,7 +14,9 @@
 | Ingelogde screenshots desktop/mobiel | Geblokkeerd | Database gepauzeerd; staging-wachtwoorden ontbreken |
 | Commerciële toets per fase | Niet gestart | Vanaf fase 1 in elk rapport |
 
-## Fase 1 — databasevoorstellen: pakket 1 en 2 live; alles goedgekeurd 7 dec; 0067–0069 live, 0070–0092 (incl. 0087, 0088, 0088a) volgen
+## Fase 1 — databasevoorstellen: pakket 1–6 live; 0067–0092 (incl. 0087, 0088, 0088a, 0091) toegepast en inhoudelijk vergeleken
+
+## Fase 2 — in uitvoering: Nova verwelkomt op Vandaag, begeleidt de bedrijfsverkenning en is herkenbaar bij groei- en campagnevragen; oude assistentnamen zijn in alle talen vervangen
 
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).

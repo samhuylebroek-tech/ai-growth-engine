@@ -19,7 +19,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-type Campaign = { id: string; goal_id: string | null } & Partial<CampaignOsColumns>;
+type Campaign = { id: string; goal_id: string | null } & Omit<
+  Partial<CampaignOsColumns>,
+  "risk_level" | "outcome"
+> & { risk_level?: string; outcome?: string };
 const sel = "w-full min-w-0 rounded-md border border-border bg-background px-2 py-2 text-xs";
 const errText = (e: unknown) =>
   typeof e === "object" && e !== null ? String((e as { message?: unknown }).message ?? "") : "";

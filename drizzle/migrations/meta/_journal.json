@@ -519,6 +519,167 @@
       "when": 1796681374552,
       "tag": "0073_official_exchange_rates",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1796711526522,
+      "tag": "0074_organization_growth_intelligence",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1796711545222,
+      "tag": "0075_organization_credit_overview",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1796711560650,
+      "tag": "0076_atomic_budget_move",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1796711606716,
+      "tag": "0077_evidence_governance",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1796711622551,
+      "tag": "0078_fact_conflict_resolution",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1796711653708,
+      "tag": "0079_decision_memory",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1796711672788,
+      "tag": "0080_business_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1796711710786,
+      "tag": "0081_task_replanning_and_campaign_spend",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1796711736661,
+      "tag": "0082_replan_chain_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1796711781912,
+      "tag": "0083_experiment_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1796711808126,
+      "tag": "0084_simulated_experiment_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1796711833578,
+      "tag": "0085_specialist_quality_control",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1796711861298,
+      "tag": "0086_replan_analysis_and_review_costs",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1796711899056,
+      "tag": "0087_campaign_operating_system",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1796711945176,
+      "tag": "0088_unified_budget_allocation",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1796711991247,
+      "tag": "0089_growth_economics_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1796712003281,
+      "tag": "0090_credit_price_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1796712018316,
+      "tag": "0091_official_rate_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1796712053262,
+      "tag": "0092_security_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1796712073355,
+      "tag": "0093_document_plan_limits_live",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1796712090207,
+      "tag": "0094_metric_baselines_targets",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1796712104090,
+      "tag": "0095_business_answers",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1796712116801,
+      "tag": "0096_campaign_proposal_decisions",
+      "breakpoints": true
     }
   ]
 }

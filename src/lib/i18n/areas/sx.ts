@@ -48,13 +48,13 @@ export const sx = defineArea("sx", {
     "sx.why": "Why it matters:",
     "sx.do": "What you can do:",
     "sx.ifNothing": "If nothing is done:",
-    "sx.ai": "The growth assistant can help you work out the next step.",
+    "sx.ai": "Nova can help you work out the next step.",
     "sx.more": "Explain",
     "sx.initiative_outcome_conflict.why":
       "The plan and the measured results tell different stories, so decisions may rest on the wrong picture.",
     "sx.initiative_outcome_conflict.do": "Check which figure is right and correct the other one.",
     "sx.initiative_outcome_conflict.if":
-      "The growth assistant and reports keep working with two versions of the truth.",
+      "Nova and reports keep working with two versions of the truth.",
     "sx.initiative_outcome_missing.why":
       "Without a measured outcome nobody can tell whether this work paid off.",
     "sx.initiative_outcome_missing.do": "Record the result, or link a metric that measures it.",
@@ -121,7 +121,7 @@ export const sx = defineArea("sx", {
     "sx.facts_conflict.why":
       "Two confirmed facts about your business disagree, so advice may use the wrong one.",
     "sx.facts_conflict.do": "Choose which fact is right; both stay in the history.",
-    "sx.facts_conflict.if": "The growth assistant keeps seeing contradictory information.",
+    "sx.facts_conflict.if": "Nova keeps seeing contradictory information.",
     "sx.campaign_budget_over.why": "The campaign spent more than its budget.",
     "sx.campaign_budget_over.do": "Pause spending or approve a higher budget on purpose.",
     "sx.campaign_budget_over.if": "Costs keep rising without an agreed limit.",
@@ -195,13 +195,13 @@ export const sx = defineArea("sx", {
     "sx.why": "Waarom dit belangrijk is:",
     "sx.do": "Wat je kunt doen:",
     "sx.ifNothing": "Als er niets gebeurt:",
-    "sx.ai": "De groeiassistent kan je helpen de volgende stap uit te werken.",
+    "sx.ai": "Nova kan je helpen de volgende stap uit te werken.",
     "sx.more": "Uitleg",
     "sx.initiative_outcome_conflict.why":
       "Het plan en de gemeten resultaten vertellen iets anders, dus beslissingen kunnen op een verkeerd beeld rusten.",
     "sx.initiative_outcome_conflict.do": "Controleer welk cijfer klopt en corrigeer het andere.",
     "sx.initiative_outcome_conflict.if":
-      "De groeiassistent en rapporten blijven met twee versies van de waarheid werken.",
+      "Nova en rapporten blijven met twee versies van de waarheid werken.",
     "sx.initiative_outcome_missing.why":
       "Zonder gemeten resultaat weet niemand of dit werk iets heeft opgeleverd.",
     "sx.initiative_outcome_missing.do": "Leg het resultaat vast of koppel een meetwaarde.",
@@ -271,7 +271,7 @@ export const sx = defineArea("sx", {
     "sx.facts_conflict.why":
       "Twee bevestigde feiten over je bedrijf spreken elkaar tegen, dus advies kan het verkeerde gebruiken.",
     "sx.facts_conflict.do": "Kies welk feit klopt; beide blijven in de geschiedenis.",
-    "sx.facts_conflict.if": "De groeiassistent blijft tegenstrijdige informatie zien.",
+    "sx.facts_conflict.if": "Nova blijft tegenstrijdige informatie zien.",
     "sx.campaign_budget_over.why": "De campagne gaf meer uit dan haar budget.",
     "sx.campaign_budget_over.do": "Pauzeer de uitgaven of keur bewust een hoger budget goed.",
     "sx.campaign_budget_over.if": "De kosten blijven stijgen zonder afgesproken grens.",
@@ -351,13 +351,13 @@ export const sx = defineArea("sx", {
     "sx.why": "Pourquoi c’est important :",
     "sx.do": "Ce que vous pouvez faire :",
     "sx.ifNothing": "Si rien n’est fait :",
-    "sx.ai": "L’assistant de croissance peut vous aider à définir la prochaine étape.",
+    "sx.ai": "Nova peut vous aider à définir la prochaine étape.",
     "sx.more": "Expliquer",
     "sx.initiative_outcome_conflict.why":
       "Le plan et les résultats mesurés ne disent pas la même chose : les décisions risquent de reposer sur une image fausse.",
     "sx.initiative_outcome_conflict.do": "Vérifiez quel chiffre est juste et corrigez l’autre.",
     "sx.initiative_outcome_conflict.if":
-      "L’assistant de croissance et les rapports continuent avec deux versions de la réalité.",
+      "Nova et les rapports continuent avec deux versions de la réalité.",
     "sx.initiative_outcome_missing.why":
       "Sans résultat mesuré, personne ne sait si ce travail a porté ses fruits.",
     "sx.initiative_outcome_missing.do":
@@ -432,8 +432,7 @@ export const sx = defineArea("sx", {
     "sx.facts_conflict.why":
       "Deux faits confirmés sur votre entreprise se contredisent : les conseils risquent d’utiliser le mauvais.",
     "sx.facts_conflict.do": "Choisissez le bon fait ; les deux restent dans l’historique.",
-    "sx.facts_conflict.if":
-      "L’assistant de croissance continue de voir des informations contradictoires.",
+    "sx.facts_conflict.if": "Nova continue de voir des informations contradictoires.",
     "sx.campaign_budget_over.why": "La campagne a dépensé plus que son budget.",
     "sx.campaign_budget_over.do":
       "Suspendez les dépenses ou approuvez sciemment un budget plus élevé.",

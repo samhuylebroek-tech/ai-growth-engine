@@ -46,10 +46,10 @@ export const gj = defineArea("gj", {
     "gj.situation.cta": "Open growth situation",
     "gj.situation.ready":
       "What goes well, what is unknown and where the biggest opportunity is, from your own records. No credits.",
-    "gj.ask.title": "Ask the growth assistant a prepared question",
+    "gj.ask.title": "Ask Nova a prepared question",
     "gj.ask.cta": "Prepare the question",
     "gj.ask.done":
-      "Your conversations with the growth assistant: {n}. Every statement is labelled so you can see what it rests on.",
+      "Your conversations with Nova: {n}. Every statement is labelled so you can see what it rests on.",
     "gj.ask.todo":
       "One prepared question about the most valuable first step. It costs a few credits; nothing changes without you.",
     "gj.opportunity.title": "Understand the most important opportunity",
@@ -142,10 +142,10 @@ export const gj = defineArea("gj", {
     "gj.situation.cta": "Groeisituatie openen",
     "gj.situation.ready":
       "Wat goed gaat, wat onbekend is en waar de grootste kans ligt, uit je eigen gegevens. Kost geen credits.",
-    "gj.ask.title": "Stel de groeiassistent een klaargezette vraag",
+    "gj.ask.title": "Stel Nova een klaargezette vraag",
     "gj.ask.cta": "Vraag klaarzetten",
     "gj.ask.done":
-      "Jouw gesprekken met de groeiassistent: {n}. Elke uitspraak heeft een label, zodat je ziet waarop ze rust.",
+      "Jouw gesprekken met Nova: {n}. Elke uitspraak heeft een label, zodat je ziet waarop ze rust.",
     "gj.ask.todo":
       "Eén klaargezette vraag over de waardevolste eerste stap. Het kost een paar credits; er verandert niets zonder jou.",
     "gj.opportunity.title": "Begrijp de belangrijkste groeikans",
@@ -243,10 +243,10 @@ export const gj = defineArea("gj", {
     "gj.situation.cta": "Ouvrir la situation de croissance",
     "gj.situation.ready":
       "Ce qui va bien, ce qui est inconnu et où se trouve la plus grande opportunité, à partir de vos propres données. Sans crédits.",
-    "gj.ask.title": "Poser une question préparée à l’assistant de croissance",
+    "gj.ask.title": "Poser une question préparée à Nova",
     "gj.ask.cta": "Préparer la question",
     "gj.ask.done":
-      "Vos conversations avec l’assistant de croissance : {n}. Chaque affirmation est étiquetée pour montrer sur quoi elle repose.",
+      "Vos conversations avec Nova : {n}. Chaque affirmation est étiquetée pour montrer sur quoi elle repose.",
     "gj.ask.todo":
       "Une question préparée sur la première étape la plus utile. Elle coûte quelques crédits ; rien ne change sans vous.",
     "gj.opportunity.title": "Comprendre l’opportunité la plus importante",

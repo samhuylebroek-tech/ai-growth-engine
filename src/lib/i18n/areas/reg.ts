@@ -3,7 +3,7 @@ import { defineArea } from "../define";
 // Names of growth specialists and capabilities, and the specialists page. Keys start with "reg.".
 export const reg = defineArea("reg", {
   en: {
-    "reg.agent.growth_officer.name": "Growth assistant",
+    "reg.agent.growth_officer.name": "Nova",
     "reg.agent.growth_officer.desc":
       "Your main AI partner. Understands your business and coordinates the other agents.",
     "reg.agent.business_intelligence.name": "Business Intelligence",
@@ -51,7 +51,7 @@ export const reg = defineArea("reg", {
     "reg.cap.email.send_campaign.desc": "Send a campaign through a connected email provider.",
     "reg.cap.crm.create_lead.name": "Create CRM lead",
     "reg.cap.crm.create_lead.desc": "Create a lead in a connected CRM.",
-    "reg.ext.growth_officer.name": "Growth assistant",
+    "reg.ext.growth_officer.name": "Nova",
     "reg.ext.business_intelligence.name": "Business Intelligence",
     "reg.ext.approvals.name": "Approvals",
     "reg.ext.strategy.name": "Strategy & Opportunities",
@@ -63,7 +63,7 @@ export const reg = defineArea("reg", {
     "reg.ext.reports.name": "Reports",
     "reg.title": "Growth specialists",
     "reg.intro": "Available research and planning, with clear boundaries.",
-    "reg.workGo": "Work with growth assistant",
+    "reg.workGo": "Work with Nova",
     "reg.openConversation": "Open conversation",
     "reg.research": "Research business",
     "reg.openWorkspace": "Open specialist workspace",
@@ -85,7 +85,7 @@ export const reg = defineArea("reg", {
     "reg.role.viewer": "Viewer",
   },
   nl: {
-    "reg.agent.growth_officer.name": "Groeiassistent",
+    "reg.agent.growth_officer.name": "Nova",
     "reg.agent.growth_officer.desc":
       "Je belangrijkste AI-partner. Begrijpt je bedrijf en coördineert de andere agenten.",
     "reg.agent.business_intelligence.name": "Bedrijfsinzicht",
@@ -136,7 +136,7 @@ export const reg = defineArea("reg", {
     "reg.cap.crm.create_lead.name": "Mogelijke klant toevoegen aan klantenbeheer",
     "reg.cap.crm.create_lead.desc":
       "Een mogelijke klant toevoegen aan het gekoppelde klantenbeheer.",
-    "reg.ext.growth_officer.name": "Groeiassistent",
+    "reg.ext.growth_officer.name": "Nova",
     "reg.ext.business_intelligence.name": "Bedrijfsinzicht",
     "reg.ext.approvals.name": "Goedkeuringen",
     "reg.ext.strategy.name": "Strategie & kansen",
@@ -148,7 +148,7 @@ export const reg = defineArea("reg", {
     "reg.ext.reports.name": "Rapporten",
     "reg.title": "Groeispecialisten",
     "reg.intro": "Beschikbaar onderzoek en planning, met duidelijke grenzen.",
-    "reg.workGo": "Werken met de groeiassistent",
+    "reg.workGo": "Werken met Nova",
     "reg.openConversation": "Gesprek openen",
     "reg.research": "Bedrijf onderzoeken",
     "reg.openWorkspace": "Werkruimte van de specialist openen",
@@ -170,7 +170,7 @@ export const reg = defineArea("reg", {
     "reg.role.viewer": "Kijker",
   },
   fr: {
-    "reg.agent.growth_officer.name": "Assistant de croissance",
+    "reg.agent.growth_officer.name": "Nova",
     "reg.agent.growth_officer.desc":
       "Votre principal partenaire IA. Comprend votre entreprise et coordonne les autres agents.",
     "reg.agent.business_intelligence.name": "Intelligence d'entreprise",
@@ -222,7 +222,7 @@ export const reg = defineArea("reg", {
     "reg.cap.email.send_campaign.desc": "Envoyer une campagne via un fournisseur e-mail connecté.",
     "reg.cap.crm.create_lead.name": "Créer un lead CRM",
     "reg.cap.crm.create_lead.desc": "Créer un lead dans un CRM connecté.",
-    "reg.ext.growth_officer.name": "Assistant de croissance",
+    "reg.ext.growth_officer.name": "Nova",
     "reg.ext.business_intelligence.name": "Intelligence d'entreprise",
     "reg.ext.approvals.name": "Approbations",
     "reg.ext.strategy.name": "Stratégie et opportunités",
@@ -234,7 +234,7 @@ export const reg = defineArea("reg", {
     "reg.ext.reports.name": "Rapports",
     "reg.title": "Spécialistes de la croissance",
     "reg.intro": "Recherche et planification disponibles, avec des limites claires.",
-    "reg.workGo": "Travailler avec l’assistant de croissance",
+    "reg.workGo": "Travailler avec Nova",
     "reg.openConversation": "Ouvrir la conversation",
     "reg.research": "Étudier l'entreprise",
     "reg.openWorkspace": "Ouvrir l'espace du spécialiste",

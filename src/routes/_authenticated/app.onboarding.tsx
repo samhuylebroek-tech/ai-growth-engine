@@ -28,6 +28,7 @@ import { SECTIONS, type SectionId } from "@/lib/onboarding/questions";
 import { GrowthJourney } from "@/components/growth/growth-journey";
 import { PlanLaunch } from "@/components/onboarding/plan-launch";
 import { ensureSetupGoal, setupNumbers, type SetupGoal } from "@/lib/onboarding/goal";
+import { NovaGuide } from "@/components/app/nova";
 
 type Step = "basics" | SectionId | "summary" | "plan";
 const STEPS: readonly string[] = ["basics", ...SECTIONS, "summary", "plan"];
@@ -81,17 +82,28 @@ function Onboarding() {
   const startHere =
     !data.data.profile?.onboarding_completed_at && can(o.workspaceRole, "profile.confirm");
   if (!section)
-    return startHere ? <BasicsFlow key={scope} /> : <GuidedOverview key={scope} data={data.data} />;
+    return (
+      <>
+        <NovaGuide />
+        {startHere ? <BasicsFlow key={scope} /> : <GuidedOverview key={scope} data={data.data} />}
+      </>
+    );
   if (section === "summary")
     return (
       <div key={scope}>
+        <NovaGuide />
         <UnderstandingSummary data={data.data} />
         <div className="mx-auto max-w-3xl">
           <GrowthJourney />
         </div>
       </div>
     );
-  return <SectionForm key={`${scope}:${section}`} section={section} data={data.data} />;
+  return (
+    <>
+      <NovaGuide />
+      <SectionForm key={`${scope}:${section}`} section={section} data={data.data} />
+    </>
+  );
 }
 type ReviewFact = DiscoveryFact & { accepted: boolean };
 const list = (text: string) =>

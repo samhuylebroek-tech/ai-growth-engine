@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { NovaAvatar } from "@/components/app/nova-avatar";
 import { useOrg } from "@/lib/org-context";
 import { useI18n } from "@/lib/i18n";
 import { can } from "@/lib/permissions";
@@ -37,7 +37,7 @@ export function CampaignGuidance({ campaignId, advice }: { campaignId?: string; 
         disabled={!allowed}
         onClick={open}
       >
-        <Sparkles />
+        <NovaAvatar size="sm" decorative />
         {t(advice ? "ci.guide" : campaignId ? "ch.guide.campaign" : "ch.guide.overview")}
       </Button>
       <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">

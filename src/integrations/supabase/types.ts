@@ -491,14 +491,39 @@ export type Database = {
           },
         ]
       }
+      audit_chain_head: {
+        Row: {
+          hash: string
+          id: boolean
+          seq: number
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          hash: string
+          id?: boolean
+          seq: number
+          started_at?: string
+        }
+        Update: {
+          hash?: string
+          id?: boolean
+          seq?: number
+          started_at?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
           actor_id: string | null
+          chain_seq: number | null
           created_at: string
           id: number
           metadata: NonNullable<Json>
           org_id: string | null
+          prev_hash: string | null
+          row_hash: string | null
           target_id: string | null
           target_type: string | null
         }
@@ -506,20 +531,26 @@ export type Database = {
         Insert: {
           action: string
           actor_id?: string | null
+          chain_seq?: number | null
           created_at?: string
           id?: never
           metadata?: NonNullable<Json>
           org_id?: string | null
+          prev_hash?: string | null
+          row_hash?: string | null
           target_id?: string | null
           target_type?: string | null
         }
         Update: {
           action?: string
           actor_id?: string | null
+          chain_seq?: number | null
           created_at?: string
           id?: never
           metadata?: NonNullable<Json>
           org_id?: string | null
+          prev_hash?: string | null
+          row_hash?: string | null
           target_id?: string | null
           target_type?: string | null
         }
@@ -596,6 +627,219 @@ export type Database = {
             columns: ["org_id"]
             isOneToOne: true
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      budget_allocation_events: {
+        Row: {
+          actor_id: string
+          budget_line_id: string
+          campaign_id: string
+          change_request_id: string | null
+          created_at: string
+          currency: string
+          difference: number
+          id: string
+          kind: string
+          line_planned: number
+          new_amount: number
+          org_id: string
+          outcome: string
+          previous_amount: number
+          reason: string
+          rejection: string | null
+          request_key: string
+          to_campaign_id: string | null
+          unallocated_before: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          budget_line_id: string
+          campaign_id: string
+          change_request_id?: string | null
+          created_at?: string
+          currency: string
+          difference: number
+          id?: string
+          kind: string
+          line_planned: number
+          new_amount: number
+          org_id: string
+          outcome: string
+          previous_amount: number
+          reason: string
+          rejection?: string | null
+          request_key: string
+          to_campaign_id?: string | null
+          unallocated_before: number
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          budget_line_id?: string
+          campaign_id?: string
+          change_request_id?: string | null
+          created_at?: string
+          currency?: string
+          difference?: number
+          id?: string
+          kind?: string
+          line_planned?: number
+          new_amount?: number
+          org_id?: string
+          outcome?: string
+          previous_amount?: number
+          reason?: string
+          rejection?: string | null
+          request_key?: string
+          to_campaign_id?: string | null
+          unallocated_before?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_allocation_events_budget_line_id_fkey"
+            columns: ["budget_line_id"]
+            isOneToOne: false
+            referencedRelation: "budget_lines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_allocation_events_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_allocation_events_change_request_id_fkey"
+            columns: ["change_request_id"]
+            isOneToOne: false
+            referencedRelation: "budget_change_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_allocation_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_allocation_events_to_campaign_id_fkey"
+            columns: ["to_campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_allocation_events_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      budget_change_requests: {
+        Row: {
+          amount: number | null
+          budget_line_id: string
+          campaign_id: string
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          kind: string
+          org_id: string
+          reason: string
+          request_key: string
+          requested_by: string
+          result: Json | null
+          seen_amount: number | null
+          status: string
+          to_campaign_id: string | null
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          budget_line_id: string
+          campaign_id: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          kind: string
+          org_id: string
+          reason: string
+          request_key: string
+          requested_by: string
+          result?: Json | null
+          seen_amount?: number | null
+          status?: string
+          to_campaign_id?: string | null
+          workspace_id: string
+        }
+        Update: {
+          amount?: number | null
+          budget_line_id?: string
+          campaign_id?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          kind?: string
+          org_id?: string
+          reason?: string
+          request_key?: string
+          requested_by?: string
+          result?: Json | null
+          seen_amount?: number | null
+          status?: string
+          to_campaign_id?: string | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_change_requests_budget_line_id_fkey"
+            columns: ["budget_line_id"]
+            isOneToOne: false
+            referencedRelation: "budget_lines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_change_requests_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_change_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_change_requests_to_campaign_id_fkey"
+            columns: ["to_campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "budget_change_requests_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
         ]
@@ -687,6 +931,266 @@ export type Database = {
           },
           {
             foreignKeyName: "budget_lines_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_check_settings: {
+        Row: {
+          frequency: string
+          org_id: string
+          updated_at: string
+          updated_by: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          frequency?: string
+          org_id: string
+          updated_at?: string
+          updated_by?: string
+          workspace_id: string
+        }
+        Update: {
+          frequency?: string
+          org_id?: string
+          updated_at?: string
+          updated_by?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_check_settings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_check_settings_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: true
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_checks: {
+        Row: {
+          actor_id: string
+          created_at: string
+          findings: NonNullable<Json>
+          id: string
+          inspected: NonNullable<Json>
+          kind: string
+          org_id: string
+          previous_id: string | null
+          subject_id: string | null
+          summary: NonNullable<Json>
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string
+          created_at?: string
+          findings: NonNullable<Json>
+          id?: string
+          inspected: NonNullable<Json>
+          kind: string
+          org_id: string
+          previous_id?: string | null
+          subject_id?: string | null
+          summary?: NonNullable<Json>
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          findings?: NonNullable<Json>
+          id?: string
+          inspected?: NonNullable<Json>
+          kind?: string
+          org_id?: string
+          previous_id?: string | null
+          subject_id?: string | null
+          summary?: NonNullable<Json>
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_checks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_checks_previous_id_fkey"
+            columns: ["previous_id"]
+            isOneToOne: false
+            referencedRelation: "business_checks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_checks_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_cost_entries: {
+        Row: {
+          amount: number
+          category: string
+          created_at: string
+          created_by: string
+          currency: string
+          data_class: string
+          id: string
+          initiative_id: string | null
+          kind: string
+          note: string
+          org_id: string
+          period_end: string
+          period_start: string
+          relates_to: string | null
+          request_key: string
+          revenue_event_id: string | null
+          source_ref: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          category: string
+          created_at?: string
+          created_by: string
+          currency: string
+          data_class: string
+          id?: string
+          initiative_id?: string | null
+          kind: string
+          note?: string
+          org_id: string
+          period_end: string
+          period_start: string
+          relates_to?: string | null
+          request_key: string
+          revenue_event_id?: string | null
+          source_ref?: string
+          workspace_id: string
+        }
+        Update: {
+          amount?: number
+          category?: string
+          created_at?: string
+          created_by?: string
+          currency?: string
+          data_class?: string
+          id?: string
+          initiative_id?: string | null
+          kind?: string
+          note?: string
+          org_id?: string
+          period_end?: string
+          period_start?: string
+          relates_to?: string | null
+          request_key?: string
+          revenue_event_id?: string | null
+          source_ref?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_cost_entries_initiative_id_org_id_workspace_id_fkey"
+            columns: ["initiative_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_initiatives"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "business_cost_entries_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_cost_entries_relates_to_fkey"
+            columns: ["relates_to"]
+            isOneToOne: false
+            referencedRelation: "business_cost_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_cost_entries_revenue_event_id_fkey"
+            columns: ["revenue_event_id"]
+            isOneToOne: false
+            referencedRelation: "revenue_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_cost_entries_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_cost_models: {
+        Row: {
+          created_at: string
+          created_by: string
+          effective_from: string
+          id: string
+          margin_rate: number | null
+          model: string
+          note: string
+          org_id: string
+          request_key: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          effective_from: string
+          id?: string
+          margin_rate?: number | null
+          model: string
+          note?: string
+          org_id: string
+          request_key: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          effective_from?: string
+          id?: string
+          margin_rate?: number | null
+          model?: string
+          note?: string
+          org_id?: string
+          request_key?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_cost_models_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_cost_models_workspace_id_fkey"
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
@@ -878,8 +1382,380 @@ export type Database = {
           },
         ]
       }
+      campaign_budget_allocations: {
+        Row: {
+          amount: number
+          budget_line_id: string
+          campaign_id: string
+          created_at: string
+          currency: string
+          id: string
+          org_id: string
+          status: string
+          updated_at: string
+          updated_by: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number
+          budget_line_id: string
+          campaign_id: string
+          created_at?: string
+          currency: string
+          id?: string
+          org_id: string
+          status?: string
+          updated_at?: string
+          updated_by: string
+          workspace_id: string
+        }
+        Update: {
+          amount?: number
+          budget_line_id?: string
+          campaign_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          org_id?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_budget_allocations_budget_line_id_fkey"
+            columns: ["budget_line_id"]
+            isOneToOne: false
+            referencedRelation: "budget_lines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_budget_allocations_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_budget_allocations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_budget_allocations_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_spend_entries: {
+        Row: {
+          amount: number
+          budget_line_id: string | null
+          campaign_id: string
+          category: string
+          created_at: string
+          created_by: string
+          currency: string
+          data_class: string
+          id: string
+          kind: string
+          note: string
+          occurred_on: string
+          org_id: string
+          relates_to: string | null
+          request_key: string
+          source_ref: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          budget_line_id?: string | null
+          campaign_id: string
+          category?: string
+          created_at?: string
+          created_by?: string
+          currency: string
+          data_class: string
+          id?: string
+          kind: string
+          note?: string
+          occurred_on: string
+          org_id: string
+          relates_to?: string | null
+          request_key: string
+          source_ref?: string
+          workspace_id: string
+        }
+        Update: {
+          amount?: number
+          budget_line_id?: string | null
+          campaign_id?: string
+          category?: string
+          created_at?: string
+          created_by?: string
+          currency?: string
+          data_class?: string
+          id?: string
+          kind?: string
+          note?: string
+          occurred_on?: string
+          org_id?: string
+          relates_to?: string | null
+          request_key?: string
+          source_ref?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_spend_entries_budget_line_id_fkey"
+            columns: ["budget_line_id"]
+            isOneToOne: false
+            referencedRelation: "budget_lines"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_entries_campaign_id_org_id_workspace_id_fkey"
+            columns: ["campaign_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_entries_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_entries_relates_to_org_id_workspace_id_fkey"
+            columns: ["relates_to", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_spend_entries"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_entries_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_spend_limit_events: {
+        Row: {
+          actor_id: string
+          after: NonNullable<Json>
+          before: Json | null
+          campaign_id: string
+          created_at: string
+          id: string
+          kind: string
+          org_id: string
+          reason: string
+          request_key: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          after: NonNullable<Json>
+          before?: Json | null
+          campaign_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          org_id: string
+          reason?: string
+          request_key: string
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          after?: NonNullable<Json>
+          before?: Json | null
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          org_id?: string
+          reason?: string
+          request_key?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_spend_limit_events_campaign_id_org_id_workspace_i_fkey"
+            columns: ["campaign_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_limit_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_limit_events_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_spend_limits: {
+        Row: {
+          alert_thresholds: number[]
+          campaign_id: string
+          currency: string
+          daily_max: number | null
+          emergency_stop: boolean
+          lifetime_max: number | null
+          monthly_max: number | null
+          org_id: string
+          reserve_amount: number | null
+          stop_reason: string
+          updated_at: string
+          updated_by: string
+          weekly_max: number | null
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alert_thresholds?: number[]
+          campaign_id: string
+          currency: string
+          daily_max?: number | null
+          emergency_stop?: boolean
+          lifetime_max?: number | null
+          monthly_max?: number | null
+          org_id: string
+          reserve_amount?: number | null
+          stop_reason?: string
+          updated_at?: string
+          updated_by: string
+          weekly_max?: number | null
+          workspace_id: string
+        }
+        Update: {
+          alert_thresholds?: number[]
+          campaign_id?: string
+          currency?: string
+          daily_max?: number | null
+          emergency_stop?: boolean
+          lifetime_max?: number | null
+          monthly_max?: number | null
+          org_id?: string
+          reserve_amount?: number | null
+          stop_reason?: string
+          updated_at?: string
+          updated_by?: string
+          weekly_max?: number | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_spend_limits_campaign_id_org_id_workspace_id_fkey"
+            columns: ["campaign_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_limits_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_spend_limits_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_status_events: {
+        Row: {
+          actor_id: string
+          campaign_id: string
+          created_at: string
+          detail: NonNullable<Json>
+          from_status: string
+          id: string
+          org_id: string
+          reason: string
+          to_status: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          campaign_id: string
+          created_at?: string
+          detail?: NonNullable<Json>
+          from_status: string
+          id?: string
+          org_id: string
+          reason?: string
+          to_status: string
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          campaign_id?: string
+          created_at?: string
+          detail?: NonNullable<Json>
+          from_status?: string
+          id?: string
+          org_id?: string
+          reason?: string
+          to_status?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_status_events_campaign_id_org_id_workspace_id_fkey"
+            columns: ["campaign_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "campaign_status_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_status_events_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaigns: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           audience: string
           budget_eur: number
           category: string
@@ -888,16 +1764,29 @@ export type Database = {
           created_by: string
           description: string
           end_date: string | null
+          expected_contribution: string
           goal_id: string | null
+          hypothesis: string
           id: string
+          initiative_id: string | null
+          kpi_actual: number | null
+          kpi_baseline: number | null
+          kpi_target: number | null
+          kpi_unit: string
           objective: string
           org_id: string
+          outcome: string
           owner_id: string | null
+          primary_kpi: string
           priority: string
           results: string
+          results_unavailable_reason: string
+          risk_level: string
+          risks: string
           source_message_id: string | null
           start_date: string | null
           status: string
+          strategy_id: string | null
           title: string
           unit_id: string | null
           updated_at: string
@@ -905,6 +1794,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           audience?: string
           budget_eur?: number
           category?: string
@@ -913,22 +1804,37 @@ export type Database = {
           created_by?: string
           description?: string
           end_date?: string | null
+          expected_contribution?: string
           goal_id?: string | null
+          hypothesis?: string
           id?: string
+          initiative_id?: string | null
+          kpi_actual?: number | null
+          kpi_baseline?: number | null
+          kpi_target?: number | null
+          kpi_unit?: string
           objective?: string
           org_id: string
+          outcome?: string
           owner_id?: string | null
+          primary_kpi?: string
           priority?: string
           results?: string
+          results_unavailable_reason?: string
+          risk_level?: string
+          risks?: string
           source_message_id?: string | null
           start_date?: string | null
           status?: string
+          strategy_id?: string | null
           title: string
           unit_id?: string | null
           updated_at?: string
           workspace_id: string
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           audience?: string
           budget_eur?: number
           category?: string
@@ -937,16 +1843,29 @@ export type Database = {
           created_by?: string
           description?: string
           end_date?: string | null
+          expected_contribution?: string
           goal_id?: string | null
+          hypothesis?: string
           id?: string
+          initiative_id?: string | null
+          kpi_actual?: number | null
+          kpi_baseline?: number | null
+          kpi_target?: number | null
+          kpi_unit?: string
           objective?: string
           org_id?: string
+          outcome?: string
           owner_id?: string | null
+          primary_kpi?: string
           priority?: string
           results?: string
+          results_unavailable_reason?: string
+          risk_level?: string
+          risks?: string
           source_message_id?: string | null
           start_date?: string | null
           status?: string
+          strategy_id?: string | null
           title?: string
           unit_id?: string | null
           updated_at?: string
@@ -958,6 +1877,13 @@ export type Database = {
             columns: ["goal_id", "org_id", "workspace_id"]
             isOneToOne: false
             referencedRelation: "growth_goals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "campaigns_initiative_scope_fk"
+            columns: ["initiative_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_initiatives"
             referencedColumns: ["id", "org_id", "workspace_id"]
           },
           {
@@ -973,6 +1899,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "messages"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaigns_strategy_scope_fk"
+            columns: ["strategy_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_strategies"
+            referencedColumns: ["id", "org_id", "workspace_id"]
           },
           {
             foreignKeyName: "campaigns_unit_scope_fk"
@@ -1699,6 +2632,51 @@ export type Database = {
           },
         ]
       }
+      credit_price_versions: {
+        Row: {
+          created_at: string
+          created_by: string
+          currency: string
+          effective_from: string
+          id: string
+          methodology: string
+          plan_key: string | null
+          price_per_credit: number
+          scope: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          currency: string
+          effective_from: string
+          id?: string
+          methodology: string
+          plan_key?: string | null
+          price_per_credit: number
+          scope: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          currency?: string
+          effective_from?: string
+          id?: string
+          methodology?: string
+          plan_key?: string | null
+          price_per_credit?: number
+          scope?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credit_price_versions_plan_key_fkey"
+            columns: ["plan_key"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
       crm_contacts: {
         Row: {
           company: string
@@ -1898,6 +2876,189 @@ export type Database = {
           },
           {
             foreignKeyName: "documents_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      evidence_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          evidence_id: string
+          from_status: string | null
+          id: number
+          note: string
+          org_id: string
+          proposal_id: string | null
+          snapshot: NonNullable<Json>
+          to_status: string | null
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          evidence_id: string
+          from_status?: string | null
+          id?: never
+          note?: string
+          org_id: string
+          proposal_id?: string | null
+          snapshot?: NonNullable<Json>
+          to_status?: string | null
+          workspace_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          evidence_id?: string
+          from_status?: string | null
+          id?: never
+          note?: string
+          org_id?: string
+          proposal_id?: string | null
+          snapshot?: NonNullable<Json>
+          to_status?: string | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_events_evidence_id_org_id_workspace_id_fkey"
+            columns: ["evidence_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "evidence_items"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+        ]
+      }
+      evidence_items: {
+        Row: {
+          collected_at: string
+          created_at: string
+          created_by: string
+          description: string
+          evidence_type: string | null
+          goal_id: string | null
+          id: string
+          org_id: string
+          origin: string
+          period_end: string | null
+          period_start: string | null
+          reliability: string | null
+          request_key: string
+          review_note: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source_kind: string
+          source_ref: string
+          status: string
+          strategy_id: string | null
+          superseded_by: string | null
+          supersedes_id: string | null
+          updated_at: string
+          version_no: number
+          workspace_id: string
+          evidence_snapshot: Json | null
+        }
+        ComputedFields: "evidence_snapshot"
+        Insert: {
+          collected_at?: string
+          created_at?: string
+          created_by?: string
+          description: string
+          evidence_type?: string | null
+          goal_id?: string | null
+          id?: string
+          org_id: string
+          origin: string
+          period_end?: string | null
+          period_start?: string | null
+          reliability?: string | null
+          request_key: string
+          review_note?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_kind: string
+          source_ref?: string
+          status: string
+          strategy_id?: string | null
+          superseded_by?: string | null
+          supersedes_id?: string | null
+          updated_at?: string
+          version_no?: number
+          workspace_id: string
+        }
+        Update: {
+          collected_at?: string
+          created_at?: string
+          created_by?: string
+          description?: string
+          evidence_type?: string | null
+          goal_id?: string | null
+          id?: string
+          org_id?: string
+          origin?: string
+          period_end?: string | null
+          period_start?: string | null
+          reliability?: string | null
+          request_key?: string
+          review_note?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_kind?: string
+          source_ref?: string
+          status?: string
+          strategy_id?: string | null
+          superseded_by?: string | null
+          supersedes_id?: string | null
+          updated_at?: string
+          version_no?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_items_goal_id_org_id_workspace_id_fkey"
+            columns: ["goal_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_goals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "evidence_items_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "evidence_items_strategy_id_fkey"
+            columns: ["strategy_id"]
+            isOneToOne: false
+            referencedRelation: "growth_strategies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "evidence_items_superseded_by_fkey"
+            columns: ["superseded_by"]
+            isOneToOne: true
+            referencedRelation: "evidence_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "evidence_items_supersedes_id_fkey"
+            columns: ["supersedes_id"]
+            isOneToOne: false
+            referencedRelation: "evidence_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "evidence_items_workspace_id_fkey"
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
@@ -2227,10 +3388,12 @@ export type Database = {
           mode: number
           monthly_credit_cap: number
           org_id: string
+          org_paused: boolean
           pause_reason: string | null
           paused: boolean
           paused_at: string | null
           paused_by: string | null
+          platform_paused: boolean
           schedule: string
           schedule_hour: number
           timezone: string
@@ -2239,6 +3402,7 @@ export type Database = {
           window_end: number | null
           window_start: number | null
           workspace_id: string
+          workspace_paused: boolean
         }
         ComputedFields: never
         Insert: {
@@ -2250,10 +3414,12 @@ export type Database = {
           mode?: number
           monthly_credit_cap?: number
           org_id: string
+          org_paused?: boolean
           pause_reason?: string | null
           paused?: boolean
           paused_at?: string | null
           paused_by?: string | null
+          platform_paused?: boolean
           schedule?: string
           schedule_hour?: number
           timezone?: string
@@ -2262,6 +3428,7 @@ export type Database = {
           window_end?: number | null
           window_start?: number | null
           workspace_id: string
+          workspace_paused?: boolean
         }
         Update: {
           allowed_specialists?: string[]
@@ -2272,10 +3439,12 @@ export type Database = {
           mode?: number
           monthly_credit_cap?: number
           org_id?: string
+          org_paused?: boolean
           pause_reason?: string | null
           paused?: boolean
           paused_at?: string | null
           paused_by?: string | null
+          platform_paused?: boolean
           schedule?: string
           schedule_hour?: number
           timezone?: string
@@ -2284,6 +3453,7 @@ export type Database = {
           window_end?: number | null
           window_start?: number | null
           workspace_id?: string
+          workspace_paused?: boolean
         }
         Relationships: [
           {
@@ -2297,6 +3467,190 @@ export type Database = {
             foreignKeyName: "execution_settings_workspace_id_fkey"
             columns: ["workspace_id"]
             isOneToOne: true
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      execution_stops: {
+        Row: {
+          ended_at: string | null
+          ended_by: string | null
+          id: string
+          org_id: string | null
+          reason: string
+          scope: string
+          started_at: string
+          started_by: string
+          workspaces: number
+        }
+        ComputedFields: never
+        Insert: {
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          org_id?: string | null
+          reason: string
+          scope: string
+          started_at?: string
+          started_by: string
+          workspaces?: number
+        }
+        Update: {
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          org_id?: string | null
+          reason?: string
+          scope?: string
+          started_at?: string
+          started_by?: string
+          workspaces?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "execution_stops_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      experiment_events: {
+        Row: {
+          action: string
+          actor_id: string
+          created_at: string
+          data: NonNullable<Json>
+          experiment_id: string
+          from_status: string | null
+          id: string
+          note: string
+          org_id: string
+          to_status: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string
+          created_at?: string
+          data?: NonNullable<Json>
+          experiment_id: string
+          from_status?: string | null
+          id?: string
+          note?: string
+          org_id: string
+          to_status: string
+          workspace_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          created_at?: string
+          data?: NonNullable<Json>
+          experiment_id?: string
+          from_status?: string | null
+          id?: string
+          note?: string
+          org_id?: string
+          to_status?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "experiment_events_experiment_id_org_id_workspace_id_fkey"
+            columns: ["experiment_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_experiments"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "experiment_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "experiment_events_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      experiment_observations: {
+        Row: {
+          control_conversions: number
+          control_n: number
+          created_at: string
+          data_class: string
+          experiment_id: string
+          id: string
+          note: string
+          observed_on: string
+          org_id: string
+          recorded_by: string
+          request_key: string
+          variant_conversions: number
+          variant_n: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          control_conversions: number
+          control_n: number
+          created_at?: string
+          data_class: string
+          experiment_id: string
+          id?: string
+          note?: string
+          observed_on?: string
+          org_id: string
+          recorded_by?: string
+          request_key: string
+          variant_conversions: number
+          variant_n: number
+          workspace_id: string
+        }
+        Update: {
+          control_conversions?: number
+          control_n?: number
+          created_at?: string
+          data_class?: string
+          experiment_id?: string
+          id?: string
+          note?: string
+          observed_on?: string
+          org_id?: string
+          recorded_by?: string
+          request_key?: string
+          variant_conversions?: number
+          variant_n?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "experiment_observations_experiment_id_org_id_workspace_id_fkey"
+            columns: ["experiment_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_experiments"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "experiment_observations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "experiment_observations_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
             referencedRelation: "workspaces"
             referencedColumns: ["id"]
           },
@@ -2456,13 +3810,73 @@ export type Database = {
           },
         ]
       }
+      fact_conflict_events: {
+        Row: {
+          actor_id: string
+          created_at: string
+          id: string
+          kept_fact_id: string | null
+          kept_value: string | null
+          kind: string
+          note: string
+          org_id: string
+          snapshot: NonNullable<Json>
+          topic: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string
+          created_at?: string
+          id?: string
+          kept_fact_id?: string | null
+          kept_value?: string | null
+          kind: string
+          note?: string
+          org_id: string
+          snapshot?: NonNullable<Json>
+          topic: string
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          id?: string
+          kept_fact_id?: string | null
+          kept_value?: string | null
+          kind?: string
+          note?: string
+          org_id?: string
+          snapshot?: NonNullable<Json>
+          topic?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fact_conflict_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fact_conflict_events_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       growth_experiments: {
         Row: {
           actual_result: string
           audience: string
+          baseline_rate: number | null
           budget: number | null
           campaign_id: string | null
           conclusion: string
+          control_description: string
           control_n: number | null
           control_value: number | null
           created_at: string
@@ -2471,23 +3885,37 @@ export type Database = {
           decided_at: string | null
           decided_by: string | null
           decision_note: string
+          design_version: number
           duration_days: number
           ended_at: string | null
           evidence_strength: string | null
           expected_result: string
+          follow_up_of: string | null
           goal_id: string | null
+          guardrail_min_rate: number | null
           hypothesis: string
           id: string
           intervention: string
           method: string
           metric_id: string | null
+          min_effect: number | null
           objective: string
           org_id: string
           origin: string
+          outcome: string | null
+          paused_from: string | null
+          primary_kpi: string
           request_key: string
+          result_data_class: string | null
+          reviewed_by: string | null
           risks: string
+          sample_per_group: number | null
+          scheduled_start: string | null
+          secondary_kpis: string[]
           started_at: string | null
           status: string
+          stop_criteria: string
+          success_criteria: string
           success_metric: string
           title: string
           unit_id: string | null
@@ -2501,9 +3929,11 @@ export type Database = {
         Insert: {
           actual_result?: string
           audience?: string
+          baseline_rate?: number | null
           budget?: number | null
           campaign_id?: string | null
           conclusion?: string
+          control_description?: string
           control_n?: number | null
           control_value?: number | null
           created_at?: string
@@ -2512,23 +3942,37 @@ export type Database = {
           decided_at?: string | null
           decided_by?: string | null
           decision_note?: string
+          design_version?: number
           duration_days: number
           ended_at?: string | null
           evidence_strength?: string | null
           expected_result?: string
+          follow_up_of?: string | null
           goal_id?: string | null
+          guardrail_min_rate?: number | null
           hypothesis: string
           id?: string
           intervention: string
           method: string
           metric_id?: string | null
+          min_effect?: number | null
           objective?: string
           org_id: string
           origin?: string
+          outcome?: string | null
+          paused_from?: string | null
+          primary_kpi?: string
           request_key: string
+          result_data_class?: string | null
+          reviewed_by?: string | null
           risks?: string
+          sample_per_group?: number | null
+          scheduled_start?: string | null
+          secondary_kpis?: string[]
           started_at?: string | null
           status?: string
+          stop_criteria?: string
+          success_criteria?: string
           success_metric: string
           title: string
           unit_id?: string | null
@@ -2541,9 +3985,11 @@ export type Database = {
         Update: {
           actual_result?: string
           audience?: string
+          baseline_rate?: number | null
           budget?: number | null
           campaign_id?: string | null
           conclusion?: string
+          control_description?: string
           control_n?: number | null
           control_value?: number | null
           created_at?: string
@@ -2552,23 +3998,37 @@ export type Database = {
           decided_at?: string | null
           decided_by?: string | null
           decision_note?: string
+          design_version?: number
           duration_days?: number
           ended_at?: string | null
           evidence_strength?: string | null
           expected_result?: string
+          follow_up_of?: string | null
           goal_id?: string | null
+          guardrail_min_rate?: number | null
           hypothesis?: string
           id?: string
           intervention?: string
           method?: string
           metric_id?: string | null
+          min_effect?: number | null
           objective?: string
           org_id?: string
           origin?: string
+          outcome?: string | null
+          paused_from?: string | null
+          primary_kpi?: string
           request_key?: string
+          result_data_class?: string | null
+          reviewed_by?: string | null
           risks?: string
+          sample_per_group?: number | null
+          scheduled_start?: string | null
+          secondary_kpis?: string[]
           started_at?: string | null
           status?: string
+          stop_criteria?: string
+          success_criteria?: string
           success_metric?: string
           title?: string
           unit_id?: string | null
@@ -2584,6 +4044,13 @@ export type Database = {
             columns: ["campaign_id", "org_id", "workspace_id"]
             isOneToOne: false
             referencedRelation: "campaigns"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "growth_experiments_follow_up_scope"
+            columns: ["follow_up_of", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "growth_experiments"
             referencedColumns: ["id", "org_id", "workspace_id"]
           },
           {
@@ -3467,6 +4934,100 @@ export type Database = {
           },
         ]
       }
+      metric_baselines: {
+        Row: {
+          basis: string
+          created_at: string
+          created_by: string
+          id: string
+          measurement_id: string | null
+          measurement_kind: string | null
+          metric_id: string
+          note: string
+          org_id: string
+          period_end: string
+          period_start: string
+          request_key: string
+          source: string
+          supersedes_id: string | null
+          value: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          basis: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          measurement_id?: string | null
+          measurement_kind?: string | null
+          metric_id: string
+          note?: string
+          org_id: string
+          period_end: string
+          period_start: string
+          request_key: string
+          source: string
+          supersedes_id?: string | null
+          value: number
+          workspace_id: string
+        }
+        Update: {
+          basis?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          measurement_id?: string | null
+          measurement_kind?: string | null
+          metric_id?: string
+          note?: string
+          org_id?: string
+          period_end?: string
+          period_start?: string
+          request_key?: string
+          source?: string
+          supersedes_id?: string | null
+          value?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "metric_baselines_measurement_id_org_id_workspace_id_fkey"
+            columns: ["measurement_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "performance_measurements"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "metric_baselines_metric_id_org_id_workspace_id_fkey"
+            columns: ["metric_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "metric_definitions"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "metric_baselines_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "metric_baselines_supersedes_id_org_id_workspace_id_fkey"
+            columns: ["supersedes_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "metric_baselines"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "metric_baselines_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       metric_definitions: {
         Row: {
           archived: boolean
@@ -3574,8 +5135,91 @@ export type Database = {
           },
         ]
       }
+      metric_targets: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          metric_id: string
+          note: string
+          org_id: string
+          owner_id: string | null
+          period_kind: string | null
+          request_key: string
+          supersedes_id: string | null
+          target_date: string | null
+          value: number | null
+          withdrawn: boolean
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          metric_id: string
+          note?: string
+          org_id: string
+          owner_id?: string | null
+          period_kind?: string | null
+          request_key: string
+          supersedes_id?: string | null
+          target_date?: string | null
+          value?: number | null
+          withdrawn?: boolean
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          metric_id?: string
+          note?: string
+          org_id?: string
+          owner_id?: string | null
+          period_kind?: string | null
+          request_key?: string
+          supersedes_id?: string | null
+          target_date?: string | null
+          value?: number | null
+          withdrawn?: boolean
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "metric_targets_metric_id_org_id_workspace_id_fkey"
+            columns: ["metric_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "metric_definitions"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "metric_targets_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "metric_targets_supersedes_id_org_id_workspace_id_fkey"
+            columns: ["supersedes_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "metric_targets"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "metric_targets_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       optimization_proposals: {
         Row: {
+          approval_requirement: string
+          business_context: string
           campaign_id: string | null
           category: string
           change: string
@@ -3588,13 +5232,17 @@ export type Database = {
           est_cost: number | null
           est_credits: number | null
           evidence: NonNullable<Json>
+          evidence_gap_reason: string
           expected_impact: string
           goal_id: string | null
           id: string
           initiative_id: string | null
+          level: string
           measure_after: string | null
           measured_at: string | null
+          measurement_method: string
           metric_id: string | null
+          objective: string
           org_id: string
           origin: string
           outcome: string | null
@@ -3602,6 +5250,10 @@ export type Database = {
           reason: string
           request_key: string
           required_level: string
+          review_note: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          risk: string
           source_key: string
           status: string
           success_measure: string
@@ -3614,6 +5266,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          approval_requirement?: string
+          business_context?: string
           campaign_id?: string | null
           category: string
           change: string
@@ -3626,13 +5280,17 @@ export type Database = {
           est_cost?: number | null
           est_credits?: number | null
           evidence?: NonNullable<Json>
+          evidence_gap_reason?: string
           expected_impact: string
           goal_id?: string | null
           id?: string
           initiative_id?: string | null
+          level?: string
           measure_after?: string | null
           measured_at?: string | null
+          measurement_method?: string
           metric_id?: string | null
+          objective?: string
           org_id: string
           origin: string
           outcome?: string | null
@@ -3640,6 +5298,10 @@ export type Database = {
           reason: string
           request_key: string
           required_level?: string
+          review_note?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          risk?: string
           source_key?: string
           status?: string
           success_measure: string
@@ -3651,6 +5313,8 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          approval_requirement?: string
+          business_context?: string
           campaign_id?: string | null
           category?: string
           change?: string
@@ -3663,13 +5327,17 @@ export type Database = {
           est_cost?: number | null
           est_credits?: number | null
           evidence?: NonNullable<Json>
+          evidence_gap_reason?: string
           expected_impact?: string
           goal_id?: string | null
           id?: string
           initiative_id?: string | null
+          level?: string
           measure_after?: string | null
           measured_at?: string | null
+          measurement_method?: string
           metric_id?: string | null
+          objective?: string
           org_id?: string
           origin?: string
           outcome?: string | null
@@ -3677,6 +5345,10 @@ export type Database = {
           reason?: string
           request_key?: string
           required_level?: string
+          review_note?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          risk?: string
           source_key?: string
           status?: string
           success_measure?: string
@@ -3742,6 +5414,388 @@ export type Database = {
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_allocation_proposals: {
+        Row: {
+          business_ids: string[]
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string
+          id: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          reasoning: string
+          request_key: string
+          result: Json | null
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_ids: string[]
+          created_at?: string
+          created_by: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          id?: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          reasoning: string
+          request_key: string
+          result?: Json | null
+          status?: string
+          title: string
+        }
+        Update: {
+          business_ids?: string[]
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          id?: string
+          kind?: string
+          org_id?: string
+          payload?: NonNullable<Json>
+          reasoning?: string
+          request_key?: string
+          result?: Json | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_allocation_proposals_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_initiative_commitments: {
+        Row: {
+          budget_amount: number
+          business_objective: string
+          created_at: string
+          currency: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string
+          id: string
+          initiative_id: string
+          org_id: string
+          project_id: string | null
+          status: string
+          tasks: NonNullable<Json>
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          budget_amount?: number
+          business_objective: string
+          created_at?: string
+          currency?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          id?: string
+          initiative_id: string
+          org_id: string
+          project_id?: string | null
+          status?: string
+          tasks?: NonNullable<Json>
+          workspace_id: string
+        }
+        Update: {
+          budget_amount?: number
+          business_objective?: string
+          created_at?: string
+          currency?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          id?: string
+          initiative_id?: string
+          org_id?: string
+          project_id?: string | null
+          status?: string
+          tasks?: NonNullable<Json>
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_initiative_commitments_initiative_id_fkey"
+            columns: ["initiative_id"]
+            isOneToOne: false
+            referencedRelation: "org_initiatives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_initiative_commitments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_initiative_commitments_project_id_org_id_workspace_id_fkey"
+            columns: ["project_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "org_initiative_commitments_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_initiatives: {
+        Row: {
+          business_ids: string[]
+          created_at: string
+          created_by: string
+          id: string
+          opportunity_id: string | null
+          org_id: string
+          owner_id: string | null
+          request_key: string
+          required_specialists: string[]
+          shared_objective: string
+          status: string
+          strategy_id: string | null
+          success_metrics: NonNullable<Json>
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_ids: string[]
+          created_at?: string
+          created_by: string
+          id?: string
+          opportunity_id?: string | null
+          org_id: string
+          owner_id?: string | null
+          request_key: string
+          required_specialists?: string[]
+          shared_objective: string
+          status?: string
+          strategy_id?: string | null
+          success_metrics?: NonNullable<Json>
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          business_ids?: string[]
+          created_at?: string
+          created_by?: string
+          id?: string
+          opportunity_id?: string | null
+          org_id?: string
+          owner_id?: string | null
+          request_key?: string
+          required_specialists?: string[]
+          shared_objective?: string
+          status?: string
+          strategy_id?: string | null
+          success_metrics?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_initiatives_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "org_opportunities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_initiatives_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_initiatives_strategy_id_fkey"
+            columns: ["strategy_id"]
+            isOneToOne: false
+            referencedRelation: "org_strategies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_opportunities: {
+        Row: {
+          business_ids: string[]
+          confidence: string
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string
+          dependencies: string
+          estimated_cost: string
+          evidence: NonNullable<Json>
+          expected_impact: string
+          id: string
+          kind: string
+          next_action: string
+          org_id: string
+          origin: string
+          risks: string
+          rule_key: string | null
+          status: string
+          strategy_id: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_ids: string[]
+          confidence: string
+          created_at?: string
+          created_by: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          dependencies?: string
+          estimated_cost?: string
+          evidence?: NonNullable<Json>
+          expected_impact?: string
+          id?: string
+          kind: string
+          next_action?: string
+          org_id: string
+          origin: string
+          risks?: string
+          rule_key?: string | null
+          status?: string
+          strategy_id?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          business_ids?: string[]
+          confidence?: string
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          dependencies?: string
+          estimated_cost?: string
+          evidence?: NonNullable<Json>
+          expected_impact?: string
+          id?: string
+          kind?: string
+          next_action?: string
+          org_id?: string
+          origin?: string
+          risks?: string
+          rule_key?: string | null
+          status?: string
+          strategy_id?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_opportunities_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_opportunities_strategy_id_fkey"
+            columns: ["strategy_id"]
+            isOneToOne: false
+            referencedRelation: "org_strategies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_strategies: {
+        Row: {
+          body: NonNullable<Json>
+          business_ids: string[]
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string
+          horizon_months: number
+          id: string
+          org_id: string
+          request_id: string
+          status: string
+          summary: string
+          title: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          body: NonNullable<Json>
+          business_ids: string[]
+          created_at?: string
+          created_by: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          horizon_months: number
+          id?: string
+          org_id: string
+          request_id: string
+          status?: string
+          summary: string
+          title: string
+          version: number
+        }
+        Update: {
+          body?: NonNullable<Json>
+          business_ids?: string[]
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string
+          horizon_months?: number
+          id?: string
+          org_id?: string
+          request_id?: string
+          status?: string
+          summary?: string
+          title?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_strategies_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_strategies_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "single_ai_requests"
             referencedColumns: ["id"]
           },
         ]
@@ -4206,6 +6260,52 @@ export type Database = {
           },
         ]
       }
+      proposal_evidence: {
+        Row: {
+          evidence_id: string
+          linked_at: string
+          linked_by: string
+          org_id: string
+          proposal_id: string
+          role: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          evidence_id: string
+          linked_at?: string
+          linked_by?: string
+          org_id: string
+          proposal_id: string
+          role?: string
+          workspace_id: string
+        }
+        Update: {
+          evidence_id?: string
+          linked_at?: string
+          linked_by?: string
+          org_id?: string
+          proposal_id?: string
+          role?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposal_evidence_evidence_id_org_id_workspace_id_fkey"
+            columns: ["evidence_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "evidence_items"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "proposal_evidence_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "optimization_proposals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rate_limit_events: {
         Row: {
           action: string
@@ -4258,6 +6358,165 @@ export type Database = {
           window_seconds?: number
         }
         Relationships: []
+      }
+      recommendation_decisions: {
+        Row: {
+          actor_id: string
+          created_at: string
+          decision: string
+          fingerprint: string
+          id: string
+          item_key: string
+          note: string
+          org_id: string
+          until: string | null
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string
+          created_at?: string
+          decision: string
+          fingerprint: string
+          id?: string
+          item_key: string
+          note?: string
+          org_id: string
+          until?: string | null
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          decision?: string
+          fingerprint?: string
+          id?: string
+          item_key?: string
+          note?: string
+          org_id?: string
+          until?: string | null
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_decisions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recommendation_decisions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendation_learnings: {
+        Row: {
+          actual_cost: number | null
+          actual_credits: number
+          business_model: string
+          channel: string
+          created_at: string
+          currency: string | null
+          days_to_result: number | null
+          evidence_class: string
+          execution_quality: string
+          expected_cost: number | null
+          expected_credits: number | null
+          expected_impact: string
+          id: string
+          lesson: string
+          lever: string
+          measured_change_pct: number | null
+          org_id: string
+          outcome_class: string
+          proposal_id: string
+          recorded_by: string
+          request_key: string
+          task_status: string
+          uncertain_runs: number
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actual_cost?: number | null
+          actual_credits?: number
+          business_model?: string
+          channel?: string
+          created_at?: string
+          currency?: string | null
+          days_to_result?: number | null
+          evidence_class: string
+          execution_quality: string
+          expected_cost?: number | null
+          expected_credits?: number | null
+          expected_impact?: string
+          id?: string
+          lesson: string
+          lever?: string
+          measured_change_pct?: number | null
+          org_id: string
+          outcome_class: string
+          proposal_id: string
+          recorded_by: string
+          request_key: string
+          task_status?: string
+          uncertain_runs?: number
+          workspace_id: string
+        }
+        Update: {
+          actual_cost?: number | null
+          actual_credits?: number
+          business_model?: string
+          channel?: string
+          created_at?: string
+          currency?: string | null
+          days_to_result?: number | null
+          evidence_class?: string
+          execution_quality?: string
+          expected_cost?: number | null
+          expected_credits?: number | null
+          expected_impact?: string
+          id?: string
+          lesson?: string
+          lever?: string
+          measured_change_pct?: number | null
+          org_id?: string
+          outcome_class?: string
+          proposal_id?: string
+          recorded_by?: string
+          request_key?: string
+          task_status?: string
+          uncertain_runs?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendation_learnings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recommendation_learnings_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "optimization_proposals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recommendation_learnings_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       revenue_events: {
         Row: {
@@ -4615,6 +6874,174 @@ export type Database = {
           },
         ]
       }
+      specialist_result_decisions: {
+        Row: {
+          actor_id: string
+          corrections: string
+          created_at: string
+          decision: string
+          id: string
+          note: string
+          org_id: string
+          review_id: string | null
+          review_required: boolean
+          task_run_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string
+          corrections?: string
+          created_at?: string
+          decision: string
+          id?: string
+          note?: string
+          org_id: string
+          review_id?: string | null
+          review_required: boolean
+          task_run_id: string
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          corrections?: string
+          created_at?: string
+          decision?: string
+          id?: string
+          note?: string
+          org_id?: string
+          review_id?: string | null
+          review_required?: boolean
+          task_run_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "specialist_result_decisions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "specialist_result_decisions_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "specialist_reviews"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "specialist_result_decisions_task_run_id_fkey"
+            columns: ["task_run_id"]
+            isOneToOne: true
+            referencedRelation: "task_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "specialist_result_decisions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      specialist_reviews: {
+        Row: {
+          assessed: number
+          created_at: string
+          created_by: string
+          credits: number | null
+          critical: number
+          dimensions: NonNullable<Json>
+          findings: NonNullable<Json>
+          id: string
+          independence_warning: boolean
+          org_id: string
+          original_specialist: string
+          request_key: string
+          reviewer_specialist: string
+          score: number
+          single_request_id: string
+          summary: string
+          task_run_id: string
+          verdict: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assessed: number
+          created_at?: string
+          created_by?: string
+          credits?: number | null
+          critical?: number
+          dimensions: NonNullable<Json>
+          findings?: NonNullable<Json>
+          id?: string
+          independence_warning?: boolean
+          org_id: string
+          original_specialist: string
+          request_key: string
+          reviewer_specialist: string
+          score: number
+          single_request_id: string
+          summary?: string
+          task_run_id: string
+          verdict: string
+          workspace_id: string
+        }
+        Update: {
+          assessed?: number
+          created_at?: string
+          created_by?: string
+          credits?: number | null
+          critical?: number
+          dimensions?: NonNullable<Json>
+          findings?: NonNullable<Json>
+          id?: string
+          independence_warning?: boolean
+          org_id?: string
+          original_specialist?: string
+          request_key?: string
+          reviewer_specialist?: string
+          score?: number
+          single_request_id?: string
+          summary?: string
+          task_run_id?: string
+          verdict?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "specialist_reviews_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "specialist_reviews_single_request_id_fkey"
+            columns: ["single_request_id"]
+            isOneToOne: false
+            referencedRelation: "single_ai_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "specialist_reviews_task_run_id_fkey"
+            columns: ["task_run_id"]
+            isOneToOne: false
+            referencedRelation: "task_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "specialist_reviews_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           billing_cycle: string
@@ -4734,6 +7161,230 @@ export type Database = {
           },
           {
             foreignKeyName: "task_execution_profiles_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      task_replan_analyses: {
+        Row: {
+          analysis: NonNullable<Json>
+          created_at: string
+          created_by: string
+          credits: number | null
+          id: string
+          org_id: string
+          proposal_id: string
+          recommended: string
+          request_key: string
+          single_request_id: string
+          task_id: string
+          task_updated_at: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          analysis: NonNullable<Json>
+          created_at?: string
+          created_by?: string
+          credits?: number | null
+          id?: string
+          org_id: string
+          proposal_id: string
+          recommended: string
+          request_key: string
+          single_request_id: string
+          task_id: string
+          task_updated_at: string
+          workspace_id: string
+        }
+        Update: {
+          analysis?: NonNullable<Json>
+          created_at?: string
+          created_by?: string
+          credits?: number | null
+          id?: string
+          org_id?: string
+          proposal_id?: string
+          recommended?: string
+          request_key?: string
+          single_request_id?: string
+          task_id?: string
+          task_updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_replan_analyses_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_replan_analyses_proposal_id_org_id_workspace_id_fkey"
+            columns: ["proposal_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "task_replan_proposals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "task_replan_analyses_single_request_id_fkey"
+            columns: ["single_request_id"]
+            isOneToOne: true
+            referencedRelation: "single_ai_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_replan_analyses_task_id_org_id_workspace_id_fkey"
+            columns: ["task_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "task_replan_analyses_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      task_replan_decisions: {
+        Row: {
+          actor_id: string
+          applied: NonNullable<Json>
+          created_at: string
+          decision: string
+          id: string
+          note: string
+          option_key: string | null
+          org_id: string
+          proposal_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string
+          applied?: NonNullable<Json>
+          created_at?: string
+          decision: string
+          id?: string
+          note?: string
+          option_key?: string | null
+          org_id: string
+          proposal_id: string
+          workspace_id: string
+        }
+        Update: {
+          actor_id?: string
+          applied?: NonNullable<Json>
+          created_at?: string
+          decision?: string
+          id?: string
+          note?: string
+          option_key?: string | null
+          org_id?: string
+          proposal_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_replan_decisions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_replan_decisions_proposal_id_org_id_workspace_id_fkey"
+            columns: ["proposal_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "task_replan_proposals"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "task_replan_decisions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      task_replan_proposals: {
+        Row: {
+          created_at: string
+          created_by: string
+          credit_impact: number
+          id: string
+          impact: NonNullable<Json>
+          options: NonNullable<Json>
+          org_id: string
+          origin: string
+          rationale: string
+          reasons: string[]
+          request_key: string
+          risk: string
+          snapshot: NonNullable<Json>
+          task_id: string
+          workspace_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          credit_impact?: number
+          id?: string
+          impact?: NonNullable<Json>
+          options: NonNullable<Json>
+          org_id: string
+          origin: string
+          rationale?: string
+          reasons: string[]
+          request_key: string
+          risk: string
+          snapshot: NonNullable<Json>
+          task_id: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          credit_impact?: number
+          id?: string
+          impact?: NonNullable<Json>
+          options?: NonNullable<Json>
+          org_id?: string
+          origin?: string
+          rationale?: string
+          reasons?: string[]
+          request_key?: string
+          risk?: string
+          snapshot?: NonNullable<Json>
+          task_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_replan_proposals_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_replan_proposals_task_id_org_id_workspace_id_fkey"
+            columns: ["task_id", "org_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id", "org_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "task_replan_proposals_workspace_id_fkey"
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
@@ -5173,6 +7824,10 @@ export type Database = {
         Args: { _amount: number; _note: string; _org: string }
         Returns: undefined
       }
+      advance_evidence: {
+        Args: { _action: string; _data: Json; _evidence: string }
+        Returns: Json
+      }
       advance_experiment: {
         Args: { _action: string; _data: Json; _experiment: string }
         Returns: Json
@@ -5180,6 +7835,26 @@ export type Database = {
       advance_optimization_proposal: {
         Args: { _action: string; _data: Json; _proposal: string }
         Returns: Json
+      }
+      apply_budget_allocation: {
+        Args: {
+          _actor: string
+          _amount: number
+          _campaign: string
+          _change_request: string
+          _kind: string
+          _line: string
+          _reason: string
+          _request: string
+          _seen: number
+          _to: string
+          _ws: string
+        }
+        Returns: Json
+      }
+      apply_execution_stop: {
+        Args: { _on: boolean; _org: string; _scope: string }
+        Returns: number
       }
       apply_stripe_subscription: {
         Args: {
@@ -5209,6 +7884,21 @@ export type Database = {
           _type: string
         }
         Returns: Json
+      }
+      audit_row_hash: {
+        Args: {
+          _action: string
+          _actor: string
+          _at: string
+          _id: number
+          _meta: Json
+          _org: string
+          _prev: string
+          _seq: number
+          _target_id: string
+          _target_type: string
+        }
+        Returns: string
       }
       begin_connector_import_verified: {
         Args: {
@@ -5243,6 +7933,16 @@ export type Database = {
         Args: { _action: string; _key: string; _proof: string }
         Returns: Json
       }
+      begin_org_ai_request_verified: {
+        Args: {
+          _input: Json
+          _org: string
+          _proof: string
+          _request: string
+          _workspace: string
+        }
+        Returns: Json
+      }
       begin_single_ai_request_verified: {
         Args: {
           _input: Json
@@ -5254,7 +7954,35 @@ export type Database = {
         }
         Returns: Json
       }
+      campaign_line_exposure: {
+        Args: { _campaign: string; _class: string; _line: string }
+        Returns: number
+      }
+      campaign_transition_allowed: {
+        Args: { _from: string; _to: string }
+        Returns: boolean
+      }
+      campaign_transition_needs_reason: {
+        Args: { _from: string; _to: string }
+        Returns: boolean
+      }
+      campaign_transition_role: {
+        Args: { _from: string; _to: string }
+        Returns: Database["public"]["Enums"]["org_role"]
+      }
+      can_open_businesses: {
+        Args: {
+          _min: Database["public"]["Enums"]["org_role"]
+          _org: string
+          _ws: string[]
+        }
+        Returns: boolean
+      }
       cancel_external_action: { Args: { _action: string }; Returns: Json }
+      change_campaign_allocation: {
+        Args: { _p: Json; _request: string; _workspace: string }
+        Returns: Json
+      }
       checkpoint_coordinated_analysis: {
         Args: { _id: string; _step: number; _text: string }
         Returns: undefined
@@ -5375,9 +8103,23 @@ export type Database = {
         Returns: string
       }
       credit_balance: { Args: { _org: string }; Returns: number }
+      credit_prices_in_effect: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          currency: string
+          effective_from: string
+          plan_key: string
+          price_per_credit: number
+          scope: string
+        }[]
+      }
       decide_approval: {
         Args: { _approve: boolean; _id: string; _note: string }
         Returns: Database["public"]["Enums"]["approval_status"]
+      }
+      decide_budget_change: {
+        Args: { _approve: boolean; _id: string; _note: string }
+        Returns: Json
       }
       decide_content_version: {
         Args: { _decision: string; _note?: string; _version: string }
@@ -5389,6 +8131,48 @@ export type Database = {
       }
       decide_growth_plan: {
         Args: { _decision: string; _note?: string; _plan: string }
+        Returns: Json
+      }
+      decide_org_allocation: {
+        Args: { _decision: string; _id: string; _note: string }
+        Returns: Json
+      }
+      decide_org_commitment: {
+        Args: { _approve: boolean; _id: string; _note: string }
+        Returns: Json
+      }
+      decide_org_strategy: {
+        Args: { _decision: string; _id: string; _note: string }
+        Returns: Json
+      }
+      decide_recommendation: {
+        Args: {
+          _decision: string
+          _fingerprint: string
+          _key: string
+          _note?: string
+          _until: string
+          _workspace: string
+        }
+        Returns: string
+      }
+      decide_specialist_result: {
+        Args: {
+          _corrections: string
+          _decision: string
+          _note: string
+          _run: string
+        }
+        Returns: Json
+      }
+      decide_task_replan: {
+        Args: {
+          _decision: string
+          _due: string
+          _note: string
+          _option: string
+          _proposal: string
+        }
         Returns: Json
       }
       decide_task_run: {
@@ -5408,6 +8192,10 @@ export type Database = {
         }
         Returns: Json
       }
+      design_experiment: {
+        Args: { _p: Json; _request: string; _workspace: string }
+        Returns: Json
+      }
       disconnect_connector_verified: {
         Args: { _connector: string; _proof: string; _workspace: string }
         Returns: undefined
@@ -5420,6 +8208,67 @@ export type Database = {
       }
       document_upload_allowed: { Args: { _path: string }; Returns: boolean }
       ensure_monthly_credit_grant: { Args: { _org: string }; Returns: number }
+      evidence_insert: {
+        Args: {
+          _p: Json
+          _request: string
+          _supersedes: string
+          _version: number
+          _ws: string
+        }
+        Returns: {
+          collected_at: string
+          created_at: string
+          created_by: string
+          description: string
+          evidence_type: string | null
+          goal_id: string | null
+          id: string
+          org_id: string
+          origin: string
+          period_end: string | null
+          period_start: string | null
+          reliability: string | null
+          request_key: string
+          review_note: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source_kind: string
+          source_ref: string
+          status: string
+          strategy_id: string | null
+          superseded_by: string | null
+          supersedes_id: string | null
+          updated_at: string
+          version_no: number
+          workspace_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "evidence_items"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      evidence_reliability: {
+        Args: {
+          _kind: string
+          _origin: string
+          _ref: string
+          _type: string
+          _ws: string
+        }
+        Returns: string
+      }
+      evidence_snapshot: {
+        Args: {
+          e: Omit<
+            Database["public"]["Tables"]["evidence_items"]["Row"],
+            Database["public"]["Tables"]["evidence_items"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
       execution_cycle_due: { Args: { _workspace: string }; Returns: Json }
       execution_user_allowed: {
         Args: { _user: string; _workspace: string }
@@ -5442,6 +8291,11 @@ export type Database = {
           user_id: string
         }[]
       }
+      experiment_design_values: { Args: { _p: Json }; Returns: Json }
+      experiment_sample_size: {
+        Args: { _baseline: number; _effect: number }
+        Returns: number
+      }
       external_action_blocker: { Args: { _action: string }; Returns: string }
       external_action_gate: {
         Args: {
@@ -5453,6 +8307,11 @@ export type Database = {
         Returns: string
       }
       external_action_spec: { Args: { _type: string }; Returns: Json }
+      fact_topic: { Args: { _key: string }; Returns: string }
+      fact_topic_snapshot: {
+        Args: { _topic: string; _workspace: string }
+        Returns: Json
+      }
       fail_coordinated_analysis: {
         Args: { _error: string; _id: string }
         Returns: undefined
@@ -5497,6 +8356,10 @@ export type Database = {
       }
       finish_growth_request_verified: {
         Args: { _id: string; _proof: string; _proposals: Json; _reply: string }
+        Returns: Json
+      }
+      finish_org_strategy_verified: {
+        Args: { _id: string; _proof: string; _reply: string; _strategy: Json }
         Returns: Json
       }
       finish_single_ai_request_verified: {
@@ -5573,6 +8436,10 @@ export type Database = {
       integration_provider: { Args: { _key: string }; Returns: Json }
       is_org_member: { Args: { _org: string }; Returns: boolean }
       is_platform_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      link_proposal_evidence: {
+        Args: { _evidence: string; _proposal: string; _role: string }
+        Returns: Json
+      }
       link_task_run_request_verified: {
         Args: { _proof: string; _request: string; _run: string }
         Returns: undefined
@@ -5613,13 +8480,41 @@ export type Database = {
         }
         Returns: undefined
       }
+      mark_fact_conflict: {
+        Args: {
+          _kind: string
+          _note?: string
+          _topic: string
+          _workspace: string
+        }
+        Returns: string
+      }
       mark_stalled_external_action: { Args: { _action: string }; Returns: Json }
+      move_budget: {
+        Args: {
+          _amount: number
+          _from: string
+          _seen_from: number
+          _seen_to: number
+          _to: string
+        }
+        Returns: Json
+      }
+      move_experiment: {
+        Args: { _action: string; _data: Json; _experiment: string }
+        Returns: Json
+      }
       open_lead_session: { Args: { _key: string }; Returns: string }
+      org_credit_overview: {
+        Args: { _month: string; _org: string }
+        Returns: Json
+      }
       org_entitlement: {
         Args: { _feature: string; _org: string }
         Returns: number
       }
       org_plan_active: { Args: { _org: string }; Returns: boolean }
+      org_valid_evidence: { Args: { _e: Json }; Returns: boolean }
       plan_execution_cycle: {
         Args: {
           _estimate?: number
@@ -5633,8 +8528,48 @@ export type Database = {
         Args: { _due?: string; _submission: string; _title: string }
         Returns: string
       }
+      proposal_evidence_counts: {
+        Args: { _proposal: string }
+        Returns: {
+          contradicting: number
+          independent: number
+          linked: string[]
+          open_items: number
+          record_backed: number
+        }[]
+      }
+      proposal_link_evidence_internal: {
+        Args: {
+          _evidence: string
+          _role: string
+          x: Omit<
+            Database["public"]["Tables"]["optimization_proposals"]["Row"],
+            Database["public"]["Tables"]["optimization_proposals"]["ComputedFields"]
+          >
+        }
+        Returns: boolean
+      }
       propose_experiment: {
         Args: { _p: Json; _request: string; _workspace: string }
+        Returns: Json
+      }
+      propose_org_allocation: {
+        Args: {
+          _kind: string
+          _org: string
+          _payload: Json
+          _reasoning: string
+          _request: string
+          _title: string
+        }
+        Returns: Json
+      }
+      propose_org_initiative: {
+        Args: { _org: string; _p: Json; _request: string }
+        Returns: Json
+      }
+      propose_task_replan: {
+        Args: { _p: Json; _request: string; _task: string; _workspace: string }
         Returns: Json
       }
       public_lead_form: { Args: { _key: string }; Returns: Json }
@@ -5681,6 +8616,33 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_business_check: {
+        Args: {
+          _findings: Json
+          _inspected: Json
+          _kind: string
+          _subject: string
+          _workspace: string
+        }
+        Returns: Json
+      }
+      record_business_cost: {
+        Args: { _p: Json; _request: string; _workspace: string }
+        Returns: Json
+      }
+      record_campaign_spend: {
+        Args: {
+          _campaign: string
+          _p: Json
+          _request: string
+          _workspace: string
+        }
+        Returns: Json
+      }
+      record_evidence: {
+        Args: { _p: Json; _request: string; _workspace: string }
+        Returns: Json
+      }
       record_exchange_rate: {
         Args: {
           _base: string
@@ -5691,6 +8653,10 @@ export type Database = {
           _source: string
         }
         Returns: string
+      }
+      record_experiment_observation: {
+        Args: { _experiment: string; _p: Json; _request: string }
+        Returns: Json
       }
       record_external_verification_verified: {
         Args: {
@@ -5721,6 +8687,24 @@ export type Database = {
         }
         Returns: Json
       }
+      record_org_opportunity: {
+        Args: { _org: string; _p: Json }
+        Returns: Json
+      }
+      record_recommendation_learning: {
+        Args: { _p: Json; _proposal: string; _request: string }
+        Returns: Json
+      }
+      record_replan_analysis_verified: {
+        Args: {
+          _analysis: Json
+          _proof: string
+          _proposal: string
+          _request: string
+          _single: string
+        }
+        Returns: Json
+      }
       record_revenue_event: {
         Args: {
           _amount: number
@@ -5736,6 +8720,21 @@ export type Database = {
           _source_ref: string
           _unit: string
           _workspace: string
+        }
+        Returns: Json
+      }
+      record_security_event: {
+        Args: { _detail?: Json; _kind: string }
+        Returns: boolean
+      }
+      record_specialist_review_verified: {
+        Args: {
+          _proof: string
+          _request: string
+          _review: Json
+          _reviewer: string
+          _run: string
+          _single: string
         }
         Returns: Json
       }
@@ -5770,6 +8769,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      request_budget_change: {
+        Args: { _p: Json; _request: string; _workspace: string }
+        Returns: Json
+      }
       request_platform_owner_initialization: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -5777,6 +8780,10 @@ export type Database = {
       reserve_ai_credits: {
         Args: { _amount: number; _run: string }
         Returns: number
+      }
+      resolve_fact_conflict: {
+        Args: { _keep: string; _note?: string; _others: string[] }
+        Returns: Json
       }
       retract_touchpoint: { Args: { _touchpoint: string }; Returns: Json }
       revenue_event_insert: {
@@ -5796,6 +8803,14 @@ export type Database = {
           _unit: string
           _workspace: string
         }
+        Returns: Json
+      }
+      revise_evidence: {
+        Args: { _evidence: string; _p: Json; _reason: string; _request: string }
+        Returns: Json
+      }
+      revise_experiment_design: {
+        Args: { _experiment: string; _p: Json; _version: number }
         Returns: Json
       }
       revoke_simulated_integration: {
@@ -5825,12 +8840,56 @@ export type Database = {
         Args: { _r: Database["public"]["Enums"]["org_role"] }
         Returns: number
       }
+      save_business_answers: {
+        Args: { _answers: Json; _workspace: string }
+        Returns: Json
+      }
       save_content_version: {
         Args: { _asset: string; _note?: string; _restore_from?: string }
         Returns: string
       }
+      security_overview: { Args: { _days?: number }; Returns: Json }
+      session_mfa_verified: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      set_business_check_frequency: {
+        Args: { _frequency: string; _workspace: string }
+        Returns: undefined
+      }
       set_business_currency: {
         Args: { _currency: string; _workspace: string }
+        Returns: string
+      }
+      set_campaign_spend_limits: {
+        Args: {
+          _campaign: string
+          _p: Json
+          _request: string
+          _workspace: string
+        }
+        Returns: Json
+      }
+      set_cost_model: {
+        Args: {
+          _effective_from: string
+          _margin_rate: number
+          _model: string
+          _note: string
+          _request: string
+          _workspace: string
+        }
+        Returns: Json
+      }
+      set_credit_price: {
+        Args: {
+          _currency: string
+          _effective_from: string
+          _methodology: string
+          _plan: string
+          _price: number
+          _scope: string
+        }
         Returns: string
       }
       set_execution_governance: {
@@ -5852,6 +8911,48 @@ export type Database = {
       }
       set_integration_levels: {
         Args: { _connection: string; _levels: string[] }
+        Returns: Json
+      }
+      set_metric_baseline: {
+        Args: {
+          _measurement: string
+          _metric: string
+          _note: string
+          _period_end: string
+          _period_start: string
+          _request: string
+          _source: string
+          _value: number
+        }
+        Returns: Json
+      }
+      set_metric_target: {
+        Args: {
+          _metric: string
+          _note: string
+          _owner: string
+          _period_kind: string
+          _request: string
+          _target_date: string
+          _value: number
+          _withdraw?: boolean
+        }
+        Returns: Json
+      }
+      set_org_execution_stop: {
+        Args: { _org: string; _reason?: string; _stop: boolean }
+        Returns: Json
+      }
+      set_org_initiative_status: {
+        Args: { _id: string; _status: string }
+        Returns: Json
+      }
+      set_org_opportunity_status: {
+        Args: { _id: string; _note: string; _status: string }
+        Returns: Json
+      }
+      set_platform_execution_stop: {
+        Args: { _reason?: string; _stop: boolean }
         Returns: Json
       }
       set_simulated_integration_health: {
@@ -5925,6 +9026,7 @@ export type Database = {
         Args: { _specialist: string }
         Returns: string[]
       }
+      specialist_review_required: { Args: { _run: string }; Returns: boolean }
       start_task_run_verified: {
         Args: { _proof: string; _run: string }
         Returns: Json
@@ -5955,10 +9057,12 @@ export type Database = {
           mode: number
           monthly_credit_cap: number
           org_id: string
+          org_paused: boolean
           pause_reason: string | null
           paused: boolean
           paused_at: string | null
           paused_by: string | null
+          platform_paused: boolean
           schedule: string
           schedule_hour: number
           timezone: string
@@ -5967,6 +9071,7 @@ export type Database = {
           window_end: number | null
           window_start: number | null
           workspace_id: string
+          workspace_paused: boolean
         }
         SetofOptions: {
           from: "*"
@@ -6010,6 +9115,10 @@ export type Database = {
         }
         Returns: Json
       }
+      transition_campaign: {
+        Args: { _campaign: string; _p?: Json; _to: string; _workspace: string }
+        Returns: Json
+      }
       update_growth_initiative_operations: {
         Args: { _initiative: string; _patch: Json }
         Returns: Json
@@ -6019,6 +9128,7 @@ export type Database = {
         Returns: Json
       }
       verify_ai_accounting: { Args: { _proof: string }; Returns: undefined }
+      verify_audit_chain: { Args: Record<PropertyKey, never>; Returns: Json }
       ws_org: { Args: { _ws: string }; Returns: string }
     }
     Enums: {

@@ -592,7 +592,7 @@ export function BusinessReports() {
                     <tr key={l.specialist} className="border-t border-border tabular-nums">
                       <td className="py-1 pr-3">
                         {l.specialist === "growth_officer"
-                          ? "Growth Officer"
+                          ? "Nova"
                           : t(tk(`run.sp.${l.specialist}`))}
                       </td>
                       <td className="py-1 pr-3">{l.runs}</td>

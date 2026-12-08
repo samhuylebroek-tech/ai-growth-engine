@@ -39,7 +39,7 @@ export const site = defineArea("site", {
     "site.step.0.out": "A clear business objective, not a stack of setup forms.",
     "site.step.1.t": "The proposal",
     "site.step.1.d":
-      "The growth assistant can prepare an approach, audience, activities and measurement plan. Recommendations are labelled; missing information stays visible.",
+      "Nova can prepare an approach, audience, activities and measurement plan. Recommendations are labelled; missing information stays visible.",
     "site.step.1.out":
       "For example: prepare a service page and content that addresses common customer questions.",
     "site.step.2.t": "Your review",
@@ -55,9 +55,9 @@ export const site = defineArea("site", {
       "Compare recorded measurements and costs. Results without data remain unknown. Use the evidence to decide what to improve next.",
     "site.step.4.out":
       "No invented forecasts or guaranteed customers — only recorded results and clearly labelled recommendations.",
-    "site.team.title": "A growth assistant to connect the work.",
+    "site.team.title": "Nova to connect the work.",
     "site.team.intro":
-      "Ask a business question, not a technical prompt. The growth assistant uses your confirmed knowledge and recorded work to prepare recommendations. Specialist analyses and coordinated reviews can be started explicitly when needed.",
+      "Ask a business question, not a technical prompt. Nova uses your confirmed knowledge and recorded work to prepare recommendations. Specialist analyses and coordinated reviews can be started explicitly when needed.",
     "site.team.marketing": "Marketing & content",
     "site.team.marketing.d": "Campaign approaches, messages and draft content.",
     "site.team.sales": "Sales & customer experience",
@@ -138,7 +138,7 @@ export const site = defineArea("site", {
     "site.step.0.out": "Een duidelijk bedrijfsdoel, geen stapel instelformulieren.",
     "site.step.1.t": "Het voorstel",
     "site.step.1.d":
-      "De groeiassistent kan een aanpak, doelgroep, activiteiten en meetplan voorbereiden. Advies krijgt een label; ontbrekende informatie blijft zichtbaar.",
+      "Nova kan een aanpak, doelgroep, activiteiten en meetplan voorbereiden. Advies krijgt een label; ontbrekende informatie blijft zichtbaar.",
     "site.step.1.out":
       "Bijvoorbeeld: bereid een dienstenpagina en content rond veelgestelde klantvragen voor.",
     "site.step.2.t": "Jouw beoordeling",
@@ -154,9 +154,9 @@ export const site = defineArea("site", {
       "Vergelijk vastgelegde metingen en kosten. Resultaten zonder gegevens blijven onbekend. Gebruik het bewijs om je volgende verbetering te kiezen.",
     "site.step.4.out":
       "Geen verzonnen prognoses of gegarandeerde klanten — alleen vastgelegde resultaten en herkenbaar advies.",
-    "site.team.title": "Een groeiassistent die het werk verbindt.",
+    "site.team.title": "Nova die het werk verbindt.",
     "site.team.intro":
-      "Stel een bedrijfsvraag, geen technische opdracht. De groeiassistent gebruikt je bevestigde kennis en vastgelegd werk om advies voor te bereiden. Specialistische analyses en gezamenlijke beoordelingen kan je expliciet starten wanneer nodig.",
+      "Stel een bedrijfsvraag, geen technische opdracht. Nova gebruikt je bevestigde kennis en vastgelegd werk om advies voor te bereiden. Specialistische analyses en gezamenlijke beoordelingen kan je expliciet starten wanneer nodig.",
     "site.team.marketing": "Marketing & content",
     "site.team.marketing.d": "Campagneaanpak, boodschappen en contentconcepten.",
     "site.team.sales": "Verkoop & klantervaring",
@@ -238,7 +238,7 @@ export const site = defineArea("site", {
     "site.step.0.out": "Un objectif clair, pas une pile de formulaires.",
     "site.step.1.t": "La proposition",
     "site.step.1.d":
-      "L’assistant de croissance peut préparer approche, audience, activités et mesure. Les recommandations sont identifiées ; les données manquantes restent visibles.",
+      "Nova peut préparer approche, audience, activités et mesure. Les recommandations sont identifiées ; les données manquantes restent visibles.",
     "site.step.1.out":
       "Exemple : préparer une page de service et du contenu répondant aux questions des clients.",
     "site.step.2.t": "Votre validation",
@@ -254,9 +254,9 @@ export const site = defineArea("site", {
       "Comparez mesures et coûts enregistrés. Sans données, les résultats restent inconnus. Décidez de la prochaine amélioration à partir des preuves.",
     "site.step.4.out":
       "Aucune prévision inventée ni client garanti : résultats enregistrés et recommandations identifiées.",
-    "site.team.title": "Un assistant de croissance pour relier le travail.",
+    "site.team.title": "Nova pour relier le travail.",
     "site.team.intro":
-      "Posez une question métier, pas une instruction technique. L’assistant de croissance utilise connaissances confirmées et travail enregistré pour préparer ses conseils. Analyses spécialisées et revues coordonnées se lancent explicitement selon vos besoins.",
+      "Posez une question métier, pas une instruction technique. Nova utilise connaissances confirmées et travail enregistré pour préparer ses conseils. Analyses spécialisées et revues coordonnées se lancent explicitement selon vos besoins.",
     "site.team.marketing": "Marketing et contenu",
     "site.team.marketing.d": "Approches de campagne, messages et brouillons.",
     "site.team.sales": "Ventes et expérience client",

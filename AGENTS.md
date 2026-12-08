@@ -52,7 +52,7 @@ use the editor.
 - Workspace access requires explicit workspace assignments capped by organization role; organization owners retain all-workspace administration, and restrictive policies also protect storage and scoped RPCs.
 - Workspace creation goes through the atomic quota-checked SQL function, not direct inserts, to prevent concurrent plan-limit bypasses.
 - Shared code navigation drives the drawer and page-search dialog so visible destinations remain consistent and implemented.
-- Navigation has four daily destinations with one tab group each (≤7 tabs, guarded by `src/test/navigation.test.ts`); settings and expert tools are separate `SECONDARY_GROUPS`, so beginners see only daily work while every existing URL stays valid. The assistant is called "growth assistant"/"groeiassistent" in UI text, never "Growth Officer".
+- Navigation has four daily destinations with one tab group each (≤7 tabs, guarded by `src/test/navigation.test.ts`); settings and expert tools are separate `SECONDARY_GROUPS`, so beginners see only daily work while every existing URL stays valid. UI names the assistant "Nova" in every language; internal agent/route keys stay unchanged.
 - Home and intelligence share one scoped summary query; question handoffs are session-only and keyed by organization/workspace so drafts never cross contexts.
 - Conversation messages are loaded only after verifying their parent conversation belongs to the active organization/workspace and authenticated user, because messages have no workspace column.
 - Owner-center server reads require the exact Platform Owner role and fail closed, so general platform staff cannot access owner operations.

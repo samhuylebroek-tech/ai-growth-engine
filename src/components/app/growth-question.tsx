@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useOrg } from "@/lib/org-context";
 import { can } from "@/lib/permissions";
 import { growthDraftKey } from "@/lib/growth-draft";
+import { NovaAvatar } from "@/components/app/nova-avatar";
 
 export function GrowthQuestion({ compact = false }: { compact?: boolean }) {
   const o = useOrg();
@@ -37,6 +38,10 @@ export function GrowthQuestion({ compact = false }: { compact?: boolean }) {
         }}
         className="rounded-lg border border-border bg-card p-3 focus-within:border-primary/50"
       >
+        <div className="mb-3 flex items-center gap-2">
+          <NovaAvatar size="sm" decorative />
+          <span className="text-sm font-semibold">{t("officer.askLabel")}</span>
+        </div>
         <Textarea
           aria-label={t("officer.askLabel")}
           value={question}

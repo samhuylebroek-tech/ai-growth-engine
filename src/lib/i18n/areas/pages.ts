@@ -121,7 +121,7 @@ export const pages = defineArea("pages", {
     "pages.pub.f1":
       "Website research, private documents and business facts with traceable sources.",
     "pages.pub.f2t": "One growth partner",
-    "pages.pub.f2": "Your growth assistant helps turn business context into priorities and plans.",
+    "pages.pub.f2": "Your Nova helps turn business context into priorities and plans.",
     "pages.pub.f3t": "Your decisions",
     "pages.pub.f3": "Review proposed actions, keep a record of work and follow AI credit usage.",
     "pages.pr.title": "Pricing that grows with you",
@@ -173,7 +173,7 @@ export const pages = defineArea("pages", {
     "pages.sh.recordsFailed": "Workspace records could not load.",
     "pages.sh.records": "Workspace records · up to 5 per category",
     "pages.sh.quick": "Quick actions",
-    "pages.sh.ask": "Ask the growth assistant",
+    "pages.sh.ask": "Ask Nova",
     "pages.sh.reviewProfile": "Review business profile",
     "pages.sh.kind.projects": "Project",
     "pages.sh.kind.tasks": "Task",
@@ -316,8 +316,7 @@ export const pages = defineArea("pages", {
     "pages.pub.f1t": "Eén bedrijfsbasis",
     "pages.pub.f1": "Websiteonderzoek, privédocumenten en bedrijfsfeiten met traceerbare bronnen.",
     "pages.pub.f2t": "Eén groeipartner",
-    "pages.pub.f2":
-      "Je groeiassistent helpt bedrijfscontext om te zetten in prioriteiten en plannen.",
+    "pages.pub.f2": "Je Nova helpt bedrijfscontext om te zetten in prioriteiten en plannen.",
     "pages.pub.f3t": "Jouw beslissingen",
     "pages.pub.f3":
       "Beoordeel voorgestelde acties, houd het werk bij en volg het verbruik van AI-tegoed.",
@@ -371,7 +370,7 @@ export const pages = defineArea("pages", {
     "pages.sh.recordsFailed": "Items van de werkruimte konden niet laden.",
     "pages.sh.records": "Items in de werkruimte · tot 5 per soort",
     "pages.sh.quick": "Snelle acties",
-    "pages.sh.ask": "Vraag het de groeiassistent",
+    "pages.sh.ask": "Vraag het Nova",
     "pages.sh.reviewProfile": "Bedrijfsprofiel nakijken",
     "pages.sh.kind.projects": "Project",
     "pages.sh.kind.tasks": "Taak",
@@ -511,8 +510,7 @@ export const pages = defineArea("pages", {
     "pages.pub.f1":
       "Analyse du site, documents privés et faits de l’entreprise avec sources traçables.",
     "pages.pub.f2t": "Un partenaire de croissance",
-    "pages.pub.f2":
-      "Votre assistant de croissance transforme le contexte de l’entreprise en priorités et en plans.",
+    "pages.pub.f2": "Votre Nova transforme le contexte de l’entreprise en priorités et en plans.",
     "pages.pub.f3t": "Vos décisions",
     "pages.pub.f3":
       "Examinez les actions proposées, gardez une trace du travail et suivez l’utilisation des crédits IA.",
@@ -568,7 +566,7 @@ export const pages = defineArea("pages", {
     "pages.sh.recordsFailed": "Les éléments de l’espace n’ont pas pu se charger.",
     "pages.sh.records": "Éléments de l’espace · jusqu’à 5 par catégorie",
     "pages.sh.quick": "Actions rapides",
-    "pages.sh.ask": "Demander à l’assistant de croissance",
+    "pages.sh.ask": "Demander à Nova",
     "pages.sh.reviewProfile": "Revoir le profil de l’entreprise",
     "pages.sh.kind.projects": "Projet",
     "pages.sh.kind.tasks": "Tâche",

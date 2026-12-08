@@ -146,13 +146,13 @@ export const ge = defineArea("ge", {
     "ge.err.role": "You don't have the right to do this for this business.",
     "ge.err.invalid": "Refused: check the amount, currency, dates and category.",
     "ge.aiTotal":
-      "{n} credits used for AI work in this period: {c} on campaign work, {o} on other AI work (growth assistant, analyses, drafts, explanations).",
+      "{n} credits used for AI work in this period: {c} on campaign work, {o} on other AI work (Nova, analyses, drafts, explanations).",
     "ge.aiOpen":
       "Not yet charged: {p} credits reserved for running work · {u} run(s) with unknown outcome (not priced).",
     "ge.aiNotReconciled":
       "Some AI usage records could not be read, so campaign credits and the total do not reconcile yet.",
-    "ge.agent.growth_officer": "Growth assistant",
-    "ge.agent.organization_growth_officer": "Organization growth assistant",
+    "ge.agent.growth_officer": "Nova",
+    "ge.agent.organization_growth_officer": "Organization Nova",
     "ge.agent.business_intelligence": "Business intelligence",
     "ge.agent.market_research": "Market research",
     "ge.agent.competitor_intel": "Competitors",
@@ -355,13 +355,13 @@ export const ge = defineArea("ge", {
     "ge.err.role": "Je hebt geen recht om dit voor dit bedrijf te doen.",
     "ge.err.invalid": "Geweigerd: controleer bedrag, valuta, data en categorie.",
     "ge.aiTotal":
-      "{n} credits gebruikt voor AI-werk in deze periode: {c} voor campagnewerk, {o} voor ander AI-werk (groeiassistent, analyses, concepten, toelichtingen).",
+      "{n} credits gebruikt voor AI-werk in deze periode: {c} voor campagnewerk, {o} voor ander AI-werk (Nova, analyses, concepten, toelichtingen).",
     "ge.aiOpen":
       "Nog niet aangerekend: {p} credits gereserveerd voor lopend werk · {u} run(s) met onbekende uitkomst (niet geprijsd).",
     "ge.aiNotReconciled":
       "Sommige AI-gebruiksregistraties konden niet worden gelezen, dus campagnecredits en totaal sluiten nog niet aan.",
-    "ge.agent.growth_officer": "Groeiassistent",
-    "ge.agent.organization_growth_officer": "Organisatie-groeiassistent",
+    "ge.agent.growth_officer": "Nova",
+    "ge.agent.organization_growth_officer": "Organisatie-Nova",
     "ge.agent.business_intelligence": "Bedrijfsinzicht",
     "ge.agent.market_research": "Marktonderzoek",
     "ge.agent.competitor_intel": "Concurrenten",
@@ -565,13 +565,13 @@ export const ge = defineArea("ge", {
     "ge.err.role": "Vous n'avez pas le droit de faire cela pour cette entreprise.",
     "ge.err.invalid": "Refusé : vérifiez le montant, la devise, les dates et la catégorie.",
     "ge.aiTotal":
-      "{n} crédits utilisés pour le travail IA sur la période : {c} pour les campagnes, {o} pour d'autres travaux IA (assistant de croissance, analyses, brouillons, explications).",
+      "{n} crédits utilisés pour le travail IA sur la période : {c} pour les campagnes, {o} pour d'autres travaux IA (Nova, analyses, brouillons, explications).",
     "ge.aiOpen":
       "Pas encore facturés : {p} crédits réservés pour du travail en cours · {u} exécution(s) au résultat inconnu (non valorisées).",
     "ge.aiNotReconciled":
       "Certains enregistrements d'utilisation IA n'ont pas pu être lus : crédits de campagne et total ne concordent pas encore.",
-    "ge.agent.growth_officer": "Assistant de croissance",
-    "ge.agent.organization_growth_officer": "Assistant de croissance de l'organisation",
+    "ge.agent.growth_officer": "Nova",
+    "ge.agent.organization_growth_officer": "Nova de l'organisation",
     "ge.agent.business_intelligence": "Intelligence d'affaires",
     "ge.agent.market_research": "Études de marché",
     "ge.agent.competitor_intel": "Concurrents",

@@ -24,7 +24,10 @@ type Campaign = {
   status: string;
   results: string;
   start_date: string | null;
-} & Partial<CampaignOsColumns>;
+} & Omit<Partial<CampaignOsColumns>, "risk_level" | "outcome"> & {
+    risk_level?: string;
+    outcome?: string;
+  };
 const errText = (e: unknown) =>
   typeof e === "object" && e !== null ? String((e as { message?: unknown }).message ?? "") : "";
 const KNOWN = [
