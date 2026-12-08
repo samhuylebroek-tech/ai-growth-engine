@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -148,14 +148,12 @@ export function PreviewCard({
         (n) =>
           n.kind === "asset" && n.storage_path && /\.(jpe?g|png|webp|gif)$/i.test(n.storage_path),
       );
-      const signed = images.length
-        ? await supabase.storage.from("execution-files").createSignedUrls(
-            images.map((n) => n.storage_path!),
-            3600,
-          )
-        : { data: [] as { signedUrl: string | null }[] };
+      // No shareable link: the file is fetched as the viewer, so storage access is checked on every request
+      // and revoked access or a removed file stops working immediately (phase-6 photo hardening).
+      const first = images[0]?.storage_path;
+      const blob = first ? await supabase.storage.from("execution-files").download(first) : null;
       return {
-        image: signed.data?.[0]?.signedUrl ?? null,
+        image: blob?.data ? URL.createObjectURL(blob.data) : null,
         attachments: rows.filter((n) => n.kind === "asset").length,
         comments: rows.filter((n) => n.kind === "comment").slice(0, 3),
       };
@@ -262,6 +260,7 @@ export function PreviewCard({
 
   const body = (suggestion ?? asset.draft_body).trim();
   const image = files.data?.image ?? null;
+  useEffect(() => (image ? () => URL.revokeObjectURL(image) : undefined), [image]);
   const initial = (businessName.trim()[0] ?? "?").toUpperCase();
   const statusKey =
     asset.status === "published"

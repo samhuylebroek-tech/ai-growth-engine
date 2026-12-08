@@ -1931,7 +1931,10 @@ function WorkDetails({
                       variant="ghost"
                       size="icon"
                       onClick={async () => {
-                        if (n.storage_path && n.created_by === o.userId) {
+                        if (
+                          n.storage_path &&
+                          (n.created_by === o.userId || can(o.workspaceRole, "members.manage"))
+                        ) {
                           const r = await supabase.storage
                             .from("execution-files")
                             .remove([n.storage_path]);

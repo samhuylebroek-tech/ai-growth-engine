@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { decideWebsiteScope, hostOf, isSameSite, WEBSITE_SCOPE_MESSAGES } from "./website-scope";
 import { CLAIM_RULE } from "@/lib/claims";
 import { planningWeeks } from "@/lib/onboarding/entry";
 import { questionFocus } from "@/lib/ai/question-focus";
@@ -771,7 +772,13 @@ async function safeFetch(raw: string): Promise<{ text: string; url: string }> {
 export const analyzeWebsite = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
-    z.object({ workspaceId: z.guid(), url: z.string().max(500) }).parse(d),
+    z
+      .object({
+        workspaceId: z.guid(),
+        url: z.string().max(500),
+        confirmOtherDomain: z.boolean().optional(),
+      })
+      .parse(d),
   )
   .handler(async ({ data, context }): Promise<Result<{ facts: number; credits: number }>> => {
     const sb = context.supabase as DB;
@@ -789,6 +796,34 @@ export const analyzeWebsite = createServerFn({ method: "POST" })
       // Fetching a website the business has not registered yet feeds its profile: editors only (they confirm facts).
       if (!(await hasEditorAccess(sb, ws.id)))
         throw new Error("You need editor access to this business to analyze a website.");
+      // Domain scope is checked before limits, fetches or credits, so a refusal costs nothing (website-scope.ts).
+      const { data: prof, error: profError } = await sb
+        .from("business_profiles")
+        .select("website")
+        .eq("workspace_id", ws.id)
+        .maybeSingle();
+      if (profError) throw new Error("Could not read the business profile.");
+      const since = new Date();
+      since.setUTCHours(0, 0, 0, 0);
+      const { data: todays, error: todayError } = await sb
+        .from("business_facts")
+        .select("source_ref")
+        .eq("workspace_id", ws.id)
+        .eq("source_type", "website")
+        .gte("created_at", since.toISOString())
+        .limit(200);
+      if (todayError) throw new Error("Could not check today's website analyses.");
+      const registeredHost = hostOf(prof?.website ?? null);
+      const otherHostsToday = (todays ?? [])
+        .map((f) => hostOf(f.source_ref))
+        .filter((h): h is string => !!h && !(registeredHost && isSameSite(h, registeredHost)));
+      const scope = decideWebsiteScope({
+        requestedUrl: data.url,
+        registeredWebsite: prof?.website ?? null,
+        confirmOtherDomain: data.confirmOtherDomain === true,
+        otherHostsToday,
+      });
+      if (!scope.ok) throw new Error(WEBSITE_SCOPE_MESSAGES[scope.reason]);
       await assertEntitled(sb, orgId, "ai_assistant");
       const limited = await takeLimit(sb, "seo", ws.id); // website fetches count as website checks
       if (limited) throw new Error(limited);

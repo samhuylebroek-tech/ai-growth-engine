@@ -456,3 +456,15 @@ Geen bevinding is genegeerd, verborgen of als opgelost gemarkeerd.
 **Testsoorten:** echte browserstromen = Playwright op staging (uitgelogd: registratievalidatie, routebescherming, auth-foutscenario's met onderschepte POST's). Echte externe dienst = Stripe sandbox 8/8. Synthetisch/intern = SQL-rollbacksuites (incl. vijf sectorketens, 0099), vitest-unit-tests.
 
 **Nog geblokkeerd:** ingelogde klantreizen en interactieve Nova-tests (geen QA-wachtwoorden, geen afgeschermde testmailbox; herstelmails blijven uit), integratietests (geen geautoriseerde klanttestaccounts).
+
+## 13. Voorbereidende hardening (ronde na 19c30a4)
+
+- CI op exact `19c30a4`: Secret scan, Dependency audit, ESLint, Production build, Unit tests — alle vijf geslaagd.
+- Voorstellen, elk afzonderlijk, **niet uitgevoerd** op de gedeelde database; staging-proefrun in één teruggedraaide transactie (migratieledger blijft 57):
+  - 0099 CRM-telefoon: 13/13. Rollback: `docs/proposals/rollback/0099_rollback.sql` (brengt het lek terug).
+  - 0100 limietregels least-privilege: 7/7. Rollback: `docs/proposals/rollback/0100_rollback.sql`.
+  - 0101 bestandsverwijdering door werkruimtebeheerder: 6/6. Rollback: `docs/proposals/rollback/0101_rollback.sql`. Impact: alleen het verwijderbeleid van `execution-files`; uploaders behouden hun recht, beheerders krijgen het erbij.
+- Websiteanalyse (code, `src/lib/website-scope.ts`): alleen de geregistreerde website en echte subdomeinen; ander domein alleen met `confirmOtherDomain` en maximaal één ander domein per bedrijf per dag; nagemaakte domeinen geweigerd; controle vóór limiet, ophalen of credits, dus een weigering kost niets. Tests: `src/test/website-scope.test.ts`.
+- Fotolinks (code): de voorbeeldgalerij maakt geen deelbare link meer maar haalt het bestand op als de kijker, zodat opslagtoegang bij elke opvraging gecontroleerd wordt en intrekking of verwijdering onmiddellijk werkt. Beheerders verwijderen bij het wissen van een bijlage ook het bestand (effectief na 0101).
+- Restrisico, zichtbaar gelaten: kiesbare AI-reviewer (advies, eigen werkruimte, geen uitvoering zonder menselijke goedkeuring).
+- Geblokkeerd: ingelogde klantreizen en interactieve Nova-tests (geen QA-inloggegevens, geen afgeschermde testmailbox); externe integratietests (geen geautoriseerde testaccounts).
