@@ -1,0 +1,5 @@
+-- Rollback for 0099: re-applying drizzle/migrations/0069_public_lead_intake.sql's submit_public_lead body
+-- restores the previous behaviour, INCLUDING the vulnerability. Use only if 0099 breaks enquiry intake;
+-- 0099 changes no table, row or grant, so no data needs restoring.
+-- Steps: extract the CREATE OR REPLACE FUNCTION public.submit_public_lead ... END $$; block plus its REVOKE/GRANT
+-- lines from 0069 and run them in one transaction after approval.

@@ -1,5 +1,7 @@
 # Masterplan — fase 6 (8 dec 2026) — aanvullende ronde: gedeeltelijk getest; fase 7 geblokkeerd
 
+- [x] 8 dec: CI groen op b86f119; voorstellen 0099/0100 met rollback proefgedraaid (13/13, 7/7); restrisico's in docs/phase-6/proposals-and-risks.md. Live toepassing wacht op goedkeuring.
+
 ## Actuele fase-6-checklist
 
 | Taak | Status | Bewijs / afhankelijkheid |
