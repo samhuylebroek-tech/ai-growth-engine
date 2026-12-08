@@ -3,8 +3,10 @@ import type Stripe from "stripe";
 import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { PAID_PLANS, priceIdFor, type StripeSubFields } from "./billing";
+import { sameOriginReturnUrl } from "./billing-return-url";
 import { createStripeClient, getStripeErrorMessage } from "./stripe.server";
 
 const env = z.enum(["sandbox", "live"]);
@@ -32,6 +34,7 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<{ clientSecret: string } | { error: string }> => {
     const { supabase, userId } = context;
     await assertOwner(supabase, data.orgId);
+    const returnUrl = sameOriginReturnUrl(data.returnUrl, new URL(getRequest().url).origin);
     const res = await supabase
       .from("subscriptions")
       .select("*")
@@ -71,7 +74,7 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
         line_items: [{ price: price.id, quantity: 1 }],
         mode: "subscription",
         ui_mode: "embedded_page",
-        return_url: data.returnUrl,
+        return_url: returnUrl,
         customer,
         managed_payments: { enabled: true },
         metadata: { orgId: data.orgId, userId, managed_payments: "true" },
@@ -88,6 +91,7 @@ export const createBillingPortal = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ orgId: z.guid(), returnUrl, environment: env }).parse(d))
   .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
     await assertOwner(context.supabase, data.orgId);
+    const returnUrl = sameOriginReturnUrl(data.returnUrl, new URL(getRequest().url).origin);
     const res = await context.supabase
       .from("subscriptions")
       .select("*")
@@ -99,7 +103,7 @@ export const createBillingPortal = createServerFn({ method: "POST" })
     try {
       const portal = await createStripeClient(data.environment).billingPortal.sessions.create({
         customer: sub.data.stripe_customer_id,
-        return_url: data.returnUrl,
+        return_url: returnUrl,
       });
       return { url: portal.url };
     } catch (e) {

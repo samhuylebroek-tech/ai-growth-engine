@@ -382,3 +382,62 @@ Geen verzonnen bronnen, klantcijfers, ROI of AI-antwoorden toegevoegd.
 QA-herstel, vijf volledige ingelogde reizen/Nova-tests, externe klantkoppelingen, exacte nieuwe-commit-CI
 (en voorlopig het diepgaande scanresultaat) blijven expliciet open volgens hun afhankelijkheid.
 Geen fase 7, productieactie of automatische AI-uitvoering gestart.
+
+## 13. Beveiligingsreparaties na de diepgaande scan — 8 december 2026
+
+De diepgaande scan op commit **840e03b** meldt één kritieke bevinding en zeven waarschuwingen.
+De eigenaar bevestigde dat er nog geen afgeschermde stagingtestmailbox bestaat; er is daarom geen herstelmail
+verstuurd en QA-herstel blijft geblokkeerd.
+
+### 13.1 Kritiek: het publieke aanvraagformulier kon een bestaand CRM-contact overschrijven
+
+`submit_public_lead` zocht een bestaand CRM-contact op het door de bezoeker opgegeven e-mailadres en vulde
+diens lege telefoonveld vanaf dat adres aan. Iedere internetbezoeker kon zo een contactrecord van een bedrijf
+veranderen, zonder toestemming van dat bedrijf of van dat contact.
+
+**Reparatie:** `docs/proposals/0099_lead_contact_phone_protection.sql` herschrijft die functie zonder de
+telefoonoverschrijving. Een aanvraag van een onbekend adres blijft gewoon een nieuw contact aanmaken met het
+eigen nummer; een bestaand contact houdt zijn eigen gegevens. Het nummer van de bezoeker blijft wél bewaard in
+de onveranderlijke snapshot van die aanvraag zelf (`lead_submissions.phone`), zodat het bedrijf de vraag nog
+steeds volledig ziet. Daarna kan alleen een aangemeld werkruimtemember een contact bewerken.
+
+**Bewijs:** `bun scripts/staging/try-proposal.ts docs/proposals/0099_lead_contact_phone_protection.sql
+tests/proposals/0099_lead_contact_phone_protection.test.sql` → `PASS … _RESULT pass=6 fail=0`, volledig
+teruggedraaid, migratieledger onveranderd (57). De zes controles: de aanvraag wordt aangenomen, het bestaande
+contact houdt zijn lege telefoon, de aanvraag bewaart wél het opgegeven nummer, er ontstaat geen duplicaat,
+en een nieuw adres wordt nog steeds met zijn eigen nummer geopend. De proef gebruikt uitsluitend een bestaande,
+expliciet gemarkeerde QA-identiteit; er is geen account aangemaakt, bevestigd of gewijzigd.
+
+**Niet toegepast op de gedeelde database:** de eigenaar verbiedt gedeelde databasewijzigingen. Het voorstel
+blijft liggen tot aparte goedkeuring; de bevinding blijft actief, niet genegeerd of verborgen.
+
+### 13.2 Waarschuwingen: terugkeeradres na Stripe zonder controle
+
+Vier bevindingen (checkout en abonnementsportaal, elk twee keer gemeld) accepteerden een door de aanroeper
+gekozen terugkeeradres zonder te controleren of het tot deze app behoort.
+
+**Reparatie:** `src/lib/billing-return-url.ts` laat alleen een adres op de eigen website toe, en
+`src/lib/billing.functions.ts` past die controle toe vóór Stripe wordt aangeroepen, voor zowel checkout als
+portaal.
+
+**Bewijs:** `src/test/billing-return-url.test.ts` — 5/5 geslaagd: eigen pagina toegestaan, andere website
+geweigerd, look-alike domein geweigerd, ander poortnummer geweigerd, niet-webadres geweigerd.
+**Beperking:** de echte betalingsstroom is niet ingelogd doorlopen, omdat geen veilige stagingaanmelding
+beschikbaar is; de controle zelf is unit-getest.
+
+### 13.3 Overige bevindingen: onderzocht, niet gewijzigd
+
+| Bevinding | Oordeel |
+| --- | --- |
+| Werkruimtemember kiest de specialist voor een AI-beoordeling | Bewust ontwerp: de beoordeling is advies, verandert geen resultaat en blijft binnen de eigen werkruimte. |
+| Websiteanalyse naar een door de gebruiker gekozen publieke website | Bestaande bron-toestemmingslijst en schema-validatie; de functie haalt alleen publieke pagina's op. |
+| Afbeeldingslinks blijven tot één uur gelden na intrekken | Getekende links hebben een korte geldigheid; dit is de bestaande ontwerpgrens. |
+| Publiek leesbare `rate_limit_policies` | Globale configuratie zonder tenantdata; least-privilege-aanpassing wacht op aparte goedkeuring (sectie 12.4). |
+
+Geen bevinding is genegeerd, verborgen of als opgelost gemarkeerd.
+
+### 13.4 Controles van deze ronde
+
+- Stagingproef 0099: 6/6 geslaagd, volledig teruggedraaid, migratieledger onveranderd.
+- Bouw: `build OK`.
+- Gedeelde database: geen enkele wijziging. 0096–0098 en 0099 zijn niet toegepast.

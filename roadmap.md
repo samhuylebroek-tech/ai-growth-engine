@@ -5,14 +5,15 @@
 | Taak | Status | Bewijs / afhankelijkheid |
 | --- | --- | --- |
 | Bestaande fase-6 GitHub/CI | Bevestigd | 4160f3b zit in 840e03b; 840e03b gesynchroniseerd, alle vijf jobs groen; geen aparte 4160-run |
-| QA-toegang veilig onderzoeken | Onderzocht; herstel geblokkeerd | Acht bevestigde QA-accounts; wachtwoordbestand ontbreekt; geïsoleerde mailopvang niet bevestigd; geen accountwijzigingen |
+| QA-toegang veilig onderzoeken | Onderzocht; herstel geblokkeerd | Acht bevestigde QA-accounts; wachtwoordbestand ontbreekt; eigenaar bevestigd: géén afgeschermde testmailbox; geen accountwijzigingen |
 | Vijf afzonderlijke interne bedrijfsketens | Opnieuw getest | 95 synthetische ketencontroles; geen nieuwe AI-antwoorden |
 | Extra fout-/securityregressies | Getest op staging | 21/21 suites; 145 tabeltellingen gelijk; nul auth-mutaties |
 | Herstel-/netwerkfouten desktop en mobiel | Getest | Vijf proeven per formaat; 1280×1800 en 390×844; auth-POST’s onderschept, nul mails |
 | Vijf volledige ingelogde klantreizen | Geblokkeerd | Normaal beheerde staging-QA-toegang nodig; webshop/lokale dienst eigen identiteit nodig |
 | Vijf nieuwe interactieve Nova-tests | Geblokkeerd | Zelfde QA-toegang; synthetische tests tellen niet als AI-kwaliteit |
 | Publiek leesbare limieten | Risicoanalyse gereed; bevinding actief | Alleen aangemeld, vier globale velden; geen tenantlek aangetoond; least-privilege-aanpassing wacht op apart gedeeld-databasemandaat |
-| Diepgaande securityscan | Gestart | Op 840e03b; wacht op voltooiingsmelding, geen securityvrijgave |
+| Diepgaande securityscan | Afgerond op 840e03b | 1 kritiek + 7 waarschuwingen; kritiek gerepareerd als voorstel 0099 (staging 6/6, teruggedraaid), niet toegepast op gedeelde database |
+| Stripe-terugkeeradres | Gerepareerd in code | `src/lib/billing-return-url.ts` + 5/5 unit-tests; echte betalingsstroom niet ingelogd getest |
 | Volledige testsuite en eindcontroles | Getest | 166 bestanden/1.224 tests groen; lint 0 fouten/59 waarschuwingen; platform build groen |
 | Echte externe klantkoppelingen | Geblokkeerd | Geautoriseerde klanttestaccounts/OAuth/leessleutels ontbreken; interne tests wel uitgevoerd |
 | Commerciële beoordeling | Niet gevalideerd | Geen volledige nieuwe ingelogde reis, AI-kwaliteit, betalingsbereidheid of marktresultaten |
