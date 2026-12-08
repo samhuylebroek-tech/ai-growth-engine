@@ -1,4 +1,16 @@
-# Masterplan — fase 6 (8 dec 2026) — aanvullende ronde: gedeeltelijk getest; fase 7 geblokkeerd
+# Masterplan — fase 7 (8 dec 2026) — in uitvoering; productie en externe acties blijven geblokkeerd
+
+## Actuele fase-7-werklijst
+
+- [x] Toegankelijkheid: publieke en gedeelde schermen deels op WCAG 2.2 AA gecontroleerd; springlink, één `<main>`, focusbare hoofdinhoud, grotere sluitknoppen en betere contrasten gebouwd; Chromium desktop/mobiel en verminderde beweging/forced colors getest. Screenlezer, echte iOS/Android en zoom-/reflowproeven blijven geblokkeerd.
+- [x] Privacy en juridisch: Mona als aanbieder, meertalige privacy-/cookie-/voorwaardenpagina's en cookiebanner gebouwd en browsergetest; ondersteuningsadres en professionele juridische controle blijven aparte vrijgaven.
+- [x] Gebruikersrechten: export, verwijderverzoek, beëindigingsverzoek en intrekken gebouwd; unit-tests geslaagd; voorstel 0102 proef 16/16 op staging en teruggedraaid. Geen verwijdering zonder aparte bevestigde opdracht.
+- [x] Account en beveiliging: bestaande MFA/sessies behouden; snelle scan, diepe scan en linter beoordeeld; 0099/0100/0101 niet zonder afzonderlijke goedkeuring toegepast.
+- [x] Betrouwbaarheid en operatie: incidenten-, back-up-/herstel- en ondersteuningsprocedures vastgelegd met alleen aantoonbare mogelijkheden; automatische opschoning en geoefend herstel ontbreken nog.
+- [ ] Verificatie: publieke browserstromen getest; volledige testsuite, build, exacte-commit GitHub/CI en ingelogde privacypaneelstroom nog te bevestigen.
+- [ ] Oplevering: één fase-7-rapport met getest/deels getest/geblokkeerd; ingelogde klantreizen, interactieve Nova-tests en externe integraties blijven geblokkeerd zonder veilige toegang.
+
+## Fase 6 — technisch gereed binnen beschikbare testmogelijkheden
 
 - [x] 8 dec: CI groen op 19c30a4; 0099/0100/0101 proef 13/13, 7/7, 6/6 (niet uitgevoerd); websitescope en fotolinks in code; reizen/Nova/integraties blijven geblokkeerd.
 - [x] 8 dec: CI groen op b86f119; voorstellen 0099/0100 met rollback proefgedraaid (13/13, 7/7); restrisico's in docs/phase-6/proposals-and-risks.md. Live toepassing wacht op goedkeuring.

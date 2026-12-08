@@ -4,6 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import { Brand } from "@/components/app/brand";
 import { LanguagePicker } from "@/components/app/language-picker";
 import { NovaAvatar } from "@/components/app/nova-avatar";
+import { LegalLinks } from "@/components/public/legal-links";
 import { useI18n } from "@/lib/i18n";
 
 /** Shared, calm access experience for sign-in, registration and password recovery. */
@@ -38,7 +39,13 @@ export function AccessLayout({ children }: { children: ReactNode }) {
         </div>
         <p className="text-xs text-sidebar-muted">© 2026 AI Growth Engine</p>
       </aside>
-      <main className="flex min-h-dvh flex-col px-5 py-5 sm:px-8">
+      <main id="main-content" tabIndex={-1} className="flex min-h-dvh flex-col px-5 py-5 sm:px-8">
+        <a
+          href="#main-content"
+          className="sr-only z-50 focus:not-sr-only focus:fixed focus:bg-card focus:p-3"
+        >
+          {t("shell.skip")}
+        </a>
         <div className="flex items-center justify-between gap-3 lg:justify-end">
           <Link to="/" aria-label="AI Growth Engine" className="lg:hidden">
             <Brand />
@@ -48,6 +55,7 @@ export function AccessLayout({ children }: { children: ReactNode }) {
         <div className="flex flex-1 items-center justify-center py-10 sm:py-14">
           <div className="w-full max-w-md">{children}</div>
         </div>
+        <LegalLinks className="justify-center pb-2 text-xs" />
       </main>
     </div>
   );

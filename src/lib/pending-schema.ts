@@ -88,6 +88,21 @@ export type SecurityOverview = {
   stops: { scope: string; org: string | null; reason: string; started_at: string }[];
   generated_at: string;
 };
+export type PrivacyRequestRow = {
+  id: string;
+  user_id: string;
+  org_id: string | null;
+  scope: "personal" | "customer";
+  status: "pending" | "retained" | "cancelled" | "rejected" | "completed";
+  idempotency_key: string;
+  requested_at: string;
+  account_ended_at: string | null;
+  retain_until: string | null;
+  cancelled_at: string | null;
+  reviewed_at: string | null;
+  reviewed_by: string | null;
+  completed_at: string | null;
+};
 export type DocumentCapacity = {
   included: boolean;
   limit: number | null;
@@ -1148,6 +1163,12 @@ export type OrgAllocationRow = {
   decision_note: string;
 };
 type PendingTables = {
+  privacy_deletion_requests: {
+    Row: PrivacyRequestRow;
+    Insert: never;
+    Update: never;
+    Relationships: [];
+  };
   metric_baselines: {
     Row: BaselineRow & { org_id: string; workspace_id: string };
     Insert: never;
@@ -1481,6 +1502,22 @@ type PendingBudgetLines = {
 
 type ConvertPlan = GeneratedFunctions["convert_execution_plan"];
 type PendingFunctions = {
+  request_personal_deletion: {
+    Args: { _idempotency_key: string };
+    Returns: PrivacyRequestRow;
+  };
+  request_customer_termination: {
+    Args: { _org: string; _idempotency_key: string };
+    Returns: PrivacyRequestRow;
+  };
+  cancel_privacy_request: {
+    Args: { _request: string };
+    Returns: PrivacyRequestRow;
+  };
+  review_privacy_request: {
+    Args: { _request: string; _decision: "retain" | "reject" };
+    Returns: PrivacyRequestRow;
+  };
   save_business_answers: {
     Args: { _workspace: string; _answers: Json };
     Returns: Json;

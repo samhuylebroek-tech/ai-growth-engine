@@ -14,6 +14,8 @@ import { RouteError } from "@/components/app/route-error";
 
 import appCss from "../styles.css?url";
 import { I18nProvider, readLocale, useI18n } from "@/lib/i18n";
+import { CookieConsent } from "@/components/public/cookie-consent";
+import { CONSENT_DEFAULTS } from "@/lib/consent-defaults";
 
 function NotFoundComponent() {
   const { t } = useI18n();
@@ -40,6 +42,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   // Interface language: cookie choice, else the browser language; read identically on server and client.
   beforeLoad: () => ({ locale: readLocale() }),
   head: () => ({
+    scripts: [{ children: CONSENT_DEFAULTS, defer: true }],
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -115,7 +118,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider locale={locale}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <div id="app-content">
+          <Outlet />
+        </div>
+        <CookieConsent />
         <Toaster />
       </I18nProvider>
     </QueryClientProvider>

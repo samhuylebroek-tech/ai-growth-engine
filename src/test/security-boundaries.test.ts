@@ -78,6 +78,8 @@ describe("security boundaries in app code", () => {
       // Reviewed publishable-key RPC transport, guarded to the authorized staging runtime; no provider calls.
       "lib/lead.functions.ts",
       "lib/seo.functions.ts",
+      // Reviewed same-origin region lookup for consent; no credentials, user data or third-party URL.
+      "lib/consent.ts",
       // Reviewed DNS-over-HTTPS lookup to one fixed resolver host; sends only the hostname.
       "lib/security/dns-guard.ts",
       // Reviewed payment transport: only to the connector gateway.
@@ -87,6 +89,13 @@ describe("security boundaries in app code", () => {
     expect(
       using(/(?<![.\w])fetch\(/).filter((p) => !generatedClient(p) && !allowed.includes(p)),
     ).toEqual([]);
+  });
+
+  it("keeps the consent region lookup same-origin and credential-free", () => {
+    const source = SRC.find((f) => f.path === "lib/consent.ts")!.text;
+    expect(source).toContain('fetch("/cdn-cgi/trace"');
+    expect(source).not.toMatch(/fetch\(\s*["']https?:/i);
+    expect(source).not.toMatch(/fetch\([^)]*credentials/i);
   });
 
   it("renders raw HTML only in the chart style block", () => {

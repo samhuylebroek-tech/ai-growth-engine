@@ -166,6 +166,7 @@ function AuthPage() {
                     onChange={(e) => setName(e.target.value)}
                     required
                     maxLength={100}
+                    autoComplete="name"
                   />
                 </div>
               )}

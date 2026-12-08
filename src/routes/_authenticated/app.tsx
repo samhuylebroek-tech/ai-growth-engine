@@ -538,7 +538,7 @@ function Shell() {
           ))}
         </CommandList>
       </CommandDialog>
-      <main id="main-content" inert={open && !desktop} className="min-w-0 flex-1">
+      <main id="main-content" tabIndex={-1} inert={open && !desktop} className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-1 border-b border-border/70 bg-background/90 px-3 backdrop-blur sm:gap-3 md:px-8">
           <Button
             variant="ghost"

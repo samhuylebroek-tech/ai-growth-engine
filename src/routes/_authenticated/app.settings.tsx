@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { AccountSecurity } from "@/components/security/account-security";
+import { PrivacyPanel } from "@/components/security/privacy-panel";
 
 export const Route = createFileRoute("/_authenticated/app/settings")({
   head: () => localHead("settings"),
@@ -209,6 +210,7 @@ function SettingsPage() {
           <TabsTrigger value="team">{t("settings.tab.team")}</TabsTrigger>
           <TabsTrigger value="organization">{t("settings.tab.organization")}</TabsTrigger>
           <TabsTrigger value="access">{t("settings.tab.access")}</TabsTrigger>
+          <TabsTrigger value="privacy">{t("legal.account.tab")}</TabsTrigger>
         </TabsList>
         <TabsContent value="workspace">
           <div className="grid gap-4 md:grid-cols-2">
@@ -464,6 +466,9 @@ function SettingsPage() {
             </Button>
             <AccountSecurity />
           </section>
+        </TabsContent>
+        <TabsContent value="privacy">
+          <PrivacyPanel />
         </TabsContent>
       </Tabs>
     </>
