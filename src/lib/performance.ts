@@ -79,7 +79,13 @@ const periodKey = (m: Pick<Measurement, "period_start" | "period_end">) =>
 
 export type MetricSummary = {
   period: { start: string; end: string } | null;
-  actual: { value: number; kind: MeasurementKind; source?: string } | null;
+  actual: {
+    value: number;
+    kind: MeasurementKind;
+    source?: string;
+    /** Value this result replaced, when it is a correction of an earlier value. */
+    correctedFrom?: number;
+  } | null;
   planned: number | null;
   forecast: number | null;
   /** actual − planned for the same period, only when both exist. */
@@ -131,6 +137,10 @@ export function summarizeMetric(
             value: actualValue,
             kind: a.kind as MeasurementKind,
             ...(a.source ? { source: a.source } : {}),
+            ...(() => {
+              const orig = a.corrects_id ? rows.find((r) => r.id === a.corrects_id) : undefined;
+              return orig ? { correctedFrom: Number(orig.value) } : {};
+            })(),
           }
         : null,
     planned: plannedValue,
@@ -221,6 +231,9 @@ export type MonthPoint = {
   forecast: number | null;
   actual: number | null;
   actualKind: MeasurementKind | null;
+  actualSource?: string;
+  /** First recorded value for this month when the shown actual is a correction. */
+  correctedFrom?: number;
 };
 
 /** One point per calendar month (YYYY-MM), oldest first, using only values still in force. */
@@ -245,6 +258,11 @@ export function monthlySeries(rows: readonly Measurement[]): MonthPoint[] {
     ) {
       p.actual = v;
       p.actualKind = r.kind as MeasurementKind;
+      if (r.source) p.actualSource = r.source;
+      else delete p.actualSource;
+      const chain = correctionHistory(rows, r.id);
+      if (chain.length > 1) p.correctedFrom = Number(chain[0]!.value);
+      else delete p.correctedFrom;
     }
     byMonth.set(month, p);
   }

@@ -16,7 +16,7 @@ begin
      and (has_table_privilege('anon', c.oid, 'truncate') or has_table_privilege('authenticated', c.oid, 'truncate'));
   if n=0 then pass:=pass+1; else fail:=fail+1; failures:=failures||' truncate('||names||')'; end if;
   select count(*), string_agg(p.proname, ',') into n, names from pg_proc p join pg_namespace s on s.oid=p.pronamespace
-   where s.nspname='public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and p.proname not in ('is_platform_staff','public_lead_form','open_lead_session','submit_public_lead')
+   where s.nspname='public' and p.prosecdef and p.prorettype <> 'trigger'::regtype and p.proname not in ('is_platform_staff','public_lead_form','open_lead_session','submit_public_lead','receive_integration_webhook')
      and has_function_privilege('anon', p.oid, 'execute');
   if n=0 then pass:=pass+1; else fail:=fail+1; failures:=failures||' anon_functions('||names||')'; end if;
   select count(*), string_agg(c.relname, ',') into n, names from pg_class c join pg_namespace s on s.oid=c.relnamespace

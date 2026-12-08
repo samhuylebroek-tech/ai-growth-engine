@@ -5,3 +5,5 @@
 - `catalog.ts` mirrors the SQL provider, action and specialist rules and a test compares them, so screens never offer what the database refuses.
 - The owner channel list is pure `channels.ts`; a channel shows "connected" only from a stored live connection, test mode only for existing `sim.` providers, and requests or custom connections become ordinary tasks, so nothing pretends to be linked.
 - Inbound webhooks (proposal 0097) write only imported results into one metric; pure checks in `webhook.ts`, the database repeats every check and owns the secret, so a route bug cannot accept an unsigned delivery.
+- Inbound webhook values must be JSON numbers within ±10^12 (proposal 0098), because text such as "NaN" cast to numeric and bypassed value checks.
+- Nova's context names each value's source (webhook tool, import, manual), verification state and original value when corrected, so answers never present an unverified or corrected number as plain fact.

@@ -266,7 +266,14 @@ describe("monthly series and status", () => {
   it("builds one point per month from values still in force, oldest first", () => {
     expect(monthlySeries(rows)).toEqual([
       { month: "2026-09", planned: 30, forecast: null, actual: 33, actualKind: "manual_actual" },
-      { month: "2026-10", planned: 40, forecast: 38, actual: 35, actualKind: "manual_actual" },
+      {
+        month: "2026-10",
+        planned: 40,
+        forecast: 38,
+        actual: 35,
+        actualKind: "manual_actual",
+        correctedFrom: 31,
+      },
     ]);
   });
   it("marks a metric behind plan only when a result and a plan exist for the same month", () => {

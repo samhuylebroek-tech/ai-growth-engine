@@ -44,11 +44,27 @@ const SOURCE_NAME: Record<string, string> = {
   stripe: "Stripe",
   hubspot: "HubSpot",
 };
-/** Imported values name their read-only source; they are source data, not independently verified. */
-const evidenceOf = (kind: MeasurementKind, source?: string) =>
-  kind === "imported_actual" && source && SOURCE_NAME[source]
-    ? `imported read-only from ${SOURCE_NAME[source]}, not independently verified`
-    : EVIDENCE_LABEL[kind];
+const WEBHOOK_TOOL: Record<string, string> = {
+  zapier: "Zapier",
+  make: "Make",
+  n8n: "n8n",
+  custom: "a custom tool",
+};
+/** Human name of a measurement source; webhook sources name the sending tool. */
+export const sourceName = (source: string) =>
+  source.startsWith("webhook:")
+    ? `webhook from ${WEBHOOK_TOOL[source.slice(8)] ?? "an external tool"}`
+    : (SOURCE_NAME[source] ?? source);
+/** Imported values name their source; they are source data, not independently verified. */
+export const evidenceOf = (kind: MeasurementKind, source?: string, correctedFrom?: number) => {
+  const base =
+    kind === "imported_actual" && source?.startsWith("webhook:")
+      ? `sent by the customer's own ${sourceName(source)} (signed delivery), not independently verified`
+      : kind === "imported_actual" && source && SOURCE_NAME[source]
+        ? `imported read-only from ${SOURCE_NAME[source]}, not independently verified`
+        : EVIDENCE_LABEL[kind];
+  return correctedFrom != null ? `${base}; corrected value, originally ${correctedFrom}` : base;
+};
 
 /**
  * Unified Business Context Layer.
@@ -1303,7 +1319,7 @@ export function renderBusinessContext(
           (d.measurements ?? []).filter((r) => r.metric_id === m.id),
         );
         return sm.actual
-          ? `${clip(m.label, 40)} latest ${sm.actual.value} (${evidenceOf(sm.actual.kind, sm.actual.source)})${sm.previousActual != null ? `, previous ${sm.previousActual}` : ""}`
+          ? `${clip(m.label, 40)} latest ${sm.actual.value} (${evidenceOf(sm.actual.kind, sm.actual.source, sm.actual.correctedFrom)})${sm.previousActual != null ? `, previous ${sm.previousActual}` : ""}`
           : `${clip(m.label, 40)} no result`;
       });
     learningLines.push(
@@ -1485,7 +1501,7 @@ export function renderBusinessContext(
     ...new Set(
       (d.measurements ?? [])
         .filter((r) => r.kind === "imported_actual" && r.source)
-        .map((r) => SOURCE_NAME[r.source!] ?? r.source!),
+        .map((r) => sourceName(r.source!)),
     ),
   ];
   performanceLines.push(
@@ -1534,7 +1550,7 @@ export function renderBusinessContext(
       const parts = [
         `status ${STATUS_LABEL[metricStatus(s)].toLowerCase()}`,
         s.actual
-          ? `latest result ${s.actual.value} (${evidenceOf(s.actual.kind, s.actual.source)})`
+          ? `latest result ${s.actual.value} (${evidenceOf(s.actual.kind, s.actual.source, s.actual.correctedFrom)})`
           : "no result entered",
       ];
       if (s.planned != null) parts.push(`planned ${s.planned}`);
@@ -1546,7 +1562,7 @@ export function renderBusinessContext(
         .slice(-4)
         .map(
           (p) =>
-            `${p.month} result ${p.actual ?? "—"}${p.actualKind ? ` (${EVIDENCE_LABEL[p.actualKind]})` : ""} / plan ${p.planned ?? "—"}`,
+            `${p.month} result ${p.actual ?? "—"}${p.actualKind ? ` (${evidenceOf(p.actualKind, p.actualSource, p.correctedFrom)})` : ""} / plan ${p.planned ?? "—"}`,
         );
       if (trend.length > 1) metricLines.push(`  months: ${trend.join("; ")}`);
       const goalLine = kpiGoalLine(d, m, rows);
