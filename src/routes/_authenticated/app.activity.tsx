@@ -12,7 +12,7 @@ import { AGENTS } from "@/lib/registry/agents";
 import { mergeActivity } from "@/lib/command-center";
 import { PageHeader, StatusChip, EmptyState } from "@/components/app/status";
 import { useI18n } from "@/lib/i18n";
-import { agentText } from "@/lib/i18n/registry-text";
+import { agentKeyName } from "@/lib/i18n/registry-text";
 
 export const Route = createFileRoute("/_authenticated/app/activity")({
   head: () => localHead("activity"),
@@ -200,12 +200,7 @@ function ActivityPage() {
                   <div className="min-w-0 flex-1">
                     <h2 className="break-words text-sm font-medium">
                       {a.kind === "ai"
-                        ? (() => {
-                            const ag = AGENTS.find(
-                              (agent) => agent.key === a.title.replace(/ /g, "_"),
-                            );
-                            return ag ? agentText(t, ag).name : a.title;
-                          })()
+                        ? agentKeyName(t, a.title.replace(/ /g, "_"), AGENTS)
                         : a.title}
                     </h2>
                     <time className="mt-1 block text-2xs text-muted-foreground">

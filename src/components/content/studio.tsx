@@ -181,7 +181,7 @@ function Studio({
           setTab(next);
         }}
       >
-        <TabsList>
+        <TabsList className="h-auto max-w-full flex-wrap justify-start">
           <TabsTrigger value="preview">{tx("ux.pv.tab")}</TabsTrigger>
           <TabsTrigger value="library">{tx("marketing.cs.tab.library")}</TabsTrigger>
           <TabsTrigger value="calendar">{tx("marketing.cs.tab.calendar")}</TabsTrigger>

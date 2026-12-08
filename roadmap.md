@@ -16,7 +16,7 @@
 
 ## Fase 1 — databasevoorstellen: pakket 1–6 live; 0067–0092 (incl. 0087, 0088, 0088a, 0091) toegepast en inhoudelijk vergeleken
 
-## Fase 2 — in uitvoering: Nova verwelkomt op Vandaag, begeleidt de bedrijfsverkenning en is herkenbaar bij groei- en campagnevragen; oude assistentnamen zijn in alle talen vervangen
+## Fase 2 — afgerond (8 dec 2026): Nova overal zichtbaar; ingelogde pagina-audit 35 pagina's × eigenaar desktop 1280 + kijker mobiel 390 zonder paginafouten, horizontale overloop of oude assistentnamen (laatste 3 bevindingen opgelost)
 
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).

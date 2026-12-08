@@ -12,3 +12,13 @@ export const agentText = (t: T, a: { key: string; name: string; description: str
   name: pick(t, `reg.agent.${a.key}.name`, a.name),
   description: pick(t, `reg.agent.${a.key}.desc`, a.description),
 });
+/** Display name for any stored agent key, including agents outside the registry (e.g. the organization assistant). */
+export const agentKeyName = (
+  t: T,
+  key: string,
+  agents: readonly { key: string; name: string; description: string }[],
+) => {
+  const a = agents.find((x) => x.key === key);
+  if (a) return agentText(t, a).name;
+  return pick(t, `ge.agent.${key}`, key.replace(/_/g, " "));
+};

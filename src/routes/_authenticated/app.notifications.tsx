@@ -12,7 +12,7 @@ import { commandCenterOptions } from "@/lib/command-center";
 import { buildNotifications, notificationPreferenceKey, type Notice } from "@/lib/notifications";
 import { AGENTS } from "@/lib/registry/agents";
 import { CONNECTORS } from "@/lib/registry/connectors";
-import { agentText } from "@/lib/i18n/registry-text";
+import { agentKeyName } from "@/lib/i18n/registry-text";
 import { plainPreview } from "@/lib/text-preview";
 
 export const Route = createFileRoute("/_authenticated/app/notifications")({
@@ -64,8 +64,7 @@ function Notifications() {
   const date = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(tag);
   /** Title and detail in the chosen language; record titles and AI summaries stay as written. */
   function words(n: Notice): { title: string; detail: string } {
-    const agent = AGENTS.find((a) => a.key === n.subject);
-    const who = agent ? agentText(t, agent).name : (n.subject ?? "").replace(/_/g, " ");
+    const who = agentKeyName(t, n.subject ?? "", AGENTS);
     const connector = CONNECTORS.find((c) => c.key === n.subject)?.name ?? who;
     switch (n.kind) {
       case "task_overdue":
