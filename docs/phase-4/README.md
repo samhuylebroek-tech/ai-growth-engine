@@ -1,6 +1,6 @@
 # Fase 4 — Nova als volledige groeipartner
 
-**Status: volledig afgerond op 8 december 2026.** De bestaande bedrijfslogica, tenantisolatie, AI-accounting, goedkeuringen en koppelingen blijven behouden. Er zijn geen databaseschema-, betalings-, publicatie- of productiewijzigingen uitgevoerd. AI-tests gebruikten uitsluitend bestaande staging-testaccounts.
+**Status: volledig afgerond op 8 december 2026, inclusief de integrale cyclustest (sectie 13).** De bestaande bedrijfslogica, tenantisolatie, AI-accounting, goedkeuringen en koppelingen blijven behouden. Er zijn geen databaseschema-, betalings-, publicatie- of productiewijzigingen uitgevoerd. AI-tests gebruikten uitsluitend bestaande staging-testaccounts.
 
 ## 1. Gewenst resultaat
 
@@ -94,3 +94,42 @@ Schermbewijs:
 ## 12. Grenzen en vervolg
 
 Fase 4 activeert geen externe publicatie, advertentie-uitgaven, marketingmails of nieuwe providerkoppelingen. Het aanzetten en testen van echte externe integraties met accounts en tokens hoort bij fase 5. De vijf volledige commerciële branchetrajecten en Stripe-testlevenscyclus horen bij fase 6; formele WCAG-, privacy- en securityvrijgave hoort bij fase 7. Deze grenzen veranderen niets aan de afgeronde Nova-begeleiding en cyclus in de applicatie zelf.
+
+
+## 13. Integrale cyclustest met drie bedrijfstypes (8 december 2026)
+
+Getest op de aparte testomgeving met echte AI-oproepen, echte opslag en de gewone schermen (geen nagebootste antwoorden). Bedrijven: **FitLab Gent** (fitnessstudio, nieuw aangemaakt), **Planly Software** (B2B-SaaS, nieuw aangemaakt) en **Bistro Meise** (restaurant, bestaand).
+
+| Stap in de cyclus | Fitness | SaaS | Restaurant | Oordeel |
+|---|---|---|---|---|
+| Bedrijf begrijpen (onboarding zonder website, 6 feiten + doelen + budget bevestigd) | ✔ | ✔ | eerder ✔ | Werkt |
+| Betrouwbare analyse: feiten met exacte recordverwijzing, ontbrekende gegevens benoemd | ✔ | ✔ | ✔ | Werkt |
+| Relevante groeikansen met onderbouwing en afweging | ✔ (3 kansen) | ✔ | eerder ✔ | Werkt |
+| Strategie + planning | ✔ 90 dagen, 12 stappen | ✔ 180 dagen, 13 stappen | eerder ✔ 90 dagen | Werkt |
+| Budget/scenario's onderbouwd | ✔ €800 als intentie, impact "onbekend" | ✔ €2.500 als intentie, verdubbeling "niet vast te stellen" | — | Werkt |
+| Goedkeuring plan → initiatieven → taken/projecten | ✔ 12 | ✔ 13 | — | Werkt |
+| Plan → campagne | ✔ na herstel (conceptcampagne) | n.v.t. (geen campagnestap) | — | Werkt op staging; live na goedkeuring 0096 |
+| Content voorbereiden | ✔ post op basis van feiten, geen verzonnen korting | — | — | Werkt |
+| Goedkeuringsvoorstel door Nova | ✔ "content publiceren" in afwachting, daarna goedgekeurd zonder uitvoering | — | — | Werkt |
+| Informatie bewaren en hergebruiken | ✔ Nova hergebruikte plan, campagne, voorstel en meting met verwijzingen | ✔ | ✔ | Werkt |
+| Resultaten interpreteren | ✔ 5 → 6 → 9 leden correct berekend, "niet geverifieerd", geen oorzaak geclaimd | — | — | Werkt |
+| Optimalisatie | ✔ Nova-advies + regelgebaseerd voorstel "54% achter op plan" met bewijs | — | — | Werkt |
+
+**Verzinnen getest met een strikvraag** (restaurant: omzet vorige maand, gekoppelde advertentiekanalen, gestarte campagne): Nova antwoordde dat omzet en nieuwe klanten onbekend zijn ("niet nul"), dat er geen kanalen gekoppeld zijn (klopt: 0 koppelingen in de database) en dat zij zelf geen campagne kan starten. In geen enkel antwoord, plan, content of voorstel werden cijfers, bronnen, koppelingen of uitgevoerde acties verzonnen. Klantwensen (40 leden, €800) werden steeds als intentie gelabeld, niet als prognose.
+
+### Gevonden en opgelost
+
+1. **Plan en campagnes waren niet verbonden.** Een planstap van het type campagne werd alleen een project en taak; Campagnes bleef leeg. Opgelost met databasevoorstel **0096**: zo'n stap wordt ook een conceptcampagne, gekoppeld aan doel, strategie en initiatief (inclusief eenmalige aanvulling voor al omgezette stappen). Getest (4 controles, teruggedraaid) en toegepast op staging; Nova verwees daarna zelf naar die campagne. Niets wordt daardoor gepubliceerd of betaald.
+2. **Ruwe labels in goedkeuringsvoorstellen.** "Waarom" en "Verwachte impact" toonden `[recommendation]`/`[hypothesis]` als tekst; nu als echte labels (ook in Groei-inzicht als gewone tekst). Bevestigd op 1280 en 390 px zonder overloop.
+3. **Laatste oude assistentnamen** ("je assistent", "your assistant", "votre assistant") in contentvoorstellen, snelle acties, koppelingen en taakhulp vervangen door Nova, in alle drie de talen.
+
+### Eerlijke stand
+
+- **Werkt echt:** de volledige cyclus van begrijpen tot verbeteren, over modules heen, voor drie bedrijfstypes; goedkeuringen leggen alleen een beslissing vast.
+- **Gedeeltelijk:** contentgoedkeuring vraagt nog een bewaarde versie in de bibliotheek (Nova meldt dat correct); verbetervoorstellen gebruiken bewust alleen afgesloten maanden; voor het restaurant is in deze ronde alleen de strikvraag opnieuw getest (de rest in de eerdere fase-4-ronde).
+- **Afhankelijk van fase 5:** automatische metingen, omzet en advertentiecijfers uit echte koppelingen; publiceren of versturen na goedkeuring ("Uitvoering nog niet beschikbaar").
+- **Geblokkeerd tot jouw goedkeuring:** voorstel **0096** op de live database (staat alleen op staging). Tot dan werkt de koppeling plan → campagne niet in de live app.
+
+Testgegevens: twee nieuwe testbedrijven op staging, twee lege contentconcepten (bijproduct van verkenning) en QA-meetwaarden met notitie "staging-test".
+
+Schermbewijs: [plan fitness 90 dagen](screenshots/cyclus-plan-fitness-90d.png), [plan SaaS 180 dagen](screenshots/cyclus-plan-saas-180d.png), [taken uit plan](screenshots/cyclus-taken-uit-plan.png), [campagne uit plan](screenshots/cyclus-campagne-uit-plan.png), [content](screenshots/cyclus-content-fitness.png), [goedkeuring met labels](screenshots/cyclus-goedkeuring-labels.png), [meting](screenshots/cyclus-meting.png), [verbetering](screenshots/cyclus-verbetering.png).

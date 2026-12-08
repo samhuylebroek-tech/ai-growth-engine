@@ -1,4 +1,5 @@
 import { localHead } from "@/lib/page-head";
+import { AiMarkdown } from "@/components/ai/ai-markdown";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -200,16 +201,16 @@ function Approvals() {
                   </div>
                 )}
                 {a.reasoning && (
-                  <p className="mt-3 text-sm">
-                    <span className="text-muted-foreground">{t("apv.why")} </span>
-                    {a.reasoning}
-                  </p>
+                  <div className="mt-3 text-sm">
+                    <p className="text-muted-foreground">{t("apv.why")}</p>
+                    <AiMarkdown content={a.reasoning} legend={false} />
+                  </div>
                 )}
                 {a.expected_impact && (
-                  <p className="mt-1 text-sm">
-                    <span className="text-muted-foreground">{t("apv.impact")} </span>
-                    {a.expected_impact}
-                  </p>
+                  <div className="mt-1 text-sm">
+                    <p className="text-muted-foreground">{t("apv.impact")}</p>
+                    <AiMarkdown content={a.expected_impact} legend={false} />
+                  </div>
                 )}
                 {a.status !== "pending" && a.decided_at && (
                   <p className="mt-2 text-xs text-muted-foreground">

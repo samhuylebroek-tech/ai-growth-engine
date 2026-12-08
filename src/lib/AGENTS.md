@@ -39,3 +39,4 @@
 - Industry/channel frameworks extend the existing metered strategy instructions, not a competing AI engine; they are planning references, never market evidence or live provider capabilities.
 - Budget scenarios in `budget-scenarios.ts` are pure user-assumption arithmetic, disconnected from financial ledgers; 90/180-day plans carry explicit days and a partial final week.
 - CSV result entry uses bounded Papa Parse, the existing role-checked measurement RPC and exact scoped request read-back; values retain manual provenance and are saved row by row without overwriting existing months.
+- IDs are validated with `z.guid()` (Zod 4), not the strict RFC UUID check, because the database derives some keys from md5; `src/test/zod-upgrade.test.ts` guards this and the minimum Zod version.

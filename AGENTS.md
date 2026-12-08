@@ -78,12 +78,12 @@ use the editor.
 - Multi-business organizations (proposals 0067–0070): businesses are workspaces, org reporting and org intelligence are pure over RLS reads, and organization decisions only take effect through each business's own rights; see `src/lib/org/AGENTS.md`.
 - Rate limits (proposal 0090) are enforced in the database: triggers on run/upload inserts, `consume_rate_limit` before outside fetches, insert-only hidden counters; refusals surface via `src/lib/rate-limit.ts`, so no path can skip a limit and no credits are reserved for a refused request.
 - Home recommends one next step from pure `src/lib/next-step.ts` over the records Home already reads, in fixed priority and only steps the viewer's role permits; it costs no credits and unknown reads are never treated as absent.
-- IDs are validated with `z.guid()` (Zod 4), not the strict RFC UUID check, because the database derives some keys from md5; `src/test/zod-upgrade.test.ts` guards this and the minimum Zod version.
 - Guided onboarding (proposal 0091): questions are a code manifest in `src/lib/onboarding/questions.ts` whose keys the SQL allowlist must equal; answers are confirmed business facts (source "Onboarding answer") saved only through `save_business_answers`, so Business Knowledge, the Growth Officer and the next step read one store.
 - AI answers label each statement (fact, calculated, estimate, hypothesis, recommendation, missing) via the shared `CLAIM_RULE` and render through `AiMarkdown`; a 'fact' worded as uncertain is shown as a hypothesis and untagged text is never upgraded.
 - CI ESLint enforces Prettier: run `scripts/ci/format-changed.sh` before each commit (generated Supabase files excluded).
 - Verify GitHub sync after each round with `bun scripts/ci/github-status.ts` (read-only) and report its status per CI check; CI pins local Bun.
 - Campaign work uses stable IDs + human decisions to avoid false completion.
+- Plan steps of kind campaign become linked draft campaigns (0096), one chain without publishing.
 - Paid features require `org_plan_active` (proposal 0094); inactive plans are refused in SQL.
 - Setup and planning rules live in `src/lib/AGENTS.md`.
 - Payments (0095): test mode; only the signed webhook uses service role, solely for `apply_stripe_subscription`, so browsers cannot change billing.

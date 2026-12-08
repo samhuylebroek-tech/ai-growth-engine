@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { stripClaimTags } from "@/lib/claims";
 import { factSourceKey } from "@/lib/fact-source";
 import { useI18n } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
@@ -189,7 +190,9 @@ function Intelligence() {
                   <CheckSquare className="mt-1 h-4 w-4 shrink-0 text-primary" />
                   <div className="min-w-0">
                     <p className="text-sm font-medium">{a.title}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{a.reasoning}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {stripClaimTags(a.reasoning ?? "")}
+                    </p>
                   </div>
                 </Link>
               ))

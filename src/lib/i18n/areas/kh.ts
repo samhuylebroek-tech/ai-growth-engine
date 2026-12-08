@@ -4,7 +4,7 @@ export const kh = defineArea("kh", {
   en: {
     "kh.title": "Your channels",
     "kh.intro":
-      "Link the places where your customers see you. Your assistant only prepares work; nothing is posted, sent or paid without your approval.",
+      "Link the places where your customers see you. Nova only prepares work; nothing is posted, sent or paid without your approval.",
     "kh.g.ads": "Advertising and reach",
     "kh.g.social": "Social media and content",
     "kh.g.local": "Local and reviews",
@@ -60,7 +60,7 @@ export const kh = defineArea("kh", {
   nl: {
     "kh.title": "Jouw kanalen",
     "kh.intro":
-      "Koppel de plekken waar klanten je zien. Je assistent zet alleen werk klaar; er wordt niets geplaatst, verstuurd of betaald zonder jouw akkoord.",
+      "Koppel de plekken waar klanten je zien. Nova zet alleen werk klaar; er wordt niets geplaatst, verstuurd of betaald zonder jouw akkoord.",
     "kh.g.ads": "Adverteren en bereik",
     "kh.g.social": "Sociale media en content",
     "kh.g.local": "Lokaal en reviews",
@@ -116,7 +116,7 @@ export const kh = defineArea("kh", {
   fr: {
     "kh.title": "Vos canaux",
     "kh.intro":
-      "Reliez les endroits où vos clients vous voient. Votre assistant prépare seulement le travail ; rien n'est publié, envoyé ou payé sans votre accord.",
+      "Reliez les endroits où vos clients vous voient. Nova prépare seulement le travail ; rien n'est publié, envoyé ou payé sans votre accord.",
     "kh.g.ads": "Publicité et portée",
     "kh.g.social": "Réseaux sociaux et contenu",
     "kh.g.local": "Local et avis",
