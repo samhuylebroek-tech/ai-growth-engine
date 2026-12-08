@@ -1,4 +1,23 @@
-# Masterplan — fase 0 (7 dec 2026) — status: opgeleverd, wacht op goedkeuring fase 1
+# Masterplan — fase 6 (8 dec 2026) — status: gedeeltelijk getest; commerciële vrijgave geblokkeerd
+
+## Actuele fase-6-checklist
+
+| Taak | Status | Bewijs / afhankelijkheid |
+| --- | --- | --- |
+| Laatste fase-5 GitHub/CI-controle | Getest | dd12617: gesynchroniseerd; alle vijf CI-checks geslaagd |
+| Volledige testsuite, build, type- en opmaakcontrole | Getest | 166 bestanden / 1.224 tests groen; build/type/opmaak schoon; lint 0 fouten, 59 bestaande waarschuwingen |
+| Vijf interne bedrijfsketens | Getest op staging | 95 controles; synthetische opgeslagen strategieën, geen AI- of browser-E2E |
+| Isolatie / onboarding / plannen / content / besluiten / metingen | Getest op staging | 14 rollback-suites; 145 tabeltellingen gelijk; geen auth-mutaties |
+| Registratievalidatie + beschermde toegang desktop/mobiel | Getest | 1280×1800 en 390×844; geen registratieaanvraag of e-mail verzonden |
+| Stripe-testlevenscyclus | Getest | 8/8; echte sandboxkaart/events; database teruggedraaid |
+| Volledige registratie → Nova → optimalisatie in vijf browserscenario's | Geblokkeerd | Tijdelijke staging-QA-aanmeldgegevens ontbreken; geen accountwijzigingen als omweg |
+| Echte klantkoppelingen | Geblokkeerd | Geautoriseerde sector-testaccounts/OAuth/leessleutels ontbreken; zie integratiematrix |
+| QA-gegevens buiten echte resultaten | Getest op staging | Alle bestaande organisaties hebben uitsluitend expliciet gemarkeerde QA-leden; nieuwe sectorgegevens volledig teruggedraaid |
+| Commerciële validatie per bedrijfstype | Niet gevalideerd | Geen echte klanten, betalingsbereidheid of marktresultaten getest |
+| Eindrapport en definitieve commit/CI | Rapport opgeleverd; commit-CI apart verifiëren | docs/phase-6/README.md; laatste commit-CI apart van fase-5-CI rapporteren |
+| Fase 7 | Niet gestart | Wacht op expliciete goedkeuring na deze oplevering |
+
+Onderstaande fasestatussen zijn historische bewijsstukken, niet de actuele werkqueue.
 
 | Taak | Status | Bewijs |
 | --- | --- | --- |
@@ -22,12 +41,12 @@
 
 ## Fase 4 — afgerond (8 dec 2026), integrale cyclustest: drie bedrijfstypes (fitness, SaaS, restaurant) echt doorlopen op staging van begrijpen tot verbeteren; hersteld: campagnestappen uit een plan worden nu conceptcampagnes (voorstel 0096, staging; live wacht op goedkeuring), labels in goedkeuringsvoorstellen, laatste oude assistentnamen. Rapport: docs/phase-4/README.md. 
 
-## Fase 5 — afgerond binnen goedgekeurde scope (8 dec 2026): webhooks (0097) + hardening (0098) op staging, Nova toont herkomst/correcties; echte Google-, Stripe-, HubSpot-, advertentie- en e-mailkoppelingen wachten op toegang (rapport §6). 0096–0098 live wacht op goedkeuring. Fase 6 wacht op goedkeuring. Rapport: docs/phase-5/README.md.
+## Fase 5 — goedgekeurd binnen scope (8 dec 2026): webhooks (0097) + hardening (0098) op staging, Nova toont herkomst/correcties; externe klantkoppelingen wachten op toegang. 0096–0098 blijven uitsluitend staging. Fase 6 is goedgekeurd en gedeeltelijk getest; commerciële vrijgave blijft geblokkeerd. Rapport: docs/phase-5/README.md.
 
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
 - Done (8 Dec): coherent public/access/pricing design, shared application components, 3-minute onboarding progress and full desktop/mobile audit. Expert/test tooling stays outside beginner navigation; staging remains explicitly labelled.
-- Phase 6: four sector journeys and commercial end-to-end validation.
+- Phase 6: five sector journeys; internal persistence tested, full commercial end-to-end validation blocked by staging sign-in and external test-account dependencies.
 
 # UX A–Z redesign (1 December 2026)
 | Phase | Status |
