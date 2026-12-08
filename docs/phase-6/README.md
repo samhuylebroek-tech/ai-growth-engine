@@ -438,6 +438,7 @@ Geen bevinding is genegeerd, verborgen of als opgelost gemarkeerd.
 
 ### 13.4 Controles van deze ronde
 
+- Volledige testsuite: **167 bestanden / 1.229 tests geslaagd**, 0 mislukt.
 - Stagingproef 0099: 6/6 geslaagd, volledig teruggedraaid, migratieledger onveranderd.
 - Bouw: `build OK`.
 - Gedeelde database: geen enkele wijziging. 0096–0098 en 0099 zijn niet toegepast.

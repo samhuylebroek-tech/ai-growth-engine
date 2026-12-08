@@ -14,7 +14,7 @@
 | Publiek leesbare limieten | Risicoanalyse gereed; bevinding actief | Alleen aangemeld, vier globale velden; geen tenantlek aangetoond; least-privilege-aanpassing wacht op apart gedeeld-databasemandaat |
 | Diepgaande securityscan | Afgerond op 840e03b | 1 kritiek + 7 waarschuwingen; kritiek gerepareerd als voorstel 0099 (staging 6/6, teruggedraaid), niet toegepast op gedeelde database |
 | Stripe-terugkeeradres | Gerepareerd in code | `src/lib/billing-return-url.ts` + 5/5 unit-tests; echte betalingsstroom niet ingelogd getest |
-| Volledige testsuite en eindcontroles | Getest | 166 bestanden/1.224 tests groen; lint 0 fouten/59 waarschuwingen; platform build groen |
+| Volledige testsuite en eindcontroles | Getest | 167 bestanden/1.229 tests groen; lint 0 fouten/59 waarschuwingen; platform build groen |
 | Echte externe klantkoppelingen | Geblokkeerd | Geautoriseerde klanttestaccounts/OAuth/leessleutels ontbreken; interne tests wel uitgevoerd |
 | Commerciële beoordeling | Niet gevalideerd | Geen volledige nieuwe ingelogde reis, AI-kwaliteit, betalingsbereidheid of marktresultaten |
 | Bijgewerkt rapport + nieuwe commit/CI | Rapport bijgewerkt; exacte nieuwe CI afhankelijk van platformsync | docs/phase-6/README.md sectie 12; nieuwe commit vereist eigen CI, niet oude groene jobs |
