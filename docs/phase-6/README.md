@@ -442,3 +442,17 @@ Geen bevinding is genegeerd, verborgen of als opgelost gemarkeerd.
 - Stagingproef 0099: 6/6 geslaagd, volledig teruggedraaid, migratieledger onveranderd.
 - Bouw: `build OK`.
 - Gedeelde database: geen enkele wijziging. 0096–0098 en 0099 zijn niet toegepast.
+
+## 13. Afrondingsronde (8 dec 2026)
+
+**GitHub/CI:** `cc10e27` gesynchroniseerd, PR #1; ESLint, Unit tests, Production build, Secret scan, Dependency audit: success. Deze ronde voegt alleen tests en documentatie toe; CI hiervoor draait na platformsynchronisatie.
+
+**CRM-fix (voorstel 0099, alleen rollback op staging, niet live):** 13/13 — leeg nummer blijft leeg, gevuld nummer (+32 499…) blijft ongewijzigd, snelle herhaling van 3 aanvragen wijzigt geen contact en maakt geen duplicaat, aanvraag-snapshot blijft bewaard, nieuw contact krijgt eigen nummer. Echte parallelle verbindingen zijn niet getest (rollback-data is niet zichtbaar voor een tweede verbinding); gelijktijdigheid steunt op de advisory lock per werkruimte+e-mail, `FOR UPDATE` en het ontbreken van elk update-pad. Restrisico: live database draait nog de oude functie tot 0099 is goedgekeurd.
+
+**Stripe-terugkeeradres (code):** 14/14 unit-tests — eigen pagina's (ook gecodeerd pad/fragment) toegestaan; andere site, look-alike domein, andere poort, http-downgrade, userinfo-trucs, protocol-relatief, relatief, `javascript:`/`data:`, open-redirect-parameter geweigerd.
+
+**Beveiligingsbevindingen:** 4 Stripe-bevindingen gemarkeerd als opgelost (codefix + tests). Actief: CRM-telefoon (kritiek, fix wacht op live goedkeuring 0099), `rate_limit_policies` leesbaar (geen tenantdata; least-privilege voorstel nodig), AI-reviewerrol kiesbaar (advies-only, eigen werkruimte), websiteanalyse met gekozen URL (allowlist/limiet), gedeelde fotolinks tot ±1 uur geldig.
+
+**Testsoorten:** echte browserstromen = Playwright op staging (uitgelogd: registratievalidatie, routebescherming, auth-foutscenario's met onderschepte POST's). Echte externe dienst = Stripe sandbox 8/8. Synthetisch/intern = SQL-rollbacksuites (incl. vijf sectorketens, 0099), vitest-unit-tests.
+
+**Nog geblokkeerd:** ingelogde klantreizen en interactieve Nova-tests (geen QA-wachtwoorden, geen afgeschermde testmailbox; herstelmails blijven uit), integratietests (geen geautoriseerde klanttestaccounts).

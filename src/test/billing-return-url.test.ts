@@ -31,4 +31,23 @@ describe("Stripe return address guard", () => {
   it("refuses a non-web destination", () => {
     expect(() => sameOriginReturnUrl("javascript:alert(1)", site)).toThrow();
   });
+
+  it.each([
+    "http://app.example.test/app/billing",
+    "https://user@evil.example.test/app/billing",
+    "https://app.example.test@evil.example.test/app",
+    "//evil.example.test/app",
+    "/app/billing",
+    "data:text/html,hi",
+    "https://evil.example.test/?next=https://app.example.test/app",
+    "https://xn--pp-example-test.evil.test/",
+  ])("refuses manipulated address %s", (bad) => {
+    expect(() => sameOriginReturnUrl(bad, site)).toThrow();
+  });
+
+  it("keeps an allowed address with an encoded path on this app", () => {
+    expect(sameOriginReturnUrl(`${site}/app/billing?next=%2Fapp%2Foverview#plans`, site)).toBe(
+      `${site}/app/billing?next=%2Fapp%2Foverview#plans`,
+    );
+  });
 });

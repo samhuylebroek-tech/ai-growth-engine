@@ -3,7 +3,7 @@
 do $$
 declare
   u uuid; o uuid; w uuid; f uuid; s uuid; r uuid := gen_random_uuid(); r2 uuid := gen_random_uuid();
-  n int; p int := 0; fail int := 0; msgs text := ''; phone_now text; payload jsonb;
+  n int; p int := 0; fail int := 0; msgs text := ''; phone_now text; payload jsonb; i int;
 begin
   select id into u from auth.users
     where raw_app_meta_data->>'staging_test_user'='true' and email_confirmed_at is not null
@@ -71,6 +71,35 @@ begin
   select count(*) into n from public.crm_contacts
     where workspace_id=w and email='brand-new@test.local' and phone='+32 400 11 11 11';
   if n = 1 then p := p+1; else fail := fail+1; msgs := msgs||' new_contact_missing:'||n; end if;
+
+  -- 6. an existing contact WITH a phone keeps it when a visitor gives another number
+  insert into public.crm_contacts(org_id,workspace_id,name,email,phone,source,created_by)
+  values(o,w,'Filled person','filled@test.local','+32 499 99 99 99','manual',u);
+  -- 7. a burst of enquiries for the same addresses (rapid repeats) never rewrites either contact
+  for i in 1..3 loop
+    execute 'set local role anon';
+    s := public.open_lead_session('phone-guard-form');
+    execute 'reset role';
+    update public.lead_sessions set created_at = now() - interval '10 seconds' where id = s;
+    execute 'set local role anon';
+    payload := jsonb_build_object('formKey','phone-guard-form','sessionId',s,'requestId',gen_random_uuid(),
+      'name','Someone','email',case when i=2 then 'already-here@test.local' else 'filled@test.local' end,
+      'phone','+32 470 00 00 0'||i,'message','Repeat '||i,'locale','en','consent',true,
+      'consentText','I consent to contact about this enquiry only.',
+      'privacyUrl','https://example.test/privacy','website','',
+      'attribution',jsonb_build_object('source','test','medium','test','campaign','test'));
+    if public.submit_public_lead(payload) then p := p+1; else fail := fail+1; msgs := msgs||' burst_refused:'||i; end if;
+    execute 'reset role';
+  end loop;
+  select phone into phone_now from public.crm_contacts where workspace_id=w and email='filled@test.local';
+  if phone_now = '+32 499 99 99 99' then p := p+1; else fail := fail+1; msgs := msgs||' filled_phone_changed:'||coalesce(phone_now,'<null>'); end if;
+  select phone into phone_now from public.crm_contacts where workspace_id=w and email='already-here@test.local';
+  if phone_now = '' then p := p+1; else fail := fail+1; msgs := msgs||' empty_phone_changed_in_burst:'||phone_now; end if;
+  select count(*) into n from public.crm_contacts where workspace_id=w and email in ('filled@test.local','already-here@test.local');
+  if n = 2 then p := p+1; else fail := fail+1; msgs := msgs||' burst_duplicated_contacts:'||n; end if;
+  select count(*) into n from public.lead_submissions where form_id=f and phone like '+32 470 00 00 0%';
+  -- by design one accepted enquiry per address per day: only the first filled@ enquiry is stored
+  if n = 1 then p := p+1; else fail := fail+1; msgs := msgs||' burst_snapshots:'||n; end if;
 
   raise exception '_RESULT pass=% fail=% failures=%', p, fail, msgs;
 end $$;
