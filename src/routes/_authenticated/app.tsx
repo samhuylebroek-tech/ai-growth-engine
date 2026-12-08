@@ -648,20 +648,24 @@ function Shell() {
               to={it.to}
               aria-current={domain?.domain === it.domain ? "location" : undefined}
               className={cn(
-                "flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground",
+                "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground",
                 domain?.domain === it.domain && "font-semibold text-primary",
               )}
             >
-              <it.icon className="h-5 w-5" />
-              <span className="truncate">{t(`lead.domain.${it.domain}`)}</span>
+              <it.icon className="h-5 w-5 shrink-0" />
+              <span className="line-clamp-2 max-w-full text-center leading-tight">
+                {t(`lead.domain.${it.domain}`)}
+              </span>
             </Link>
           ))}
           <Link
             to="/app/growth-officer"
-            className="flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground data-[status=active]:font-semibold data-[status=active]:text-primary"
+            className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground data-[status=active]:font-semibold data-[status=active]:text-primary"
           >
-            <Sparkles className="h-5 w-5" />
-            <span className="truncate">{t("ux.tab.ask")}</span>
+            <Sparkles className="h-5 w-5 shrink-0" />
+            <span className="line-clamp-2 max-w-full text-center leading-tight">
+              {t("ux.tab.ask")}
+            </span>
           </Link>
         </nav>
       </main>

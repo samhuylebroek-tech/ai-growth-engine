@@ -73,6 +73,19 @@ describe("claim labels", () => {
     expect(readMarker("⟦calc:3⟧")).toEqual({ kind: "calc", downgraded: false, index: 3 });
     expect(readMarker("plain code")).toBeNull();
   });
+  it("renders and counts labels inside Markdown table cells", () => {
+    const table =
+      "| Route | Reason |\n| --- | --- |\n| [recommendation] Review lunch capacity | [fact] Capacity may be full |";
+    expect(claimCounts(table)).toMatchObject({ recommendation: 1, hypothesis: 1, downgraded: 1 });
+    expect(claimStatements(table).map((x) => [x.kind, x.text])).toEqual([
+      ["recommendation", "Review lunch capacity"],
+      ["hypothesis", "Capacity may be full"],
+    ]);
+    const marked = markClaims(table);
+    expect(marked).toContain("| `⟦recommendation:0⟧` Review lunch capacity");
+    expect(marked).toContain("| `⟦hypothesis!:1⟧` Capacity may be full");
+    expect(stripClaimTags(table)).not.toContain("[recommendation]");
+  });
   it("accepts bold or capitalised tags and 'calculation'", () => {
     expect(tagLines("1. **[Calculation]** 8%")[0]?.kind).toBe("calc");
   });

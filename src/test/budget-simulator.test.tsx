@@ -7,13 +7,13 @@ describe("budget simulator interactions (no persistence or provider calls)", () 
     render(<BudgetSimulator />);
     fireEvent.click(screen.getByRole("button", { name: "Compare budget scenarios" }));
     fireEvent.change(screen.getByLabelText("Monthly budget"), { target: { value: "600" } });
-    fireEvent.change(screen.getByLabelText("Expected cost per enquiry"), {
+    fireEvent.change(screen.getByLabelText("Expected cost per enquiry — low"), {
       target: { value: "20" },
     });
-    fireEvent.change(screen.getByLabelText("Enquiries becoming a sale (%)"), {
+    fireEvent.change(screen.getByLabelText("Enquiries becoming a sale (%) — low"), {
       target: { value: "10" },
     });
-    fireEvent.change(screen.getByLabelText("Average revenue per sale"), {
+    fireEvent.change(screen.getByLabelText("Average revenue per sale — low"), {
       target: { value: "100" },
     });
     const article = screen.getByRole("heading", { name: "Balanced" }).closest("article");
@@ -24,7 +24,9 @@ describe("budget simulator interactions (no persistence or provider calls)", () 
     fireEvent.change(screen.getByLabelText("Planning period"), { target: { value: "180" } });
     expect(result.getByText("180")).toBeTruthy();
     expect(result.getByText("18")).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Expected cost per enquiry"), { target: { value: "" } });
-    expect(result.getAllByText("Not estimated")).toHaveLength(4);
+    fireEvent.change(screen.getByLabelText("Expected cost per enquiry — low"), {
+      target: { value: "" },
+    });
+    expect(result.getAllByText("Not estimated")).toHaveLength(5);
   });
 });

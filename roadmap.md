@@ -20,6 +20,8 @@
 
 ## Fase 3 — afgerond (8 dec 2026): volledige publieke/toegangs- en gedeelde applicatieredesign; 32 appschermen als eigenaar desktop + kijker mobiel, 5 publieke mobiele routes, handmatige onboarding E2E met read-back, NL/FR-interacties en donkere modus gecontroleerd; 1.194 tests groen. Rapport + 10 screenshots: docs/phase-3/
 
+## Fase 4 — afgerond (8 dec 2026): Nova als volledige groeipartner; proactieve kennisvraag, 14-stappencyclus tot meten/verbeteren, strategiebronnen en budget/ROI-bandbreedtes; echte staging-Nova en 90-dagenstrategie gecontroleerd; NL/FR, eigenaar desktop + kijker mobiel, 1.202 tests groen. Rapport + 7 screenshots: docs/phase-4/
+
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
 - Done (8 Dec): coherent public/access/pricing design, shared application components, 3-minute onboarding progress and full desktop/mobile audit. Expert/test tooling stays outside beginner navigation; staging remains explicitly labelled.

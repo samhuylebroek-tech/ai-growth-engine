@@ -46,6 +46,27 @@ describe("modeled budgets", () => {
     ).toBeNull();
     expect(budgetScenarios({ ...input, costPerEnquiry: 0 })).toBeNull();
   });
+  it("calculates outcome and ROI ranges only from explicit low and high assumptions", () => {
+    const result = budgetScenarios({
+      ...input,
+      costPerEnquiry: 20,
+      costPerEnquiryHigh: 40,
+      saleRate: 10,
+      saleRateHigh: 20,
+      revenuePerSale: 100,
+      revenuePerSaleHigh: 200,
+    })?.[1];
+    expect(result?.ranges).toEqual({
+      enquiries: { low: 45, high: 90 },
+      sales: { low: 4.5, high: 18 },
+      revenue: { low: 450, high: 3600 },
+      roas: { low: 0.25, high: 2 },
+      roi: { low: -0.75, high: 1 },
+    });
+  });
+  it("rejects a high assumption below its low assumption", () => {
+    expect(budgetScenarios({ ...input, costPerEnquiry: 20, costPerEnquiryHigh: 10 })).toBeNull();
+  });
   it("rejects invalid inputs instead of rendering fabricated projections", () => {
     expect(budgetScenarios({ ...input, monthly: -1 })).toBeNull();
     expect(budgetScenarios({ ...input, saleRate: 101 })).toBeNull();

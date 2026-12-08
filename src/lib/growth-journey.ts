@@ -15,6 +15,8 @@ export const JOURNEY_STEPS = [
   "initiatives",
   "campaign",
   "resources",
+  "measure",
+  "improve",
   "next",
 ] as const;
 export type JourneyStep = (typeof JOURNEY_STEPS)[number];
@@ -35,6 +37,8 @@ export type JourneyInput = {
   campaigns: Known<number>;
   budgetLines: Known<number>;
   pendingApprovals: Known<number>;
+  measurements: Known<number>;
+  learnings: Known<number>;
 };
 
 /** Minimum role per step, matching the pages the step opens (database rules stay the enforcement point). */
@@ -50,6 +54,8 @@ export const STEP_ROLE: Record<JourneyStep, OrgRole> = {
   initiatives: "admin",
   campaign: "member",
   resources: "editor",
+  measure: "viewer",
+  improve: "editor",
   next: "viewer",
 };
 
@@ -160,6 +166,26 @@ export function growthJourney(
                   : "waiting",
           n: i.pendingApprovals,
           total: i.budgetLines,
+        },
+    i.measurements === "unknown"
+      ? { step: "measure", state: "unknown" }
+      : {
+          step: "measure",
+          state:
+            i.measurements > 0
+              ? "done"
+              : u(i.campaigns, (c) => c > 0, false) || goalsDone
+                ? "todo"
+                : "waiting",
+          n: i.measurements,
+        },
+    i.learnings === "unknown"
+      ? { step: "improve", state: "unknown" }
+      : {
+          step: "improve",
+          state:
+            i.learnings > 0 ? "done" : u(i.measurements, (m) => m > 0, false) ? "todo" : "waiting",
+          n: i.learnings,
         },
     { step: "next", state: "ready" },
   ];

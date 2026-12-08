@@ -81,6 +81,7 @@ describe("growth strategy details", () => {
     const s = parseStrategy(JSON.stringify({ ...base, channels: [], actions: [step("a", 1)] }));
     expect(s.audience).toBe("");
     expect(s.budget).toBeNull();
+    expect(s.impact).toBeNull();
     expect(s.dependencies).toEqual([]);
     expect(s.evidence).toEqual({ facts: [], estimates: [], hypotheses: [] });
     expect(s.actions[0]).toMatchObject({
@@ -122,6 +123,51 @@ describe("growth strategy details", () => {
     );
     expect(s.actions.map((a) => a.title)).toEqual(["early", "mid", "late"]);
     expect(s.actions.map((a) => a.dependsOn)).toEqual([[], [1], [2]]);
+  });
+  it("keeps budget and expected impact as explicit ranges", () => {
+    const s = parseStrategy(
+      JSON.stringify({
+        ...base,
+        channels: [],
+        actions: [step("a", 1)],
+        budget: { amount: null, min: 500, max: 900, currency: "EUR", basis: "User assumption" },
+        impact: {
+          metric: "Qualified enquiries",
+          low: 10,
+          high: 20,
+          basis: "Recorded conversion range",
+        },
+      }),
+    );
+    expect(s.budget).toMatchObject({ min: 500, max: 900, basis: "User assumption" });
+    expect(s.impact).toEqual({
+      metric: "Qualified enquiries",
+      low: 10,
+      high: 20,
+      basis: "Recorded conversion range",
+    });
+  });
+  it("rejects reversed budget or impact ranges", () => {
+    expect(() =>
+      parseStrategy(
+        JSON.stringify({
+          ...base,
+          channels: [],
+          actions: [step("a", 1)],
+          budget: { min: 900, max: 500 },
+        }),
+      ),
+    ).toThrow("budget range");
+    expect(() =>
+      parseStrategy(
+        JSON.stringify({
+          ...base,
+          channels: [],
+          actions: [step("a", 1)],
+          impact: { low: 20, high: 10 },
+        }),
+      ),
+    ).toThrow("impact range");
   });
   it("keeps facts, estimates and hypotheses apart", () => {
     const s = parseStrategy(

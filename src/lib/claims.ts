@@ -34,6 +34,38 @@ export type TaggedLine = { kind: ClaimKind | null; downgraded: boolean; text: st
 const norm = (k: string): ClaimKind =>
   k.toLowerCase() === "calculation" ? "calc" : (k.toLowerCase() as ClaimKind);
 
+/** A model may put a tagged statement in a Markdown table cell instead of at the start of a line. */
+const TABLE_TAG =
+  /\|\s*(?:\*\*)?\[(fact|calc|calculation|estimate|hypothesis|recommendation|missing)\](?:\*\*)?:?\s*/gi;
+
+type TableClaim = {
+  kind: ClaimKind;
+  downgraded: boolean;
+  text: string;
+  start: number;
+  end: number;
+  lead: string;
+};
+function tableClaims(line: string): TableClaim[] {
+  const matches = [...line.matchAll(TABLE_TAG)];
+  return matches.map((m, i) => {
+    const rawKind = m[1] ?? "fact";
+    const start = m.index ?? 0;
+    const end = start + m[0].length;
+    const cellEnd = line.indexOf("|", end);
+    const text = line.slice(end, cellEnd < 0 ? line.length : cellEnd).trim();
+    const downgraded = rawKind.toLowerCase() === "fact" && HEDGE.test(text);
+    return {
+      kind: downgraded ? "hypothesis" : norm(rawKind),
+      downgraded,
+      text,
+      start,
+      end,
+      lead: m[0].match(/^\|\s*/)?.[0] ?? "| ",
+    };
+  });
+}
+
 /** One entry per line: its label (or none) and the text without the tag. */
 export function tagLines(markdown: string): TaggedLine[] {
   return markdown.split("\n").map((line) => {
@@ -56,17 +88,29 @@ export function markClaims(markdown: string): string {
   const parts = markdown.split(/(```[\s\S]*?```)/g);
   let n = 0;
   return parts
-    .map((p) =>
-      p.startsWith("```")
-        ? p
-        : tagLines(p)
-            .map((l) => {
-              if (!l.kind) return l.text;
-              const lead = l.text.match(/^(\s*(?:[-*+]|\d+[.)])?\s*)/)?.[1] ?? "";
-              return `${lead}\`⟦${l.kind}${l.downgraded ? "!" : ""}:${n++}⟧\` ${l.text.slice(lead.length)}`;
-            })
-            .join("\n"),
-    )
+    .map((p) => {
+      if (p.startsWith("```")) return p;
+      return p
+        .split("\n")
+        .map((line) => {
+          const table = tableClaims(line);
+          if (table.length) {
+            let out = "";
+            let cursor = 0;
+            for (const claim of table) {
+              out += line.slice(cursor, claim.start);
+              out += `${claim.lead}\`⟦${claim.kind}${claim.downgraded ? "!" : ""}:${n++}⟧\` `;
+              cursor = claim.end;
+            }
+            return out + line.slice(cursor);
+          }
+          const l = tagLines(line)[0];
+          if (!l?.kind) return line;
+          const lead = l.text.match(/^(\s*(?:[-*+]|\d+[.)])?\s*)/)?.[1] ?? "";
+          return `${lead}\`⟦${l.kind}${l.downgraded ? "!" : ""}:${n++}⟧\` ${l.text.slice(lead.length)}`;
+        })
+        .join("\n");
+    })
     .join("");
 }
 
@@ -94,11 +138,10 @@ export function claimCounts(markdown: string): Record<ClaimKind, number> & { dow
     missing: 0,
     downgraded: 0,
   };
-  for (const l of tagLines(markdown.replace(/```[\s\S]*?```/g, "")))
-    if (l.kind) {
-      c[l.kind]++;
-      if (l.downgraded) c.downgraded++;
-    }
+  for (const l of claimStatements(markdown)) {
+    c[l.kind]++;
+    if (l.downgraded) c.downgraded++;
+  }
   return c;
 }
 
@@ -110,7 +153,8 @@ export const stripClaimTags = (s: string) =>
       const m = l.match(TAG);
       return m ? `${m[1] ?? ""}${l.slice(m[0].length)}` : l;
     })
-    .join("\n");
+    .join("\n")
+    .replace(TABLE_TAG, "| ");
 
 // ---- Evidence per statement -------------------------------------------------------------------------------------
 // What a statement says it rests on: record references copied from the context (resolved on screen against the
@@ -182,8 +226,15 @@ export function claimStatements(
   const out: { kind: ClaimKind; downgraded: boolean; text: string }[] = [];
   for (const part of markdown.split(/(```[\s\S]*?```)/g)) {
     if (part.startsWith("```")) continue;
-    for (const l of tagLines(part))
-      if (l.kind) out.push({ kind: l.kind, downgraded: l.downgraded, text: l.text.trim() });
+    for (const line of part.split("\n")) {
+      const table = tableClaims(line);
+      if (table.length) {
+        out.push(...table.map((l) => ({ kind: l.kind, downgraded: l.downgraded, text: l.text })));
+        continue;
+      }
+      for (const l of tagLines(line))
+        if (l.kind) out.push({ kind: l.kind, downgraded: l.downgraded, text: l.text.trim() });
+    }
   }
   return out;
 }

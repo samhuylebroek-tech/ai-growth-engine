@@ -76,11 +76,24 @@ export const strategySchema = z.object({
   budget: z
     .object({
       amount: z.number().nonnegative().nullable().default(null),
+      min: z.number().nonnegative().nullable().default(null).catch(null),
+      max: z.number().nonnegative().nullable().default(null).catch(null),
       currency: z
         .string()
         .default("EUR")
         .transform((c) => c.trim().toUpperCase().slice(0, 3) || "EUR"),
       basis: opt(400),
+    })
+    .nullable()
+    .default(null)
+    .catch(null),
+  /** Modeled impact is always a range with its own basis, never a promised point result. */
+  impact: z
+    .object({
+      metric: opt(160),
+      low: z.number().nullable().default(null).catch(null),
+      high: z.number().nullable().default(null).catch(null),
+      basis: opt(500),
     })
     .nullable()
     .default(null)
@@ -140,6 +153,18 @@ export function parseStrategy(raw: string, horizonWeeks?: number): Strategy {
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/```\s*$/, "");
   const parsed = strategySchema.parse(JSON.parse(s));
+  if (
+    parsed.budget?.min != null &&
+    parsed.budget.max != null &&
+    parsed.budget.min > parsed.budget.max
+  )
+    throw new Error("Strategy budget range is reversed");
+  if (
+    parsed.impact?.low != null &&
+    parsed.impact.high != null &&
+    parsed.impact.low > parsed.impact.high
+  )
+    throw new Error("Strategy impact range is reversed");
   if (horizonWeeks !== undefined && parsed.actions.some((a) => a.week > horizonWeeks))
     throw new Error("A strategy action is outside the requested planning horizon");
   const total = parsed.channels.reduce((a, c) => a + c.share, 0);
@@ -200,7 +225,8 @@ export function goalBrief(
 export const STRATEGY_INSTRUCTIONS = `You are a pragmatic growth strategist for a small business. Build a concrete, actionable strategy to reach the goal, starting from the growth opportunity when one is given.
 ${MARKETING_FRAMEWORK_INSTRUCTIONS}
 Rules: use only the business facts, goal, opportunity, budget, campaigns and initiatives provided; never invent statistics, customers, prices or results. Respect the planned budget; never propose spending beyond it. Do not duplicate existing campaigns or initiatives; build on them instead. Steps must be specific to this business and opportunity, not generic templates, each with a week number inside the planning horizon.
-Explain: which commercial opportunity is pursued ("opportunity"), why it is relevant ("relevance"), the intended commercial outcome ("outcome"), the target audience ("audience"), channels, required activities ("actions"), required budget ("budget": amount or null if unknown, currency, basis), expected timeline ("timeline"), how performance is measured ("measurement" and "kpis"), risks and dependencies.
-Keep evidence apart: "facts" only restate provided confirmed facts; "estimates" are your quantified guesses; "hypotheses" are untested assumptions to validate. Anything unknown goes into "assumptions".
+Explain: which commercial opportunity is pursued ("opportunity"), why it is relevant ("relevance"), the intended commercial outcome ("outcome"), the target audience ("audience"), channels, required activities ("actions"), required budget, expected timeline ("timeline"), how performance is measured ("measurement" and "kpis"), risks and dependencies.
+Budget is an estimate, not a commitment: use "min" and "max" for a supported range, or "amount" only when the provided records support one amount. Use null when unknown and always explain "basis". Expected impact belongs in "impact": name the metric, give a low and high value only when the supplied records or explicit user assumptions support both, explain the basis, otherwise use null. Never give a guaranteed return or a single ROI point estimate.
+Keep evidence apart: "facts" only restate provided confirmed facts and each fact must end with the exact record reference copied from its context line, such as #F-1a2b3c4d; without a reference, put it in "assumptions" instead. "estimates" are quantified guesses with their basis and uncertainty; "hypotheses" are untested ideas to validate. Anything unknown goes into "assumptions".
 Each action: "kind" campaign|project|task, optional "specialist" (one of ${PLAN_SPECIALISTS.join("|")}) who would prepare it, "budget" (number or null), "integrations" it needs, "dependsOn" (earlier step numbers, 1-based), "needsApproval" true when it would publish, send, spend or contact anyone outside the business.
-Return ONLY JSON: {"summary":string,"opportunity":string,"relevance":string,"outcome":string,"audience":string,"timeline":string,"measurement":string,"budget":{"amount":number|null,"currency":string,"basis":string},"channels":[{"name":string,"why":string,"share":number(0-100, % of effort)}],"actions":[{"title":string,"detail":string,"channel":string,"week":integer,"effort":"low"|"medium"|"high","kind":string,"specialist":string,"budget":number|null,"integrations":[string],"dependsOn":[integer],"needsApproval":boolean}],"kpis":[{"metric":string,"target":string}],"risks":[string],"dependencies":[string],"assumptions":[string],"evidence":{"facts":[string],"estimates":[string],"hypotheses":[string]}}`;
+Return ONLY JSON: {"summary":string,"opportunity":string,"relevance":string,"outcome":string,"audience":string,"timeline":string,"measurement":string,"budget":{"amount":number|null,"min":number|null,"max":number|null,"currency":string,"basis":string},"impact":{"metric":string,"low":number|null,"high":number|null,"basis":string}|null,"channels":[{"name":string,"why":string,"share":number(0-100, % of effort)}],"actions":[{"title":string,"detail":string,"channel":string,"week":integer,"effort":"low"|"medium"|"high","kind":string,"specialist":string,"budget":number|null,"integrations":[string],"dependsOn":[integer],"needsApproval":boolean}],"kpis":[{"metric":string,"target":string}],"risks":[string],"dependencies":[string],"assumptions":[string],"evidence":{"facts":[string],"estimates":[string],"hypotheses":[string]}}`;

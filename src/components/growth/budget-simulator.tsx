@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { ChevronDown, ChevronUp, Calculator } from "lucide-react";
-import { budgetScenarios } from "@/lib/budget-scenarios";
+import { budgetScenarios, type EstimateRange } from "@/lib/budget-scenarios";
 import { PLANNING_DAYS, type PlanningDays } from "@/lib/onboarding/entry";
 import { useI18n } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/i18n/messages";
@@ -16,8 +16,11 @@ export function BudgetSimulator() {
   const [currency, setCurrency] = useState("EUR");
   const [days, setDays] = useState<PlanningDays>(90);
   const [cost, setCost] = useState("");
+  const [costHigh, setCostHigh] = useState("");
   const [rate, setRate] = useState("");
+  const [rateHigh, setRateHigh] = useState("");
   const [value, setValue] = useState("");
+  const [valueHigh, setValueHigh] = useState("");
   const number = (s: string) => (s.trim() ? Number(s) : null);
   const results = amount.trim()
     ? budgetScenarios({
@@ -26,6 +29,9 @@ export function BudgetSimulator() {
         costPerEnquiry: number(cost),
         saleRate: number(rate),
         revenuePerSale: number(value),
+        costPerEnquiryHigh: number(costHigh),
+        saleRateHigh: number(rateHigh),
+        revenuePerSaleHigh: number(valueHigh),
       })
     : null;
   const money = (n: number | null) =>
@@ -36,6 +42,16 @@ export function BudgetSimulator() {
     n === null
       ? t("mp.unknown")
       : new Intl.NumberFormat(tag, { maximumFractionDigits: 1 }).format(n);
+  const percent = (n: number | null) =>
+    n === null
+      ? t("mp.unknown")
+      : new Intl.NumberFormat(tag, { style: "percent", maximumFractionDigits: 0 }).format(n);
+  const estimateRange = (value: EstimateRange | null, format: (n: number | null) => string) => {
+    if (!value) return t("mp.unknown");
+    const low = format(value.low);
+    const high = format(value.high);
+    return low === high ? low : t("mp.range", { low, high });
+  };
   return (
     <section className="border-y border-border py-5">
       <Button
@@ -75,7 +91,7 @@ export function BudgetSimulator() {
                 id={`${id}-currency`}
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                className="h-10 w-full rounded-lg border border-input bg-card px-3 text-sm shadow-xs"
               >
                 {["EUR", "USD", "GBP"].map((c) => (
                   <option key={c}>{c}</option>
@@ -88,7 +104,7 @@ export function BudgetSimulator() {
                 id={`${id}-days`}
                 value={days}
                 onChange={(e) => setDays(e.target.value === "180" ? 180 : 90)}
-                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                className="h-10 w-full rounded-lg border border-input bg-card px-3 text-sm shadow-xs"
               >
                 {PLANNING_DAYS.map((d) => (
                   <option key={d} value={d}>
@@ -100,13 +116,16 @@ export function BudgetSimulator() {
           </div>
           <fieldset className="space-y-3 border-t border-border pt-4">
             <legend className="text-sm font-medium">{t("mp.assumptions")}</legend>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <p className="text-xs text-muted-foreground">{t("mp.rangeIntro")}</p>
+            <div className="space-y-4">
               {[
                 {
                   key: "cost",
                   label: "mp.cost" as const,
                   val: cost,
                   set: setCost,
+                  high: costHigh,
+                  setHigh: setCostHigh,
                   min: 0.01,
                   max: undefined,
                 },
@@ -115,6 +134,8 @@ export function BudgetSimulator() {
                   label: "mp.rate" as const,
                   val: rate,
                   set: setRate,
+                  high: rateHigh,
+                  setHigh: setRateHigh,
                   min: 0,
                   max: 100,
                 },
@@ -123,21 +144,39 @@ export function BudgetSimulator() {
                   label: "mp.value" as const,
                   val: value,
                   set: setValue,
+                  high: valueHigh,
+                  setHigh: setValueHigh,
                   min: 0,
                   max: undefined,
                 },
               ].map((f) => (
-                <div key={f.key} className="space-y-2">
-                  <Label htmlFor={`${id}-${f.key}`}>{t(f.label)}</Label>
-                  <Input
-                    id={`${id}-${f.key}`}
-                    type="number"
-                    min={f.min}
-                    {...(f.max === undefined ? {} : { max: f.max })}
-                    step="any"
-                    value={f.val}
-                    onChange={(e) => f.set(e.target.value)}
-                  />
+                <div key={f.key} className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor={`${id}-${f.key}`}>{t(f.label)}</Label>
+                    <Input
+                      id={`${id}-${f.key}`}
+                      type="number"
+                      min={f.min}
+                      {...(f.max === undefined ? {} : { max: f.max })}
+                      step="any"
+                      value={f.val}
+                      onChange={(e) => f.set(e.target.value)}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor={`${id}-${f.key}-high`}>
+                      {t(`mp.${f.key}High` as MessageKey)}
+                    </Label>
+                    <Input
+                      id={`${id}-${f.key}-high`}
+                      type="number"
+                      min={f.min}
+                      {...(f.max === undefined ? {} : { max: f.max })}
+                      step="any"
+                      value={f.high}
+                      onChange={(e) => f.setHigh(e.target.value)}
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -156,7 +195,7 @@ export function BudgetSimulator() {
               {results.map((r) => (
                 <article
                   key={r.key}
-                  className="min-w-0 rounded-lg border border-border bg-card p-4"
+                  className="min-w-0 rounded-xl border border-border bg-card p-4 shadow-xs"
                 >
                   <h3 className="font-semibold">{t(`mp.${r.key}` as MessageKey)}</h3>
                   <dl className="mt-4 space-y-3 text-sm">
@@ -164,14 +203,15 @@ export function BudgetSimulator() {
                       ["mp.monthly", money(r.monthly)],
                       ["mp.daily", money(r.daily)],
                       ["mp.total", money(r.total)],
-                      ["mp.enquiries", count(r.enquiries)],
-                      ["mp.sales", count(r.sales)],
-                      ["mp.revenue", money(r.revenue)],
-                      ["mp.roas", count(r.roas)],
+                      ["mp.enquiries", estimateRange(r.ranges.enquiries, count)],
+                      ["mp.sales", estimateRange(r.ranges.sales, count)],
+                      ["mp.revenue", estimateRange(r.ranges.revenue, money)],
+                      ["mp.roas", estimateRange(r.ranges.roas, count)],
+                      ["mp.roi", estimateRange(r.ranges.roi, percent)],
                     ].map(([label, val]) => (
                       <div key={label} className="flex flex-wrap justify-between gap-x-3 gap-y-1">
                         <dt className="text-muted-foreground">{t(label as MessageKey)}</dt>
-                        <dd className="break-words font-medium tabular-nums">{val}</dd>
+                        <dd className="break-words text-right font-medium tabular-nums">{val}</dd>
                       </div>
                     ))}
                   </dl>

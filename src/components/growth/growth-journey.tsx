@@ -53,52 +53,71 @@ export function useJourneyInput(): { input: JourneyInput | null; loading: boolea
     enabled: !!org && !!ws && !!user,
     queryFn: async () => {
       const head = { count: "exact" as const, head: true };
-      const [conv, opp, goals, strategies, plans, campaigns, budget, approvals] = await Promise.all(
-        [
-          supabase
-            .from("conversations")
-            .select("id", head)
-            .eq("org_id", org)
-            .eq("workspace_id", ws)
-            .eq("user_id", user),
-          growthDb
-            .from("growth_opportunities")
-            .select("id", head)
-            .eq("org_id", org)
-            .eq("workspace_id", ws),
-          supabase
-            .from("growth_goals")
-            .select("id,metric,baseline,target,current_value,due_date,status")
-            .eq("org_id", org)
-            .eq("workspace_id", ws)
-            .eq("status", "active")
-            .limit(200),
-          supabase
-            .from("growth_strategies")
-            .select("id", head)
-            .eq("org_id", org)
-            .eq("workspace_id", ws),
-          growthDb
-            .from("growth_plan_versions")
-            .select("id,status")
-            .eq("org_id", org)
-            .eq("workspace_id", ws)
-            .limit(200),
-          supabase
-            .from("campaigns")
-            .select("id", head)
-            .eq("org_id", org)
-            .eq("workspace_id", ws)
-            .not("status", "in", "(archived,cancelled)"),
-          supabase.from("budget_lines").select("id", head).eq("org_id", org).eq("workspace_id", ws),
-          supabase
-            .from("approvals")
-            .select("id", head)
-            .eq("org_id", org)
-            .eq("workspace_id", ws)
-            .eq("status", "pending"),
-        ],
-      );
+      const [
+        conv,
+        opp,
+        goals,
+        strategies,
+        plans,
+        campaigns,
+        budget,
+        approvals,
+        measurements,
+        learnings,
+      ] = await Promise.all([
+        supabase
+          .from("conversations")
+          .select("id", head)
+          .eq("org_id", org)
+          .eq("workspace_id", ws)
+          .eq("user_id", user),
+        growthDb
+          .from("growth_opportunities")
+          .select("id", head)
+          .eq("org_id", org)
+          .eq("workspace_id", ws),
+        supabase
+          .from("growth_goals")
+          .select("id,metric,baseline,target,current_value,due_date,status")
+          .eq("org_id", org)
+          .eq("workspace_id", ws)
+          .eq("status", "active")
+          .limit(200),
+        supabase
+          .from("growth_strategies")
+          .select("id", head)
+          .eq("org_id", org)
+          .eq("workspace_id", ws),
+        growthDb
+          .from("growth_plan_versions")
+          .select("id,status")
+          .eq("org_id", org)
+          .eq("workspace_id", ws)
+          .limit(200),
+        supabase
+          .from("campaigns")
+          .select("id", head)
+          .eq("org_id", org)
+          .eq("workspace_id", ws)
+          .not("status", "in", "(archived,cancelled)"),
+        supabase.from("budget_lines").select("id", head).eq("org_id", org).eq("workspace_id", ws),
+        supabase
+          .from("approvals")
+          .select("id", head)
+          .eq("org_id", org)
+          .eq("workspace_id", ws)
+          .eq("status", "pending"),
+        growthDb
+          .from("performance_measurements")
+          .select("id", head)
+          .eq("org_id", org)
+          .eq("workspace_id", ws),
+        growthDb
+          .from("recommendation_learnings")
+          .select("id", head)
+          .eq("org_id", org)
+          .eq("workspace_id", ws),
+      ]);
       const today = new Date().toISOString().slice(0, 10);
       const goalRows = goals.error ? null : (goals.data ?? []);
       let planInfo: JourneyInput["plans"] = "unknown";
@@ -136,6 +155,8 @@ export function useJourneyInput(): { input: JourneyInput | null; loading: boolea
         campaigns: count(campaigns),
         budgetLines: count(budget),
         pendingApprovals: count(approvals),
+        measurements: count(measurements),
+        learnings: count(learnings),
         plans: planInfo,
         goals: goalRows
           ? {
@@ -183,6 +204,8 @@ export function useJourneyInput(): { input: JourneyInput | null; loading: boolea
       campaigns: d?.campaigns ?? "unknown",
       budgetLines: d?.budgetLines ?? "unknown",
       pendingApprovals: d?.pendingApprovals ?? "unknown",
+      measurements: d?.measurements ?? "unknown",
+      learnings: d?.learnings ?? "unknown",
     },
   };
 }
@@ -212,6 +235,8 @@ type Dest =
   | "/app/goals"
   | "/app/campaigns"
   | "/app/approvals"
+  | "/app/performance"
+  | "/app/improvements"
   | "/app";
 
 function StepAction({ item, input }: { item: JourneyItem; input: JourneyInput }) {
@@ -272,6 +297,8 @@ function StepAction({ item, input }: { item: JourneyItem; input: JourneyInput })
     initiatives: "/app/goals",
     campaign: "/app/campaigns",
     resources: pending ? "/app/approvals" : "/app/goals",
+    measure: "/app/performance",
+    improve: "/app/improvements",
     next: "/app",
   };
   return (

@@ -12,12 +12,14 @@ const empty: JourneyInput = {
   campaigns: 0,
   budgetLines: 0,
   pendingApprovals: 0,
+  measurements: 0,
+  learnings: 0,
 };
 const state = (j: ReturnType<typeof growthJourney>, s: string) =>
   j.items.find((x) => x.step === s)?.state;
 
 describe("first growth journey", () => {
-  it("has twelve steps in the agreed order", () => {
+  it("has fourteen steps in the agreed order through measurement and learning", () => {
     expect(growthJourney(empty, "owner").items.map((x) => x.step)).toEqual([
       "onboarding",
       "review",
@@ -30,6 +32,8 @@ describe("first growth journey", () => {
       "initiatives",
       "campaign",
       "resources",
+      "measure",
+      "improve",
       "next",
     ]);
   });
@@ -85,6 +89,20 @@ describe("first growth journey", () => {
     );
     expect(state(j, "opportunity")).toBe("todo");
     expect(j.current).toBe("goal");
+  });
+  it("requires actual measurements before improvement and never treats an unknown read as none", () => {
+    const j = growthJourney(
+      { ...empty, goals: { active: 1, measurable: 1 }, measurements: 1 },
+      "owner",
+    );
+    expect(state(j, "measure")).toBe("done");
+    expect(state(j, "improve")).toBe("todo");
+    const unknown = growthJourney(
+      { ...empty, measurements: "unknown", learnings: "unknown" },
+      "owner",
+    );
+    expect(state(unknown, "measure")).toBe("unknown");
+    expect(state(unknown, "improve")).toBe("unknown");
   });
   it("only the roles that may act are offered the action", () => {
     const viewer = growthJourney(empty, "viewer");

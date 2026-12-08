@@ -52,15 +52,40 @@ export function PlanDetails({
         {field("opportunity")}
         {more && field("relevance")}
         {field("outcome")}
+        {strategy.impact && (
+          <div>
+            <dt className="text-xs font-medium text-muted-foreground">{t("goals.pd.impact")}</dt>
+            <dd>
+              {strategy.impact.metric && (
+                <span className="font-medium">{strategy.impact.metric}: </span>
+              )}
+              {strategy.impact.low != null && strategy.impact.high != null
+                ? t("goals.pd.range", {
+                    low: new Intl.NumberFormat(tag).format(strategy.impact.low),
+                    high: new Intl.NumberFormat(tag).format(strategy.impact.high),
+                  })
+                : t("goals.pd.impactUnknown")}{" "}
+              <Badge variant="outline">{t("goals.pd.estimate")}</Badge>
+              {strategy.impact.basis && (
+                <span className="block text-xs text-muted-foreground">{strategy.impact.basis}</span>
+              )}
+            </dd>
+          </div>
+        )}
         {more && field("audience")}
         {field("timeline")}
         {budget && (
           <div>
             <dt className="text-xs font-medium text-muted-foreground">{t("goals.pd.budget")}</dt>
             <dd>
-              {budget.amount == null
-                ? t("goals.pd.budgetUnknown")
-                : formatMetricValue(budget.amount, "currency", budget.currency, tag)}{" "}
+              {budget.min != null && budget.max != null
+                ? t("goals.pd.range", {
+                    low: formatMetricValue(budget.min, "currency", budget.currency, tag),
+                    high: formatMetricValue(budget.max, "currency", budget.currency, tag),
+                  })
+                : budget.amount == null
+                  ? t("goals.pd.budgetUnknown")
+                  : formatMetricValue(budget.amount, "currency", budget.currency, tag)}{" "}
               <Badge variant="outline">{t("goals.pd.estimate")}</Badge>
               {budget.basis && (
                 <span className="block text-xs text-muted-foreground">{budget.basis}</span>

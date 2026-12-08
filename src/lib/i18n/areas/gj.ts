@@ -1,11 +1,11 @@
 import { defineArea } from "../define";
 
-// The first growth journey after onboarding ("gj"): twelve steps, their states and who may act. Keys start with "gj.".
+// Nova's growth journey ("gj"): fourteen steps from business knowledge to measured learning. Keys start with "gj.".
 export const gj = defineArea("gj", {
   en: {
     "gj.title": "Your growth journey",
     "gj.intro":
-      "From what we know about your business to your first campaign. Each step opens the page where you do it; nothing is created for you.",
+      "From what we know about your business to measurement and improvement. Each step opens the page where you do it; nothing is created for you.",
     "gj.progress": "{done} of {total} action steps done (reading steps are not counted)",
     "gj.now": "Step {n} of {total}",
     "gj.allDone": "Every step has been taken. Home keeps showing the next most useful action.",
@@ -91,6 +91,18 @@ export const gj = defineArea("gj", {
     "gj.resources.todo":
       "Record what you plan to spend per channel and month, so spending can be checked against it.",
     "gj.resources.waiting": "Comes after a goal or campaign.",
+    "gj.measure.title": "Measure what actually happened",
+    "gj.measure.cta": "Open results",
+    "gj.measure.done": "Recorded measurements: {n}. Their source and period stay visible.",
+    "gj.measure.todo":
+      "Add actual measurements so Nova can interpret outcomes instead of guessing.",
+    "gj.measure.waiting": "Comes after a goal or campaign.",
+    "gj.improve.title": "Turn results into a reviewed improvement",
+    "gj.improve.cta": "Open improvements",
+    "gj.improve.done":
+      "Recorded learnings: {n}. They inform later recommendations without proving causation.",
+    "gj.improve.todo": "Review the measured outcome and record what to repeat, change or stop.",
+    "gj.improve.waiting": "Comes after an actual measurement.",
     "gj.next.title": "See what happens next",
     "gj.next.cta": "Open Home",
     "gj.next.ready":
@@ -99,7 +111,7 @@ export const gj = defineArea("gj", {
   nl: {
     "gj.title": "Je groeitraject",
     "gj.intro":
-      "Van wat we over je bedrijf weten tot je eerste campagne. Elke stap opent de pagina waar je het doet; er wordt niets voor je aangemaakt.",
+      "Van wat we over je bedrijf weten tot meten en verbeteren. Elke stap opent de pagina waar je het doet; er wordt niets voor je aangemaakt.",
     "gj.progress": "{done} van {total} actiestappen klaar (leesstappen tellen niet mee)",
     "gj.now": "Stap {n} van {total}",
     "gj.allDone": "Alle stappen zijn gezet. Home blijft de volgende nuttigste actie tonen.",
@@ -190,6 +202,19 @@ export const gj = defineArea("gj", {
     "gj.resources.todo":
       "Leg vast wat je per kanaal en maand wilt uitgeven, zodat uitgaven daaraan getoetst kunnen worden.",
     "gj.resources.waiting": "Komt na een doel of campagne.",
+    "gj.measure.title": "Meet wat er werkelijk gebeurde",
+    "gj.measure.cta": "Resultaten openen",
+    "gj.measure.done": "Vastgelegde metingen: {n}. Bron en periode blijven zichtbaar.",
+    "gj.measure.todo":
+      "Voeg echte metingen toe zodat Nova resultaten kan interpreteren in plaats van gokken.",
+    "gj.measure.waiting": "Komt na een doel of campagne.",
+    "gj.improve.title": "Zet resultaten om in een beoordeelde verbetering",
+    "gj.improve.cta": "Verbeteringen openen",
+    "gj.improve.done":
+      "Vastgelegde leerpunten: {n}. Ze sturen latere aanbevelingen zonder oorzaak te bewijzen.",
+    "gj.improve.todo":
+      "Beoordeel het gemeten resultaat en leg vast wat je herhaalt, aanpast of stopt.",
+    "gj.improve.waiting": "Komt na een echte meting.",
     "gj.next.title": "Zie wat er daarna gebeurt",
     "gj.next.cta": "Home openen",
     "gj.next.ready":
@@ -198,7 +223,7 @@ export const gj = defineArea("gj", {
   fr: {
     "gj.title": "Votre parcours de croissance",
     "gj.intro":
-      "De ce que nous savons de votre entreprise à votre première campagne. Chaque étape ouvre la page où vous la réalisez ; rien n’est créé à votre place.",
+      "De ce que nous savons de votre entreprise à la mesure et à l’amélioration. Chaque étape ouvre la page où vous la réalisez ; rien n’est créé à votre place.",
     "gj.progress":
       "{done} étapes d’action sur {total} terminées (les étapes de lecture ne comptent pas)",
     "gj.now": "Étape {n} sur {total}",
@@ -291,6 +316,19 @@ export const gj = defineArea("gj", {
     "gj.resources.todo":
       "Indiquez ce que vous prévoyez de dépenser par canal et par mois, pour pouvoir comparer les dépenses.",
     "gj.resources.waiting": "Vient après un objectif ou une campagne.",
+    "gj.measure.title": "Mesurer ce qui s’est réellement passé",
+    "gj.measure.cta": "Ouvrir les résultats",
+    "gj.measure.done": "Mesures enregistrées : {n}. Leur source et leur période restent visibles.",
+    "gj.measure.todo":
+      "Ajoutez des mesures réelles pour que Nova interprète les résultats au lieu de deviner.",
+    "gj.measure.waiting": "Vient après un objectif ou une campagne.",
+    "gj.improve.title": "Transformer les résultats en amélioration examinée",
+    "gj.improve.cta": "Ouvrir les améliorations",
+    "gj.improve.done":
+      "Enseignements enregistrés : {n}. Ils guident les recommandations sans prouver de causalité.",
+    "gj.improve.todo":
+      "Examinez le résultat mesuré et notez ce qu’il faut répéter, modifier ou arrêter.",
+    "gj.improve.waiting": "Vient après une mesure réelle.",
     "gj.next.title": "Voir la suite",
     "gj.next.cta": "Ouvrir l’accueil",
     "gj.next.ready":

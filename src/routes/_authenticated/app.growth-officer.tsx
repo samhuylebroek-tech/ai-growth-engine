@@ -37,6 +37,7 @@ import type { ExecutionRef } from "@/lib/execution-context";
 import { consumeGrowthDraft, consumeGrowthContext, growthDraftKey } from "@/lib/growth-draft";
 import { NovaAvatar } from "@/components/app/nova-avatar";
 import { NOVA_NAME } from "@/lib/nova";
+import { GrowthJourney } from "@/components/growth/growth-journey";
 
 export const Route = createFileRoute("/_authenticated/app/growth-officer")({
   head: () => localHead("officer"),
@@ -393,6 +394,7 @@ function GrowthOfficer() {
                     </Button>
                   ))}
                 </div>
+                <GrowthJourney />
               </div>
             ) : (
               <div className="space-y-6 pb-4">
