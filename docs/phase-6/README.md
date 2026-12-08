@@ -2,9 +2,10 @@
 
 **8 december 2026 — gedeeltelijk getest; niet volledig afgerond en niet commercieel gevalideerd.**
 
-Fase 5 is goedgekeurd binnen haar beperkingen. Alle uitvoerbare fase-6-controles in deze ronde zijn uitgevoerd.
-De volledige vijf klantreizen van registratie tot een nieuw Nova-advies blijven geblokkeerd door ontbrekende
-staging-aanmeldgegevens en geautoriseerde externe testaccounts. Er is geen toestemming voor fase 7 gebruikt.
+Fase 5 is goedgekeurd binnen haar beperkingen. De aanvullende fase-6-ronde staat in sectie 12; secties 1–11
+blijven het historische bewijs van de eerste oplevering. De volledige vijf ingelogde klantreizen en nieuwe
+Nova-tests blijven geblokkeerd door ontbrekende staging-QA-toegang. Externe klantaccounts blokkeren alleen
+de betreffende koppelingen, niet de overige interne tests. Fase 7 blijft geblokkeerd.
 
 ## 1. Samenvatting en bewijsniveaus
 
@@ -223,3 +224,161 @@ geen e-mail of accountwijziging als testomweg is toegestaan. Geen live wijziging
 De actuele checklist staat bovenaan `roadmap.md`. Alle niet-geblokkeerde taken van deze ronde zijn uitgevoerd;
 geblokkeerde taken blijven expliciet open. **Fase 6 is niet volledig afgerond. Fase 7 start niet zonder nieuwe,
 uitdrukkelijke goedkeuring.**
+## 12. Aanvullende fase-6-ronde — 8 december 2026
+
+Deze sectie vervangt de actuele statusclaims uit secties 1–11, niet hun historische bewijs.
+Geen herontwikkeling, gedeelde databasewijziging, toepassing van 0096–0098, productieactie,
+publicatie, advertentie-uitgave, live betaling of echte marketing-/herstelmail is uitgevoerd.
+
+### 12.1 Veilige QA-toegang: onderzoek uitgevoerd, herstel geblokkeerd
+
+De bestaande stagingdoelcontrole en database-identiteitsmarker zijn opnieuw geverifieerd.
+Er zijn acht expliciet gemarkeerde QA-accounts; alle acht zijn bevestigd en hebben een wachtwoord.
+De tijdelijke wachtwoordregistratie is niet beschikbaar. Restaurant, fitness en B2B-software hebben
+bestaande aparte sectoridentiteiten; webshop en lokale dienstverlening hebben nog geen eigen sectoridentiteit.
+De bestaande regressies kunnen wel vijf afzonderlijke teruggedraaide bedrijfscontexten testen.
+
+De publieke authinstellingen van staging melden: e-mailaanmelding aan, registratie toegestaan,
+e-mailautobevestiging uit. Dit is geen bewijs van de SMTP-configuratie: de publieke instellingen tonen
+niet waar herstelmails terechtkomen. In de sandbox is geen stagingtestmailhost ingesteld; de aanwezigheid
+van een externe afgeschermde testmailbox kon niet worden bevestigd. De eigenaar is daarover bevraagd.
+
+Normale route: **Wachtwoord vergeten → opvang in geverifieerde stagingtestmailbox → herstelpagina →
+nieuw wachtwoord → normaal aanmelden**. Voor de twee ontbrekende sectoridentiteiten: normale registratie
+of uitnodiging met dezelfde afgeschermde bevestigingsroute. Een lokaal mailopvangprogramma alleen verandert
+niet de SMTP-route van de gehoste stagingauthdienst; zonder aangetoonde aansluiting is dat geen veilige oplossing.
+Geen beheerderslink gegenereerd, platform/live sessie hergebruikt, wachtwoord geraden, account bevestigd,
+account aangepast of seeder uitgevoerd. Zonder veilige mailopvang of reeds beheerde QA-aanmelding blijft
+herstel geblokkeerd. Geen wachtwoorden of herstelcodes worden in het rapport gevraagd of opgeslagen.
+
+Bewijs: `evidence/followup/qa-access.json` (uitsluitend niet-geheime statusvelden).
+De tweede startpoging van de stagingapp weigerde poort 8091 omdat de bestaande stagingapp al draaide;
+de browsertests gebruikten die bestaande app. De gedeelde preview is niet omgezet naar staging.
+
+### 12.2 Vijf volledige klantreizen en echte Nova-tests
+
+| Bedrijfstype | Afzonderlijke interne keten | Ingelogde desktop + mobiel | Nieuwe interactieve Nova-test |
+| --- | --- | --- | --- |
+| Restaurant | 19/19 opnieuw geslaagd, synthetisch | Geblokkeerd: QA-toegang | Niet uitgevoerd |
+| Fitness | 19/19 opnieuw geslaagd, synthetisch | Geblokkeerd: QA-toegang | Niet uitgevoerd |
+| B2B-software | 19/19 opnieuw geslaagd, synthetisch | Geblokkeerd: QA-toegang | Niet uitgevoerd |
+| Webshop | 19/19 opnieuw geslaagd, synthetisch | Geblokkeerd: QA-toegang + eigen sectoridentiteit | Niet uitgevoerd |
+| Lokale dienstverlening | 19/19 opnieuw geslaagd, synthetisch | Geblokkeerd: QA-toegang + eigen sectoridentiteit | Niet uitgevoerd |
+
+Geen ontbrekende externe koppeling is als reden gebruikt om interne logica niet te testen.
+De volledige normale schermreis — onboarding, Nova, strategie, groeiplan, campagne, content,
+versiegebonden goedkeuring, resultaten en optimalisatie — is **niet** opnieuw ingelogd doorlopen.
+
+Nova-beoordelingscriteria blijven per sector open: bedrijfsbegrip, feitinterpretatie, relevante groeikans,
+sectorspecifieke strategie, realistisch plan/budget, feit versus schatting/hypothese, geen verzonnen bron/cijfer/ROI,
+correcte resultaatinterpretatie en zinvolle optimalisatie. Er is geen nieuwe inference gestart, ook niet buiten
+het bestaande metered pad. Synthetische betaal-/antwoordfixtures bewijzen uitsluitend accounting en herstel,
+nooit AI-kwaliteit. De historische fase-4/5-antwoorden worden niet als vervangende fase-6-tests meegeteld.
+
+### 12.3 Desktop/mobiel en foutscenario’s
+
+Nieuwe echte Chromiuminteracties op **1280×1800** en **390×844**. Alle auth-POST’s zijn vóór verzending
+onderschept met expliciet synthetische foutreacties; nul echte auth-POST’s, mails of accountmutaties.
+Per formaat vijf controles geslaagd:
+
+1. 503 op herstelactie toont fout en geeft de verzendknop weer vrij.
+2. Een hangende aanvraag schakelt de knop uit; Enter veroorzaakt geen tweede aanvraag.
+3. Netwerkonderbreking toont fout, behoudt e-mailinvoer en geeft de knop vrij.
+4. Een nagebootste 401 wordt als fout getoond, zonder succes of automatische herhaling.
+5. Herstelpagina zonder geldige herstelcontext weigert wachtwoordwijziging en biedt een nieuwe link aan.
+
+Geen paginafouten of horizontale overloop. Screenshots zijn visueel nagekeken.
+**Beperking:** de fouttoast is met een zichtbare tekstassertie bewezen, maar staat niet noodzakelijk op de
+latere screenshot. De 401 is een hersteltransportfixture, **geen ingelogde sessievervaltest**.
+De tests blijven herhaalbaar via `python3 scripts/staging/check-phase6-auth-faults.py`, met bewijs onder `/tmp/browser`.
+
+Alle **21 staging-suites slagen**. Tellingen van 145 public/auth-tabellen voor/na identiek; alle transacties
+teruggedraaid; nul auth-mutaties. Nieuw toegevoegd aan de bestaande 14 suites: AI-dispatchinterleaving,
+privéreceipts/proofcontrole, single-request-herstel, ingetrokken rechten, creditreserveringen,
+bevestigde QA-uitnodigingen en rate limits. De 95 vijfsectorcontroles blijven groen.
+
+| Gevraagd foutscenario | Actueel bewijs | Nog niet bewezen |
+| --- | --- | --- |
+| Netwerkonderbreking | Herstel-UI desktop/mobiel; bestaande draft-/request-key-tests | Onderbreking midden in ingelogde volledige keten |
+| Databasefout | AI-persistentieregressie: ongeldige capability geeft geen gedeeltelijk antwoord, receipt behouden; bestaande fail-closed contexttests | Echte database-uitval tijdens browseractie |
+| Mislukte AI-aanroep | Herstel/receipt/reservation/revocation-suites; bestaande nagebootste providertests | Nieuwe interactieve providerfout per sector |
+| Verlopen sessie | Ongeldige herstelcontext + synthetische auth-401 | Verlopen ingelogde sessie tijdens save/approval/AI |
+| Gelijktijdige acties | Twee gebruikers claimen vóór dispatch; één unresolved dispatch, replay geweigerd; dubbel Enter geblokkeerd | Echte parallelle verbindingen op approval/limietgrens |
+| Herhaalde goedkeuring | 0092 herbeslissing geweigerd; vijfsectoromzetting/levering dedupliceert; AI-finish één antwoord/usage/proposal | Parallel approve/approve en approve/reject |
+| Verkeerde organisatie | RLS/workspace/storage/context + vijfsector foreign reads + private AI recovery/revocation | Organisatiewissel tijdens ingelogde browseraanvraag |
+
+De eerste uitbreiding met de oude uitnodigingssuite mislukte: die verwacht vaste e-mailadressen en één
+onbevestigd account, terwijl de veilige fixtureadapter bestaande bevestigde QA-identiteiten hergebruikt.
+De oude suite is behouden; er is geen account gewijzigd om die fixture aan te passen. Een aparte stagingproef
+leest de echte QA-e-mailidentiteiten intern, test tien bevestigde-accountregels en rolt terug. De onbevestigde
+uitnodigingsroute blijft niet opnieuw getest. De finale 21/21-run gebruikt die passende proef.
+
+### 12.4 Concrete securityanalyse: rate_limit_policies
+
+De nieuwe snelle platformscan meldt één actieve bevinding: iedere aangemelde gebruiker kan alle
+`rate_limit_policies`-rijen lezen. De scan geldt voor de gedeelde Lovable Cloud, niet de geïsoleerde staging.
+Read-only catalogus- en dataonderzoek bevestigt:
+
+- **Wat zichtbaar is:** 14 globale configuratieregels met exact vier velden: `action`, `scope`,
+  `window_seconds`, `max_count`. Geen klant-, organisatie-, werkruimte- of gebruikers-ID, historie,
+  teller, credential of inhoud. Onder meer AI 10/min en 60/uur per gebruiker; workspace 200/uur;
+  organisatie 500/uur; upload 20/10 min; websitecheck 5/10 min; failure 10/15 min.
+- **Voor wie:** anon heeft geen SELECT; authenticated wel. RLS is aan; de enige beleidregel is
+  SELECT voor authenticated met `USING (true)`. “Publiek” betekent hier alle aangemelde gebruikers,
+  niet iedere anonieme internetbezoeker. De anonieme staging-HTTP-proef geeft 401.
+- **Waarom:** oorspronkelijke ontwerpdocumentatie wilde limieten uitlegbaar maken. De huidige app
+  leest deze tabel niet, maar vertaalt `rate_limited:actie:scope:wachttijd` naar uitleg.
+- **Schrijven:** de gedeelde tabel heeft op tabelniveau ook INSERT/UPDATE/DELETE-grants voor authenticated,
+  maar geen corresponderende RLS-policies; daardoor zijn rijmutaties niet toegestaan. De staginglimietproef
+  weigert beleidwijzigingen. Deze brede, ineffectieve grants zijn wel onnodig en verdienen opschoning.
+- **Afgeschermde tellers:** `rate_limit_events` heeft geen anon/authenticated-lees- of schrijfrechten, RLS is aan.
+  Interne `rl_take`, `rl_wait` en triggerfuncties zijn niet uitvoerbaar door anon/authenticated.
+  De twee toegestane wrappers controleren aanmelding en toepasselijke werkruimterechten.
+- **Misbruik:** exacte maxima helpen een aangemelde aanvaller aanvragen onder een grens doseren.
+  Lezen geeft geen mogelijkheid om counters te wissen, grenzen te verhogen of tenantrechten te verkrijgen.
+- **Impact:** geen tenantlek of limietomzeiling door deze leespolicy aangetoond. De 25 staginglimietcontroles
+  slagen, inclusief geweigerde acties die geen run achterlaten. Dit is geen bewijs van iedere concurrencyrace.
+- **Aparte open racevraag:** de organisatie-lock en globale gebruikerteller kunnen bij dezelfde gebruiker
+  in meerdere organisaties verschillende locks nemen. Dat is een plausibele te testen interleaving,
+  niet een aangetoonde exploit en niet veroorzaakt door leesbaarheid van de policytabel.
+
+**Oordeel:** geen urgente tenant-isolatiefix aangetoond; least-privilege-aanpassing aanbevolen omdat de app
+geen tabelread nodig heeft. Een afzonderlijk goed te keuren wijziging kan alle PUBLIC/anon/authenticated-grants
+op deze configuratietabel intrekken en de algemene readpolicy verwijderen, met behoud van RLS en de
+role-checked definerfuncties. Daarna read-denial en ongewijzigde enforcement opnieuw toetsen.
+**In deze opdracht niet toegepast:** de eigenaar verbiedt gedeelde databasewijzigingen; ook geen stagingpolicy
+gewijzigd of historische migratie herschreven. De bevinding blijft actief, niet genegeerd of verborgen.
+
+Nieuwe diepgaande scan gestart op commit **840e03b211220d1feb18f659f6b6279486aed492**.
+Resultaat nog niet beschikbaar bij het schrijven van deze sectie; geen securityvrijgave geclaimd.
+De status staat in Security; een voltooiingsmelding levert een afzonderlijke aanvulling op, zonder fase 7 te starten.
+
+### 12.5 GitHub/CI en eindcontroles
+
+De gevraagde commit **4160f3be65ea225e82e7241c19111a13e8a77c6e** zit in de gesynchroniseerde
+**840e03b211220d1feb18f659f6b6279486aed492**. Die laatste commit heeft alle vijf GitHub-jobs succesvol:
+ESLint, Unit tests, Production build, Secret scan en Dependency audit. Dit is fase-6-bewijs, niet fase 5.
+Voor 4160f3b afzonderlijk geeft de Actions-API geen run terug; de groene run geldt exact voor 840e03b.
+De aanvulling van deze ronde krijgt een nieuwe commit; de oude groene run dekt die wijzigingen niet.
+Het platform verzorgt sync na opslaan; geen handmatige push/fetch/merge of workflowdispatch uitgevoerd.
+
+Lokale actuele testsuite: **166 bestanden / 1.224 tests geslaagd**, 0 mislukt. Lint: **0 fouten, 59 bestaande
+waarschuwingen**. De platformbouwcontrole na de uitbreiding is groen. De laatste commit/sync wordt
+bij oplevering gecontroleerd; zonder run op die exacte nieuwe commit is finale CI nog geblokkeerd.
+Bewijs: `evidence/followup/`, de finale commitstatus wordt bij oplevering expliciet genoemd.
+
+### 12.6 Integraties en commerciële beoordeling
+
+De integratiematrix uit sectie 6 blijft geldig: geautoriseerde klanttestaccounts/OAuth of beperkte
+leessleutels ontbreken voor de betreffende externe diensten. Geen geforceerde koppeling, nieuwe
+productiecredential of externe schrijf-/verzendactie. Stripe 8/8 is historisch sandboxbewijs uit de eerste
+ronde; deze ronde geen nieuwe betaling gestart. Andere interne tests zijn wel uitgevoerd.
+
+Per sector blijft de beoordeling: intern opgeslagen keten getest; gebruiksgemak in de volledige
+nieuwe ingelogde reis, verse Nova-kwaliteit, betalingsbereidheid en echte marktuitkomsten **niet gevalideerd**.
+Geen verzonnen bronnen, klantcijfers, ROI of AI-antwoorden toegevoegd.
+
+**Stopgrens:** fase 6 blijft gedeeltelijk getest. Uitvoerbare lokale/stagingcontroles zijn aangevuld;
+QA-herstel, vijf volledige ingelogde reizen/Nova-tests, externe klantkoppelingen, exacte nieuwe-commit-CI
+(en voorlopig het diepgaande scanresultaat) blijven expliciet open volgens hun afhankelijkheid.
+Geen fase 7, productieactie of automatische AI-uitvoering gestart.

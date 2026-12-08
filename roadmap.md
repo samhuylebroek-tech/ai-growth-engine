@@ -1,21 +1,23 @@
-# Masterplan — fase 6 (8 dec 2026) — status: gedeeltelijk getest; commerciële vrijgave geblokkeerd
+# Masterplan — fase 6 (8 dec 2026) — aanvullende ronde: gedeeltelijk getest; fase 7 geblokkeerd
 
 ## Actuele fase-6-checklist
 
 | Taak | Status | Bewijs / afhankelijkheid |
 | --- | --- | --- |
-| Laatste fase-5 GitHub/CI-controle | Getest | dd12617: gesynchroniseerd; alle vijf CI-checks geslaagd |
-| Volledige testsuite, build, type- en opmaakcontrole | Getest | 166 bestanden / 1.224 tests groen; build/type/opmaak schoon; lint 0 fouten, 59 bestaande waarschuwingen |
-| Vijf interne bedrijfsketens | Getest op staging | 95 controles; synthetische opgeslagen strategieën, geen AI- of browser-E2E |
-| Isolatie / onboarding / plannen / content / besluiten / metingen | Getest op staging | 14 rollback-suites; 145 tabeltellingen gelijk; geen auth-mutaties |
-| Registratievalidatie + beschermde toegang desktop/mobiel | Getest | 1280×1800 en 390×844; geen registratieaanvraag of e-mail verzonden |
-| Stripe-testlevenscyclus | Getest | 8/8; echte sandboxkaart/events; database teruggedraaid |
-| Volledige registratie → Nova → optimalisatie in vijf browserscenario's | Geblokkeerd | Tijdelijke staging-QA-aanmeldgegevens ontbreken; geen accountwijzigingen als omweg |
-| Echte klantkoppelingen | Geblokkeerd | Geautoriseerde sector-testaccounts/OAuth/leessleutels ontbreken; zie integratiematrix |
-| QA-gegevens buiten echte resultaten | Getest op staging | Alle bestaande organisaties hebben uitsluitend expliciet gemarkeerde QA-leden; nieuwe sectorgegevens volledig teruggedraaid |
-| Commerciële validatie per bedrijfstype | Niet gevalideerd | Geen echte klanten, betalingsbereidheid of marktresultaten getest |
-| Eindrapport en definitieve commit/CI | Rapport opgeleverd; nieuwe CI geblokkeerd tot platformsync | Inhoudelijke commit 4160f3b: nog niet gesynchroniseerd, geen CI-run; fase-5 dd12617 heeft vijf groene checks |
-| Fase 7 | Niet gestart | Wacht op expliciete goedkeuring na deze oplevering |
+| Bestaande fase-6 GitHub/CI | Bevestigd | 4160f3b zit in 840e03b; 840e03b gesynchroniseerd, alle vijf jobs groen; geen aparte 4160-run |
+| QA-toegang veilig onderzoeken | Onderzocht; herstel geblokkeerd | Acht bevestigde QA-accounts; wachtwoordbestand ontbreekt; geïsoleerde mailopvang niet bevestigd; geen accountwijzigingen |
+| Vijf afzonderlijke interne bedrijfsketens | Opnieuw getest | 95 synthetische ketencontroles; geen nieuwe AI-antwoorden |
+| Extra fout-/securityregressies | Getest op staging | 21/21 suites; 145 tabeltellingen gelijk; nul auth-mutaties |
+| Herstel-/netwerkfouten desktop en mobiel | Getest | Vijf proeven per formaat; 1280×1800 en 390×844; auth-POST’s onderschept, nul mails |
+| Vijf volledige ingelogde klantreizen | Geblokkeerd | Normaal beheerde staging-QA-toegang nodig; webshop/lokale dienst eigen identiteit nodig |
+| Vijf nieuwe interactieve Nova-tests | Geblokkeerd | Zelfde QA-toegang; synthetische tests tellen niet als AI-kwaliteit |
+| Publiek leesbare limieten | Risicoanalyse gereed; bevinding actief | Alleen aangemeld, vier globale velden; geen tenantlek aangetoond; least-privilege-aanpassing wacht op apart gedeeld-databasemandaat |
+| Diepgaande securityscan | Gestart | Op 840e03b; wacht op voltooiingsmelding, geen securityvrijgave |
+| Volledige testsuite en eindcontroles | Getest | 166 bestanden/1.224 tests groen; lint 0 fouten/59 waarschuwingen; platform build groen |
+| Echte externe klantkoppelingen | Geblokkeerd | Geautoriseerde klanttestaccounts/OAuth/leessleutels ontbreken; interne tests wel uitgevoerd |
+| Commerciële beoordeling | Niet gevalideerd | Geen volledige nieuwe ingelogde reis, AI-kwaliteit, betalingsbereidheid of marktresultaten |
+| Bijgewerkt rapport + nieuwe commit/CI | Rapport bijgewerkt; exacte nieuwe CI afhankelijk van platformsync | docs/phase-6/README.md sectie 12; nieuwe commit vereist eigen CI, niet oude groene jobs |
+| Fase 7 | Niet gestart | Alleen na expliciete goedkeuring |
 
 Onderstaande fasestatussen zijn historische bewijsstukken, niet de actuele werkqueue.
 

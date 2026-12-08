@@ -5,3 +5,4 @@
 - Proposal files must begin with `-- PROPOSED migration NNNN`; apply-proposal.ts refuses others (this alone blocked 0093 for several rounds).
 - Payments are verified on staging with `payment-e2e.ts` (real Stripe test events, the webhook's own mapping in `src/lib/billing-sync.ts`, rolled back), so billing is tested without changing the live database.
 - Phase-6 regression uses `phase6-regression.ts` and `reuse-fixtures.ts` to substitute existing explicitly marked QA identities and reject remaining auth mutations; every suite rolls back and all public/auth table counts are compared, so tests never create, confirm or change accounts.
+- Phase-6 recovery browser tests intercept auth POSTs and write evidence under `/tmp/browser`; real recovery requires verified isolated mail delivery, because tests must never send mail or manufacture a session.
