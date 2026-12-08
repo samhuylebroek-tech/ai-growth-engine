@@ -14,7 +14,7 @@
 | Echte klantkoppelingen | Geblokkeerd | Geautoriseerde sector-testaccounts/OAuth/leessleutels ontbreken; zie integratiematrix |
 | QA-gegevens buiten echte resultaten | Getest op staging | Alle bestaande organisaties hebben uitsluitend expliciet gemarkeerde QA-leden; nieuwe sectorgegevens volledig teruggedraaid |
 | Commerciële validatie per bedrijfstype | Niet gevalideerd | Geen echte klanten, betalingsbereidheid of marktresultaten getest |
-| Eindrapport en definitieve commit/CI | Rapport opgeleverd; commit-CI apart verifiëren | docs/phase-6/README.md; laatste commit-CI apart van fase-5-CI rapporteren |
+| Eindrapport en definitieve commit/CI | Rapport opgeleverd; nieuwe CI geblokkeerd tot platformsync | Inhoudelijke commit 4160f3b: nog niet gesynchroniseerd, geen CI-run; fase-5 dd12617 heeft vijf groene checks |
 | Fase 7 | Niet gestart | Wacht op expliciete goedkeuring na deze oplevering |
 
 Onderstaande fasestatussen zijn historische bewijsstukken, niet de actuele werkqueue.

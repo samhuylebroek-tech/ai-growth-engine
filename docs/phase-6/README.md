@@ -210,10 +210,9 @@ tijdwinst, retentie, conversiestijging en ROI zijn **niet gemeten**. De QA-getal
 - Stripe sandbox: **8/8**.
 - Desktop/mobiel: registratievalidatie en 12 route-/formaat-toegangsproeven geslaagd.
 - Typecheck: platformcontrole na bronwijzigingen meldt **build OK**; verse fase-5-typecheck ook geslaagd.
-- Definitieve lokale build/lint/opmaak en fase-6-commit/CI: zie `evidence/final-checks.txt` en
+- Definitieve lokale build en opmaak: geslaagd. Lint: 0 fouten, 59 bestaande waarschuwingen. Zie `evidence/final-checks.txt` en
   `evidence/github-fase6.txt` (post-commitcontrole; nooit afleiden uit de fase-5-CI).
-- De inhoudelijke fase-6-commit wordt in `evidence/github-fase6.txt` vastgelegd. Een afzonderlijk documentatiecheckpoint
-  bewaart dat controlebewijs; diens syncstatus wordt bij de oplevering apart gemeld.
+- Inhoudelijke fase-6-commit: **4160f3be65ea225e82e7241c19111a13e8a77c6e**. Post-commitcontrole: nog niet op GitHub gesynchroniseerd; **geen CI-run voor die commit**. ESLint, Unit tests, Production build, Secret scan en Dependency audit zijn dus voor fase 6 nog niet door GitHub bevestigd. De eerdere vijf groene checks gelden voor dd12617. Een afzonderlijk documentatiecheckpoint bewaart dit controlebewijs; ook daarvan mag sync/CI niet worden aangenomen.
 
 ## 11. Blokkades en stopgrens
 
