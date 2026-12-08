@@ -58,6 +58,7 @@ import { st } from "./st";
 import { kh } from "./kh";
 import { mp } from "./mp";
 import { nova } from "./nova";
+import { wh } from "./wh";
 
 /** Every screen area; each keeps its own texts so areas can be translated independently. */
 export const AREAS = [
@@ -121,6 +122,7 @@ export const AREAS = [
   st,
   mp,
   nova,
+  wh,
 ] as const;
 export const AREA_EN = {
   ...account.en,
@@ -183,6 +185,7 @@ export const AREA_EN = {
   ...st.en,
   ...kh.en,
   ...nova.en,
+  ...wh.en,
 };
 export const AREA_NL = {
   ...account.nl,
@@ -245,6 +248,7 @@ export const AREA_NL = {
   ...st.nl,
   ...kh.nl,
   ...nova.nl,
+  ...wh.nl,
 };
 export const AREA_FR = {
   ...account.fr,
@@ -307,4 +311,5 @@ export const AREA_FR = {
   ...st.fr,
   ...kh.fr,
   ...nova.fr,
+  ...wh.fr,
 };

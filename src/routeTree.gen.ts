@@ -57,6 +57,7 @@ import { Route as AuthenticatedInviteTokenRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAppIntegrationsGoogleRouteImport } from './routes/_authenticated/app.integrations_.google'
 import { Route as AuthenticatedAppPerformanceMetricIdRouteImport } from './routes/_authenticated/app.performance_.$metricId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicIntegrationsWebhookIdRouteImport } from './routes/api/public/integrations/webhook.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -323,6 +324,12 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicIntegrationsWebhookIdRoute =
+  ApiPublicIntegrationsWebhookIdRouteImport.update({
+    id: '/api/public/integrations/webhook/$id',
+    path: '/api/public/integrations/webhook/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -372,6 +379,7 @@ export interface FileRoutesByFullPath {
   '/app/integrations/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/app/performance/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -420,6 +428,7 @@ export interface FileRoutesByTo {
   '/app/integrations/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/app/performance/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -471,6 +480,7 @@ export interface FileRoutesById {
   '/_authenticated/app/integrations_/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/_authenticated/app/performance_/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -522,6 +532,7 @@ export interface FileRouteTypes {
     | '/app/integrations/google'
     | '/app/performance/$metricId'
     | '/api/public/payments/webhook'
+    | '/api/public/integrations/webhook/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -570,6 +581,7 @@ export interface FileRouteTypes {
     | '/app/integrations/google'
     | '/app/performance/$metricId'
     | '/api/public/payments/webhook'
+    | '/api/public/integrations/webhook/$id'
   id:
     | '__root__'
     | '/'
@@ -620,6 +632,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/integrations_/google'
     | '/_authenticated/app/performance_/$metricId'
     | '/api/public/payments/webhook'
+    | '/api/public/integrations/webhook/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -630,6 +643,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   EnquireFormKeyRoute: typeof EnquireFormKeyRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicIntegrationsWebhookIdRoute: typeof ApiPublicIntegrationsWebhookIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -970,6 +984,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/integrations/webhook/$id': {
+      id: '/api/public/integrations/webhook/$id'
+      path: '/api/public/integrations/webhook/$id'
+      fullPath: '/api/public/integrations/webhook/$id'
+      preLoaderRoute: typeof ApiPublicIntegrationsWebhookIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1083,6 +1104,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   EnquireFormKeyRoute: EnquireFormKeyRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicIntegrationsWebhookIdRoute: ApiPublicIntegrationsWebhookIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

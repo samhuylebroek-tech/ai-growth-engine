@@ -4,3 +4,4 @@
 - External actions follow one database-owned lifecycle (proposal 0065): connections grant six separate permission levels, only draft level in bounded autonomy is policy-approved, execution and verification are server-attested, and an uncertain outcome is resolved only by a provider lookup, so nothing runs twice or skips approval.
 - `catalog.ts` mirrors the SQL provider, action and specialist rules and a test compares them, so screens never offer what the database refuses.
 - The owner channel list is pure `channels.ts`; a channel shows "connected" only from a stored live connection, test mode only for existing `sim.` providers, and requests or custom connections become ordinary tasks, so nothing pretends to be linked.
+- Inbound webhooks (proposal 0097) write only imported results into one metric; pure checks in `webhook.ts`, the database repeats every check and owns the secret, so a route bug cannot accept an unsigned delivery.

@@ -20,7 +20,9 @@
 
 ## Fase 3 — afgerond (8 dec 2026): volledige publieke/toegangs- en gedeelde applicatieredesign; 32 appschermen als eigenaar desktop + kijker mobiel, 5 publieke mobiele routes, handmatige onboarding E2E met read-back, NL/FR-interacties en donkere modus gecontroleerd; 1.194 tests groen. Rapport + 10 screenshots: docs/phase-3/
 
-## Fase 4 — afgerond (8 dec 2026), integrale cyclustest: drie bedrijfstypes (fitness, SaaS, restaurant) echt doorlopen op staging van begrijpen tot verbeteren; hersteld: campagnestappen uit een plan worden nu conceptcampagnes (voorstel 0096, staging; live wacht op goedkeuring), labels in goedkeuringsvoorstellen, laatste oude assistentnamen. Rapport: docs/phase-4/README.md. Fase 5 wacht op goedkeuring.
+## Fase 4 — afgerond (8 dec 2026), integrale cyclustest: drie bedrijfstypes (fitness, SaaS, restaurant) echt doorlopen op staging van begrijpen tot verbeteren; hersteld: campagnestappen uit een plan worden nu conceptcampagnes (voorstel 0096, staging; live wacht op goedkeuring), labels in goedkeuringsvoorstellen, laatste oude assistentnamen. Rapport: docs/phase-4/README.md. 
+
+## Fase 5 — gebouwd (8 dec 2026): ondertekende webhooks voor Zapier/Make/n8n (0097, staging), foutscenario's getest; echte Google-, advertentie- en e-mailkoppelingen wachten op accounts/toestemming. Rapport: docs/phase-5/README.md.
 
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).

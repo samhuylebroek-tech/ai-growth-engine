@@ -18,6 +18,7 @@ import { useI18n } from "@/lib/i18n";
 import { MESSAGES, type MessageKey } from "@/lib/i18n/messages";
 import { IntegrationHub } from "@/components/integrations/integration-hub";
 import { ChannelHub } from "@/components/integrations/channel-hub";
+import { InboundWebhooks } from "@/components/integrations/inbound-webhooks";
 import {
   ReadOnlyConnection,
   type ConnectionInfo,
@@ -147,6 +148,7 @@ function Integrations() {
         {tx("kh.tech")}
       </h2>
       <IntegrationHub />
+      <InboundWebhooks />
       <div className="mb-8 grid gap-6 border-y border-border py-6 md:grid-cols-2">
         {CONNECTORS.filter((c) => c.status === "implemented").map((c) => (
           <div key={c.key} className="flex items-start gap-3">

@@ -1,0 +1,58 @@
+-- Signed inbound webhook lifecycle on a staging metric whose organization has an active plan.
+DO $$
+DECLARE m public.metric_definitions%ROWTYPE; owner uuid; r jsonb; id uuid; s text; ts bigint; b text; n int; pass int := 0;
+  sig text;
+BEGIN
+  SELECT md.* INTO m FROM public.metric_definitions md WHERE NOT md.archived AND md.unit='count'
+    AND public.org_plan_active(md.org_id) LIMIT 1;
+  IF m.id IS NULL THEN RAISE EXCEPTION 'FAIL no count metric with an active plan on staging'; END IF;
+  SELECT o.created_by INTO owner FROM public.organizations o WHERE o.id=m.org_id;
+  PERFORM set_config('request.jwt.claims', json_build_object('role','authenticated','sub',owner)::text, true);
+  SET LOCAL ROLE authenticated;
+  r := public.create_integration_webhook(m.id, 'zapier', 'QA Zapier');
+  id := (r->>'id')::uuid; s := r->>'secret';
+  IF id IS NULL OR length(s) <> 64 THEN RAISE EXCEPTION 'FAIL create %', r; END IF; pass := pass+1;
+  BEGIN PERFORM 1 FROM public.integration_webhook_secrets; RAISE EXCEPTION 'FAIL secret readable';
+  EXCEPTION WHEN insufficient_privilege THEN pass := pass+1; END;
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claims', '{"role":"anon"}', true);
+  SET LOCAL ROLE anon;
+  ts := extract(epoch FROM now())::bigint;
+  b := '{"event_id":"qa-1","period":"2026-10","value":7}';
+  sig := encode(extensions.hmac(ts::text||'.'||b, s, 'sha256'),'hex');
+  r := public.receive_integration_webhook(id, ts, sig, b);
+  IF r->>'status' <> 'created' THEN RAISE EXCEPTION 'FAIL first delivery %', r; END IF; pass := pass+1;
+  r := public.receive_integration_webhook(id, ts, sig, b);
+  IF r->>'status' <> 'duplicate' THEN RAISE EXCEPTION 'FAIL duplicate %', r; END IF; pass := pass+1;
+  b := '{"event_id":"qa-1","period":"2026-10","value":8}';
+  r := public.receive_integration_webhook(id, ts, encode(extensions.hmac(ts::text||'.'||b, s, 'sha256'),'hex'), b);
+  IF r->>'status' <> 'conflict' THEN RAISE EXCEPTION 'FAIL reused event %', r; END IF; pass := pass+1;
+  b := '{"event_id":"qa-2","period":"2026-10","value":8}';
+  r := public.receive_integration_webhook(id, ts, encode(extensions.hmac(ts::text||'.'||b, s, 'sha256'),'hex'), b);
+  IF r->>'status' <> 'corrected' THEN RAISE EXCEPTION 'FAIL correction %', r; END IF; pass := pass+1;
+  r := public.receive_integration_webhook(id, ts, repeat('0',64), b);
+  IF r->>'status' <> 'bad_signature' THEN RAISE EXCEPTION 'FAIL bad signature %', r; END IF; pass := pass+1;
+  r := public.receive_integration_webhook(id, ts-900, encode(extensions.hmac((ts-900)::text||'.'||b, s, 'sha256'),'hex'), b);
+  IF r->>'status' <> 'stale' THEN RAISE EXCEPTION 'FAIL stale %', r; END IF; pass := pass+1;
+  b := '{"event_id":"qa-3","period":"2026-13","value":1}';
+  r := public.receive_integration_webhook(id, ts, encode(extensions.hmac(ts::text||'.'||b, s, 'sha256'),'hex'), b);
+  IF r->>'status' <> 'invalid' THEN RAISE EXCEPTION 'FAIL invalid period %', r; END IF; pass := pass+1;
+  b := '{"event_id":"qa-4","period":"2026-10","value":-2}';
+  r := public.receive_integration_webhook(id, ts, encode(extensions.hmac(ts::text||'.'||b, s, 'sha256'),'hex'), b);
+  IF r->>'status' <> 'invalid' THEN RAISE EXCEPTION 'FAIL negative count %', r; END IF; pass := pass+1;
+  BEGIN PERFORM 1 FROM public.integration_webhooks; RAISE EXCEPTION 'FAIL anon reads webhooks';
+  EXCEPTION WHEN insufficient_privilege THEN pass := pass+1; END;
+  RESET ROLE;
+  SELECT count(*) INTO n FROM public.performance_measurements WHERE source='webhook:zapier' AND metric_id=m.id AND kind='imported_actual';
+  IF n <> 2 THEN RAISE EXCEPTION 'FAIL measurements %', n; END IF; pass := pass+1;
+  PERFORM set_config('request.jwt.claims', json_build_object('role','authenticated','sub',owner)::text, true);
+  SET LOCAL ROLE authenticated;
+  PERFORM public.revoke_integration_webhook(id);
+  RESET ROLE;
+  SET LOCAL ROLE anon;
+  b := '{"event_id":"qa-5","period":"2026-11","value":1}';
+  r := public.receive_integration_webhook(id, ts, encode(extensions.hmac(ts::text||'.'||b, s, 'sha256'),'hex'), b);
+  IF r->>'status' <> 'unknown' THEN RAISE EXCEPTION 'FAIL after revoke %', r; END IF; pass := pass+1;
+  RESET ROLE;
+  RAISE EXCEPTION '_RESULT pass=% fail=0', pass;
+END $$;
