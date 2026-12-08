@@ -10,14 +10,57 @@ import {
   MessageSquare,
   Search,
   ShieldCheck,
-  Sparkles,
   Users,
-  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LanguagePicker } from "@/components/app/language-picker";
+import { Brand } from "@/components/app/brand";
+import { NovaAvatar } from "@/components/app/nova-avatar";
 import { useI18n } from "@/lib/i18n";
-import cover from "@/assets/growth-engine-cover.jpg";
+
+function ProductPreview() {
+  const { t } = useI18n();
+  return (
+    <div
+      aria-label={t("site.journey.label")}
+      className="relative mx-auto w-full max-w-lg rounded-3xl border border-border bg-card p-5 shadow-glow sm:p-7"
+    >
+      <div className="flex items-center gap-3 border-b border-border pb-5">
+        <NovaAvatar decorative />
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-lg font-semibold">Nova</p>
+          <p className="text-xs text-muted-foreground">{t("site.kicker")}</p>
+        </div>
+        <span className="rounded-full bg-accent px-3 py-1 text-2xs font-medium text-accent-foreground">
+          {t("site.step.1.t")}
+        </span>
+      </div>
+      <div className="mt-5 rounded-2xl bg-surface p-5">
+        <p className="section-label">{t("site.step.0.t")}</p>
+        <p className="mt-2 font-display text-2xl font-medium">{t("site.journey.goal")}</p>
+        <p className="mt-2 text-sm text-muted-foreground">{t("site.journey.business")}</p>
+      </div>
+      <div className="mt-5 space-y-3">
+        {([0, 1, 2] as const).map((n) => (
+          <div key={n} className="flex items-center gap-3 rounded-xl border border-border p-3">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              {n === 2 ? <ShieldCheck className="size-4" /> : <Check className="size-4" />}
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-medium">{t(`site.step.${n}.t`)}</p>
+              <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
+                {t(`site.step.${n}.out`)}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-5 border-t border-border pt-4 text-2xs leading-relaxed text-muted-foreground">
+        {t("site.journey.label")}
+      </p>
+    </div>
+  );
+}
 
 export function PublicExperience() {
   const { t } = useI18n();
@@ -37,9 +80,8 @@ export function PublicExperience() {
         aria-label={t("pages.sh.mainNav")}
         className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-2 px-5 md:px-10"
       >
-        <Link to="/" className="flex min-w-0 items-center gap-2 text-sm font-bold sm:text-base">
-          <Zap className="size-5 shrink-0 text-primary" />
-          AI Growth Engine
+        <Link to="/" aria-label="AI Growth Engine">
+          <Brand nameClassName="hidden min-[430px]:block" />
         </Link>
         <div className="hidden items-center gap-5 text-sm lg:flex">
           <a href="#team" className="py-3 hover:text-primary">
@@ -61,77 +103,70 @@ export function PublicExperience() {
           </Button>
         </div>
       </nav>
-      <header className="relative isolate overflow-hidden">
-        <img
-          src={cover}
-          width={1536}
-          height={1024}
-          alt={t("pages.pub.coverAlt")}
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-background/85" />
-        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-14">
-          <p className="mb-4 flex items-center gap-2 text-sm font-medium text-primary">
-            <Sparkles className="size-4" />
-            {t("site.kicker")}
-          </p>
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight md:text-5xl xl:text-6xl">
-            AI Growth Engine
-          </h1>
-          <p className="mt-5 max-w-2xl text-2xl font-medium leading-snug sm:text-3xl">
-            {t("site.promise")}
-          </p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            {t("site.intro")}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            {start}
-            <Button
-              variant="outline"
-              size="lg"
-              className="h-auto min-h-12 whitespace-normal"
-              asChild
-            >
-              <a href="#campaign">
-                {t("site.see")}
-                <ChevronRight />
-              </a>
-            </Button>
+      <header className="border-y border-border bg-surface">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(380px,0.95fr)] lg:py-24">
+          <div>
+            <p className="section-label flex items-center gap-2 text-primary">
+              <span className="size-2 rounded-full bg-success" aria-hidden="true" />
+              {t("site.kicker")}
+            </p>
+            <h1 className="mt-5 max-w-3xl text-4xl font-medium leading-[1.08] sm:text-5xl xl:text-6xl">
+              {t("site.promise")}
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {t("site.intro")}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {start}
+              <Button
+                variant="outline"
+                size="lg"
+                className="h-auto min-h-12 whitespace-normal"
+                asChild
+              >
+                <a href="#campaign">
+                  {t("site.see")}
+                  <ChevronRight />
+                </a>
+              </Button>
+            </div>
+            <p className="mt-5 text-sm text-muted-foreground">{t("pages.pub.trial")}</p>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">{t("pages.pub.trial")}</p>
+          <ProductPreview />
         </div>
       </header>
       <section id="activities" className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
-          <h2 className="max-w-3xl text-2xl font-semibold sm:text-3xl">
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <p className="section-label">AI Growth Engine</p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-medium sm:text-4xl">
             {t("site.channels.title")}
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {t("site.channels.intro")}
           </p>
-          <div className="mt-9 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {[
               { key: "ads", icon: Megaphone },
               { key: "content", icon: FileText },
               { key: "email", icon: Mail },
               { key: "sales", icon: Users },
             ].map(({ key, icon: Icon }) => (
-              <div key={key} className="min-w-0">
-                <Icon className="mb-4 size-6 text-primary" />
+              <article key={key} className="min-w-0 rounded-2xl border border-border bg-card p-5">
+                <span className="mb-5 flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="size-5" />
+                </span>
                 <h3 className="text-lg font-semibold">{t(`site.${key}.t` as "site.ads.t")}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {t(`site.${key}.d` as "site.ads.d")}
                 </p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
       <section id="campaign" className="scroll-mt-6 bg-surface">
-        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
-          <h2 className="max-w-3xl text-2xl font-semibold sm:text-3xl">
-            {t("site.journey.title")}
-          </h2>
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <h2 className="max-w-3xl text-3xl font-medium sm:text-4xl">{t("site.journey.title")}</h2>
           <p className="mt-3 text-sm text-muted-foreground">{t("site.journey.label")}</p>
           <div className="mt-8 border-b border-border pb-5">
             <p className="text-sm text-muted-foreground">{t("site.journey.business")}</p>
@@ -188,16 +223,20 @@ export function PublicExperience() {
           </div>
         </div>
       </section>
-      <section id="team" className="mx-auto max-w-7xl scroll-mt-6 px-5 py-12 md:px-10 md:py-16">
-        <p className="mb-4 flex items-center gap-2 text-sm font-medium text-primary">
-          <Sparkles className="size-5" />
-          {t("ux.brand.sub")}
-        </p>
-        <h2 className="max-w-3xl text-2xl font-semibold sm:text-3xl">{t("site.team.title")}</h2>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-          {t("site.team.intro")}
-        </p>
-        <div className="mt-8 grid gap-7 md:grid-cols-3">
+      <section id="team" className="mx-auto max-w-7xl scroll-mt-6 px-5 py-14 md:px-10 md:py-20">
+        <div className="grid items-center gap-8 lg:grid-cols-[auto_minmax(0,1fr)]">
+          <NovaAvatar size="lg" className="sm:size-24" />
+          <div>
+            <p className="section-label text-primary">{t("ux.brand.sub")}</p>
+            <h2 className="mt-3 max-w-3xl text-3xl font-medium sm:text-4xl">
+              {t("site.team.title")}
+            </h2>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
+              {t("site.team.intro")}
+            </p>
+          </div>
+        </div>
+        <div className="mt-10 grid gap-7 md:grid-cols-3">
           {[
             { key: "marketing", icon: Megaphone },
             { key: "sales", icon: MessageSquare },
@@ -214,7 +253,7 @@ export function PublicExperience() {
         </div>
       </section>
       <section className="border-y border-border bg-accent/40">
-        <div className="mx-auto max-w-7xl px-5 py-10 md:px-10">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10">
           <ShieldCheck className="mb-4 size-7 text-primary" />
           <h2 className="text-2xl font-semibold">{t("site.control.title")}</h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
@@ -222,9 +261,9 @@ export function PublicExperience() {
           </p>
         </div>
       </section>
-      <section className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
-        <h2 className="max-w-3xl text-2xl font-semibold sm:text-3xl">{t("site.use.title")}</h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+        <h2 className="max-w-3xl text-3xl font-medium sm:text-4xl">{t("site.use.title")}</h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
           {["service", "shop", "team"].map((key) => (
             <div key={key}>
               <h3 className="text-lg font-semibold">
@@ -238,8 +277,8 @@ export function PublicExperience() {
         </div>
       </section>
       <section className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10">
-          <h2 className="text-2xl font-semibold">{t("site.pricing.title")}</h2>
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10">
+          <h2 className="text-3xl font-medium">{t("site.pricing.title")}</h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
             {t("site.pricing.d")}
           </p>
@@ -251,8 +290,8 @@ export function PublicExperience() {
           </Button>
         </div>
       </section>
-      <section id="questions" className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
-        <h2 className="text-2xl font-semibold sm:text-3xl">{t("site.faq.title")}</h2>
+      <section id="questions" className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+        <h2 className="text-3xl font-medium sm:text-4xl">{t("site.faq.title")}</h2>
         <div className="mt-7 max-w-3xl">
           {steps.map((n) => (
             <details key={n} className="border-b border-border py-5">
@@ -266,10 +305,11 @@ export function PublicExperience() {
           ))}
         </div>
       </section>
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10">
-          <h2 className="text-2xl font-semibold sm:text-3xl">{t("site.close.title")}</h2>
-          <p className="mb-6 mt-3 text-base text-muted-foreground">{t("site.close.d")}</p>
+      <section className="border-t border-border bg-surface">
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <p className="section-label text-primary">Nova · AI Growth Engine</p>
+          <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{t("site.close.title")}</h2>
+          <p className="mb-7 mt-4 text-base text-muted-foreground">{t("site.close.d")}</p>
           {start}
         </div>
       </section>

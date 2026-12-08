@@ -35,7 +35,7 @@ export const ux = defineArea("ux", {
     "ux.id.daysLeft": "{n} days left",
     "ux.id.budget": "Monthly marketing budget",
     "ux.id.progress": "{c} of {t} reached",
-    "ux.id.control": "Nothing happens without your approval. Your assistant prepares, you decide.",
+    "ux.id.control": "Nothing happens without your approval. Nova prepares, you decide.",
     "ux.more": "Show more details",
     "ux.less": "Show fewer details",
     "ux.expert": "Expert tools",
@@ -63,7 +63,7 @@ export const ux = defineArea("ux", {
     "ux.pv.loading": "Loading your posts and ads…",
     "ux.pv.error": "Your posts could not be loaded.",
     "ux.pv.intro":
-      "This is how your posts, ads and emails will look. Tell the assistant what to change, or add your own photos.",
+      "This is how your posts, ads and emails will look. Tell Nova what to change, or add your own photos.",
     "ux.pv.empty":
       "No posts or ads yet. Start a campaign or create a new piece and it appears here.",
     "ux.pv.sponsored": "Sponsored",
@@ -141,8 +141,7 @@ export const ux = defineArea("ux", {
     "ux.id.daysLeft": "nog {n} dagen",
     "ux.id.budget": "Marketingbudget per maand",
     "ux.id.progress": "{c} van {t} bereikt",
-    "ux.id.control":
-      "Er gebeurt niets zonder jouw akkoord. Je assistent bereidt voor, jij beslist.",
+    "ux.id.control": "Er gebeurt niets zonder jouw akkoord. Nova bereidt voor, jij beslist.",
     "ux.more": "Meer details tonen",
     "ux.less": "Minder details tonen",
     "ux.expert": "Gevorderde hulpmiddelen",
@@ -172,7 +171,7 @@ export const ux = defineArea("ux", {
     "ux.pv.loading": "Je posts en advertenties worden geladen…",
     "ux.pv.error": "Je posts konden niet geladen worden.",
     "ux.pv.intro":
-      "Zo zien je posts, advertenties en mails eruit. Zeg aan je assistent wat anders moet, of voeg je eigen foto’s toe.",
+      "Zo zien je posts, advertenties en mails eruit. Zeg aan Nova wat anders moet, of voeg je eigen foto’s toe.",
     "ux.pv.empty":
       "Nog geen posts of advertenties. Start een campagne of maak een nieuw stuk, dan verschijnt het hier.",
     "ux.pv.sponsored": "Gesponsord",
@@ -251,7 +250,7 @@ export const ux = defineArea("ux", {
     "ux.id.daysLeft": "encore {n} jours",
     "ux.id.budget": "Budget marketing mensuel",
     "ux.id.progress": "{c} sur {t} atteint",
-    "ux.id.control": "Rien ne se passe sans votre accord. Votre assistant prépare, vous décidez.",
+    "ux.id.control": "Rien ne se passe sans votre accord. Nova prépare, vous décidez.",
     "ux.more": "Afficher plus de détails",
     "ux.less": "Afficher moins de détails",
     "ux.expert": "Outils avancés",
@@ -281,7 +280,7 @@ export const ux = defineArea("ux", {
     "ux.pv.loading": "Chargement de vos publications et annonces…",
     "ux.pv.error": "Vos publications n’ont pas pu être chargées.",
     "ux.pv.intro":
-      "Voici à quoi ressembleront vos publications, annonces et e-mails. Dites à votre assistant ce qu’il faut changer, ou ajoutez vos propres photos.",
+      "Voici à quoi ressembleront vos publications, annonces et e-mails. Dites à Nova ce qu’il faut changer, ou ajoutez vos propres photos.",
     "ux.pv.empty":
       "Pas encore de publications ni d’annonces. Lancez une campagne ou créez un contenu, il apparaîtra ici.",
     "ux.pv.sponsored": "Sponsorisé",

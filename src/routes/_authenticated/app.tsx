@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import {
   Shield,
   LogOut,
-  Zap,
   Menu,
   X,
   Sun,
@@ -48,6 +47,7 @@ import { browserEnvironment } from "@/lib/environment";
 import { useGuidedData } from "@/components/onboarding/guided";
 import { needsFirstSetup } from "@/lib/onboarding/entry";
 import { can } from "@/lib/permissions";
+import { Brand } from "@/components/app/brand";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => localHead("workspace"),
@@ -278,16 +278,13 @@ function Shell() {
         )}
       >
         <div className="flex h-20 items-center justify-between px-5">
-          <Link to="/app" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sidebar-primary text-sidebar-primary-foreground">
-              <Zap className="h-4 w-4" />
-            </span>
-            <span className="font-display text-lg leading-tight">
-              Growth
-              <span className="block font-sans text-2xs font-medium text-sidebar-muted">
-                {t("ux.brand.sub")}
-              </span>
-            </span>
+          <Link to="/app" aria-label="AI Growth Engine">
+            <Brand
+              subtitle={t("ux.brand.sub")}
+              className="text-sm"
+              markClassName="bg-sidebar-primary text-sidebar-primary-foreground"
+              subtitleClassName="text-sidebar-muted"
+            />
           </Link>
           <Button
             variant="ghost"

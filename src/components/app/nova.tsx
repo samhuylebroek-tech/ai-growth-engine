@@ -14,7 +14,7 @@ export function NovaWelcome() {
   const explore = can(o.workspaceRole, "profile.confirm");
   return (
     <section
-      className="mb-8 flex flex-col gap-5 rounded-xl border border-border bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:p-6"
+      className="mb-8 flex flex-col gap-5 rounded-2xl border border-primary/15 bg-accent/35 p-5 shadow-xs sm:flex-row sm:items-center sm:p-6"
       aria-labelledby="nova-welcome-title"
     >
       <NovaAvatar size="lg" />
@@ -56,7 +56,7 @@ export function NovaWelcome() {
 export function NovaGuide() {
   const { t } = useI18n();
   return (
-    <div className="mx-auto mb-8 flex max-w-4xl items-center gap-4 rounded-xl border border-border bg-card p-4">
+    <div className="mx-auto mb-8 flex max-w-4xl items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-xs">
       <NovaAvatar decorative />
       <div>
         <p className="text-sm font-semibold">{t("nova.guideTitle")}</p>

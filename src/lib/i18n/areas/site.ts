@@ -8,7 +8,7 @@ export const site = defineArea("site", {
     "site.kicker": "Your marketing partner",
     "site.promise": "More visibility. More enquiries. More sales.",
     "site.intro":
-      "Save hours every week on marketing, social media and customer follow-up. Your assistant prepares everything in plain language; nothing goes out without your approval.",
+      "Save hours every week on marketing, social media and customer follow-up. Nova prepares everything in plain language; nothing goes out without your approval.",
     "site.cta": "Prepare your first campaign",
     "site.see": "See a campaign take shape",
     "site.nav.work": "How it helps",
@@ -55,7 +55,7 @@ export const site = defineArea("site", {
       "Compare recorded measurements and costs. Results without data remain unknown. Use the evidence to decide what to improve next.",
     "site.step.4.out":
       "No invented forecasts or guaranteed customers — only recorded results and clearly labelled recommendations.",
-    "site.team.title": "Nova to connect the work.",
+    "site.team.title": "Nova connects the work.",
     "site.team.intro":
       "Ask a business question, not a technical prompt. Nova uses your confirmed knowledge and recorded work to prepare recommendations. Specialist analyses and coordinated reviews can be started explicitly when needed.",
     "site.team.marketing": "Marketing & content",
@@ -107,7 +107,7 @@ export const site = defineArea("site", {
     "site.kicker": "Jouw marketingpartner",
     "site.promise": "Meer zichtbaarheid. Meer aanvragen. Meer verkopen.",
     "site.intro":
-      "Bespaar elke week uren aan marketing, sociale media en klantopvolging. Je assistent zet alles klaar in gewone taal; er gaat niets de deur uit zonder jouw akkoord.",
+      "Bespaar elke week uren aan marketing, sociale media en klantopvolging. Nova zet alles klaar in gewone taal; er gaat niets de deur uit zonder jouw akkoord.",
     "site.cta": "Bereid je eerste campagne voor",
     "site.see": "Bekijk hoe een campagne ontstaat",
     "site.nav.work": "Hoe het helpt",
@@ -154,7 +154,7 @@ export const site = defineArea("site", {
       "Vergelijk vastgelegde metingen en kosten. Resultaten zonder gegevens blijven onbekend. Gebruik het bewijs om je volgende verbetering te kiezen.",
     "site.step.4.out":
       "Geen verzonnen prognoses of gegarandeerde klanten — alleen vastgelegde resultaten en herkenbaar advies.",
-    "site.team.title": "Nova die het werk verbindt.",
+    "site.team.title": "Nova verbindt het werk.",
     "site.team.intro":
       "Stel een bedrijfsvraag, geen technische opdracht. Nova gebruikt je bevestigde kennis en vastgelegd werk om advies voor te bereiden. Specialistische analyses en gezamenlijke beoordelingen kan je expliciet starten wanneer nodig.",
     "site.team.marketing": "Marketing & content",
@@ -207,7 +207,7 @@ export const site = defineArea("site", {
     "site.kicker": "Votre partenaire marketing",
     "site.promise": "Plus de visibilité. Plus de demandes. Plus de ventes.",
     "site.intro":
-      "Gagnez des heures chaque semaine sur le marketing, les réseaux sociaux et le suivi client. Votre assistant prépare tout en langage simple ; rien ne part sans votre accord.",
+      "Gagnez des heures chaque semaine sur le marketing, les réseaux sociaux et le suivi client. Nova prépare tout en langage simple ; rien ne part sans votre accord.",
     "site.cta": "Préparez votre première campagne",
     "site.see": "Découvrez une campagne étape par étape",
     "site.nav.work": "Comment ça aide",
@@ -254,7 +254,7 @@ export const site = defineArea("site", {
       "Comparez mesures et coûts enregistrés. Sans données, les résultats restent inconnus. Décidez de la prochaine amélioration à partir des preuves.",
     "site.step.4.out":
       "Aucune prévision inventée ni client garanti : résultats enregistrés et recommandations identifiées.",
-    "site.team.title": "Nova pour relier le travail.",
+    "site.team.title": "Nova relie tout le travail.",
     "site.team.intro":
       "Posez une question métier, pas une instruction technique. Nova utilise connaissances confirmées et travail enregistré pour préparer ses conseils. Analyses spécialisées et revues coordonnées se lancent explicitement selon vos besoins.",
     "site.team.marketing": "Marketing et contenu",

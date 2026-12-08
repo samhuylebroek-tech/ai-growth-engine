@@ -1,10 +1,11 @@
 import { localHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Check, Zap } from "lucide-react";
+import { Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { LanguagePicker } from "@/components/app/language-picker";
+import { Brand } from "@/components/app/brand";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/pricing")({
@@ -33,11 +34,8 @@ function Pricing() {
   return (
     <div className="min-h-screen bg-background">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-6">
-        <Link
-          to="/"
-          className="flex min-w-0 items-center gap-2 font-display text-sm font-bold sm:text-lg"
-        >
-          <Zap className="h-5 w-5 text-primary" /> AI Growth Engine
+        <Link to="/" aria-label="AI Growth Engine">
+          <Brand nameClassName="hidden min-[430px]:block" />
         </Link>
         <div className="flex items-center gap-2">
           <LanguagePicker />
@@ -72,11 +70,11 @@ function Pricing() {
           {tx("site.plans.empty")}
         </p>
       )}
-      <div className="mx-auto grid max-w-6xl gap-4 px-6 pb-24 md:grid-cols-3 lg:grid-cols-5">
+      <div className="mx-auto grid max-w-6xl items-stretch gap-5 px-6 pb-24 md:grid-cols-2 xl:grid-cols-3">
         {q.data?.plans.map((p) => (
           <div
             key={p.key}
-            className={`flex min-w-0 flex-col rounded-lg border bg-card p-5 ${p.key === "professional" ? "border-primary/50" : "border-border"}`}
+            className={`flex min-w-0 flex-col rounded-2xl border bg-card p-6 shadow-xs ${p.key === "professional" ? "border-primary shadow-sm" : "border-border"}`}
           >
             <div className="font-semibold">{p.name}</div>
             <p className="mt-1 text-xs text-muted-foreground">{p.description}</p>
@@ -109,7 +107,11 @@ function Pricing() {
                   </li>
                 ))}
             </ul>
-            <Button variant="secondary" className="mt-6 h-auto min-h-11 whitespace-normal" asChild>
+            <Button
+              variant={p.key === "professional" ? "default" : "outline"}
+              className="mt-6 h-auto min-h-11 whitespace-normal"
+              asChild
+            >
               <Link to="/auth" search={{ redirect: undefined, mode: "signup" }}>
                 {tx("pages.pr.start")}
               </Link>

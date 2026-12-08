@@ -18,9 +18,12 @@
 
 ## Fase 2 — afgerond (8 dec 2026): Nova overal zichtbaar; ingelogde pagina-audit 35 pagina's × eigenaar desktop 1280 + kijker mobiel 390 zonder paginafouten, horizontale overloop of oude assistentnamen (laatste 3 bevindingen opgelost)
 
+## Fase 3 — afgerond (8 dec 2026): volledige publieke/toegangs- en gedeelde applicatieredesign; 32 appschermen als eigenaar desktop + kijker mobiel, 5 publieke mobiele routes, handmatige onboarding E2E met read-back, NL/FR-interacties en donkere modus gecontroleerd; 1.194 tests groen. Rapport + 10 screenshots: docs/phase-3/
+
 ## Rebuild master prompt (Dec 2026) — status
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
-- Open: page-by-page redesign of Marketing, Klanten, Resultaten, Instellingen; 3-minute onboarding; hiding QA/test records; four sector journeys signed-in (needs staging browser login); full desktop/mobile audit.
+- Done (8 Dec): coherent public/access/pricing design, shared application components, 3-minute onboarding progress and full desktop/mobile audit. Expert/test tooling stays outside beginner navigation; staging remains explicitly labelled.
+- Phase 6: four sector journeys and commercial end-to-end validation.
 
 # UX A–Z redesign (1 December 2026)
 | Phase | Status |

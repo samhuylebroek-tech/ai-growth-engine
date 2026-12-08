@@ -1,15 +1,14 @@
 import { localHead } from "@/lib/page-head";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Zap } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/lib/i18n";
-import { LanguagePicker } from "@/components/app/language-picker";
+import { AccessLayout } from "@/components/public/access-layout";
 
 function safeRedirect(r: unknown): string {
   if (typeof r !== "string") return "/app";
@@ -105,157 +104,149 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background bg-glow px-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
-            <Zap className="h-5 w-5 text-primary" /> AI Growth Engine
-          </Link>
-          <LanguagePicker />
-        </div>
-        <div className="rounded-lg border border-border bg-card p-7">
-          <h1 className="text-xl font-bold">
-            {mode === "signin"
-              ? tx("pages.au.welcome")
-              : mode === "signup"
-                ? tx("pages.au.create")
-                : tx("pages.au.reset")}
-          </h1>
-          {sent ? (
-            <p className="mt-4 text-sm text-muted-foreground">{sent}</p>
-          ) : (
-            <>
-              {mode !== "forgot" && (
-                <>
-                  <div className="mt-6 grid gap-2">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="w-full border-google-border bg-google-background px-3 text-google-foreground hover:bg-google-background/90"
-                      onClick={() => social("google")}
-                    >
-                      <GoogleLogo />
-                      {tx("pages.au.google")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="w-full"
-                      onClick={() => social("microsoft")}
-                    >
-                      {tx("pages.au.microsoft")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      className="w-full text-xs"
-                      onClick={organizationSso}
-                    >
-                      {tx("pages.au.sso")}
-                    </Button>
-                    <p className="text-center text-xs text-muted-foreground">
-                      {tx("pages.au.ssoNote")}
-                    </p>
-                  </div>
-                  <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
-                    <div className="h-px flex-1 bg-border" />
-                    {tx("pages.au.or")}
-                    <div className="h-px flex-1 bg-border" />
-                  </div>
-                </>
-              )}
-              <form onSubmit={submit} className="space-y-4">
-                {mode === "signup" && (
-                  <div className="space-y-1.5">
-                    <Label htmlFor="name">{tx("pages.au.name")}</Label>
-                    <Input
-                      id="name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                      maxLength={100}
-                    />
-                  </div>
-                )}
-                <div className="space-y-1.5">
-                  <Label htmlFor="email">{tx("pages.au.email")}</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    autoComplete="email"
-                  />
-                </div>
-                {mode !== "forgot" && (
-                  <div className="space-y-1.5">
-                    <Label htmlFor="password">{tx("pages.au.password")}</Label>
-                    <Input
-                      id="password"
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      required
-                      minLength={8}
-                      autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                    />
-                  </div>
-                )}
-                <Button type="submit" className="w-full" disabled={busy}>
-                  {busy
-                    ? tx("pages.au.wait")
-                    : mode === "signin"
-                      ? tx("pages.au.signIn")
-                      : mode === "signup"
-                        ? tx("pages.au.createAccount")
-                        : tx("pages.au.sendReset")}
-                </Button>
-              </form>
-            </>
-          )}
-          <div className="mt-6 space-y-2 text-center text-sm text-muted-foreground">
-            {mode === "signin" && (
+    <AccessLayout>
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+        <h1 className="text-xl font-bold">
+          {mode === "signin"
+            ? tx("pages.au.welcome")
+            : mode === "signup"
+              ? tx("pages.au.create")
+              : tx("pages.au.reset")}
+        </h1>
+        {sent ? (
+          <p className="mt-4 text-sm text-muted-foreground">{sent}</p>
+        ) : (
+          <>
+            {mode !== "forgot" && (
               <>
-                <Button
-                  variant="link"
-                  onClick={() => {
-                    setMode("forgot");
-                    setSent(null);
-                  }}
-                >
-                  {tx("pages.au.forgot")}
-                </Button>
-                <div>
-                  {tx("pages.au.newHere")}{" "}
+                <div className="mt-6 grid gap-2">
                   <Button
-                    variant="link"
-                    onClick={() => {
-                      setMode("signup");
-                      setSent(null);
-                    }}
+                    type="button"
+                    variant="outline"
+                    className="w-full border-google-border bg-google-background px-3 text-google-foreground hover:bg-google-background/90"
+                    onClick={() => social("google")}
                   >
-                    {tx("pages.au.createLink")}
+                    <GoogleLogo />
+                    {tx("pages.au.google")}
                   </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => social("microsoft")}
+                  >
+                    {tx("pages.au.microsoft")}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="w-full text-xs"
+                    onClick={organizationSso}
+                  >
+                    {tx("pages.au.sso")}
+                  </Button>
+                  <p className="text-center text-xs text-muted-foreground">
+                    {tx("pages.au.ssoNote")}
+                  </p>
+                </div>
+                <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
+                  <div className="h-px flex-1 bg-border" />
+                  {tx("pages.au.or")}
+                  <div className="h-px flex-1 bg-border" />
                 </div>
               </>
             )}
-            {mode !== "signin" && (
+            <form onSubmit={submit} className="space-y-4">
+              {mode === "signup" && (
+                <div className="space-y-1.5">
+                  <Label htmlFor="name">{tx("pages.au.name")}</Label>
+                  <Input
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    maxLength={100}
+                  />
+                </div>
+              )}
+              <div className="space-y-1.5">
+                <Label htmlFor="email">{tx("pages.au.email")}</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoComplete="email"
+                />
+              </div>
+              {mode !== "forgot" && (
+                <div className="space-y-1.5">
+                  <Label htmlFor="password">{tx("pages.au.password")}</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    minLength={8}
+                    autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                  />
+                </div>
+              )}
+              <Button type="submit" className="w-full" disabled={busy}>
+                {busy
+                  ? tx("pages.au.wait")
+                  : mode === "signin"
+                    ? tx("pages.au.signIn")
+                    : mode === "signup"
+                      ? tx("pages.au.createAccount")
+                      : tx("pages.au.sendReset")}
+              </Button>
+            </form>
+          </>
+        )}
+        <div className="mt-6 space-y-2 text-center text-sm text-muted-foreground">
+          {mode === "signin" && (
+            <>
               <Button
                 variant="link"
                 onClick={() => {
-                  setMode("signin");
+                  setMode("forgot");
                   setSent(null);
                 }}
               >
-                {tx("pages.au.back")}
+                {tx("pages.au.forgot")}
               </Button>
-            )}
-          </div>
+              <div>
+                {tx("pages.au.newHere")}{" "}
+                <Button
+                  variant="link"
+                  onClick={() => {
+                    setMode("signup");
+                    setSent(null);
+                  }}
+                >
+                  {tx("pages.au.createLink")}
+                </Button>
+              </div>
+            </>
+          )}
+          {mode !== "signin" && (
+            <Button
+              variant="link"
+              onClick={() => {
+                setMode("signin");
+                setSent(null);
+              }}
+            >
+              {tx("pages.au.back")}
+            </Button>
+          )}
         </div>
       </div>
       <PostOAuthRedirect />
-    </div>
+    </AccessLayout>
   );
 }
 

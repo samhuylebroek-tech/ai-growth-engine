@@ -116,7 +116,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
+    <div className="rounded-2xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
       {icon && (
         <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
           {icon}
@@ -133,7 +133,7 @@ export function Panel({ className, children }: { className?: string; children: R
   return (
     <div
       className={cn(
-        "min-w-0 rounded-lg border border-border bg-card p-4 shadow-xs sm:p-5",
+        "min-w-0 rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5",
         className,
       )}
     >

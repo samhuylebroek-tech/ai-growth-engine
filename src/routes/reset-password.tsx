@@ -8,6 +8,7 @@ import { isRecoveryHash } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AccessLayout } from "@/components/public/access-layout";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({ meta: [...localHead("reset").meta, { name: "robots", content: "noindex" }] }),
@@ -64,26 +65,28 @@ function ResetPassword() {
 
   if (state === "invalid")
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
-        <div className="w-full max-w-sm rounded-lg border border-border bg-card p-7 text-center">
-          <h1 className="text-xl font-bold">{t("ux.reset.invalid")}</h1>
-          <p className="mt-3 text-sm text-muted-foreground">{t("ux.reset.invalidText")}</p>
+      <AccessLayout>
+        <div className="rounded-2xl border border-border bg-card p-7 text-center shadow-sm sm:p-8">
+          <h1 className="text-2xl font-semibold">{t("ux.reset.invalid")}</h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            {t("ux.reset.invalidText")}
+          </p>
           <Button asChild className="mt-6 w-full">
             <Link to="/auth" search={{ redirect: undefined }}>
               {t("ux.reset.request")}
             </Link>
           </Button>
         </div>
-      </div>
+      </AccessLayout>
     );
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <AccessLayout>
       <form
         onSubmit={submit}
-        className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-7"
+        className="w-full space-y-5 rounded-2xl border border-border bg-card p-7 shadow-sm sm:p-8"
       >
-        <h1 className="text-xl font-bold">{t("ux.reset.title")}</h1>
+        <h1 className="text-2xl font-semibold">{t("ux.reset.title")}</h1>
         {state === "checking" ? (
           <p role="status" className="text-sm text-muted-foreground">
             {t("ux.reset.checking")}
@@ -108,6 +111,6 @@ function ResetPassword() {
           </>
         )}
       </form>
-    </div>
+    </AccessLayout>
   );
 }
