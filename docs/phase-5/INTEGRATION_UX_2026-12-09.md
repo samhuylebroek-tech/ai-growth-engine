@@ -41,7 +41,7 @@ Deze ronde volgt op de expliciete opdracht van 9 december 21:42 UTC om alle mast
 
 Read-only gecontroleerd:
 - Er is een toegankelijke Search Console-verbinding met twee geverifieerde eigendommen: `sc-domain:foodloapp.com` en `sc-domain:terranoble.be`.
-- Alleen de eigendommenlijst is opgehaald. Er zijn nog geen websitegegevens gelezen; de eigenaar moet eerst kiezen welke website voor de alleen-lezen test mag worden gebruikt.
+- De eigenaar koos `sc-domain:foodloapp.com` voor een alleen-lezen test. De propertylijst is opnieuw opgehaald en de exacte keuze is opnieuw als geverifieerd eigendom bevestigd. De zoekanalyse voor 1–7 december 2026 gaf HTTP 200 met zeven dagregels. Er zijn geen schrijfacties, sitemaps of URL-inspecties uitgevoerd. **Dit bewijst echte accounttoegang via de bestaande verbinding, nog niet de volledige klantkoppeling binnen Upnova.**
 - De bestaande Stripe-sandboxverbinding van Upnova blijft gescheiden van Stripe als klantgegevensbron.
 - Voor GA4, HubSpot, Google Ads, Meta, LinkedIn, e-mail en WordPress is in deze werkruimte geen bestaande verbonden testaccount gevonden.
 
