@@ -97,6 +97,9 @@ export function PublicExperience() {
           <a href="#campaign" className="py-3 hover:text-primary">
             {t("site.nav.journey")}
           </a>
+          <Link to="/sectors" className="py-3 hover:text-primary">
+            {t("sectors.nav")}
+          </Link>
           <Link to="/pricing" className="py-3 hover:text-primary">
             {t("pages.pub.plans")}
           </Link>
@@ -329,6 +332,9 @@ export function PublicExperience() {
       <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-border px-5 py-7 text-sm text-muted-foreground md:px-10">
         <span>© 2026 Upnova</span>
         <div className="flex gap-5">
+          <Link className="py-2" to="/sectors">
+            {t("sectors.nav")}
+          </Link>
           <Link className="py-2" to="/pricing">
             {t("pages.pub.plans")}
           </Link>
