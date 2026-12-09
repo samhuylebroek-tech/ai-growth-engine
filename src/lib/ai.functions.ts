@@ -4,6 +4,7 @@ import { CLAIM_RULE } from "@/lib/claims";
 import { planningWeeks } from "@/lib/onboarding/entry";
 import { questionFocus } from "@/lib/ai/question-focus";
 import { recentConversationHistory } from "@/lib/ai/conversation-history";
+import { prerequisiteContext } from "@/lib/ai/prerequisite-context";
 import { dbText, takeLimit } from "@/lib/rate-limit-server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -2951,27 +2952,46 @@ export const executeTaskRun = createServerFn({ method: "POST" })
           .eq("kind", "dependency")
           .eq("org_id", data.orgId)
           .eq("workspace_id", data.workspaceId)
-          .limit(5);
+          .order("id", { ascending: true })
+          .limit(51);
         if (deps.error) throw new Error("Could not read task prerequisites.");
-        const depIds = (deps.data ?? []).map((d) => d.related_id).filter((x): x is string => !!x);
+        const depIds = (deps.data ?? [])
+          .slice(0, 50)
+          .map((d) => d.related_id)
+          .filter((x): x is string => !!x);
         let prior = "";
         if (depIds.length) {
           const prev = await pending
             .from("task_runs")
-            .select("task_id,output")
+            .select("id,task_id,output,created_at")
             .in("task_id", depIds)
             .eq("org_id", data.orgId)
             .eq("workspace_id", data.workspaceId)
             .eq("status", "succeeded")
             .order("created_at", { ascending: false })
-            .limit(5);
+            .order("id", { ascending: false })
+            .limit(251);
           if (prev.error) throw new Error("Could not read prerequisite results.");
-          prior = (prev.data ?? [])
-            .map((r) => {
-              const o = r.output as { title?: string; summary?: string; markdown?: string } | null;
-              return `- ${o?.title ?? "Result"}: ${(o?.summary ?? o?.markdown ?? "").slice(0, 1200)}`;
-            })
-            .join("\n");
+          const latestByTask = new Map<string, string>();
+          for (const row of prev.data ?? []) {
+            if (!latestByTask.has(row.task_id)) latestByTask.set(row.task_id, row.id);
+          }
+          const latestIds = [...latestByTask.values()];
+          const decisions = latestIds.length
+            ? await pending
+                .from("specialist_result_decisions")
+                .select("task_run_id,decision,note,corrections")
+                .in("task_run_id", latestIds)
+                .eq("org_id", data.orgId)
+                .eq("workspace_id", data.workspaceId)
+            : { data: [], error: null };
+          if (decisions.error) throw new Error("Could not read prerequisite decisions.");
+          prior = prerequisiteContext(
+            depIds,
+            (prev.data ?? []).slice(0, 250),
+            decisions.data ?? [],
+            (deps.data ?? []).length > 50 || (prev.data ?? []).length > 250,
+          );
         }
         const business = await workspaceContext(sb, data);
         const request = `Task: ${task.data.title}`.slice(0, 4000);

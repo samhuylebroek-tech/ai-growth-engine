@@ -5,6 +5,7 @@ import { isRealOverrun, spendSummary } from "@/lib/campaign-spend";
 import { limitUsage } from "@/lib/campaign-budget";
 import type { CampaignSpendRow } from "@/lib/pending-schema";
 import { detectFactConflicts } from "@/lib/fact-conflicts";
+import { evidenceFreshness } from "@/lib/evidence-freshness";
 import { leverCoverage, leverLines } from "@/lib/growth-levers";
 import type { Database } from "@/integrations/supabase/types";
 import { quoteUntrusted } from "./upload";
@@ -1170,6 +1171,18 @@ export function renderBusinessContext(
   focus: readonly string[] = [],
 ): string {
   const today = now.toISOString().slice(0, 10);
+  const factDate = (createdAt: string | null | undefined) => {
+    if (!createdAt) return "";
+    const freshness = evidenceFreshness(
+      {
+        evidence_type: "verified_fact",
+        source_kind: "business_fact",
+        collected_at: createdAt,
+      },
+      now,
+    );
+    return `, recorded ${day(createdAt)}${freshness.level === "verify" ? ", reconfirmation needed" : ""}`;
+  };
   const goalTitle = (id: string | null | undefined) =>
     d.goals.find((g) => g.id === id)?.title ?? (id ? "goal not active or not loaded" : null);
   const sections: Section[] = [];
@@ -1203,7 +1216,7 @@ export function renderBusinessContext(
         "Boundaries stated here (channels not to use, activities not wanted, rules, approvals) are binding: never recommend against them.",
         ...answers.map(
           (f) =>
-            `- ${recordRef("fact", f.id)}${clip(f.key, 60)}: ${clip(f.value.replace(/\s*\n\s*/g, "; "), 220)}`,
+            `- ${recordRef("fact", f.id)}${clip(f.key, 60)}: ${clip(f.value.replace(/\s*\n\s*/g, "; "), 220)}${factDate(f.created_at)}`,
         ),
       ],
     });
@@ -1217,7 +1230,7 @@ export function renderBusinessContext(
       .filter((f) => f.source_ref !== ANSWER_SOURCE)
       .map(
         (f) =>
-          `- ${recordRef("fact", f.id)}${clip(f.key, 60)}: ${clip(f.value, 220)} (source: ${f.source_type}${f.created_at ? `, confirmed ${day(f.created_at)}` : ""})`,
+          `- ${recordRef("fact", f.id)}${clip(f.key, 60)}: ${clip(f.value, 220)} (source: ${f.source_type}${factDate(f.created_at)})`,
       ),
   });
 

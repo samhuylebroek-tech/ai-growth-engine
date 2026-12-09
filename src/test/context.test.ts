@@ -584,6 +584,25 @@ describe("server context boundaries", () => {
   it("fails closed when a context read is denied", async () => {
     await expect(build(undefined, [{ table: "business_facts" }])).rejects.toThrow("Could not read");
   });
+  it("labels old confirmed facts as recorded and needing reconfirmation without lifting boundaries", async () => {
+    const rows = fixtures();
+    rows["business_facts"] = [
+      {
+        ...A,
+        key: "Channels not to use",
+        value: "Cold calling",
+        source_type: "user",
+        source_ref: "Onboarding answer",
+        verified: true,
+        created_at: "2024-01-01T00:00:00Z",
+      },
+    ];
+    const context = await build(rows);
+    expect(context).toContain("recorded 2024-01-01, reconfirmation needed");
+    expect(context).toContain("Boundaries stated here");
+    expect(context).toContain("are binding");
+    expect(context).not.toContain("confirmed 2024-01-01");
+  });
 });
 
 describe("unified business context — scope and isolation", () => {
