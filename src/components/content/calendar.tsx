@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { MESSAGES, type MessageKey } from "@/lib/i18n/messages";
+import { calendarDays, shiftCursor, type CalendarView } from "@/lib/content/calendar-range";
 
 type Asset = {
   id: string;
@@ -25,39 +26,82 @@ export function EditorialCalendar({
   const { t: tx, tag } = useI18n();
   const chLabel = (ch: string) =>
     `marketing.cs.ch.${ch}` in MESSAGES.en ? tx(`marketing.cs.ch.${ch}` as MessageKey) : ch;
-  const [cursor, setCursor] = useState(() => {
-    const d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), 1);
-  });
-  const days = useMemo(() => {
-    const start = new Date(cursor);
-    start.setDate(1 - ((cursor.getDay() + 6) % 7));
-    return Array.from({ length: 42 }, (_, i) => {
-      const d = new Date(start);
-      d.setDate(start.getDate() + i);
-      return d;
-    });
-  }, [cursor]);
+  const [view, setView] = useState<CalendarView>("month");
+  const [status, setStatus] = useState<string>("all");
+  const [cursor, setCursor] = useState(() => new Date());
+  const days = useMemo(() => calendarDays(view, cursor), [view, cursor]);
+  const stLabel = (st: string) =>
+    `marketing.cs.st.${st}` in MESSAGES.en ? tx(`marketing.cs.st.${st}` as MessageKey) : st;
+  const statuses = useMemo(() => [...new Set(assets.map((a) => a.status))].sort(), [assets]);
+  const shown = status === "all" ? assets : assets.filter((a) => a.status === status);
   const byDay = useMemo(() => {
     const m = new Map<string, Asset[]>();
-    for (const a of assets)
+    for (const a of shown)
       if (a.planned_date) m.set(a.planned_date, [...(m.get(a.planned_date) ?? []), a]);
     return m;
-  }, [assets]);
-  const unplanned = assets.filter((a) => !a.planned_date);
+  }, [shown]);
+  const unplanned = shown.filter((a) => !a.planned_date);
   const today = iso(new Date());
-  const shift = (n: number) => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + n, 1));
+  const shift = (n: number) => setCursor(shiftCursor(view, cursor, n));
+  const title =
+    view === "month"
+      ? cursor.toLocaleDateString(tag, { month: "long", year: "numeric" })
+      : view === "day"
+        ? cursor.toLocaleDateString(tag, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })
+        : `${days[0]!.toLocaleDateString(tag, { day: "numeric", month: "short" })} – ${days[6]!.toLocaleDateString(tag, { day: "numeric", month: "short", year: "numeric" })}`;
+  const cols = view === "day" ? "grid-cols-1" : "grid-cols-7";
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-medium">
-          {cursor.toLocaleDateString(tag, { month: "long", year: "numeric" })}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="min-w-0 text-lg font-medium" aria-live="polite">
+          {title}
         </h2>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap items-center gap-1">
+          <div
+            role="group"
+            aria-label={tx("marketing.cs.cal.view")}
+            className="flex rounded-md border p-0.5"
+          >
+            {(["day", "week", "month"] as const).map((v) => (
+              <Button
+                key={v}
+                size="sm"
+                variant={view === v ? "secondary" : "ghost"}
+                aria-pressed={view === v}
+                onClick={() => setView(v)}
+              >
+                {tx(`marketing.cs.cal.${v}` as MessageKey)}
+              </Button>
+            ))}
+          </div>
+          <label className="sr-only" htmlFor="cal-status">
+            {tx("marketing.cs.cal.status")}
+          </label>
+          <select
+            id="cal-status"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className="h-9 rounded-md border bg-background px-2 text-sm"
+          >
+            <option value="all">{tx("marketing.cs.cal.allStatuses")}</option>
+            {statuses.map((st) => (
+              <option key={st} value={st}>
+                {stLabel(st)}
+              </option>
+            ))}
+          </select>
+          <Button size="sm" variant="outline" onClick={() => setCursor(new Date())}>
+            {tx("marketing.cs.cal.today")}
+          </Button>
           <Button
             size="icon"
             variant="outline"
-            aria-label={tx("marketing.cs.prevMonth")}
+            aria-label={tx("marketing.cs.cal.prev")}
             onClick={() => shift(-1)}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -65,7 +109,7 @@ export function EditorialCalendar({
           <Button
             size="icon"
             variant="outline"
-            aria-label={tx("marketing.cs.nextMonth")}
+            aria-label={tx("marketing.cs.cal.next")}
             onClick={() => shift(1)}
           >
             <ChevronRight className="h-4 w-4" />
@@ -73,21 +117,22 @@ export function EditorialCalendar({
         </div>
       </div>
       <p className="text-xs text-muted-foreground">{tx("marketing.cs.calNote")}</p>
-      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border bg-border text-xs">
-        {[0, 1, 2, 3, 4, 5, 6]
-          .map((i) => new Date(2024, 0, 1 + i).toLocaleDateString(tag, { weekday: "short" }))
-          .map((d) => (
-            <div key={d} className="bg-muted p-1 text-center font-medium">
-              {d}
-            </div>
-          ))}
+      <div className={`grid ${cols} gap-px overflow-hidden rounded-lg border bg-border text-xs`}>
+        {view !== "day" &&
+          [0, 1, 2, 3, 4, 5, 6]
+            .map((i) => new Date(2024, 0, 1 + i).toLocaleDateString(tag, { weekday: "short" }))
+            .map((d) => (
+              <div key={d} className="bg-muted p-1 text-center font-medium">
+                {d}
+              </div>
+            ))}
         {days.map((d) => {
           const k = iso(d);
           const items = byDay.get(k) ?? [];
           return (
             <div
               key={k}
-              className={`min-h-20 bg-card p-1 ${d.getMonth() !== cursor.getMonth() ? "opacity-50" : ""}`}
+              className={`${view === "month" ? "min-h-20" : "min-h-40"} bg-card p-1 ${view === "month" && d.getMonth() !== cursor.getMonth() ? "opacity-50" : ""}`}
             >
               <div
                 className={`mb-1 ${k === today ? "font-bold text-primary" : "text-muted-foreground"}`}
@@ -100,9 +145,12 @@ export function EditorialCalendar({
                   type="button"
                   onClick={() => onOpen(a.id)}
                   className="mb-0.5 block w-full truncate rounded bg-accent px-1 text-left hover:bg-primary hover:text-primary-foreground"
-                  title={`${a.title} · ${chLabel(a.channel)}`}
+                  title={`${a.title} · ${chLabel(a.channel)} · ${stLabel(a.status)}`}
                 >
                   {chLabel(a.channel)}: {a.title}
+                  {view !== "month" && (
+                    <span className="block text-[11px] opacity-80">{stLabel(a.status)}</span>
+                  )}
                 </button>
               ))}
             </div>
