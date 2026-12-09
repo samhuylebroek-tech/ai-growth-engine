@@ -102,13 +102,13 @@ Tokenverloop, reconnect, rechtenintrekking, API-fouten, dubbele leveringen en ve
 | `00a73e2692f22347db38258af4ec65561460cb50` | Search Console-propertycontrole en providerlimieten | Exacte CI wordt na synchronisatie gecontroleerd |
 | Definitieve documentatiecommit | Dit rapport en bewijs | Wordt vastgelegd na de laatste testresultaten |
 
-PR #1 blijft open naar `main`; er is geen merge uitgevoerd.
+PR #1 blijft open naar `main`; er is geen merge uitgevoerd. De volledige interne testsuite voor de huidige code loopt op dit moment nog; de vijf groene controles op `e5f6004` gelden niet voor de latere commits.
 
 ## 9. Wijzigingen aan omgevingen en externe diensten
 
 - **Geïsoleerde stagingdatabase:** 0099–0103 afzonderlijk toegepast en vastgelegd in het stagingvoorstellogboek.
 - **Stagingauthenticatie:** één nieuw, onbevestigd QA-account via de normale registratieflow; geen directe account- of wachtwoordwijziging.
-- **Testmailbox:** een afzonderlijke Ethereal-testmailbox aangemaakt; geen echte persoonlijke inbox en geen ontvangen bevestigingsmail.
+- **Testmailbox:** een afzonderlijke Ethereal-testmailbox aangemaakt, maar **niet op staging aangesloten**; geen echte persoonlijke inbox en geen ontvangen bevestigingsmail. De mailbox bestaat dus wel, maar staging gebruikt die niet.
 - **Stagingconfiguratie:** geen SMTP-, secret- of productieconfiguratie gewijzigd.
 - **Externe diensten:** Search Console alleen gelezen; Stripe-sandboxtest teruggedraaid.
 - **Gedeelde database/productie:** geen wijziging.
