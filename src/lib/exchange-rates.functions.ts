@@ -36,6 +36,7 @@ export const syncOfficialRates = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ orgId: z.guid() }).parse(d))
   .handler(async ({ data, context }): Promise<OfficialRatesResult> => {
+    const sb = context.supabase as unknown as SupabaseClient<PendingDatabase>;
     const denied = await requireFinanceAdmin(sb, data.orgId);
     if (denied) return { ok: false, error: denied };
     const proof = process.env["AI_ACCOUNTING_SECRET"];
@@ -68,6 +69,7 @@ export const syncOfficialRateHistory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ orgId: z.guid() }).parse(d))
   .handler(async ({ data, context }): Promise<RateHistoryResult> => {
+    const sb = context.supabase as unknown as SupabaseClient<PendingDatabase>;
     const denied = await requireFinanceAdmin(sb, data.orgId);
     if (denied) return { ok: false, error: denied };
     const proof = process.env["AI_ACCOUNTING_SECRET"];
