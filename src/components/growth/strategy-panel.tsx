@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PlanDetails } from "@/components/growth/plan-details";
 import { normalizeSteps } from "@/lib/growth-strategy";
-import { recoverPaidStrategy } from "@/lib/strategy-recovery";
+import { preferredStrategySource, recoverPaidStrategy } from "@/lib/strategy-recovery";
 
 const sel = "h-9 rounded-md border border-input bg-background px-2 text-sm";
 
@@ -94,28 +94,30 @@ export function StrategyPanel({
     },
   });
 
-  // Returning to this goal reopens its latest saved strategy, so the next step is visible.
+  // Returning to this goal reopens its latest saved strategy, unless newer paid work needs recovery.
+  // Wait for both reads: an older saved strategy must not win just because it loaded first.
   const latest = saved.data?.[0];
-  useEffect(() => {
-    if (result || !latest) return;
-    const p = strategySchema.safeParse(latest.body);
-    if (!p.success) return;
-    setResult({ strategy: p.data, key: latest.request_key, saved: true });
-    setStrategyId(latest.id);
-  }, [latest, result]);
-
   const recovered = recoverPaidStrategy(
     paid.data ?? [],
     goalId,
     new Set((saved.data ?? []).map((row) => row.request_key)),
   );
   useEffect(() => {
-    if (result || latest || !recovered) return;
-    setResult({ strategy: recovered.strategy, key: recovered.key, saved: false });
-    setRequestKey(recovered.key);
-    setStrategyId(null);
-    setPlanDraftCreated(false);
-  }, [latest, recovered, result]);
+    if (saved.isPending || paid.isPending) return;
+    const source = preferredStrategySource(!!result, !!recovered, !!latest);
+    if (source === "recovered" && recovered) {
+      setResult({ strategy: recovered.strategy, key: recovered.key, saved: false });
+      setRequestKey(recovered.key);
+      setStrategyId(null);
+      setPlanDraftCreated(false);
+      return;
+    }
+    if (source !== "saved" || !latest) return;
+    const p = strategySchema.safeParse(latest.body);
+    if (!p.success) return;
+    setResult({ strategy: p.data, key: latest.request_key, saved: true });
+    setStrategyId(latest.id);
+  }, [latest, recovered, result, saved.isPending, paid.isPending]);
 
   const generate = async () => {
     setBusy(true);

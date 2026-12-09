@@ -133,3 +133,7 @@ Getest op de aparte testomgeving met echte AI-oproepen, echte opslag en de gewon
 Testgegevens: twee nieuwe testbedrijven op staging, twee lege contentconcepten (bijproduct van verkenning) en QA-meetwaarden met notitie "staging-test".
 
 Schermbewijs: [plan fitness 90 dagen](screenshots/cyclus-plan-fitness-90d.png), [plan SaaS 180 dagen](screenshots/cyclus-plan-saas-180d.png), [taken uit plan](screenshots/cyclus-taken-uit-plan.png), [campagne uit plan](screenshots/cyclus-campagne-uit-plan.png), [content](screenshots/cyclus-content-fitness.png), [goedkeuring met labels](screenshots/cyclus-goedkeuring-labels.png), [meting](screenshots/cyclus-meting.png), [verbetering](screenshots/cyclus-verbetering.png).
+
+## 14. Upnova en gerichte afronding (9 december 2026)
+
+De goedgekeurde zichtbare merkoverstap naar Upnova is uitgevoerd. Daarnaast zijn drie resterende hiaten hersteld en intern getest: zichtbare melding van weggelaten oudere gesprekscontext, herstel van nieuwer betaald strategiewerk vóór een oudere opgeslagen strategie, en correct gebruik van handmatige meetresultaten zonder integratie. De volledige actuele status, testresultaten en blokkades staan in [het geconsolideerde Upnova/fase-4-rapport](UPNOVA_FINAL.md). Browserbewijs voor de merkoverstap staat in `evidence/upnova-brand/`; dit is geen nieuwe ingelogde sector- of AI-kwaliteitstest.

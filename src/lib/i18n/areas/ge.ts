@@ -47,7 +47,7 @@ export const ge = defineArea("ge", {
       "No credit price is set, so AI work is shown in credits only (a credit is not one euro).",
     "ge.aiUnpriced": "{n} credits used before any price applied",
     "ge.aiSeparate":
-      "This is what AI work costs the business. It is kept apart from AI Growth Engine's own subscription revenue and provider costs.",
+      "This is what AI work costs the business. It is kept apart from Upnova's own subscription revenue and provider costs.",
     "ge.campaigns": "Campaign economics",
     "ge.campaignsNote":
       "Budget, spending and credits since the start of each campaign; credited revenue and ROAS for the chosen period and model.",
@@ -256,7 +256,7 @@ export const ge = defineArea("ge", {
       "Er is geen creditprijs ingesteld, dus AI-werk staat alleen in credits (een credit is geen euro).",
     "ge.aiUnpriced": "{n} credits gebruikt voordat er een prijs gold",
     "ge.aiSeparate":
-      "Dit is wat AI-werk het bedrijf kost. Het staat los van de eigen abonnementsinkomsten en leverancierskosten van AI Growth Engine.",
+      "Dit is wat AI-werk het bedrijf kost. Het staat los van de eigen abonnementsinkomsten en leverancierskosten van Upnova.",
     "ge.campaigns": "Campagne-economie",
     "ge.campaignsNote":
       "Budget, uitgaven en credits sinds de start van elke campagne; toegewezen omzet en ROAS voor de gekozen periode en het model.",
@@ -466,7 +466,7 @@ export const ge = defineArea("ge", {
       "Aucun prix du crédit n'est défini : le travail IA est affiché en crédits uniquement (un crédit n'est pas un euro).",
     "ge.aiUnpriced": "{n} crédits utilisés avant tout prix applicable",
     "ge.aiSeparate":
-      "C'est ce que le travail IA coûte à l'entreprise. Séparé des revenus d'abonnement et des coûts fournisseurs d'AI Growth Engine.",
+      "C'est ce que le travail IA coûte à l'entreprise. Séparé des revenus d'abonnement et des coûts fournisseurs d'Upnova.",
     "ge.campaigns": "Économie des campagnes",
     "ge.campaignsNote":
       "Budget, dépenses et crédits depuis le début de chaque campagne ; CA attribué et ROAS pour la période et le modèle choisis.",

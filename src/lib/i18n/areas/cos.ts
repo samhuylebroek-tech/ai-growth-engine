@@ -94,7 +94,7 @@ export const cos = defineArea("cos", {
     "cos.lim.intro":
       "Hard limits for this campaign. New spending, reservations and upward corrections above a limit are refused and the refusal is logged. Simulated entries are checked against their own room.",
     "cos.lim.honest":
-      "These limits are enforced in AI Growth Engine only. They do not stop spending inside an advertising platform; set limits there as well.",
+      "These limits are enforced in Upnova only. They do not stop spending inside an advertising platform; set limits there as well.",
     "cos.lim.none": "No spending limits are set for this campaign.",
     "cos.lim.daily": "Per day",
     "cos.lim.weekly": "Per week (Mon–Sun)",
@@ -257,7 +257,7 @@ export const cos = defineArea("cos", {
     "cos.lim.intro":
       "Harde limieten voor deze campagne. Nieuwe uitgaven, reserveringen en correcties naar boven boven een limiet worden geweigerd en de weigering wordt vastgelegd. Gesimuleerde boekingen worden tegen hun eigen ruimte gecontroleerd.",
     "cos.lim.honest":
-      "Deze limieten worden alleen in AI Growth Engine afgedwongen. Ze stoppen geen uitgaven binnen een advertentieplatform; stel daar ook limieten in.",
+      "Deze limieten worden alleen in Upnova afgedwongen. Ze stoppen geen uitgaven binnen een advertentieplatform; stel daar ook limieten in.",
     "cos.lim.none": "Voor deze campagne zijn geen bestedingslimieten ingesteld.",
     "cos.lim.daily": "Per dag",
     "cos.lim.weekly": "Per week (ma–zo)",
@@ -424,7 +424,7 @@ export const cos = defineArea("cos", {
     "cos.lim.intro":
       "Limites strictes pour cette campagne. Les nouvelles dépenses, réservations et corrections à la hausse au-delà d'une limite sont refusées et le refus est enregistré. Les écritures simulées sont contrôlées sur leur propre marge.",
     "cos.lim.honest":
-      "Ces limites ne s'appliquent que dans AI Growth Engine. Elles n'arrêtent pas les dépenses dans une plateforme publicitaire ; fixez-y aussi des limites.",
+      "Ces limites ne s'appliquent que dans Upnova. Elles n'arrêtent pas les dépenses dans une plateforme publicitaire ; fixez-y aussi des limites.",
     "cos.lim.none": "Aucune limite de dépenses n'est définie pour cette campagne.",
     "cos.lim.daily": "Par jour",
     "cos.lim.weekly": "Par semaine (lun–dim)",

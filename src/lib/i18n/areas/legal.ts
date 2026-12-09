@@ -4,19 +4,19 @@ import { defineArea } from "../define";
 export const legal = defineArea("legal", {
   en: {
     "legal.provider": "Mona",
-    "legal.version": "Version 8 December 2026",
+    "legal.version": "Version 9 December 2026",
     "legal.nav.privacy": "Privacy",
     "legal.nav.cookies": "Cookies",
     "legal.nav.terms": "Terms",
-    "legal.back": "Back to AI Growth Engine",
+    "legal.back": "Back to Upnova",
     "legal.support.unconfigured":
       "A monitored public support and privacy email address has not been configured yet. Signed-in users can use Settings → Privacy & data for an export or deletion request.",
     "legal.p.title": "Privacy policy",
     "legal.p.intro":
-      "This policy explains how Mona processes personal data through AI Growth Engine. It describes the current service; it is not a compliance certification.",
+      "This policy explains how Mona processes personal data through Upnova. It describes the current service; it is not a compliance certification.",
     "legal.p.controller.t": "Who is responsible",
     "legal.p.controller.d":
-      "Mona provides AI Growth Engine. Mona is responsible for account, billing and website-visitor data. For business content that a customer enters or uploads, the customer determines the purpose and Mona processes it to provide the service.",
+      "Mona provides Upnova. Mona is responsible for account, billing and website-visitor data. For business content that a customer enters or uploads, the customer determines the purpose and Mona processes it to provide the service.",
     "legal.p.data.t": "Data we process",
     "legal.p.data.d":
       "Depending on how you use the service, this can include your name, email address, organization and workspace memberships, business details and confirmed facts, documents, tasks, campaigns, CRM contacts, enquiries and their consent text, conversations with Nova, recorded results and costs, plan and credit usage, and security or audit events. Integration data is processed only after you configure a connection.",
@@ -61,7 +61,7 @@ export const legal = defineArea("legal", {
       "You can contact Mona about privacy or use the in-product privacy controls. You can also complain to the data-protection authority where you live or work.",
     "legal.c.title": "Cookie and browser-storage notice",
     "legal.c.intro":
-      "This notice lists the cookies and browser storage used by AI Growth Engine. Necessary storage supports sign-in, security, language and saved preferences. Optional measurement follows your analytics choice.",
+      "This notice lists the cookies and browser storage used by Upnova. Necessary storage supports sign-in, security, language and saved preferences. Optional measurement follows your analytics choice.",
     "legal.c.necessary.t": "Necessary cookies and storage",
     "legal.c.necessary.d":
       "The sign-in service keeps session tokens in browser storage so you remain signed in. A short-lived protected cookie supports secure OAuth sign-in. The language cookie remembers English, Dutch or French for up to a year. Theme, interface preferences, consent answers and some unfinished drafts are stored locally in your browser. Session storage is also used for the destination after sign-in and temporary drafts. These do not serve advertising.",
@@ -80,10 +80,10 @@ export const legal = defineArea("legal", {
       "Google Fonts loads typefaces from Google. Choosing Google or Microsoft sign-in takes you to that provider, which processes data under its own policies. No advertising pixel or advertising-cookie category is active in this app.",
     "legal.t.title": "Terms of use",
     "legal.t.intro":
-      "These terms govern business use of AI Growth Engine, provided by Mona. A signed customer agreement or order form takes precedence where it expressly differs.",
+      "These terms govern business use of Upnova, provided by Mona. A signed customer agreement or order form takes precedence where it expressly differs.",
     "legal.t.service.t": "The service",
     "legal.t.service.d":
-      "AI Growth Engine helps businesses prepare, review and measure growth work. Features can depend on plan, credits, configuration and external providers. Illustrations and synthetic demonstrations are not customer results.",
+      "Upnova helps businesses prepare, review and measure growth work. Features can depend on plan, credits, configuration and external providers. Illustrations and synthetic demonstrations are not customer results.",
     "legal.t.account.t": "Accounts and authority",
     "legal.t.account.d":
       "Keep credentials and second factors secure. Organization owners control memberships and workspace assignments. You must have authority to enter business, customer and contact data and to connect external accounts.",
@@ -197,19 +197,19 @@ export const legal = defineArea("legal", {
   },
   nl: {
     "legal.provider": "Mona",
-    "legal.version": "Versie 8 december 2026",
+    "legal.version": "Versie 9 december 2026",
     "legal.nav.privacy": "Privacy",
     "legal.nav.cookies": "Cookies",
     "legal.nav.terms": "Voorwaarden",
-    "legal.back": "Terug naar AI Growth Engine",
+    "legal.back": "Terug naar Upnova",
     "legal.support.unconfigured":
       "Er is nog geen beheerd openbaar e-mailadres voor support en privacy ingesteld. Ingelogde gebruikers kunnen via Instellingen → Privacy & gegevens een export of verwijderverzoek doen.",
     "legal.p.title": "Privacybeleid",
     "legal.p.intro":
-      "Dit beleid legt uit hoe Mona persoonsgegevens verwerkt via AI Growth Engine. Het beschrijft de huidige dienst en is geen compliancecertificering.",
+      "Dit beleid legt uit hoe Mona persoonsgegevens verwerkt via Upnova. Het beschrijft de huidige dienst en is geen compliancecertificering.",
     "legal.p.controller.t": "Wie is verantwoordelijk",
     "legal.p.controller.d":
-      "Mona levert AI Growth Engine. Mona is verantwoordelijk voor account-, facturatie- en websitebezoekgegevens. Voor bedrijfscontent die een klant invoert of uploadt, bepaalt de klant het doel en verwerkt Mona die content om de dienst te leveren.",
+      "Mona levert Upnova. Mona is verantwoordelijk voor account-, facturatie- en websitebezoekgegevens. Voor bedrijfscontent die een klant invoert of uploadt, bepaalt de klant het doel en verwerkt Mona die content om de dienst te leveren.",
     "legal.p.data.t": "Gegevens die we verwerken",
     "legal.p.data.d":
       "Afhankelijk van je gebruik kan dit gaan om je naam, e-mailadres, organisatie- en werkruimtelidmaatschappen, bedrijfsgegevens en bevestigde feiten, documenten, taken, campagnes, CRM-contacten, aanvragen met hun toestemmingstekst, gesprekken met Nova, vastgelegde resultaten en kosten, plan- en creditgebruik en beveiligings- of auditgebeurtenissen. Integratiegegevens verwerken we pas nadat je een koppeling instelt.",
@@ -254,7 +254,7 @@ export const legal = defineArea("legal", {
       "Je kunt Mona benaderen over privacy of de privacyfuncties in het product gebruiken. Je kunt ook klacht indienen bij de gegevensbeschermingsautoriteit waar je woont of werkt.",
     "legal.c.title": "Cookie- en browseropslagverklaring",
     "legal.c.intro":
-      "Deze verklaring noemt de cookies en browseropslag van AI Growth Engine. Noodzakelijke opslag ondersteunt aanmelden, beveiliging, taal en voorkeuren. Optionele meting volgt jouw analysekeuze.",
+      "Deze verklaring noemt de cookies en browseropslag van Upnova. Noodzakelijke opslag ondersteunt aanmelden, beveiliging, taal en voorkeuren. Optionele meting volgt jouw analysekeuze.",
     "legal.c.necessary.t": "Noodzakelijke cookies en opslag",
     "legal.c.necessary.d":
       "De aanmelddienst bewaart sessietokens in browseropslag zodat je aangemeld blijft. Een kortlevende beschermde cookie ondersteunt veilige OAuth-aanmelding. De taalcookie onthoudt Engels, Nederlands of Frans tot een jaar. Thema, interfacevoorkeuren, toestemmingskeuzes en sommige onafgemaakte concepten staan lokaal in je browser. Sessieopslag wordt ook gebruikt voor de bestemming na aanmelden en tijdelijke concepten. Ze dienen geen reclame.",
@@ -273,10 +273,10 @@ export const legal = defineArea("legal", {
       "Google Fonts laadt lettertypen van Google. Als je Google- of Microsoft-aanmelding kiest, ga je naar die provider, die gegevens onder zijn eigen beleid verwerkt. Er is geen advertentiepixel of advertentiecookiecategorie actief in deze app.",
     "legal.t.title": "Gebruiksvoorwaarden",
     "legal.t.intro":
-      "Deze voorwaarden gelden voor zakelijk gebruik van AI Growth Engine, geleverd door Mona. Een ondertekende klantovereenkomst of opdrachtbevestiging gaat voor waar die uitdrukkelijk afwijkt.",
+      "Deze voorwaarden gelden voor zakelijk gebruik van Upnova, geleverd door Mona. Een ondertekende klantovereenkomst of opdrachtbevestiging gaat voor waar die uitdrukkelijk afwijkt.",
     "legal.t.service.t": "De dienst",
     "legal.t.service.d":
-      "AI Growth Engine helpt bedrijven groeiwerk voor te bereiden, beoordelen en meten. Functies kunnen afhangen van plan, credits, configuratie en externe providers. Illustraties en synthetische demonstraties zijn geen klantresultaten.",
+      "Upnova helpt bedrijven groeiwerk voor te bereiden, beoordelen en meten. Functies kunnen afhangen van plan, credits, configuratie en externe providers. Illustraties en synthetische demonstraties zijn geen klantresultaten.",
     "legal.t.account.t": "Accounts en bevoegdheid",
     "legal.t.account.d":
       "Houd inloggegevens en tweede factoren veilig. Organisatie-eigenaren beheren lidmaatschappen en werkruimtetoewijzingen. Je moet bevoegd zijn om bedrijfs-, klant- en contactgegevens in te voeren en externe accounts te koppelen.",
@@ -391,19 +391,19 @@ export const legal = defineArea("legal", {
   },
   fr: {
     "legal.provider": "Mona",
-    "legal.version": "Version du 8 décembre 2026",
+    "legal.version": "Version du 9 décembre 2026",
     "legal.nav.privacy": "Confidentialité",
     "legal.nav.cookies": "Cookies",
     "legal.nav.terms": "Conditions",
-    "legal.back": "Retour à AI Growth Engine",
+    "legal.back": "Retour à Upnova",
     "legal.support.unconfigured":
       "Aucune adresse e-mail publique et supervisée pour l’assistance et la confidentialité n’est encore configurée. Les utilisateurs connectés peuvent demander un export ou une suppression dans Paramètres → Confidentialité et données.",
     "legal.p.title": "Politique de confidentialité",
     "legal.p.intro":
-      "Cette politique explique comment Mona traite les données personnelles via AI Growth Engine. Elle décrit le service actuel et ne constitue pas une certification de conformité.",
+      "Cette politique explique comment Mona traite les données personnelles via Upnova. Elle décrit le service actuel et ne constitue pas une certification de conformité.",
     "legal.p.controller.t": "Responsabilité",
     "legal.p.controller.d":
-      "Mona fournit AI Growth Engine. Mona est responsable des données de compte, de facturation et des visiteurs du site. Pour le contenu professionnel saisi ou téléversé par un client, celui-ci détermine la finalité et Mona le traite pour fournir le service.",
+      "Mona fournit Upnova. Mona est responsable des données de compte, de facturation et des visiteurs du site. Pour le contenu professionnel saisi ou téléversé par un client, celui-ci détermine la finalité et Mona le traite pour fournir le service.",
     "legal.p.data.t": "Données traitées",
     "legal.p.data.d":
       "Selon votre utilisation, cela peut inclure nom, adresse e-mail, appartenances aux organisations et espaces, informations professionnelles et faits confirmés, documents, tâches, campagnes, contacts CRM, demandes et texte de consentement, conversations avec Nova, résultats et coûts enregistrés, utilisation du forfait et des crédits, et événements de sécurité ou d’audit. Les données d’intégration ne sont traitées qu’après configuration d’une connexion.",
@@ -448,7 +448,7 @@ export const legal = defineArea("legal", {
       "Vous pouvez contacter Mona au sujet de la confidentialité ou utiliser les contrôles intégrés. Vous pouvez également saisir l’autorité de protection des données de votre lieu de résidence ou de travail.",
     "legal.c.title": "Notice sur les cookies et le stockage navigateur",
     "legal.c.intro":
-      "Cette notice énumère les cookies et le stockage utilisés par AI Growth Engine. Le stockage nécessaire prend en charge connexion, sécurité, langue et préférences. La mesure facultative suit votre choix d’analyse.",
+      "Cette notice énumère les cookies et le stockage utilisés par Upnova. Le stockage nécessaire prend en charge connexion, sécurité, langue et préférences. La mesure facultative suit votre choix d’analyse.",
     "legal.c.necessary.t": "Cookies et stockage nécessaires",
     "legal.c.necessary.d":
       "Le service de connexion conserve les jetons de session dans le navigateur. Un cookie protégé de courte durée sécurise la connexion OAuth. Le cookie de langue retient anglais, néerlandais ou français pendant un an maximum. Thème, préférences, choix de consentement et certains brouillons sont stockés localement. Le stockage de session sert aussi à la destination après connexion et aux brouillons temporaires. Rien de cela ne sert la publicité.",
@@ -467,10 +467,10 @@ export const legal = defineArea("legal", {
       "Google Fonts charge les polices depuis Google. Choisir Google ou Microsoft pour se connecter vous conduit chez ce fournisseur, qui traite les données selon ses propres règles. Aucun pixel publicitaire ni catégorie de cookies publicitaires n’est actif.",
     "legal.t.title": "Conditions d’utilisation",
     "legal.t.intro":
-      "Ces conditions régissent l’utilisation professionnelle d’AI Growth Engine, fourni par Mona. Un contrat client ou bon de commande signé prévaut lorsqu’il diffère expressément.",
+      "Ces conditions régissent l’utilisation professionnelle d’Upnova, fourni par Mona. Un contrat client ou bon de commande signé prévaut lorsqu’il diffère expressément.",
     "legal.t.service.t": "Le service",
     "legal.t.service.d":
-      "AI Growth Engine aide les entreprises à préparer, examiner et mesurer leur croissance. Les fonctions dépendent du forfait, des crédits, de la configuration et des fournisseurs. Les illustrations et démonstrations synthétiques ne sont pas des résultats clients.",
+      "Upnova aide les entreprises à préparer, examiner et mesurer leur croissance. Les fonctions dépendent du forfait, des crédits, de la configuration et des fournisseurs. Les illustrations et démonstrations synthétiques ne sont pas des résultats clients.",
     "legal.t.account.t": "Comptes et autorité",
     "legal.t.account.d":
       "Protégez identifiants et seconds facteurs. Les propriétaires gèrent les membres et les attributions d’espaces. Vous devez être autorisé à saisir des données professionnelles, clients et contacts et à connecter des comptes externes.",

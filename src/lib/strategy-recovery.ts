@@ -7,6 +7,17 @@ export type PaidStrategyRequest = {
   input: unknown;
 };
 
+/** A current user choice wins; otherwise recover newer paid work before opening an older saved strategy. */
+export function preferredStrategySource(
+  hasCurrent: boolean,
+  hasRecovered: boolean,
+  hasSaved: boolean,
+): "current" | "recovered" | "saved" | null {
+  if (hasCurrent) return "current";
+  if (hasRecovered) return "recovered";
+  return hasSaved ? "saved" : null;
+}
+
 const inputSchema = z.object({
   goalId: z.guid(),
   horizonWeeks: z.number().int().min(2).max(26),

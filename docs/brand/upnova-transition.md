@@ -1,10 +1,10 @@
-# Brand transition: AI Growth Engine → Upnova (inventory, not executed)
+# Brand transition: AI Growth Engine → Upnova (approved and implemented)
 
 > Decision 9 Dec 2026: **Upnova / upnova.be** replaces the earlier Growthly choice. Nova stays the assistant name, Mona stays the legal provider; internal project name, GitHub repo and frozen identifiers are unchanged. The three addresses are desired only: mailboxes and sending are not verified.
 
-Status: prepared only. No visible name has been changed. The current visible name is
-**AI Growth Engine** (plus "AI Growth OS" in two AI prompts); "AI Growth System" appears nowhere.
-Prepared values live in `src/lib/brand.ts` (not imported anywhere yet).
+Status: visible transition approved in the Upnova master execution prompt and implemented in code.
+The shared values live in `src/lib/brand.ts`; no DNS, mailbox, authentication, Stripe, OAuth or
+external provider configuration was changed. Historical reports keep their original product name.
 
 ## A. Visible brand name (safe to change after approval)
 | Area | Location |
@@ -40,5 +40,5 @@ No brand name in OAuth callbacks or webhook URLs; they use the app host. When up
 - `support@upnova.be` — support contact.
 Not done: DNS, mailbox creation, sender-domain setup — all need owner action/approval.
 
-## Order once approved
-1. Visible strings (A) in one commit + tests. 2. Legal contact. 3. Email domain → auth templates with noreply@. 4. Staging mail → confirmation, reset, QA accounts → sector journeys, Nova, integrations, E2E.
+## Execution order
+1. Visible strings (A) and legal contact: implemented with regression tests in this round. 2. Email domain → auth templates with noreply@: blocked until owner-approved mail configuration. 3. Staging mail → confirmation, reset, QA accounts → sector journeys, Nova, integrations, E2E: blocked until safe staging mail/QA access.

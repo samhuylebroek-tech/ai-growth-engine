@@ -549,9 +549,22 @@ describe("server context boundaries", () => {
     );
   });
   it("reads only scoped conversation memory", async () => {
-    expect(await readConversation(client(), scope, "conv-a", "user-a")).toEqual([
-      fixtures()["messages"]?.[0],
-    ]);
+    expect(await readConversation(client(), scope, "conv-a", "user-a")).toEqual({
+      messages: [fixtures()["messages"]?.[0]],
+      olderMessagesExist: false,
+    });
+  });
+  it("marks older conversation memory instead of silently dropping it", async () => {
+    const rows = fixtures();
+    rows["messages"] = Array.from({ length: 13 }, (_, index) => ({
+      conversation_id: "conv-a",
+      org_id: "org-a",
+      role: index % 2 ? "assistant" : "user",
+      content: `message-${index}`,
+    }));
+    const history = await readConversation(client(rows), scope, "conv-a", "user-a");
+    expect(history.messages).toHaveLength(13);
+    expect(history.olderMessagesExist).toBe(true);
   });
   it("rejects a manipulated document ID in another workspace", async () => {
     await expect(readDocument(client(), scope, "doc-b")).rejects.toThrow("Document not found");
@@ -718,6 +731,41 @@ describe("unified business context — domain sources", () => {
     const context = await build();
     expect(context).toContain("measured performance data: Not configured");
     expect(context).toContain("team-noted results: Felt busier");
+  });
+  it("lets Nova cite manually recorded results without an integration, with their source classification", async () => {
+    const rows = fixtures();
+    rows["metric_definitions"] = [
+      {
+        ...A,
+        id: "metric-revenue",
+        key: "revenue",
+        label: "Monthly revenue",
+        unit: "currency",
+        currency: "EUR",
+        direction: "increase",
+        goal_id: null,
+        initiative_id: null,
+        archived: false,
+      },
+    ];
+    rows["performance_measurements"] = [
+      {
+        ...A,
+        id: "measurement-1",
+        metric_id: "metric-revenue",
+        kind: "manual_actual",
+        period_start: "2026-11-01",
+        period_end: "2026-11-30",
+        value: 12500,
+        corrects_id: null,
+        created_at: "2026-11-16",
+        source: "manual",
+      },
+    ];
+    const context = await build(rows);
+    expect(context).toContain("team-entered or verified measurements remain");
+    expect(context).toContain("latest result 12500 (entered by the team, not verified)");
+    expect(context).not.toContain("do not cite traffic, conversion, ROAS or revenue figures");
   });
   it("separates previous recommendations as hypotheses", async () => {
     const context = await build();

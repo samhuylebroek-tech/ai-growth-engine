@@ -18,7 +18,7 @@ export function PublicForm({ form }: { form: PublicLeadForm | null }) {
     <main className="mx-auto min-h-dvh w-full max-w-xl px-5 py-10 sm:py-16">
       <div className="mb-10 flex items-start justify-between gap-4 border-b border-border pb-5">
         <p className="min-w-0 break-words text-lg font-semibold">
-          {form?.businessName ?? "AI Growth Engine"}
+          {form?.businessName ?? "Upnova"}
         </p>
         <select
           className="h-10 shrink-0 rounded-md border border-input bg-background px-2 text-sm"

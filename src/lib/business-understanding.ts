@@ -1,4 +1,4 @@
-// What AI Growth Engine knows about a business, area by area (pure, no AI call).
+// What Upnova knows about a business, area by area (pure, no AI call).
 // Each area is confirmed, inferred (found but not yet confirmed), estimated (an AI guess), conflicting, outdated,
 // missing or unknown. "Missing" is only said after a complete read of the business facts; an incomplete read gives
 // "unknown", so nothing is reported as absent that might exist. Profile fields count as confirmed because they are

@@ -26,4 +26,15 @@ describe("Nova conversation history", () => {
     expect(result.indexOf("Old reply")).toBeLessThan(result.indexOf("New question"));
     expect(result.indexOf("New question")).toBeLessThan(result.indexOf("New reply"));
   });
+
+  it("announces omitted earlier messages even when thirteen short messages fit the character cap", () => {
+    const messages = Array.from({ length: 13 }, (_, index) => ({
+      role: index % 2 ? "assistant" : "user",
+      content: `short-${index}`,
+    }));
+    const result = recentConversationHistory(messages, 12_000, true);
+    expect(result).toContain("Older conversation history omitted");
+    expect(result).toContain("short-0");
+    expect(result.indexOf("short-12")).toBeLessThan(result.indexOf("short-0"));
+  });
 });

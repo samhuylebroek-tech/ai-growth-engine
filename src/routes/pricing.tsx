@@ -44,7 +44,7 @@ function Pricing() {
         aria-label={tx("pages.sh.mainNav")}
         className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-6"
       >
-        <Link to="/" aria-label="AI Growth Engine">
+        <Link to="/" aria-label="Upnova">
           <Brand nameClassName="hidden min-[430px]:block" />
         </Link>
         <div className="flex items-center gap-2">

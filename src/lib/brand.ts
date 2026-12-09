@@ -1,12 +1,11 @@
-// Prepared brand values for the Upnova transition. NOT wired into the app yet:
-// the owner approves the visible switch separately (see docs/brand/upnova-transition.md).
-export const NEXT_BRAND = {
+// Approved visible product identity. Internal project/repository names and frozen identifiers stay unchanged.
+export const BRAND = {
   name: "Upnova",
   domain: "upnova.be",
   email: {
-    /** General contact; replaces info@mona.be only after owner approval. */
+    /** Desired public contact; mailbox delivery is not verified. */
     info: "info@upnova.be",
-    /** Sender for automatic (test) mails once the sending domain is verified. */
+    /** Sender for automatic (test) mails only after the sending domain is verified. */
     noreply: "noreply@upnova.be",
     support: "support@upnova.be",
   },

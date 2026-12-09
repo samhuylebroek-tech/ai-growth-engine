@@ -1517,12 +1517,17 @@ export function renderBusinessContext(
         .map((r) => sourceName(r.source!)),
     ),
   ];
+  const teamMeasured = (d.measurements ?? []).some(
+    (r) => r.kind === "manual_actual" || r.kind === "verified_actual",
+  );
   performanceLines.push(
     connected.length
       ? `connected read-only integrations: ${connected.map((k) => SOURCE_NAME[k] ?? k).join(", ")}${importedFrom.length ? ` — imported values exist from ${importedFrom.join(", ")} (see TEAM-TRACKED METRICS)` : " — no imported values are stored in this workspace yet"}`
       : importedFrom.length
         ? `no integration is currently connected; earlier imported values from ${importedFrom.join(", ")} remain in TEAM-TRACKED METRICS`
-        : "measured performance data: Not configured — no analytics, ads or payment integration is connected; do not cite traffic, conversion, ROAS or revenue figures",
+        : teamMeasured
+          ? "no integration is currently connected; team-entered or verified measurements remain in TEAM-TRACKED METRICS — cite them only with their source classification"
+          : "measured performance data: Not configured — no analytics, ads or payment integration is connected; do not cite traffic, conversion, ROAS or revenue figures",
   );
   sections.push({
     key: "campaigns-and-performance",

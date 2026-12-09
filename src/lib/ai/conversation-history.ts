@@ -4,6 +4,7 @@ export type ConversationHistoryMessage = { role: string; content: string };
 export function recentConversationHistory(
   messagesNewestFirst: readonly ConversationHistoryMessage[],
   max = 12_000,
+  olderMessagesExist = false,
 ): string {
   const lines = messagesNewestFirst.map(
     (m) => `${m.role === "assistant" ? "Earlier reply" : "Earlier question"}: ${m.content}`,
@@ -29,7 +30,7 @@ export function recentConversationHistory(
     return { text: selected.join("\n\n"), omitted: partial || selected.length < lines.length };
   };
   const initial = pack(max);
-  if (!initial.omitted) return initial.text;
+  if (!initial.omitted && !olderMessagesExist) return initial.text;
   if (max <= note.length) return lines[0]?.slice(-max) ?? "";
   return note + pack(max - note.length).text;
 }

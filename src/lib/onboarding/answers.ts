@@ -284,7 +284,7 @@ const show = (v: unknown): string =>
         : "";
 
 /**
- * What AI Growth Engine understands, topic by topic. Profile fields are confirmed (only the atomic confirmation writes
+ * What Upnova understands, topic by topic. Profile fields are confirmed (only the atomic confirmation writes
  * them); facts keep their own state: confirmed, found but not confirmed, or an AI assumption. A topic without items
  * is what is still missing. Values are shown as stored; nothing is rephrased or invented.
  */

@@ -27,15 +27,17 @@ export async function readConversation(sb: DB, scope: WorkspaceScope, id: string
     .eq("user_id", userId)
     .maybeSingle();
   if (result.error || !result.data) throw new Error("Conversation not found in this workspace.");
+  // One extra row tells the prompt packer that older messages exist. Never silently drop them.
   const history = await sb
     .from("messages")
     .select("role,content")
     .eq("conversation_id", id)
     .eq("org_id", scope.orgId)
     .order("created_at", { ascending: false })
-    .limit(12);
+    .limit(13);
   if (history.error) throw new Error("Could not read conversation.");
-  return history.data ?? [];
+  const messages = history.data ?? [];
+  return { messages, olderMessagesExist: messages.length > 12 };
 }
 
 export async function readDocument(sb: DB, scope: WorkspaceScope, id: string) {

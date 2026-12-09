@@ -20,7 +20,7 @@ describe("browser tab titles follow the interface language", () => {
     const fixed = files("src/routes").filter(
       (f) =>
         /pageHead\(\s*"/.test(readFileSync(f, "utf8")) ||
-        /\{ title: "[^"]*AI Growth Engine"/.test(readFileSync(f, "utf8")),
+        /\{ title: "[^"]*Upnova"/.test(readFileSync(f, "utf8")),
     );
     expect(fixed.filter((f) => !f.endsWith("__root.tsx"))).toEqual([]);
   });

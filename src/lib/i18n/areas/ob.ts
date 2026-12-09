@@ -247,7 +247,7 @@ export const ob = defineArea("ob", {
     "ob.o.approvals.owner_all": "I approve everything myself",
     "ob.o.approvals.team_small": "The team may approve small things",
     "ob.o.approvals.formal": "We have a formal approval process",
-    "ob.sum.title": "What AI Growth Engine understands about your business",
+    "ob.sum.title": "What Upnova understands about your business",
     "ob.sum.intro":
       "Everything below comes from what you confirmed or what was found. Check it: anything wrong can be corrected right away.",
     "ob.sum.topic.does": "What the business does",
@@ -515,7 +515,7 @@ export const ob = defineArea("ob", {
     "ob.o.approvals.owner_all": "Ik keur alles zelf goed",
     "ob.o.approvals.team_small": "Het team mag kleine dingen goedkeuren",
     "ob.o.approvals.formal": "We hebben een vaste goedkeuringsprocedure",
-    "ob.sum.title": "Wat AI Growth Engine begrijpt van je bedrijf",
+    "ob.sum.title": "Wat Upnova begrijpt van je bedrijf",
     "ob.sum.intro":
       "Alles hieronder komt uit wat je bevestigde of wat gevonden werd. Controleer het: wat niet klopt, kun je meteen verbeteren.",
     "ob.sum.topic.does": "Wat het bedrijf doet",
@@ -795,7 +795,7 @@ export const ob = defineArea("ob", {
     "ob.o.approvals.owner_all": "J'approuve tout moi-même",
     "ob.o.approvals.team_small": "L'équipe peut approuver les petites choses",
     "ob.o.approvals.formal": "Nous avons une procédure d'approbation formelle",
-    "ob.sum.title": "Ce qu'AI Growth Engine comprend de votre entreprise",
+    "ob.sum.title": "Ce qu'Upnova comprend de votre entreprise",
     "ob.sum.intro":
       "Tout ce qui suit provient de ce que vous avez confirmé ou de ce qui a été trouvé. Vérifiez : ce qui est faux peut être corrigé tout de suite.",
     "ob.sum.topic.does": "Ce que fait l'entreprise",

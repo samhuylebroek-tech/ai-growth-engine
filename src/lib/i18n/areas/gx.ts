@@ -8,7 +8,7 @@ export const gx = defineArea("gx", {
     "gx.step.awaiting_decision.why":
       "Only administrators can approve or reject them. Until then nothing in them is carried out; you can follow their status.",
     "gx.step.awaiting_decision.cta": "See their status",
-    "gx.step.tell_more.title": "Help AI Growth Engine understand how your business works",
+    "gx.step.tell_more.title": "Help Upnova understand how your business works",
     "gx.step.tell_more.why":
       "{answered} of {total} key questions answered. Your customers, how you sell, your challenges, your time and your boundaries make every recommendation fit. Each step takes about two minutes and every question can be skipped.",
     "gx.step.tell_more.cta": "Continue the questions",
@@ -21,7 +21,7 @@ export const gx = defineArea("gx", {
     "gx.next.basis": "Chosen from your business records. No AI was used and no credits were spent.",
     "gx.step.setup_business.title": "Tell us about your business",
     "gx.step.setup_business.why":
-      "Every suggestion starts from what AI Growth Engine knows about you. Give your website, check what was found and confirm it. It takes a few minutes.",
+      "Every suggestion starts from what Upnova knows about you. Give your website, check what was found and confirm it. It takes a few minutes.",
     "gx.step.setup_business.cta": "Start setup",
     "gx.step.setup_waiting.title": "Your business details are not set up yet",
     "gx.step.setup_waiting.why":
@@ -56,7 +56,7 @@ export const gx = defineArea("gx", {
     "gx.step.read_overview.cta": "See results",
     "gx.step.signal.cta": "Take a look",
 
-    "gx.guide.title": "How AI Growth Engine works",
+    "gx.guide.title": "How Upnova works",
     "gx.guide.intro":
       "Think of it as a growth team that works for your business. You stay in charge: nothing reaches customers or spends money without your approval.",
     "gx.guide.open": "How it works",
@@ -114,7 +114,7 @@ export const gx = defineArea("gx", {
     "gx.step.awaiting_decision.why":
       "Alleen beheerders kunnen ze goedkeuren of afwijzen. Tot dan wordt er niets van uitgevoerd; je kunt de status volgen.",
     "gx.step.awaiting_decision.cta": "Status bekijken",
-    "gx.step.tell_more.title": "Vertel AI Growth Engine hoe je bedrijf werkt",
+    "gx.step.tell_more.title": "Vertel Upnova hoe je bedrijf werkt",
     "gx.step.tell_more.why":
       "{answered} van {total} belangrijke vragen beantwoord. Je klanten, hoe je verkoopt, je uitdagingen, je tijd en je grenzen zorgen dat elk advies past. Elke stap duurt ongeveer twee minuten en elke vraag mag je overslaan.",
     "gx.step.tell_more.cta": "Ga verder met de vragen",
@@ -128,7 +128,7 @@ export const gx = defineArea("gx", {
       "Gekozen op basis van de gegevens van je bedrijf. Er is geen AI gebruikt en er zijn geen credits verbruikt.",
     "gx.step.setup_business.title": "Vertel ons over je bedrijf",
     "gx.step.setup_business.why":
-      "Elk advies vertrekt van wat AI Growth Engine over je weet. Geef je website op, bekijk wat er gevonden is en bevestig het. Dat duurt een paar minuten.",
+      "Elk advies vertrekt van wat Upnova over je weet. Geef je website op, bekijk wat er gevonden is en bevestig het. Dat duurt een paar minuten.",
     "gx.step.setup_business.cta": "Begin met instellen",
     "gx.step.setup_waiting.title": "De gegevens van je bedrijf zijn nog niet ingesteld",
     "gx.step.setup_waiting.why":
@@ -163,7 +163,7 @@ export const gx = defineArea("gx", {
     "gx.step.read_overview.cta": "Resultaten bekijken",
     "gx.step.signal.cta": "Bekijken",
 
-    "gx.guide.title": "Zo werkt AI Growth Engine",
+    "gx.guide.title": "Zo werkt Upnova",
     "gx.guide.intro":
       "Zie het als een groeiteam dat voor je bedrijf werkt. Jij blijft aan het roer: niets bereikt klanten of kost geld zonder jouw goedkeuring.",
     "gx.guide.open": "Zo werkt het",
@@ -224,8 +224,7 @@ export const gx = defineArea("gx", {
     "gx.step.awaiting_decision.why":
       "Seuls les administrateurs peuvent les approuver ou les refuser. D'ici là, rien n'est exécuté ; vous pouvez suivre leur statut.",
     "gx.step.awaiting_decision.cta": "Voir leur statut",
-    "gx.step.tell_more.title":
-      "Aidez AI Growth Engine à comprendre le fonctionnement de votre entreprise",
+    "gx.step.tell_more.title": "Aidez Upnova à comprendre le fonctionnement de votre entreprise",
     "gx.step.tell_more.why":
       "{answered} questions clés sur {total} répondues. Vos clients, votre façon de vendre, vos défis, votre temps et vos limites rendent chaque recommandation adaptée. Chaque étape prend environ deux minutes et chaque question peut être passée.",
     "gx.step.tell_more.cta": "Continuer les questions",
@@ -239,7 +238,7 @@ export const gx = defineArea("gx", {
       "Choisie à partir des données de votre entreprise. Aucune IA n’a été utilisée et aucun crédit n’a été consommé.",
     "gx.step.setup_business.title": "Présentez-nous votre entreprise",
     "gx.step.setup_business.why":
-      "Chaque conseil part de ce qu’AI Growth Engine sait de vous. Indiquez votre site web, vérifiez ce qui a été trouvé et confirmez-le. Cela prend quelques minutes.",
+      "Chaque conseil part de ce qu’Upnova sait de vous. Indiquez votre site web, vérifiez ce qui a été trouvé et confirmez-le. Cela prend quelques minutes.",
     "gx.step.setup_business.cta": "Commencer",
     "gx.step.setup_waiting.title":
       "Les informations de votre entreprise ne sont pas encore configurées",
@@ -276,7 +275,7 @@ export const gx = defineArea("gx", {
     "gx.step.read_overview.cta": "Voir les résultats",
     "gx.step.signal.cta": "Voir",
 
-    "gx.guide.title": "Comment fonctionne AI Growth Engine",
+    "gx.guide.title": "Comment fonctionne Upnova",
     "gx.guide.intro":
       "Voyez-le comme une équipe de croissance qui travaille pour votre entreprise. Vous gardez la main : rien n’atteint vos clients ni ne coûte d’argent sans votre accord.",
     "gx.guide.open": "Comment ça marche",

@@ -84,7 +84,7 @@ export function LegalDocument({ kind }: { kind: LegalKind }) {
         aria-label={t("pages.sh.mainNav")}
         className="mx-auto flex min-h-20 max-w-5xl items-center justify-between gap-3 px-5 md:px-8"
       >
-        <Link to="/" aria-label="AI Growth Engine">
+        <Link to="/" aria-label="Upnova">
           <Brand />
         </Link>
         <LanguagePicker />
@@ -94,7 +94,7 @@ export function LegalDocument({ kind }: { kind: LegalKind }) {
         tabIndex={-1}
         className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:px-8 md:pt-14"
       >
-        <p className="section-label">{LEGAL_PROVIDER} · AI Growth Engine</p>
+        <p className="section-label">{LEGAL_PROVIDER} · Upnova</p>
         <h1 className="mt-4 text-4xl font-medium sm:text-5xl">{t(TITLE[kind])}</h1>
         <p className="mt-4 text-sm text-muted-foreground">{t("legal.version")}</p>
         <p className="mt-7 text-base leading-8 text-muted-foreground">{t(INTRO[kind])}</p>

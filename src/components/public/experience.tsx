@@ -87,7 +87,7 @@ export function PublicExperience() {
         aria-label={t("pages.sh.mainNav")}
         className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-2 px-5 md:px-10"
       >
-        <Link to="/" aria-label="AI Growth Engine">
+        <Link to="/" aria-label="Upnova">
           <Brand nameClassName="hidden min-[430px]:block" />
         </Link>
         <div className="hidden items-center gap-5 text-sm lg:flex">
@@ -145,7 +145,7 @@ export function PublicExperience() {
         </header>
         <section id="activities" className="border-b border-border">
           <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
-            <p className="section-label">AI Growth Engine</p>
+            <p className="section-label">Upnova</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-medium sm:text-4xl">
               {t("site.channels.title")}
             </h2>
@@ -319,7 +319,7 @@ export function PublicExperience() {
         </section>
         <section className="border-t border-border bg-surface">
           <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
-            <p className="section-label text-primary">Nova · AI Growth Engine</p>
+            <p className="section-label text-primary">Nova · Upnova</p>
             <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{t("site.close.title")}</h2>
             <p className="mb-7 mt-4 text-base text-muted-foreground">{t("site.close.d")}</p>
             {start}
@@ -327,7 +327,7 @@ export function PublicExperience() {
         </section>
       </main>
       <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-border px-5 py-7 text-sm text-muted-foreground md:px-10">
-        <span>© 2026 AI Growth Engine</span>
+        <span>© 2026 Upnova</span>
         <div className="flex gap-5">
           <Link className="py-2" to="/pricing">
             {t("pages.pub.plans")}

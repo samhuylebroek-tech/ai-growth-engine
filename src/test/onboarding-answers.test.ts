@@ -153,7 +153,7 @@ describe("saving and reading answers", () => {
   });
 });
 
-describe("what AI Growth Engine understands", () => {
+describe("what Upnova understands", () => {
   it("labels confirmed, found-not-confirmed and AI assumptions, and leaves unknown topics empty", () => {
     const topics = understandingSummary(
       { description: "Bakery in Ghent", offerings: ["Bread"], monthly_budget_eur: 500 },

@@ -123,9 +123,9 @@ describe("privacy panel interactions (mocked session and server, not authenticat
       ),
     ).toBeVisible();
     expect(screen.getByText(/Alleen de laatste 100 verzoeken/)).toBeVisible();
-    expect(screen.getByRole("link", { name: "info@mona.be" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "info@upnova.be" })).toHaveAttribute(
       "href",
-      "mailto:info@mona.be",
+      "mailto:info@upnova.be",
     );
   });
 

@@ -1,8 +1,9 @@
 import { readLocale } from "@/lib/i18n";
+import { BRAND } from "@/lib/brand";
 import { translate, type MessageKey } from "@/lib/i18n/messages";
 
 export function pageHead(title: string, description: string) {
-  const fullTitle = title === "AI Growth Engine" ? title : `${title} — AI Growth Engine`;
+  const fullTitle = title === BRAND.name ? title : `${title} — ${BRAND.name}`;
   return {
     meta: [
       { title: fullTitle },

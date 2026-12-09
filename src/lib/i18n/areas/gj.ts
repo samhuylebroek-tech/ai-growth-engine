@@ -32,7 +32,7 @@ export const gj = defineArea("gj", {
       "{n} of {total} key questions answered. Partial answers already help; the rest makes advice more specific.",
     "gj.onboarding.todo":
       "A few short questions about customers, sales, challenges and boundaries. Skip what you do not know.",
-    "gj.review.title": "See what AI Growth Engine understands",
+    "gj.review.title": "See what Upnova understands",
     "gj.review.cta": "Open the summary",
     "gj.review.ready":
       "{n} of {total} topics are known. The summary shows what is confirmed and what is still missing.",
@@ -139,7 +139,7 @@ export const gj = defineArea("gj", {
       "{n} van {total} kernvragen beantwoord. Gedeeltelijke antwoorden helpen al; de rest maakt advies specifieker.",
     "gj.onboarding.todo":
       "Een paar korte vragen over klanten, verkoop, uitdagingen en grenzen. Sla over wat je niet weet.",
-    "gj.review.title": "Bekijk wat AI Growth Engine begrijpt",
+    "gj.review.title": "Bekijk wat Upnova begrijpt",
     "gj.review.cta": "Samenvatting openen",
     "gj.review.ready":
       "{n} van {total} onderwerpen zijn bekend. De samenvatting toont wat bevestigd is en wat nog ontbreekt.",
@@ -253,7 +253,7 @@ export const gj = defineArea("gj", {
       "{n} questions clés sur {total} ont une réponse. Des réponses partielles aident déjà ; le reste rend les conseils plus précis.",
     "gj.onboarding.todo":
       "Quelques questions courtes sur vos clients, vos ventes, vos défis et vos limites. Passez ce que vous ne savez pas.",
-    "gj.review.title": "Voir ce que AI Growth Engine comprend",
+    "gj.review.title": "Voir ce que Upnova comprend",
     "gj.review.cta": "Ouvrir le résumé",
     "gj.review.ready":
       "{n} sujets sur {total} sont connus. Le résumé montre ce qui est confirmé et ce qui manque encore.",

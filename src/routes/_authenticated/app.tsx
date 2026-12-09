@@ -278,7 +278,7 @@ function Shell() {
         )}
       >
         <div className="flex h-20 items-center justify-between px-5">
-          <Link to="/app" aria-label="AI Growth Engine">
+          <Link to="/app" aria-label="Upnova">
             <Brand
               subtitle={t("ux.brand.sub")}
               className="text-sm"

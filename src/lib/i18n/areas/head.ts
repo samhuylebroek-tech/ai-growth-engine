@@ -6,7 +6,7 @@ export const head = defineArea("head", {
     "head.campaignHome.t": "Campaign overview",
     "head.campaignHome.d":
       "Your campaigns, recorded budgets and results, with a guided start for your next campaign.",
-    "head.home.t": "AI Growth Engine",
+    "head.home.t": "Upnova",
     "head.home.d":
       "Your AI growth team for visibility, enquiries and sales. Prepare campaigns, review proposals and understand recorded results while staying in control.",
     "head.costs.t": "Costs & ROI",
@@ -101,24 +101,24 @@ export const head = defineArea("head", {
     "head.improvements.d":
       "Improvement proposals from recorded performance, with evidence, approved by an administrator and turned into tracked work.",
     "head.signin.t": "Sign in",
-    "head.signin.d": "Sign in or create your AI Growth Engine account.",
+    "head.signin.d": "Sign in or create your Upnova account.",
     "head.reset.t": "Set a new password",
     "head.reset.d": "Choose a new password for your account.",
     "head.pricing.t": "Pricing",
     "head.pricing.d":
       "Simple plans for businesses, agencies and enterprises. Start with a 14-day free trial.",
     "head.privacy.t": "Privacy policy",
-    "head.privacy.d": "How Mona processes account, customer and visitor data in AI Growth Engine.",
+    "head.privacy.d": "How Mona processes account, customer and visitor data in Upnova.",
     "head.cookies.t": "Cookie and browser-storage notice",
     "head.cookies.d": "Necessary storage, visitor analytics and your privacy choices.",
     "head.terms.t": "Terms of use",
-    "head.terms.d": "Terms for business use of AI Growth Engine, provided by Mona.",
+    "head.terms.d": "Terms for business use of Upnova, provided by Mona.",
   },
   nl: {
     "head.campaignHome.t": "Campagneoverzicht",
     "head.campaignHome.d":
       "Je campagnes, vastgelegde budgetten en resultaten, met een begeleide start voor je volgende campagne.",
-    "head.home.t": "AI Growth Engine",
+    "head.home.t": "Upnova",
     "head.home.d":
       "Je AI-groeiteam voor zichtbaarheid, aanvragen en verkoop. Bereid campagnes voor, beoordeel voorstellen en begrijp vastgelegde resultaten terwijl jij de controle houdt.",
     "head.costs.t": "Kosten & rendement",
@@ -214,25 +214,24 @@ export const head = defineArea("head", {
     "head.improvements.d":
       "Verbetervoorstellen op basis van vastgelegde prestaties, met bewijs, goedgekeurd door een beheerder en omgezet in opgevolgd werk.",
     "head.signin.t": "Aanmelden",
-    "head.signin.d": "Meld je aan of maak je AI Growth Engine-account aan.",
+    "head.signin.d": "Meld je aan of maak je Upnova-account aan.",
     "head.reset.t": "Nieuw wachtwoord instellen",
     "head.reset.d": "Kies een nieuw wachtwoord voor je account.",
     "head.pricing.t": "Prijzen",
     "head.pricing.d":
       "Eenvoudige abonnementen voor bedrijven, bureaus en ondernemingen. Start met 14 dagen gratis proberen.",
     "head.privacy.t": "Privacybeleid",
-    "head.privacy.d":
-      "Hoe Mona account-, klant- en bezoekersgegevens verwerkt in AI Growth Engine.",
+    "head.privacy.d": "Hoe Mona account-, klant- en bezoekersgegevens verwerkt in Upnova.",
     "head.cookies.t": "Cookie- en browseropslagverklaring",
     "head.cookies.d": "Noodzakelijke opslag, bezoekersanalyse en jouw privacykeuzes.",
     "head.terms.t": "Gebruiksvoorwaarden",
-    "head.terms.d": "Voorwaarden voor zakelijk gebruik van AI Growth Engine, geleverd door Mona.",
+    "head.terms.d": "Voorwaarden voor zakelijk gebruik van Upnova, geleverd door Mona.",
   },
   fr: {
     "head.campaignHome.t": "Vue d’ensemble des campagnes",
     "head.campaignHome.d":
       "Vos campagnes, budgets et résultats enregistrés, avec un démarrage guidé pour votre prochaine campagne.",
-    "head.home.t": "AI Growth Engine",
+    "head.home.t": "Upnova",
     "head.home.d":
       "Votre équipe IA pour la visibilité, les demandes et les ventes. Préparez des campagnes, examinez les propositions et comprenez les résultats enregistrés en gardant le contrôle.",
     "head.costs.t": "Coûts et ROI",
@@ -331,7 +330,7 @@ export const head = defineArea("head", {
     "head.improvements.d":
       "Propositions d'amélioration fondées sur la performance enregistrée, avec preuves, approuvées par un administrateur et transformées en travail suivi.",
     "head.signin.t": "Connexion",
-    "head.signin.d": "Connectez-vous ou créez votre compte AI Growth Engine.",
+    "head.signin.d": "Connectez-vous ou créez votre compte Upnova.",
     "head.reset.t": "Définir un nouveau mot de passe",
     "head.reset.d": "Choisissez un nouveau mot de passe pour votre compte.",
     "head.pricing.t": "Tarifs",
@@ -339,10 +338,10 @@ export const head = defineArea("head", {
       "Des offres simples pour entreprises, agences et grands comptes. Commencez par 14 jours d'essai gratuit.",
     "head.privacy.t": "Politique de confidentialité",
     "head.privacy.d":
-      "Comment Mona traite les données des comptes, clients et visiteurs dans AI Growth Engine.",
+      "Comment Mona traite les données des comptes, clients et visiteurs dans Upnova.",
     "head.cookies.t": "Notice sur les cookies et le stockage",
     "head.cookies.d": "Stockage nécessaire, analyse des visiteurs et choix de confidentialité.",
     "head.terms.t": "Conditions d’utilisation",
-    "head.terms.d": "Conditions d’utilisation professionnelle d’AI Growth Engine, fourni par Mona.",
+    "head.terms.d": "Conditions d’utilisation professionnelle d’Upnova, fourni par Mona.",
   },
 });

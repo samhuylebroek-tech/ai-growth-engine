@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recoverPaidStrategy } from "@/lib/strategy-recovery";
+import { preferredStrategySource, recoverPaidStrategy } from "@/lib/strategy-recovery";
 
 const goal = "11111111-1111-4111-8111-111111111111";
 const otherGoal = "22222222-2222-4222-8222-222222222222";
@@ -29,5 +29,11 @@ describe("paid strategy recovery", () => {
   it("does not duplicate an already saved strategy or recover another goal", () => {
     expect(recoverPaidStrategy([paid], goal, new Set([key]))).toBeNull();
     expect(recoverPaidStrategy([paid], otherGoal, new Set())).toBeNull();
+  });
+
+  it("recovers newer paid work instead of opening only an older saved strategy", () => {
+    expect(preferredStrategySource(false, true, true)).toBe("recovered");
+    expect(preferredStrategySource(true, true, true)).toBe("current");
+    expect(preferredStrategySource(false, false, true)).toBe("saved");
   });
 });

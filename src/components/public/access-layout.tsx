@@ -13,7 +13,7 @@ export function AccessLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(480px,0.95fr)]">
       <aside className="hidden min-h-dvh flex-col justify-between bg-sidebar p-10 text-sidebar-foreground lg:flex xl:p-14">
-        <Link to="/" aria-label="AI Growth Engine" className="self-start">
+        <Link to="/" aria-label="Upnova" className="self-start">
           <Brand
             subtitle={t("ux.brand.sub")}
             markClassName="bg-sidebar-primary text-sidebar-primary-foreground"
@@ -37,7 +37,7 @@ export function AccessLayout({ children }: { children: ReactNode }) {
             <p className="mt-3 text-sm leading-relaxed text-sidebar-muted">{t("site.control.d")}</p>
           </div>
         </div>
-        <p className="text-xs text-sidebar-muted">© 2026 AI Growth Engine</p>
+        <p className="text-xs text-sidebar-muted">© 2026 Upnova</p>
       </aside>
       <main id="main-content" tabIndex={-1} className="flex min-h-dvh flex-col px-5 py-5 sm:px-8">
         <a
@@ -47,7 +47,7 @@ export function AccessLayout({ children }: { children: ReactNode }) {
           {t("shell.skip")}
         </a>
         <div className="flex items-center justify-between gap-3 lg:justify-end">
-          <Link to="/" aria-label="AI Growth Engine" className="lg:hidden">
+          <Link to="/" aria-label="Upnova" className="lg:hidden">
             <Brand />
           </Link>
           <LanguagePicker />

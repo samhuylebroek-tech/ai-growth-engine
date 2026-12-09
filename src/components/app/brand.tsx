@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { BRAND } from "@/lib/brand";
 
 /** One product signature across the public site, access screens and signed-in workspace. */
 export function Brand({
@@ -24,14 +25,14 @@ export function Brand({
       >
         <svg viewBox="0 0 32 32" className="size-6" fill="none" aria-hidden="true">
           <path
-            d="M7 22V10l9 7 9-7v12"
+            d="M6 8v8c0 5 3 8 7 8s7-3 7-8V8"
             stroke="currentColor"
             strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M21 6h5v5"
+            d="M17 13 26 4m0 0h-6m6 0v6"
             stroke="currentColor"
             strokeWidth="2.4"
             strokeLinecap="round"
@@ -42,7 +43,7 @@ export function Brand({
       <span
         className={cn("min-w-0 font-display text-base font-semibold leading-tight", nameClassName)}
       >
-        AI Growth Engine
+        {BRAND.name}
         {subtitle && (
           <span
             className={cn(
