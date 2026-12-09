@@ -1,5 +1,7 @@
 # Masterplan — productvolledigheid binnen de bestaande fasen 0–7 (9 dec 2026)
 
+- [ ] Growthly-merktransitie: inventaris klaar (docs/brand), wacht op goedkeuring + domein/mail
+
 ## Actuele werklijst — afronding tot een testbaar SaaS-product
 
 - [x] Actuele code, GitHub/CI, modules, integraties en blokkades geïnventariseerd vanaf b35653d; bestaande applicatie en masterplan behouden, geen tweede applicatie of nieuwe fase geïntroduceerd.
