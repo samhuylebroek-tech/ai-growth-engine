@@ -18,7 +18,7 @@ Deze fase bouwt voort op fase 6. Productie, echte betalingen, echte e-mails, liv
 
 - Aanbieder: **Mona**. Er wordt geen juridische vorm, adres of KvK-nummer verzonnen.
 - Bewaartermijn na het stoppen van een account: **90 dagen**, vastgelegd in `src/lib/legal.ts` en in alle talen op de privacypagina.
-- Ondersteunings- of privacy-e-mailadres is nog niet geleverd. De pagina toont daarom een eerlijke "niet geconfigureerd"-melding in plaats van een adres.
+- Ondersteunings- en privacy-e-mailadres: **info@mona.be**, bevestigd op 9 december 2026. De juridische pagina's tonen dit adres als e-maillink. Er is geen e-mail verstuurd en de werking van de mailbox is niet getest.
 - Privacy-, cookie- en voorwaardenpagina zijn beschikbaar in het Nederlands, Engels en Frans via `/privacy`, `/cookies` en `/terms`.
 - De cookiebanner gebruikt Google Consent Mode. Analytics staat standaard uit in de EU/EEA, het Verenigd Koninkrijk, Zwitserland, Canada en wanneer de locatie niet bepaald kan worden; elders staat analytics aan tenzij de visitor afwijst. Global Privacy Control dwingt afwijzing af.
 - De banner claimt niet dat de site geen cookies plaatst. De hosting stelt een strikt noodzakelijke cookie in; Lovable's eigen analytics gebruikt geen cookies en identificeert visitors niet.
@@ -74,7 +74,7 @@ De kiesbare AI-reviewer blijft een bewust gedocumenteerd restrisico: een workspa
 
 - **Incidenten:** een beveiligingsincident wordt gemeld aan de eigenaar en krijgt een afzonderlijke technische analyse; er is nog geen geautomatiseerde melding.
 - **Back-up en herstel:** de beheerde databasebackups zijn in deze ronde niet gecontroleerd. Een herstel moet worden geoefend voordat het als bewezen wordt beschouwd.
-- **Ondersteuning:** nog niet geconfigureerd omdat er geen gemonitord adres is.
+- **Ondersteuning:** het door de eigenaar opgegeven contactadres is info@mona.be; mailboxontvangst en beantwoording zijn niet getest. Dit is geen afgeschermde herstelmailbox.
 - **Verwijdering:** voorstel 0102 registreert verzoeken; automatische opschoning is nog niet gebouwd of goedgekeurd.
 - **Deelverwerkers:** Lovable Cloud/hosting en de Lovable AI-gateway worden gebruikt. Een volledig verwerkersregister ontbreekt nog.
 

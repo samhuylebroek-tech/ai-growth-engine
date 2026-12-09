@@ -3,7 +3,7 @@
 ## Actuele fase-7-werklijst
 
 - [x] Toegankelijkheid: publieke en gedeelde schermen deels op WCAG 2.2 AA gecontroleerd; springlink, één `<main>`, focusbare hoofdinhoud, grotere sluitknoppen en betere contrasten gebouwd; Chromium desktop/mobiel en verminderde beweging/forced colors getest. Screenlezer, echte iOS/Android en zoom-/reflowproeven blijven geblokkeerd.
-- [x] Privacy en juridisch: Mona als aanbieder, meertalige privacy-/cookie-/voorwaardenpagina's en cookiebanner gebouwd en browsergetest; ondersteuningsadres en professionele juridische controle blijven aparte vrijgaven.
+- [x] Privacy en juridisch: Mona als aanbieder, meertalige privacy-/cookie-/voorwaardenpagina's en cookiebanner gebouwd en browsergetest; info@mona.be bevestigd als contactadres; professionele juridische controle blijft een aparte vrijgave.
 - [x] Gebruikersrechten: export, verwijderverzoek, beëindigingsverzoek en intrekken gebouwd; unit-tests geslaagd; voorstel 0102 proef 16/16 op staging en teruggedraaid. Geen verwijdering zonder aparte bevestigde opdracht.
 - [x] Account en beveiliging: bestaande MFA/sessies behouden; snelle scan, diepe scan en linter beoordeeld; 0099/0100/0101 niet zonder afzonderlijke goedkeuring toegepast.
 - [x] Betrouwbaarheid en operatie: incidenten-, back-up-/herstel- en ondersteuningsprocedures vastgelegd met alleen aantoonbare mogelijkheden; automatische opschoning en geoefend herstel ontbreken nog.
