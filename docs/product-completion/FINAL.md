@@ -16,7 +16,7 @@ Er is geen tweede applicatie of nieuwe ontwikkelfase gebouwd. Bestaande function
 | CRM-telefoonnummer | Publieke leadaanvraag kan bestaand CRM-telefoonnummer niet meer overschrijven op staging | 13/13 controles; niet op gedeelde/productiedatabase |
 | Limietenregels | Direct lezen van `rate_limit_policies` is op staging beperkt | 7/7 controles; bestaande beschermde functies blijven werken |
 | Bijlagen | Beheerdersverwijdering van opgeslagen bestanden is op staging voorbereid | 6/6 structurele controles; geen ingelogde browserproef |
-| Privacyverzoeken | Verzoeken, beoordeling, intrekking, 90 dagen en audit zijn opstaging actief | 16/16 controles; geen automatische accountsluiting of verwijdering |
+| Privacyverzoeken | Verzoeken, beoordeling, intrekking, 90 dagen en audit zijn op staging actief | 16/16 controles; geen automatische accountsluiting of verwijdering |
 | Concurrentiefeiten | Alleen een passende momentopname kan een geverifieerd feit ondersteunen; inhoud is onveranderbaar | 6/6 controles; oude testdataregels gecorrigeerd |
 | Stripe-checkout | Klant en checkoutsessie gebruiken een vaste idempotentiesleutel per poging en per omgeving | Gerichte tests groen; geen nieuwe browserbetaling na deze codewijziging |
 | Imports | Dezelfde lopende import haalt niet opnieuw bij de aanbieder op | Regressietest bewijst nul providercalls bij een lopende bestaande run |
@@ -33,7 +33,7 @@ Er is geen tweede applicatie of nieuwe ontwikkelfase gebouwd. Bestaande function
 
 | Niveau | Resultaat | Wat het niet bewijst |
 | --- | --- | --- |
-| Volledige interne testsuite | **Wordt na de run ingevuld** | Geen echte ingelogde klantreis of externe integratie |
+| Volledige interne testsuite | **179 testbestanden / 1.290 tests geslaagd**; 9 december, 13:53:51 UTC gestart, 267,79 seconden; exitcode 0 | Geen echte ingelogde klantreis of externe integratie |
 | Gerichte nieuwe regressies | Alle uitgevoerde sets groen: 33 betalings/importtests, 38 herstel/contexttests, 13 voorganger/tests, 51 contexttests en 17 Search Console/providertests; sets overlappen en tellen niet als aparte totaalsom | Geen volledige gebruikersreis |
 | Geïsoleerde staging-SQL | 68/68 suites groen; alle testtransacties teruggedraaid | Geen bewijs op de gedeelde/productiedatabase |
 | Stripe-sandbox | 8/8: testkaart activeert abonnement, directe upgrade, dubbele webhook genegeerd, annulering aan periode-einde, testmodus en actieve telling | Geen echte betaling en geen nieuwe browsercheckout na idempotencywijziging |
@@ -99,10 +99,11 @@ Tokenverloop, reconnect, rechtenintrekking, API-fouten, dubbele leveringen en ve
 | --- | --- | --- |
 | `1e800de` | Stagingbeveiliging, registratie, betalingen, Nova-herstel | Onderdeel van PR #1 |
 | `e5f60043edd56d32cbc31bb2c02571624e6128f0` | Nova-context en beoordeelde taakoverdracht | Gesynchroniseerd; vijf controles groen |
-| `00a73e2692f22347db38258af4ec65561460cb50` | Search Console-propertycontrole en providerlimieten | Exacte CI wordt na synchronisatie gecontroleerd |
-| Definitieve documentatiecommit | Dit rapport en bewijs | Wordt vastgelegd na de laatste testresultaten |
+| `00a73e2692f22347db38258af4ec65561460cb50` | Search Console-propertycontrole en providerlimieten | Opgenomen in gesynchroniseerde head `05eea22` |
+| `05eea22d72465dcbe83f46a22b0281597e175d39` | Rapport en verduidelijking teststatus/stagingmailbox | Exact gesynchroniseerd; alle vijf controles geslaagd |
+| Laatste rapportupdate | Definitieve lokale testaantallen en CI-bewijs | Documentatie-only vervolgcommit; eigen CI nog niet bevestigd |
 
-PR #1 blijft open naar `main`; er is geen merge uitgevoerd. De volledige interne testsuite voor de huidige code loopt op dit moment nog; de vijf groene controles op `e5f6004` gelden niet voor de latere commits.
+PR #1 is bij de laatste controle open naar `main`, met head `05eea22`; er is geen merge uitgevoerd. Op exact `05eea22` zijn Secret scan, Dependency audit, Unit tests, ESLint en Production build alle vijf geslaagd. De volledige lokale testsuite is daarnaast afgerond op dezelfde applicatiecode: 179 bestanden en 1.290 tests groen. Deze laatste rapportupdate verandert uitsluitend documentatie; de CI daarvan wordt niet vooraf als geslaagd gepresenteerd.
 
 ## 9. Wijzigingen aan omgevingen en externe diensten
 

@@ -11,7 +11,8 @@
 - [ ] Bestaande UX, mobiel gebruik, toegankelijkheid en NL/FR/EN gericht verbeteren zonder onnodige nieuwe modules.
 - [x] Voorstellen 0099–0103 afzonderlijk op geïsoleerde staging toegepast; 68/68 SQL-suites groen en alle testrijen teruggedraaid, rollbacks behouden. Geen gedeelde/productiedatabase gewijzigd.
 - [x] Gerichte betrouwbaarheidsfixes: Stripe-checkout krijgt een vaste idempotentiesleutel per poging, een lopende import haalt niet opnieuw bij de aanbieder op, Search Console herverifieert de property, provider-wachttijden zijn zichtbaar, auth-time-out is browsergetest, en Nova behoudt valuta's, recente gesprekscontext, beoordeelde voorgangers, feitactualiteit en betaalde strategieantwoorden. Gerichte tests groen; volledige praktijkreis blijft open.
-- [ ] Gerichte acceptatietests uitvoeren, CI op exacte eindcommit controleren en één geconsolideerd eindrapport met testhandleiding opleveren.
+- [x] Beschikbare regressies en rapportage afgerond: 179 bestanden/1.290 tests groen; exact 05eea22 lokaal en op GitHub, alle vijf CI-controles groen, PR #1 open en niet gemerged. Geconsolideerd rapport met testhandleiding in docs/product-completion/FINAL.md; laatste documentatie-only update heeft nog geen bevestigde eigen CI.
+- [ ] Praktijkacceptatie blijft geblokkeerd: normale mailbevestiging/QA-aanmelding, extern bereikbare geïsoleerde staging, vijf sectorreizen, interactieve Nova en ontbrekende externe testautorisaties. Geen volledige productvrijgave.
 
 ## Afgeronde fase-7-werklijst — technische afronding binnen beschikbare mogelijkheden
 
