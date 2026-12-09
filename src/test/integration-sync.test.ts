@@ -196,7 +196,7 @@ describe("import run", () => {
   it("imports matched values, records health and finishes the run", async () => {
     const { d, log } = deps();
     const r = await runSync(d, 1, now);
-    expect(r).toMatchObject({ status: "succeeded", created: 1 });
+    expect(r).toMatchObject({ existing: false, status: "succeeded", created: 1 });
     expect(log).toEqual([
       "health connected",
       "import m1 2026-10-01 100 ga4:202610#run=r1",
@@ -225,6 +225,7 @@ describe("import run", () => {
     });
     const r = await runSync(again.d, 1, now);
     expect(r.status).toBe("succeeded");
+    expect(r.existing).toBe(true);
     expect(again.log).toEqual([]);
   });
   it("never fetches the provider again for the same running request", async () => {
@@ -237,7 +238,11 @@ describe("import run", () => {
       },
     });
     const r = await runSync(d, 1, now);
-    expect(r).toMatchObject({ status: "running", message: "This import is already running." });
+    expect(r).toMatchObject({
+      existing: true,
+      status: "running",
+      message: "This import is already running.",
+    });
     expect(fetches).toBe(0);
     expect(log).toEqual([]);
   });

@@ -38,6 +38,7 @@ import { consumeGrowthDraft, consumeGrowthContext, growthDraftKey } from "@/lib/
 import { NovaAvatar } from "@/components/app/nova-avatar";
 import { NOVA_NAME } from "@/lib/nova";
 import { GrowthJourney } from "@/components/growth/growth-journey";
+import { ConversationHistoryStatus } from "@/components/app/conversation-history-status";
 
 export const Route = createFileRoute("/_authenticated/app/growth-officer")({
   head: () => localHead("officer"),
@@ -54,7 +55,7 @@ const STARTERS = [
   "officer.starter.strategy",
 ] as const;
 
-function GrowthOfficer() {
+export function GrowthOfficer() {
   const o = useOrg();
   const qc = useQueryClient();
   const ask = useServerFn(askGrowthOfficer);
@@ -229,6 +230,13 @@ function GrowthOfficer() {
       qc.invalidateQueries({ queryKey: ["billing"] });
     }
   }
+  function startNewConversation() {
+    setConv(null);
+    setText("");
+    setExecutionContext([]);
+    setDeepAnalysis(false);
+    setPending(null);
+  }
   const allowed = can(o.workspaceRole, "ai.use");
   const list = msgs.data ?? [];
   const verified = context.data?.filter((f) => f.verified) ?? [];
@@ -277,15 +285,7 @@ function GrowthOfficer() {
             >
               <Download />
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={busy}
-              onClick={() => {
-                setConv(null);
-                setText("");
-              }}
-            >
+            <Button variant="outline" size="sm" disabled={busy} onClick={startNewConversation}>
               <Plus />
               {t("officer.newConversation")}
             </Button>
@@ -295,19 +295,12 @@ function GrowthOfficer() {
       <div className="grid min-h-[560px] gap-6 lg:grid-cols-[176px_minmax(0,1fr)] xl:grid-cols-[176px_minmax(0,1fr)_224px]">
         <aside className="hidden min-w-0 flex-col border-r border-border pr-4 lg:flex">
           <p className="section-label mb-4">{t("officer.conversations")}</p>
-          {convs.isLoading && (
-            <p role="status" className="text-xs text-muted-foreground">
-              {t("officer.loadingHistory")}
-            </p>
-          )}
-          {convs.isError && (
-            <p role="alert" className="text-xs text-destructive">
-              {t("officer.historyFailed")}
-              <Button variant="link" size="sm" onClick={() => convs.refetch()}>
-                {t("officer.retry")}
-              </Button>
-            </p>
-          )}
+          <ConversationHistoryStatus
+            loading={convs.isLoading}
+            error={convs.isError}
+            empty={!convs.data?.length}
+            onRetry={() => void convs.refetch()}
+          />
           <div className="max-h-[600px] space-y-1 overflow-y-auto">
             {convs.data?.map((c) => (
               <Button
@@ -324,9 +317,6 @@ function GrowthOfficer() {
               </Button>
             ))}
           </div>
-          {!convs.isLoading && !convs.data?.length && (
-            <p className="text-xs text-muted-foreground">{t("officer.noConversations")}</p>
-          )}
           <Button variant="link" size="sm" className="mt-5 justify-start px-0" asChild>
             <Link to="/app/activity">
               {t("officer.activity")} <ArrowUpRight />
@@ -334,13 +324,16 @@ function GrowthOfficer() {
           </Button>
         </aside>
         <div className="flex min-w-0 flex-col">
-          <div className="mb-4 flex lg:hidden">
+          <div className="mb-4 lg:hidden" data-testid="mobile-conversation-history">
             <select
               aria-label={t("officer.conversation")}
               className="min-h-11 w-full min-w-0 rounded-md border border-border bg-card px-3 text-sm"
               disabled={busy}
               value={conv ?? ""}
-              onChange={(e) => setConv(e.target.value || null)}
+              onChange={(e) => {
+                if (e.target.value) setConv(e.target.value);
+                else startNewConversation();
+              }}
             >
               <option value="">{t("officer.newConversation")}</option>
               {convs.data?.map((c) => (
@@ -349,6 +342,12 @@ function GrowthOfficer() {
                 </option>
               ))}
             </select>
+            <ConversationHistoryStatus
+              loading={convs.isLoading}
+              error={convs.isError}
+              empty={!convs.data?.length}
+              onRetry={() => void convs.refetch()}
+            />
           </div>
           <div className="min-h-[200px] flex-1 lg:min-h-[310px]">
             {msgs.isLoading && (

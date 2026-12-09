@@ -15,6 +15,14 @@ export const pages = defineArea("pages", {
     "pages.int.nothingChanged": "Nothing is changed in {name}. Needs: {req}.",
     "pages.int.notInstalled":
       "Read-only data connections are not switched on for this workspace yet. Nothing is imported until they are.",
+    "pages.int.loading": "Checking the latest information…",
+    "pages.int.retry": "Retry",
+    "pages.int.connectionsFailed":
+      "Connection status could not be loaded. This does not mean that your sources are disconnected.",
+    "pages.int.historyReadFailed":
+      "Import history could not be loaded. Earlier imports may still exist.",
+    "pages.int.metricsReadFailed":
+      "Tracked metrics could not be loaded. New metrics cannot be added until this succeeds, so duplicates are avoided.",
     "pages.int.notAvailable": "Connection setup is not available yet.",
     "pages.int.openSource": "Open source",
     "pages.int.noMatch": "No sources match these filters.",
@@ -71,11 +79,16 @@ export const pages = defineArea("pages", {
     "pages.int.tracked": "Tracked",
     "pages.int.track": "Track",
     "pages.int.notTracked": "Not tracked",
+    "pages.int.metricsUnknown": "Tracking status unknown",
     "pages.int.currencyNew": "Currency for new revenue metrics",
     "pages.int.currencyAria": "{name} currency",
     "pages.int.monthsAria": "{name} months to import",
     "pages.int.lastMonths": "Last {n} complete month(s)",
     "pages.int.importDone": "{name}: {c} new, {k} corrected, {u} unchanged, {s} skipped.",
+    "pages.int.importRunning": "{name} is already importing. No second import was started.",
+    "pages.int.importAlready": "{name} already completed this import. Nothing was imported twice.",
+    "pages.int.importPartial":
+      "{name} was only partly imported. Check the import history before retrying.",
     "pages.int.importFailed": "Import failed.",
     "pages.int.untracked": "Not tracked: {n} value types.",
     "pages.int.importNow": "Import now",
@@ -208,6 +221,14 @@ export const pages = defineArea("pages", {
     "pages.int.nothingChanged": "Er wordt niets gewijzigd in {name}. Nodig: {req}.",
     "pages.int.notInstalled":
       "Alleen-lezen gegevenskoppelingen staan nog niet aan voor deze werkruimte. Er wordt niets geïmporteerd tot ze aanstaan.",
+    "pages.int.loading": "De nieuwste gegevens worden gecontroleerd…",
+    "pages.int.retry": "Opnieuw proberen",
+    "pages.int.connectionsFailed":
+      "De koppelingsstatus kon niet worden gelezen. Dit betekent niet dat je bronnen losgekoppeld zijn.",
+    "pages.int.historyReadFailed":
+      "De importgeschiedenis kon niet worden gelezen. Eerdere imports kunnen nog bestaan.",
+    "pages.int.metricsReadFailed":
+      "Gevolgde maatstaven konden niet worden gelezen. Je kunt pas nieuwe maatstaven toevoegen als dit lukt; zo voorkom je duplicaten.",
     "pages.int.notAvailable": "Koppelen is nog niet beschikbaar.",
     "pages.int.openSource": "Bron openen",
     "pages.int.noMatch": "Geen bronnen voor deze filters.",
@@ -267,12 +288,19 @@ export const pages = defineArea("pages", {
     "pages.int.tracked": "Gevolgd",
     "pages.int.track": "Volgen",
     "pages.int.notTracked": "Niet gevolgd",
+    "pages.int.metricsUnknown": "Volgstatus onbekend",
     "pages.int.currencyNew": "Munt voor nieuwe omzetmaatstaven",
     "pages.int.currencyAria": "Munt voor {name}",
     "pages.int.monthsAria": "Aantal maanden te importeren uit {name}",
     "pages.int.lastMonths": "Laatste {n} volledige maand(en)",
     "pages.int.importDone":
       "{name}: {c} nieuw, {k} gecorrigeerd, {u} ongewijzigd, {s} overgeslagen.",
+    "pages.int.importRunning":
+      "{name} is al bezig met importeren. Er is geen tweede import gestart.",
+    "pages.int.importAlready":
+      "{name} heeft deze import al afgerond. Er is niets dubbel geïmporteerd.",
+    "pages.int.importPartial":
+      "{name} is slechts deels geïmporteerd. Controleer de importgeschiedenis voor je opnieuw probeert.",
     "pages.int.importFailed": "Import mislukt.",
     "pages.int.untracked": "Niet gevolgd: {n} soorten waarden.",
     "pages.int.importNow": "Nu importeren",
@@ -407,6 +435,14 @@ export const pages = defineArea("pages", {
     "pages.int.nothingChanged": "Rien n’est modifié dans {name}. Requis : {req}.",
     "pages.int.notInstalled":
       "Les connexions en lecture seule ne sont pas encore activées pour cet espace. Rien n’est importé tant qu’elles ne le sont pas.",
+    "pages.int.loading": "Vérification des informations les plus récentes…",
+    "pages.int.retry": "Réessayer",
+    "pages.int.connectionsFailed":
+      "L’état des connexions n’a pas pu être chargé. Cela ne signifie pas que vos sources sont déconnectées.",
+    "pages.int.historyReadFailed":
+      "L’historique des importations n’a pas pu être chargé. Des importations antérieures peuvent encore exister.",
+    "pages.int.metricsReadFailed":
+      "Les indicateurs suivis n’ont pas pu être chargés. Vous ne pouvez pas en ajouter tant que cette lecture échoue, afin d’éviter les doublons.",
     "pages.int.notAvailable": "La connexion n’est pas encore disponible.",
     "pages.int.openSource": "Ouvrir la source",
     "pages.int.noMatch": "Aucune source ne correspond à ces filtres.",
@@ -464,11 +500,17 @@ export const pages = defineArea("pages", {
     "pages.int.tracked": "Suivi",
     "pages.int.track": "Suivre",
     "pages.int.notTracked": "Non suivi",
+    "pages.int.metricsUnknown": "État de suivi inconnu",
     "pages.int.currencyNew": "Devise des nouveaux indicateurs de revenus",
     "pages.int.currencyAria": "Devise pour {name}",
     "pages.int.monthsAria": "Mois à importer depuis {name}",
     "pages.int.lastMonths": "{n} dernier(s) mois complet(s)",
     "pages.int.importDone": "{name} : {c} nouveaux, {k} corrigés, {u} inchangés, {s} ignorés.",
+    "pages.int.importRunning": "{name} importe déjà. Aucune seconde importation n’a été lancée.",
+    "pages.int.importAlready":
+      "{name} a déjà terminé cette importation. Rien n’a été importé en double.",
+    "pages.int.importPartial":
+      "{name} n’a été que partiellement importé. Vérifiez l’historique avant de réessayer.",
     "pages.int.importFailed": "Échec de l’importation.",
     "pages.int.untracked": "Non suivis : {n} types de valeurs.",
     "pages.int.importNow": "Importer maintenant",

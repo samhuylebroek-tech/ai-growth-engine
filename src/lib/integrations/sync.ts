@@ -27,6 +27,7 @@ export type SyncDeps = {
 };
 export type SyncOutcome = {
   runId: string;
+  existing: boolean;
   status: string;
   created: number;
   corrected: number;
@@ -54,6 +55,7 @@ export async function runSync(
   if (run.existing)
     return {
       runId: run.runId,
+      existing: true,
       status: run.status,
       ...empty,
       message:
@@ -78,7 +80,7 @@ export async function runSync(
       skipped: 0,
       error: err.message,
     });
-    return { runId: run.runId, status: "failed", ...empty, message: err.message };
+    return { runId: run.runId, existing: false, status: "failed", ...empty, message: err.message };
   }
   await deps.reportHealth("connected", null);
   const plan = planImports(fetched.values, await deps.listMetrics(), window);
@@ -117,6 +119,7 @@ export async function runSync(
   });
   return {
     runId: run.runId,
+    existing: false,
     status,
     ...c,
     untracked: plan.untracked,

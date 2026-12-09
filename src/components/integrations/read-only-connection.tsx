@@ -19,6 +19,7 @@ import {
 } from "@/lib/integrations.functions";
 
 import { connectionErrorText } from "@/lib/integrations/error-text";
+import { hubKey } from "@/components/integrations/hub-data";
 export type ConnectionInfo = {
   connector_key: string;
   status: string;
@@ -41,12 +42,14 @@ export type ImportRun = {
 type Props = {
   connector: ReadOnlyConnector;
   name: string;
+  orgId: string;
   workspaceId: string;
   connection: ConnectionInfo | null;
   runs: ImportRun[];
   trackedKeys: Set<string>;
   canManage: boolean;
   canImport: boolean;
+  metricsReady: boolean;
   googleReady: boolean;
 };
 
@@ -55,12 +58,14 @@ const isGoogle = (c: ReadOnlyConnector) => c === "google_analytics" || c === "se
 export function ReadOnlyConnection({
   connector,
   name,
+  orgId,
   workspaceId,
   connection,
   runs,
   trackedKeys,
   canManage,
   canImport,
+  metricsReady,
   googleReady,
 }: Props) {
   const qc = useQueryClient();
@@ -93,6 +98,7 @@ export function ReadOnlyConnection({
     qc.invalidateQueries({ queryKey: ["connector-runs"] });
     qc.invalidateQueries({ queryKey: ["performance"] });
     qc.invalidateQueries({ queryKey: ["tracked-metric-keys"] });
+    qc.invalidateQueries({ queryKey: hubKey(orgId, workspaceId) });
   };
   async function run<T>(
     fn: () => Promise<{ ok: true; data: T } | { ok: false; error: string; code?: string }>,
@@ -176,9 +182,7 @@ export function ReadOnlyConnection({
   }
   const provided = READ_ONLY_METRICS[connector];
   const tracked = (key: string, unit: string) =>
-    unit === "currency"
-      ? [...trackedKeys].some((k) => k.startsWith(`${key}_`))
-      : trackedKeys.has(key);
+    trackedKeys.has(unit === "currency" ? `${key}_${currency.toLowerCase()}` : key);
   return (
     <div className="mt-4 space-y-3 border-t border-border pt-3 text-2xs text-muted-foreground">
       {connection?.account_label && <p>{connection.account_label}</p>}
@@ -202,6 +206,8 @@ export function ReadOnlyConnection({
             <span>{metricLabel(m)}</span>
             {tracked(m.key, m.unit) ? (
               <span className="text-success">{tx("pages.int.tracked")}</span>
+            ) : !metricsReady ? (
+              <span>{tx("pages.int.metricsUnknown")}</span>
             ) : canImport ? (
               <Button
                 size="sm"
@@ -255,21 +261,31 @@ export function ReadOnlyConnection({
                       data: { workspaceId, connector, months, requestKey: crypto.randomUUID() },
                     }),
                   (d) => {
-                    const t = tx("pages.int.importDone", {
+                    if (d.status === "running") {
+                      toast.info(tx("pages.int.importRunning", { name }));
+                      return;
+                    }
+                    if (d.status === "failed") {
+                      toast.error(d.message ?? tx("pages.int.importFailed"));
+                      return;
+                    }
+                    if (d.existing) {
+                      toast.info(tx("pages.int.importAlready", { name }));
+                      return;
+                    }
+                    const summary = tx("pages.int.importDone", {
                       name,
                       c: d.created,
                       k: d.corrected,
                       u: d.unchanged,
                       s: d.skipped,
                     });
-                    if (d.status === "failed")
-                      toast.error(d.message ?? tx("pages.int.importFailed"));
-                    else
-                      toast.success(
-                        d.untracked.length
-                          ? `${t} ${tx("pages.int.untracked", { n: d.untracked.length })}`
-                          : t,
-                      );
+                    const t = d.untracked.length
+                      ? `${summary} ${tx("pages.int.untracked", { n: d.untracked.length })}`
+                      : summary;
+                    if (d.status === "partial")
+                      toast.warning(`${tx("pages.int.importPartial", { name })} ${t}`);
+                    else toast.success(t);
                   },
                 )
               }

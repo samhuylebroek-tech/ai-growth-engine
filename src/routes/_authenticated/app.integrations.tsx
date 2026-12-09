@@ -17,6 +17,7 @@ import { integrationsAvailability } from "@/lib/integrations.functions";
 import { useI18n } from "@/lib/i18n";
 import { MESSAGES, type MessageKey } from "@/lib/i18n/messages";
 import { IntegrationHub } from "@/components/integrations/integration-hub";
+import { IntegrationReadState } from "@/components/integrations/integration-read-state";
 import { ChannelHub } from "@/components/integrations/channel-hub";
 import { InboundWebhooks } from "@/components/integrations/inbound-webhooks";
 import {
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/_authenticated/app/integrations")({
   head: () => localHead("integrations"),
   component: Integrations,
 });
-function Integrations() {
+export function Integrations() {
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const o = useOrg();
@@ -120,8 +121,15 @@ function Integrations() {
     queryFn: () => availability(),
     staleTime: 300_000,
   });
-  const statusOf = (key: string, implemented: boolean) =>
-    implemented ? "implemented" : (connections.data?.rows.get(key)?.status ?? "not_configured");
+  const statusOf = (key: string, implemented: boolean) => {
+    if (key in READ_ONLY_METRICS) {
+      if (connections.isLoading) return "pending";
+      if (connections.isError) return "error";
+    }
+    return implemented
+      ? "implemented"
+      : (connections.data?.rows.get(key)?.status ?? "not_configured");
+  };
   const manage = can(o.workspaceRole, "integrations.manage");
   const importer = can(o.workspaceRole, "ai.use");
   const categories = [...new Set(CONNECTORS.map((c) => c.category))];
@@ -135,6 +143,28 @@ function Integrations() {
   return (
     <>
       <PageHeader title={tx("pages.int.title")} description={tx("pages.int.desc")} />
+      <IntegrationReadState
+        loading={connections.isLoading}
+        error={connections.isError}
+        message="pages.int.connectionsFailed"
+        onRetry={() => void connections.refetch()}
+      />
+      {connections.data?.installed && (
+        <>
+          <IntegrationReadState
+            loading={runs.isLoading}
+            error={runs.isError}
+            message="pages.int.historyReadFailed"
+            onRetry={() => void runs.refetch()}
+          />
+          <IntegrationReadState
+            loading={tracked.isLoading}
+            error={tracked.isError}
+            message="pages.int.metricsReadFailed"
+            onRetry={() => void tracked.refetch()}
+          />
+        </>
+      )}
       <ChannelHub
         connected={
           new Set(
@@ -208,16 +238,20 @@ function Integrations() {
             <p className="mt-1 text-2xs text-muted-foreground">{catLabel(c.category)}</p>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{descOf(c)}</p>
             {c.key in READ_ONLY_METRICS &&
-              (connections.data?.installed && o.workspace ? (
+              (connections.isLoading || connections.isError ? null : connections.data?.installed &&
+                o.workspace &&
+                o.org ? (
                 <ReadOnlyConnection
                   connector={c.key as ReadOnlyConnector}
                   name={nameOf(c)}
+                  orgId={o.org.id}
                   workspaceId={o.workspace.id}
                   connection={connections.data.rows.get(c.key) ?? null}
                   runs={(runs.data ?? []).filter((r) => r.connector_key === c.key)}
                   trackedKeys={tracked.data ?? new Set()}
                   canManage={manage}
                   canImport={importer}
+                  metricsReady={tracked.data !== undefined && !tracked.isError}
                   googleReady={google.data?.google === true}
                 />
               ) : (

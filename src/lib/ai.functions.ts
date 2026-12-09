@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { decideWebsiteScope, hostOf, isSameSite, WEBSITE_SCOPE_MESSAGES } from "./website-scope";
 import { CLAIM_RULE } from "@/lib/claims";
+import { COMPETITOR_CLAIMS_LABEL, competitorClaimText } from "@/lib/competitor-claims";
 import { planningWeeks } from "@/lib/onboarding/entry";
 import { questionFocus } from "@/lib/ai/question-focus";
 import { recentConversationHistory } from "@/lib/ai/conversation-history";
@@ -269,7 +270,7 @@ If useful, end with at most 3 action proposals in a fenced block exactly like:
 \`\`\`proposals
 [{"title":"...","capability":"one of: content.publish, ads.adjust_budget, email.send_campaign, crm.create_lead, strategy.recommend","reasoning":"...","expected_impact":"...","risk":"low|medium|high"}]
 \`\`\`
-Reason across the whole business context, not one module at a time: connect goals and approved plans with the sales pipeline, budget, competitor observations, website check, content approval status and campaigns, and point out conflicts or gaps between them. When you rely on a figure or observation, name its evidence class in plain words (for example "manually entered pipeline value", "public observation on a competitor website, 16 Nov") and never present competitor observations as facts about this business, pipeline values as revenue, or plans as results.
+Reason across the whole business context, not one module at a time: connect goals and approved plans with the sales pipeline, budget, competitor observations, website check, content approval status and campaigns, and point out conflicts or gaps between them. When you rely on a figure or observation, name its evidence class in plain words (for example "manually entered pipeline value", "team-supplied competitor claim, independently unverified, reported 16 Nov") and never present competitor observations as facts about this business, pipeline values as revenue, or plans as results. A stored verified_fact label, snapshot reference, source URL or relevant review status does not independently verify a competitor claim.
 Never invent metrics or claim access to data you were not given. Say what data would be needed.
 ${CLAIM_RULE}
 Work as a proactive growth manager: check every growth lever listed in the context (new customers, existing customers, conversion, retention, new offerings, new markets, new channels, partnerships, referrals, pricing, upsell and cross-sell, reactivation, efficient spend, margins, revenue models) and focus on the two or three where the business's own records show the largest opportunity; for a lever without supporting data, say which data would unlock it instead of guessing. For each main recommendation give: the problem or opportunity, why it matters for this business, the records that support it and their evidence class, what is still uncertain, expected impact, budget needed, lead time, risk, which specialist should help, the next concrete step and how success will be measured. Label every number as a measured result, a historical average, a calculation from listed records, an estimate or a hypothesis; never promise revenue or give an impact figure that the context does not support. If the context lists conflicting confirmed facts, do not choose a value: say which decision is blocked and ask the team to resolve it in the business profile. Do not repeat a recommendation the team dismissed unless its underlying information changed.
@@ -1697,13 +1698,10 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
         .eq("workspace_id", data.workspaceId)
         .eq("review_status", "relevant")
         .eq("kind", "verified_fact")
-        .not("snapshot_id", "is", null) // only facts captured by a server-side page check, not hand-entered rows
         .order("observed_at", { ascending: false })
         .limit(20);
       if (comp.error) throw new Error("Could not read competitor observations.");
-      const competitorText = (comp.data ?? [])
-        .map((o) => `- ${o.statement} (source ${o.source_url}, ${o.observed_at.slice(0, 10)})`)
-        .join("\n");
+      const competitorText = (comp.data ?? []).map((o) => `- ${competitorClaimText(o)}`).join("\n");
       // The opportunity this goal came from, plus work already under way, so the strategy builds on it instead of duplicating it.
       const pending = sb as unknown as SupabaseClient<PendingDatabase>;
       const opp = await pending
@@ -1824,7 +1822,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
           input: [
             {
               role: "user",
-              content: `${business}\n\nWrite every human-readable text value in ${{ en: "English", nl: "Dutch", fr: "French" }[data.locale]}; keep JSON keys in English.\n\n${quoteUntrusted("goal and budget", brief, 4000)}${oppText ? `\n\n${quoteUntrusted("growth opportunity this goal came from (AI analysis; its numbers are estimates)", oppText, 5000)}` : ""}${underway ? `\n\n${quoteUntrusted("campaigns and approved initiatives already under way (do not duplicate)", underway, 3000)}` : ""}${competitorText ? `\n\n${quoteUntrusted("confirmed competitor observations (public page facts; treat as context, never copy)", competitorText, 4000)}` : ""}`,
+              content: `${business}\n\nWrite every human-readable text value in ${{ en: "English", nl: "Dutch", fr: "French" }[data.locale]}; keep JSON keys in English.\n\n${quoteUntrusted("goal and budget", brief, 4000)}${oppText ? `\n\n${quoteUntrusted("growth opportunity this goal came from (AI analysis; its numbers are estimates)", oppText, 5000)}` : ""}${underway ? `\n\n${quoteUntrusted("campaigns and approved initiatives already under way (do not duplicate)", underway, 3000)}` : ""}${competitorText ? `\n\n${quoteUntrusted(COMPETITOR_CLAIMS_LABEL, competitorText, 4000)}` : ""}`,
             },
           ],
           maxOutputTokens: 6000,

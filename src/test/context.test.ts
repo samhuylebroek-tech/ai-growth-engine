@@ -682,15 +682,17 @@ describe("unified business context — domain sources", () => {
     expect(context).toContain("not invoiced or audited revenue");
     expect(context).not.toMatch(/EUR 5000|EUR 2000|USD 2000/);
   });
-  it("labels competitor observations with source and date, never as facts about this business", async () => {
+  it("keeps competitor claims visible as team-supplied and independently unverified", async () => {
     const context = await build();
     const competitors = context.slice(
       context.indexOf("## COMPETITOR INTELLIGENCE"),
       context.indexOf("## WEBSITE"),
     );
-    expect(competitors).toContain("about the competitor, never about this business");
+    expect(competitors).toContain("about competitors, never this business");
+    expect(competitors).toContain("independently unverified");
+    expect(competitors).not.toContain("public observation");
     expect(competitors).toMatch(
-      /Rival Bakery · offering · marked relevant · public observation, seen 2026-11-16, source https:\/\/rival\.example\/delivery: Offers same-day delivery/,
+      /Rival Bakery · offering · marked relevant · \[team-supplied competitor claim; independently unverified\] Offers same-day delivery \(reported source https:\/\/rival\.example\/delivery, reported observation date 2026-11-16\)/,
     );
     expect(competitors).toMatch(/team interpretation, not evidence: They seem weak on weekends/);
     expect(competitors).toMatch(/Old homepage title/);
@@ -702,6 +704,7 @@ describe("unified business context — domain sources", () => {
       context.indexOf("## ACTIVE GROWTH GOALS"),
     );
     expect(verified).not.toContain("same-day delivery");
+    expect(verified).toContain("confirmed by this business");
   });
   it("marks a goal without a measured baseline as not measurable and never assumes one", async () => {
     const context = await build();
