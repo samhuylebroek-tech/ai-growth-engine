@@ -21,6 +21,7 @@ export type PersonalExport = {
   generated_at: string;
   complete: boolean;
   truncated: string[];
+  unavailable: string[];
   account: { id: string; email: string | null };
   profile: JsonRecord | null;
   organization_memberships: JsonRecord[];
@@ -57,31 +58,41 @@ export const exportMyData = createServerFn({ method: "GET" })
           .maybeSingle(),
         sb
           .from("organization_members")
-          .select("org_id,role,created_at")
+          .select("org_id,role,created_at", { count: "exact" })
           .eq("user_id", context.userId)
           .order("org_id")
           .limit(MAX_MEMBERSHIPS + 1),
         sb
           .from("workspace_members")
-          .select("workspace_id,role,created_at")
+          .select("workspace_id,role,created_at", { count: "exact" })
           .eq("user_id", context.userId)
           .order("workspace_id")
           .limit(MAX_MEMBERSHIPS + 1),
         sb
           .from("conversations")
-          .select("id,org_id,workspace_id,title,created_at")
+          .select("id,org_id,workspace_id,title,created_at", { count: "exact" })
           .eq("user_id", context.userId)
           .order("id")
           .limit(MAX_CONVERSATIONS + 1),
       ]);
-      const profile = required(profileResult);
+      if (profileResult.error) throw new Error("privacy_read_failed");
+      const profile = profileResult.data;
       const orgMemberships = required(orgResult);
       const workspaceMemberships = required(workspaceResult);
       const conversationRows = required(conversationResult);
       const truncated: string[] = [];
-      if (orgMemberships.length > MAX_MEMBERSHIPS) truncated.push("organization_memberships");
-      if (workspaceMemberships.length > MAX_MEMBERSHIPS) truncated.push("workspace_memberships");
-      if (conversationRows.length > MAX_CONVERSATIONS) truncated.push("conversations");
+      if (
+        orgResult.count === null ||
+        workspaceResult.count === null ||
+        conversationResult.count === null
+      )
+        throw new Error("privacy_read_failed");
+      if (orgResult.count > Math.min(orgMemberships.length, MAX_MEMBERSHIPS))
+        truncated.push("organization_memberships");
+      if (workspaceResult.count > Math.min(workspaceMemberships.length, MAX_MEMBERSHIPS))
+        truncated.push("workspace_memberships");
+      if (conversationResult.count > Math.min(conversationRows.length, MAX_CONVERSATIONS))
+        truncated.push("conversations");
       const conversations = conversationRows.slice(0, MAX_CONVERSATIONS);
       const messages: JsonRecord[] = [];
       for (
@@ -100,7 +111,7 @@ export const exportMyData = createServerFn({ method: "GET" })
         messages.push(...required(result));
       }
       if (messages.length > MAX_MESSAGES) truncated.push("messages");
-      if (conversations.length === MAX_CONVERSATIONS) {
+      if (conversations.length > 0) {
         const countResult = await sb
           .from("messages")
           .select("id", { count: "exact", head: true })
@@ -108,8 +119,11 @@ export const exportMyData = createServerFn({ method: "GET" })
             "conversation_id",
             conversations.map((row) => row.id),
           );
-        if (countResult.error) throw new Error("privacy_read_failed");
-        if ((countResult.count ?? 0) > messages.length && !truncated.includes("messages"))
+        if (countResult.error || countResult.count === null) throw new Error("privacy_read_failed");
+        if (
+          countResult.count > messages.slice(0, MAX_MESSAGES).length &&
+          !truncated.includes("messages")
+        )
           truncated.push("messages");
       }
       const pending = sb as unknown as SupabaseClient<PendingDatabase>;
@@ -117,6 +131,7 @@ export const exportMyData = createServerFn({ method: "GET" })
         .from("privacy_deletion_requests")
         .select(
           "id,org_id,scope,status,requested_at,account_ended_at,retain_until,cancelled_at,reviewed_at,completed_at",
+          { count: "exact" },
         )
         .eq("user_id", context.userId)
         .order("requested_at", { ascending: false })
@@ -124,18 +139,23 @@ export const exportMyData = createServerFn({ method: "GET" })
       if (requestResult.error && !isNotInstalled(requestResult.error))
         throw new Error("privacy_read_failed");
       const requests = requestResult.error ? [] : (requestResult.data ?? []);
-      if (requests.length > MAX_REQUESTS) truncated.push("deletion_requests");
+      if (!requestResult.error && requestResult.count === null)
+        throw new Error("privacy_read_failed");
+      if ((requestResult.count ?? 0) > Math.min(requests.length, MAX_REQUESTS))
+        truncated.push("deletion_requests");
+      const unavailable = requestResult.error ? ["deletion_requests"] : [];
       return {
         ok: true,
         export: {
           format: "ai-growth-engine-personal-export-v1",
           generated_at: new Date().toISOString(),
-          complete: truncated.length === 0,
+          complete: truncated.length === 0 && unavailable.length === 0,
           truncated,
+          unavailable,
           account: { id: context.userId, email: user.data.user.email ?? null },
           profile: profile as JsonRecord | null,
-          organization_memberships: orgMemberships as JsonRecord[],
-          workspace_memberships: workspaceMemberships as JsonRecord[],
+          organization_memberships: orgMemberships.slice(0, MAX_MEMBERSHIPS) as JsonRecord[],
+          workspace_memberships: workspaceMemberships.slice(0, MAX_MEMBERSHIPS) as JsonRecord[],
           conversations: conversations as JsonRecord[],
           messages: messages.slice(0, MAX_MESSAGES) as JsonRecord[],
           deletion_requests: requests.slice(0, MAX_REQUESTS) as JsonRecord[],
@@ -153,19 +173,25 @@ export const getMyPrivacyRequests = createServerFn({ method: "GET" })
     async ({
       context,
     }): Promise<
-      { ok: true; requests: PrivacyRequestRow[] } | { ok: false; error: "failed" | "not_installed" }
+      | { ok: true; requests: PrivacyRequestRow[]; truncated: boolean }
+      | { ok: false; error: "failed" | "not_installed" }
     > => {
       setResponseHeader("Cache-Control", "private, no-store");
       const sb = context.supabase as unknown as SupabaseClient<PendingDatabase>;
       const result = await sb
         .from("privacy_deletion_requests")
-        .select("*")
+        .select("*", { count: "exact" })
         .eq("user_id", context.userId)
         .order("requested_at", { ascending: false })
-        .limit(100);
+        .limit(MAX_REQUESTS + 1);
       if (result.error)
         return { ok: false, error: isNotInstalled(result.error) ? "not_installed" : "failed" };
-      return { ok: true, requests: result.data };
+      if (result.count === null) return { ok: false, error: "failed" };
+      return {
+        ok: true,
+        requests: result.data.slice(0, MAX_REQUESTS),
+        truncated: result.count > Math.min(result.data.length, MAX_REQUESTS),
+      };
     },
   );
 

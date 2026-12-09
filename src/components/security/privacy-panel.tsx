@@ -9,6 +9,7 @@ import { deliverFile } from "@/lib/file-download";
 import { useI18n } from "@/lib/i18n";
 import { useOrg } from "@/lib/org-context";
 import type { MessageKey } from "@/lib/i18n/messages";
+import { SUPPORT_EMAIL, supportMailto } from "@/lib/legal";
 import {
   cancelPrivacyRequest,
   exportMyData,
@@ -18,6 +19,11 @@ import {
 } from "@/lib/privacy.functions";
 
 export function PrivacyPanel() {
+  const o = useOrg();
+  return <PrivacyPanelContent key={`${o.userId}:${o.org?.id ?? ""}:${o.workspace?.id ?? ""}`} />;
+}
+
+function PrivacyPanelContent() {
   const { t, tag } = useI18n();
   const o = useOrg();
   const qc = useQueryClient();
@@ -30,12 +36,14 @@ export function PrivacyPanel() {
     blob: Blob;
     filename: string;
     incomplete: string[];
+    complete: boolean;
   } | null>(null);
   const [confirmPersonal, setConfirmPersonal] = useState(false);
   const [confirmCustomer, setConfirmCustomer] = useState(false);
   const requests = useQuery({
-    queryKey: ["privacy-requests"],
+    queryKey: ["privacy-requests", o.userId],
     queryFn: () => getMyPrivacyRequests(),
+    retry: false,
   });
 
   async function prepareExport() {
@@ -54,8 +62,11 @@ export function PrivacyPanel() {
       setDownload({
         blob,
         filename: `ai-growth-engine-personal-${new Date().toISOString().slice(0, 10)}.json`,
-        incomplete: data.truncated,
+        incomplete: [...new Set([...data.truncated, ...data.unavailable])],
+        complete: data.complete,
       });
+    } catch {
+      toast.error(t("legal.account.failed"));
     } finally {
       setBusy(null);
     }
@@ -85,6 +96,8 @@ export function PrivacyPanel() {
       setConfirmCustomer(false);
       toast.success(t("legal.account.requested"));
       await qc.invalidateQueries({ queryKey: ["privacy-requests"] });
+    } catch {
+      toast.error(t("legal.account.requestFailed"));
     } finally {
       setBusy(null);
     }
@@ -100,6 +113,8 @@ export function PrivacyPanel() {
       }
       toast.success(t("legal.account.cancelled"));
       await qc.invalidateQueries({ queryKey: ["privacy-requests"] });
+    } catch {
+      toast.error(t("legal.account.requestFailed"));
     } finally {
       setBusy(null);
     }
@@ -120,12 +135,18 @@ export function PrivacyPanel() {
         </Button>
         {download && (
           <div className="mt-4 rounded-lg border border-border bg-surface p-4">
-            {download.incomplete.length > 0 && (
+            {!download.complete && (
               <p role="alert" className="mb-3 text-sm text-warning">
                 {t("legal.account.incomplete", { parts: download.incomplete.join(", ") })}
               </p>
             )}
-            <Button onClick={() => void deliverFile(download.blob, download.filename)}>
+            <Button
+              onClick={() =>
+                void deliverFile(download.blob, download.filename).catch(() =>
+                  toast.error(t("legal.account.failed")),
+                )
+              }
+            >
               <Download />
               {t("legal.account.download")}
             </Button>
@@ -142,6 +163,11 @@ export function PrivacyPanel() {
             {t("legal.account.preparing")}
           </p>
         )}
+        {requests.isError && (
+          <p role="alert" className="mt-3 text-sm text-warning">
+            {t("legal.account.loadFailed")}
+          </p>
+        )}
         {requests.data && !requests.data.ok && (
           <p role="status" className="mt-3 text-sm text-muted-foreground">
             {t(
@@ -149,6 +175,21 @@ export function PrivacyPanel() {
                 ? "legal.account.notInstalled"
                 : "legal.account.requestFailed",
             )}
+          </p>
+        )}
+        {(requests.isError || (requests.data && !requests.data.ok)) && (
+          <Button
+            className="mt-3"
+            variant="outline"
+            disabled={requests.isFetching}
+            onClick={() => void requests.refetch()}
+          >
+            {t("legal.account.retry")}
+          </Button>
+        )}
+        {requests.data?.ok && requests.data.truncated && (
+          <p role="status" className="mt-3 text-sm text-warning">
+            {t("legal.account.historyLimited")}
           </p>
         )}
         {requests.data?.ok && requests.data.requests.length === 0 && (
@@ -166,6 +207,9 @@ export function PrivacyPanel() {
                     {t(`legal.account.status.${request.status}` as MessageKey)}
                   </span>
                 </div>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t(`legal.account.explain.${request.status}` as MessageKey)}
+                </p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {new Date(request.requested_at).toLocaleString(tag)}
                 </p>
@@ -244,6 +288,17 @@ export function PrivacyPanel() {
           </Button>
         </section>
       )}
+      <aside className="border-t border-border pt-6">
+        <p className="text-sm leading-6 text-muted-foreground">{t("legal.account.help")}</p>
+        {SUPPORT_EMAIL && (
+          <a
+            className="mt-2 inline-block text-sm text-primary underline underline-offset-4"
+            href={supportMailto() ?? undefined}
+          >
+            {SUPPORT_EMAIL}
+          </a>
+        )}
+      </aside>
     </div>
   );
 }

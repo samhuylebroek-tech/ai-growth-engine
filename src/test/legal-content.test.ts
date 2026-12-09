@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CUSTOMER_RETENTION_DAYS, LEGAL_PROVIDER } from "@/lib/legal";
 import { translate } from "@/lib/i18n/messages";
 import { CONSENT_DEFAULTS } from "@/lib/consent-defaults";
+import { CONSENT_MAX_AGE_MS, CONSENT_COUNTRIES } from "@/lib/consent-rules";
 
 describe("owner-confirmed legal and privacy rules", () => {
   it("uses Mona and exactly 90 days in every language", () => {
@@ -16,8 +17,9 @@ describe("owner-confirmed legal and privacy rules", () => {
   });
 
   it("denies analytics by default in consent regions and remembers accept longer than reject", () => {
-    expect(CONSENT_DEFAULTS).toContain('analytics_storage: "denied"');
-    expect(CONSENT_DEFAULTS).toContain("CA-QC");
-    expect(CONSENT_DEFAULTS).toContain("365 * 86400000");
+    expect(CONSENT_DEFAULTS).toContain('regional[signal] = "denied"');
+    expect(CONSENT_COUNTRIES).toContain("CA");
+    expect(CONSENT_MAX_AGE_MS.granted).toBe(365 * 86400000);
+    expect(CONSENT_MAX_AGE_MS.denied).toBe(183 * 86400000);
   });
 });

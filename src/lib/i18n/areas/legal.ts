@@ -128,7 +128,23 @@ export const legal = defineArea("legal", {
     "legal.account.preparing": "Preparing…",
     "legal.account.download": "Download JSON export",
     "legal.account.incomplete":
-      "The export reached a safety limit and is marked incomplete: {parts}.",
+      "Some export sections are missing or capped; the file is marked incomplete: {parts}.",
+    "legal.account.loadFailed": "Your request history could not be loaded. No changes were made.",
+    "legal.account.retry": "Retry loading",
+    "legal.account.historyLimited":
+      "Only the latest 100 requests are shown. Prepare an export or contact Mona for additional history.",
+    "legal.account.help":
+      "This page records requests, not account closure or automatic deletion. For additional access, omitted data or help with a request, contact Mona.",
+    "legal.account.explain.pending":
+      "Your request is awaiting review. Nothing has been deleted or closed.",
+    "legal.account.explain.retained":
+      "The retention period is recorded. Account closure and eventual deletion require separate authorized handling; this status does not confirm either.",
+    "legal.account.explain.cancelled":
+      "This request is no longer active. This does not undo any separately completed action.",
+    "legal.account.explain.rejected":
+      "This request was rejected after review. Contact Mona for the reason or further assistance.",
+    "legal.account.explain.completed":
+      "The request is marked completed. Ask Mona for confirmation of which actions were carried out.",
     "legal.account.failed":
       "Your data could not be exported. Nothing was downloaded; please retry.",
     "legal.account.requests": "Deletion requests",
@@ -305,7 +321,24 @@ export const legal = defineArea("legal", {
     "legal.account.preparing": "Voorbereiden…",
     "legal.account.download": "JSON-export downloaden",
     "legal.account.incomplete":
-      "De export bereikte een veiligheidslimiet en is als onvolledig gemarkeerd: {parts}.",
+      "Sommige onderdelen ontbreken of zijn afgekapt; het bestand is als onvolledig gemarkeerd: {parts}.",
+    "legal.account.loadFailed":
+      "Je verzoekgeschiedenis kon niet worden geladen. Er is niets gewijzigd.",
+    "legal.account.retry": "Opnieuw laden",
+    "legal.account.historyLimited":
+      "Alleen de laatste 100 verzoeken worden getoond. Bereid een export voor of contacteer Mona voor aanvullende geschiedenis.",
+    "legal.account.help":
+      "Deze pagina registreert verzoeken, geen accountsluiting of automatische verwijdering. Contacteer Mona voor aanvullende inzage, ontbrekende gegevens of hulp bij een verzoek.",
+    "legal.account.explain.pending":
+      "Je verzoek wacht op beoordeling. Er is niets verwijderd of gesloten.",
+    "legal.account.explain.retained":
+      "De bewaartermijn is geregistreerd. Accountsluiting en latere verwijdering vragen afzonderlijke bevoegde uitvoering; deze status bevestigt geen van beide.",
+    "legal.account.explain.cancelled":
+      "Dit verzoek is niet langer actief. Dit maakt een afzonderlijk uitgevoerde handeling niet ongedaan.",
+    "legal.account.explain.rejected":
+      "Dit verzoek is na beoordeling afgewezen. Contacteer Mona voor de reden of verdere hulp.",
+    "legal.account.explain.completed":
+      "Het verzoek staat als afgehandeld geregistreerd. Vraag Mona welke handelingen daadwerkelijk zijn uitgevoerd.",
     "legal.account.failed":
       "Je gegevens konden niet worden geëxporteerd. Er is niets gedownload; probeer opnieuw.",
     "legal.account.requests": "Verwijderverzoeken",
@@ -482,7 +515,23 @@ export const legal = defineArea("legal", {
     "legal.account.preparing": "Préparation…",
     "legal.account.download": "Télécharger l’export JSON",
     "legal.account.incomplete":
-      "L’export a atteint une limite de sécurité et est marqué incomplet : {parts}.",
+      "Certaines sections sont manquantes ou limitées ; le fichier est marqué incomplet : {parts}.",
+    "legal.account.loadFailed": "Votre historique n’a pas pu être chargé. Rien n’a été modifié.",
+    "legal.account.retry": "Recharger",
+    "legal.account.historyLimited":
+      "Seules les 100 dernières demandes sont affichées. Préparez un export ou contactez Mona pour un historique supplémentaire.",
+    "legal.account.help":
+      "Cette page enregistre des demandes, pas la fermeture du compte ni une suppression automatique. Contactez Mona pour un accès supplémentaire, des données manquantes ou une aide.",
+    "legal.account.explain.pending":
+      "Votre demande attend un examen. Rien n’a été supprimé ni fermé.",
+    "legal.account.explain.retained":
+      "La période de conservation est enregistrée. La fermeture et la suppression nécessitent un traitement autorisé distinct ; ce statut ne confirme aucune de ces actions.",
+    "legal.account.explain.cancelled":
+      "Cette demande n’est plus active. Cela n’annule pas une action réalisée séparément.",
+    "legal.account.explain.rejected":
+      "Cette demande a été rejetée après examen. Contactez Mona pour connaître le motif ou obtenir de l’aide.",
+    "legal.account.explain.completed":
+      "La demande est marquée comme traitée. Demandez à Mona quelles actions ont effectivement été réalisées.",
     "legal.account.failed":
       "Vos données n’ont pas pu être exportées. Rien n’a été téléchargé ; réessayez.",
     "legal.account.requests": "Demandes de suppression",

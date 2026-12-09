@@ -1,0 +1,97 @@
+{
+  "read_at": "2026-12-09",
+  "new_scan_started": false,
+  "note": "Existing saved findings, not a scan of final changes; none hidden or closed in this round.",
+  "findings": [
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_23e50e173c529a26",
+      "name": "Any workspace member can inject assistant messages",
+      "level": "warn",
+      "description": "Any workspace member can insert fabricated assistant replies into an AI conversation, so later answers can be steered by content they control.",
+      "last_recorded_at": "2026-12-08T18:55:05.879338612Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_2c842d02b573a0fc",
+      "name": "Any workspace member can choose the AI reviewer's role",
+      "level": "warn",
+      "description": "Any workspace member can choose the specialist identity guiding an AI review, so its assessment may be biased rather than independent.",
+      "last_recorded_at": "2026-12-08T13:12:00.757967189Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_31e07cbbefd73d59",
+      "name": "Any workspace member can direct competitor checks at any public site",
+      "level": "warn",
+      "description": "Any workspace member can make competitor checks contact a website they choose, so other sites can receive unsolicited traffic from your app.",
+      "last_recorded_at": "2026-12-01T07:33:50.098521927Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_39086fe0d56a2307",
+      "name": "Any workspace member can pass off false competitor facts as confirmed",
+      "level": "warn",
+      "description": "Any workspace member can make false competitor claims appear confirmed, so AI recommendations may rely on fabricated market information.",
+      "last_recorded_at": "2026-12-08T18:55:05.879338612Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_7f4b7179f39bf4e4",
+      "name": "Any workspace editor can direct website analysis to any site",
+      "level": "warn",
+      "description": "Any workspace editor can make website analysis contact an outside site they choose, so that site can receive unsolicited traffic from your app.",
+      "last_recorded_at": "2026-12-08T13:12:00.757967189Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_ad7dbe78aa331828",
+      "name": "Any workspace member can trigger official rate imports",
+      "level": "warn",
+      "description": "Any workspace member can trigger official rate imports, so finance updates are not limited to your administrators.",
+      "last_recorded_at": "2026-12-08T18:55:05.879338612Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_b41e8dfe253c4fc2",
+      "name": "Public lead form can change another CRM contact's phone",
+      "level": "error",
+      "description": "Anyone can invoke this SECURITY DEFINER RPC, select an existing CRM contact by supplied email, and update its empty phone field without authorization.",
+      "last_recorded_at": "2026-12-08T13:12:00.757967189Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_d0a868160ff329b5",
+      "name": "Any workspace member can direct SEO checks at any public site",
+      "level": "warn",
+      "description": "Any workspace member can make SEO checks contact a website they choose, so other sites can receive unsolicited traffic from your app.",
+      "last_recorded_at": "2026-12-08T18:55:05.879338612Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "agent_security_v2",
+      "id": "lov_finding_f8c036ed6ce97a35",
+      "name": "Any workspace member can import official rates",
+      "level": "warn",
+      "description": "Any workspace member can add official conversion rates, so business reports may use new financial rates without a finance administrator's approval.",
+      "last_recorded_at": "2026-12-08T18:55:05.879338612Z",
+      "access_basis": null
+    },
+    {
+      "scanner": "lov_pgscan",
+      "id": "lov_db_rls_tautology_permissive_v1_11632a94c1dfa17e",
+      "name": "Whoever signs up can read every record in rate_limit_policies",
+      "level": "error",
+      "description": "An access rule on rate_limit_policies lets whoever signs up read every record in it, with no limit on which ones they can see.",
+      "last_recorded_at": "2026-12-07T21:44:59.114160695Z",
+      "access_basis": null
+    }
+  ]
+}

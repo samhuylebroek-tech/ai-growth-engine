@@ -1,50 +1,41 @@
-// First head script: Google Consent Mode defaults from the Lovable cookie-consent skill.
-// Analytics is denied in the listed consent regions until the visitor accepts.
-export const CONSENT_DEFAULTS = String.raw`window.consentAskEverywhere = false;
+import {
+  CONSENT_SIGNALS,
+  CONSENT_MAX_AGE_MS,
+  CONSENT_HEAD_REGIONS,
+  decodeConsentAnswer,
+} from "@/lib/consent-rules";
+
+// First head script; generated from the same rules as the interactive banner.
+export const CONSENT_DEFAULTS = `window.consentAskEverywhere = false;
 window.dataLayer = window.dataLayer || [];
-function gtag() {
-  dataLayer.push(arguments);
-}
-var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
-gtag("consent", "default", {
-  analytics_storage: outsideConsentRegions,
-  ad_storage: outsideConsentRegions,
-  ad_user_data: outsideConsentRegions,
-  ad_personalization: outsideConsentRegions,
-});
-gtag("consent", "default", {
-  analytics_storage: "denied",
-  ad_storage: "denied",
-  ad_user_data: "denied",
-  ad_personalization: "denied",
-  wait_for_update: 500,
-  region:
-    "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(
-      ",",
-    ),
-});
+function gtag() { window.dataLayer.push(arguments); }
+window.gtag = gtag;
 (function () {
-  var signals = {
-    analytics: ["analytics_storage"],
-    advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
-  };
+  var signals = ${JSON.stringify(CONSENT_SIGNALS)};
+  var maxAges = ${JSON.stringify(CONSENT_MAX_AGE_MS)};
+  var regions = ${JSON.stringify(CONSENT_HEAD_REGIONS)};
+  var defaultChoice = window.consentAskEverywhere === true ? "denied" : "granted";
+  var defaults = {};
+  var regional = { wait_for_update: 500, region: regions };
+  for (var purpose in signals) {
+    signals[purpose].forEach(function (signal) {
+      defaults[signal] = defaultChoice;
+      regional[signal] = "denied";
+    });
+  }
+  gtag("consent", "default", defaults);
+  gtag("consent", "default", regional);
+  var decode = ${decodeConsentAnswer.toString()};
   for (var purpose in signals) {
     var choice = null;
     try {
-      var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
-      if (
-        saved &&
-        (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))
-      ) {
-        choice = saved.choice;
-      }
+      var answer = decode(localStorage.getItem("cookie_consent_" + purpose), Date.now(), maxAges);
+      if (answer && !(answer.stale && answer.choice === "granted")) choice = answer.choice;
     } catch (e) {}
     if (navigator.globalPrivacyControl === true) choice = "denied";
     if (!choice) continue;
     var update = {};
-    signals[purpose].forEach(function (signal) {
-      update[signal] = choice;
-    });
+    signals[purpose].forEach(function (signal) { update[signal] = choice; });
     gtag("consent", "update", update);
   }
 })();`;

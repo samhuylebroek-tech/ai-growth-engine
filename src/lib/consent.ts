@@ -1,20 +1,14 @@
-const REFUSAL_DAYS = 183;
-
-export type Purpose = "analytics" | "advertising";
-export type Choice = "granted" | "denied";
-
-const PURPOSES = {
-  analytics: ["analytics_storage"],
-  advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
-} satisfies Record<Purpose, string[]>;
+import {
+  CONSENT_SIGNALS as PURPOSES,
+  CONSENT_MAX_AGE_MS,
+  CONSENT_COUNTRIES,
+  decodeConsentAnswer,
+  type Purpose,
+  type Choice,
+} from "@/lib/consent-rules";
+export type { Purpose, Choice } from "@/lib/consent-rules";
 const LEGACY_KEY = "cookie_consent";
-const MAX_AGE_DAYS: Record<Choice, number> = { denied: REFUSAL_DAYS, granted: 365 };
-const DAY_MS = 86_400_000;
 const CHANGE_EVENT = "consent-change";
-const CONSENT_COUNTRIES =
-  "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA".split(
-    ",",
-  );
 let consentRegion: Promise<boolean> | undefined;
 const unsaved: Partial<Record<Purpose, Choice>> = {};
 
@@ -66,10 +60,11 @@ function storedAnswer(purpose: Purpose): { choice: Choice; stale: boolean } | nu
   const pending = unsaved[purpose];
   if (pending) return { choice: pending, stale: false };
   try {
-    const saved = JSON.parse(localStorage.getItem(keyOf(purpose)) ?? "null");
-    const choice = saved?.choice;
-    if ((choice !== "granted" && choice !== "denied") || typeof saved.at !== "number") return null;
-    return { choice, stale: Date.now() - saved.at >= MAX_AGE_DAYS[choice as Choice] * DAY_MS };
+    return decodeConsentAnswer(
+      localStorage.getItem(keyOf(purpose)),
+      Date.now(),
+      CONSENT_MAX_AGE_MS,
+    );
   } catch {
     return null;
   }
