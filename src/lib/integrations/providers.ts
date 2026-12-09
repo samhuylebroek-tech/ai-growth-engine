@@ -58,8 +58,16 @@ async function call(f: Fetch, url: string, init: RequestInit, provider: string):
       "insufficient_scope",
       `${provider} refused access: the connection lacks the required read permission.`,
     );
-  if (res.status === 429)
-    throw new ProviderError("error", `${provider} is rate limiting requests. Try again later.`);
+  if (res.status === 429) {
+    const value = Number(res.headers.get("retry-after"));
+    const wait = Number.isFinite(value) && value > 0 ? Math.min(86_400, Math.ceil(value)) : null;
+    throw new ProviderError(
+      "error",
+      wait
+        ? `${provider} is rate limiting requests. Try again in ${wait} seconds.`
+        : `${provider} is rate limiting requests. Try again later.`,
+    );
+  }
   if (!res.ok) throw new ProviderError("error", `${provider} responded with status ${res.status}.`);
   try {
     return await res.json();
@@ -133,6 +141,18 @@ export async function fetchSearchConsole(
 ): Promise<FetchResult> {
   if (!/^(https:\/\/|sc-domain:)[^\s]{3,200}$/.test(siteUrl))
     throw new ProviderError("error", "The Search Console property is not valid.");
+  const sites = (await call(
+    f,
+    "https://www.googleapis.com/webmasters/v3/sites",
+    { headers: { authorization: `Bearer ${accessToken}` } },
+    "Search Console",
+  )) as { siteEntry?: { siteUrl?: string; permissionLevel?: string }[] };
+  const selected = (sites.siteEntry ?? []).find((site) => site.siteUrl === siteUrl);
+  if (!selected || selected.permissionLevel === "siteUnverifiedUser")
+    throw new ProviderError(
+      "insufficient_scope",
+      "The selected Search Console property is not verified for this connection. Reconnect or choose a verified property.",
+    );
   const resp = (await call(
     f,
     `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`,
