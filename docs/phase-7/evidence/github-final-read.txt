@@ -1,0 +1,6 @@
+Branch        product/operating-system-experience-blueprint
+Local HEAD    79628150a0180ecd2993a46da9afc1438d994b47 (uncommitted changes present)
+GitHub HEAD   54f54af4ba8dc1ce128c601aa6d5478b08c1bac9
+Sync          Not synchronized (local commit not on GitHub yet)
+Pull request  #1 open → main (head 54f54af)
+CI            no run for the local HEAD yet

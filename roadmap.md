@@ -1,14 +1,16 @@
-# Masterplan — fase 7 (8 dec 2026) — in uitvoering; productie en externe acties blijven geblokkeerd
+# Masterplan — fase 7 (9 dec 2026) — technische afronding binnen beschikbare mogelijkheden; vrijgave en praktijktests geblokkeerd
 
 ## Actuele fase-7-werklijst
 
-- [x] Toegankelijkheid: publieke en gedeelde schermen deels op WCAG 2.2 AA gecontroleerd; springlink, één `<main>`, focusbare hoofdinhoud, grotere sluitknoppen en betere contrasten gebouwd; Chromium desktop/mobiel en verminderde beweging/forced colors getest. Screenlezer, echte iOS/Android en zoom-/reflowproeven blijven geblokkeerd.
+- [x] Toegankelijkheid: publieke en gedeelde schermen deels gecontroleerd; toetsenbordmodaliteit en publieke reflow op 1280/640/320 px getest (30 aanvullende browsercontroles). Screenlezer, echte apparaten, echte browserzoom en de volledige ingelogde matrix blijven niet getest/geblokkeerd.
 - [x] Privacy en juridisch: Mona als aanbieder, meertalige privacy-/cookie-/voorwaardenpagina's en cookiebanner gebouwd en browsergetest; info@mona.be bevestigd als contactadres; professionele juridische controle blijft een aparte vrijgave.
-- [x] Gebruikersrechten: export, verwijderverzoek, beëindigingsverzoek en intrekken gebouwd; unit-tests geslaagd; voorstel 0102 proef 16/16 op staging en teruggedraaid. Geen verwijdering zonder aparte bevestigde opdracht.
+- [x] Gebruikersrechten: export, verzoeken en intrekken gebouwd; exacte aantallen bewaken volledigheid, ontbrekende geschiedenis geeft waarschuwing, foutafhandeling/herladen en statusuitleg toegevoegd. 42 gerichte controles groen; voorstel 0102 eerder 16/16 op staging teruggedraaid. Geen daadwerkelijke verwijdering of accountsluiting zonder aparte bevestigde opdracht.
 - [x] Account en beveiliging: bestaande MFA/sessies behouden; snelle scan, diepe scan en linter beoordeeld; 0099/0100/0101 niet zonder afzonderlijke goedkeuring toegepast.
-- [x] Betrouwbaarheid en operatie: incidenten-, back-up-/herstel- en ondersteuningsprocedures vastgelegd met alleen aantoonbare mogelijkheden; automatische opschoning en geoefend herstel ontbreken nog.
-- [ ] Verificatie: publieke browserstromen getest; volledige testsuite, build, exacte-commit GitHub/CI en ingelogde privacypaneelstroom nog te bevestigen.
-- [ ] Oplevering: één fase-7-rapport met getest/deels getest/geblokkeerd; ingelogde klantreizen, interactieve Nova-tests en externe integraties blijven geblokkeerd zonder veilige toegang.
+- [x] Betrouwbaarheid en operatie: rollen, incidenttriage, herstelproef, privacyinventaris en voorlopig verwerkersoverzicht vastgelegd in docs/phase-7/operations.md; automatische opschoning, actieve monitoring, mailboxontvangst en geoefend herstel blijven geblokkeerd.
+- [x] Lokale verificatie: volledige eindcode-suite 173 bestanden/1.274 tests groen; 6/42 gerichte controles; 30 publieke browsercontroles; build OK. Technische commit 7962815.
+- [x] Oplevering: geconsolideerd eindrapport in docs/phase-7/FINAL.md en als bestand; technische afronding binnen beschikbare mogelijkheden, geen volledige praktijkvrijgave.
+- [ ] Exacte eindcommit-GitHub/CI: bij laatste controle GitHub op 54f54af (vijf groen), lokale technische commit 7962815 nog niet gesynchroniseerd. Wacht op platform-synchronisatie en exacte CI-run.
+- [ ] Praktijkvrijgave: ingelogde klantreizen/Nova/privacypaneel/fotogalerij wachten op veilige QA-toegang; externe integraties op testaccounts; herstelmail op geïsoleerde opvang; echte apparaten/schermlezers en herstelproef niet getest. Geen automatische verwijdering, monitoring, migratie, merge of productie-uitrol.
 
 ## Fase 6 — technisch gereed binnen beschikbare testmogelijkheden
 

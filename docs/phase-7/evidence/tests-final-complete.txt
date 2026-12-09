@@ -1,0 +1,201 @@
+
+ RUN  v4.1.12 /dev-server
+
+ ✓ src/test/content-workflow.test.tsx (4 tests) 4811ms
+     ✓ blocks saving a version while the working draft is unconfirmed  1093ms
+     ✓ only enables a new version after the exact scoped draft revision is acknowledged  996ms
+     ✓ treats a zero-row optimistic update as unconfirmed rather than saved  900ms
+     ✓ recovers a failed draft save through an explicit retry without discarding text  1816ms
+ ✓ src/test/pipeline-workflow.test.tsx (12 tests) 1747ms
+     ✓ keeps a refused loss decision open with its reason and does not claim a saved change  500ms
+ ✓ src/test/lead-public-form.test.tsx (6 tests) 15576ms
+     ✓ renews only an explicitly expired session before retrying the enquiry  6156ms
+     ✓ submits exact consent, business capability and a stable request identity, without an account  3067ms
+     ✓ keeps the same request key on an unconfirmed transport retry  3076ms
+     ✓ never claims success when the server refuses the submission  3068ms
+ ✓ src/test/document.test.ts (4 tests) 1064ms
+     ✓ bounds expanded ZIP content  1043ms
+ ✓ src/test/i18n.test.ts (6 tests) 800ms
+     ✓ keeps each screen area's keys under its own prefix, so areas never overwrite each other  389ms
+     ✓ registers every area in the central dictionaries, so no implemented page loses its translations  332ms
+ ✓ src/test/privacy-panel.test.tsx (6 tests) 870ms
+     ✓ shows the same unavailable-section warning as the downloaded JSON completeness  334ms
+ ✓ src/test/campaign-draft-workflow.test.tsx (2 tests) 874ms
+     ✓ requires explicit creation and reads back the scoped editable draft  566ms
+     ✓ recovers a saved draft after a lost response without inserting another  302ms
+ ✓ src/test/customer-care.test.tsx (6 tests) 874ms
+     ✓ prepares an explicit scoped internal task, then links to its recorded result  408ms
+     ✓ retries an unconfirmed preparation with the same request and frozen brief  347ms
+ ✓ src/test/campaign-start.test.tsx (4 tests) 603ms
+     ✓ passes the selected objective into the manual draft without creating an AI handoff  317ms
+ ✓ src/test/officer-action-workflow.test.tsx (2 tests) 597ms
+     ✓ opens a prefilled campaign review and creates only after confirmation  391ms
+ ✓ src/test/csv-entry.test.tsx (2 tests) 257ms
+ ✓ src/test/budget-simulator.test.tsx (1 test) 269ms
+ ✓ src/test/campaign-guidance.test.tsx (3 tests) 150ms
+ ✓ src/test/campaign-intel-panel.test.tsx (3 tests) 258ms
+ ✓ src/test/zod-upgrade.test.ts (4 tests) 72ms
+ ✓ src/test/crm-guidance.test.tsx (3 tests) 126ms
+ ✓ src/test/context.test.ts (41 tests) 133ms
+ ✓ src/test/econ-summary.test.ts (15 tests) 71ms
+ ✓ src/test/integration-hub-read.test.ts (4 tests) 69ms
+ ✓ src/test/page-titles.test.ts (3 tests) 30ms
+ ✓ src/test/phase88-final.test.ts (25 tests) 31ms
+ ✓ src/test/privacy-rights.test.ts (9 tests) 45ms
+ ✓ src/test/signal-explanations.test.ts (3 tests) 20ms
+ ✓ src/test/app-routing.test.tsx (36 tests) 41ms
+ ✓ src/test/lead-contract.test.ts (11 tests) 34ms
+ ✓ src/test/campaign-work.test.ts (13 tests) 29ms
+ ✓ src/test/experiment-design-ai.test.ts (4 tests) 25ms
+ ✓ src/test/org-intelligence.test.ts (18 tests) 32ms
+ ✓ src/test/inbound-webhook.test.ts (5 tests) 33ms
+ ✓ src/test/discovery.test.ts (3 tests) 9ms
+ ✓ src/test/fact-conflicts.test.ts (6 tests) 22ms
+ ✓ src/test/security-boundaries.test.ts (11 tests) 37ms
+ ✓ src/test/opportunities.test.ts (5 tests) 26ms
+ ✓ src/test/integration-sync.test.ts (9 tests) 32ms
+ ✓ src/test/situation-narrative.test.ts (5 tests) 24ms
+ ✓ src/test/staging-reuse-fixtures.test.ts (2 tests) 6ms
+ ✓ src/test/question-focus.test.ts (11 tests) 31ms
+ ✓ src/test/org-claims.test.ts (7 tests) 12ms
+ ✓ src/lib/initiative-pulse.test.ts (7 tests) 23ms
+ ✓ src/test/public-fetch.test.ts (14 tests) 31ms
+ ✓ src/test/growth-strategy.test.ts (13 tests) 32ms
+ ✓ src/test/onboarding-answers.test.ts (12 tests) 28ms
+ ✓ src/test/org-consolidation.test.ts (19 tests) 46ms
+ ✓ src/test/rate-limit.test.ts (6 tests) 7ms
+ ✓ src/test/econ-converted.test.ts (3 tests) 37ms
+ ✓ src/test/execution-signals.test.ts (7 tests) 59ms
+ ✓ src/test/campaign-proposal.test.ts (6 tests) 14ms
+ ✓ src/test/billing.test.ts (7 tests) 33ms
+ ✓ src/test/org-finance.test.ts (11 tests) 27ms
+ ✓ src/test/econ.test.ts (18 tests) 38ms
+ ✓ src/test/consent.test.ts (4 tests) 24ms
+ ✓ src/test/growth-reports.test.ts (12 tests) 16ms
+ ✓ src/test/pagination.test.ts (6 tests) 31ms
+ ✓ src/test/campaign-intel.test.ts (16 tests) 36ms
+ ✓ src/test/customer-work.test.ts (6 tests) 20ms
+ ✓ src/test/customer-work-functions.test.ts (8 tests) 30ms
+ ✓ src/test/website-scope.test.ts (4 tests) 10ms
+ ✓ src/test/task-execution.test.ts (9 tests) 31ms
+ ✓ src/test/pipeline.test.ts (5 tests) 20ms
+ ✓ src/test/performance-csv.test.ts (4 tests) 13ms
+ ✓ src/test/integration-catalog.test.ts (8 tests) 22ms
+ ✓ src/test/lead-intake.test.ts (6 tests) 29ms
+ ✓ src/lib/coordination.test.ts (15 tests) 20ms
+ ✓ src/test/replan-analysis.test.ts (6 tests) 31ms
+ ✓ src/test/price-admin.test.ts (9 tests) 30ms
+ ✓ src/test/notifications.test.ts (5 tests) 20ms
+ ✓ src/test/specialist-review.test.ts (8 tests) 17ms
+ ✓ src/test/performance.test.ts (15 tests) 33ms
+ ✓ src/test/oauth.test.ts (6 tests) 29ms
+ ✓ src/test/evidence-freshness.test.ts (7 tests) 25ms
+ ✓ src/test/setup-entry.test.ts (7 tests) 21ms
+ ✓ src/test/execution-context.test.ts (8 tests) 20ms
+ ✓ src/test/bi-performance.test.ts (20 tests) 32ms
+ ✓ src/test/i18n-registries.test.ts (3 tests) 6ms
+ ✓ src/test/coordination.test.ts (6 tests) 23ms
+ ✓ src/test/business-understanding.test.ts (8 tests) 27ms
+ ✓ src/test/reports.test.ts (9 tests) 19ms
+ ✓ src/test/seo-audit.test.ts (5 tests) 10ms
+ ✓ src/test/signals.test.ts (8 tests) 24ms
+ ✓ src/test/specialists.test.ts (6 tests) 12ms
+ ✓ src/test/task-replan.test.ts (10 tests) 17ms
+ ✓ src/test/task-blocking.test.ts (10 tests) 29ms
+ ✓ src/test/workspace-search.test.ts (2 tests) 10ms
+ ✓ src/test/channels.test.ts (3 tests) 7ms
+ ✓ src/test/lead-functions.test.ts (6 tests) 20ms
+ ✓ src/test/registry-text.test.ts (3 tests) 9ms
+ ✓ src/test/integration-execution.test.ts (11 tests) 17ms
+ ✓ src/test/billing-return-url.test.ts (14 tests) 7ms
+ ✓ src/test/onboarding-suggest.test.ts (10 tests) 16ms
+ ✓ src/test/content-review.test.ts (4 tests) 14ms
+ ✓ src/test/campaign-content-draft.test.ts (6 tests) 11ms
+ ✓ src/test/execution-tiles.test.ts (5 tests) 23ms
+ ✓ src/test/campaign-health.test.ts (7 tests) 15ms
+ ✓ src/test/module-load-error.test.ts (8 tests) 12ms
+ ✓ src/test/bi-attribution.test.ts (11 tests) 19ms
+ ✓ src/test/campaign-timeline.test.ts (4 tests) 18ms
+ ✓ src/test/kpi-periods.test.ts (6 tests) 18ms
+ ✓ src/test/claims.test.ts (14 tests) 23ms
+ ✓ src/test/business-tiles.test.ts (11 tests) 13ms
+ ✓ src/test/org-economics.test.ts (3 tests) 20ms
+ ✓ src/test/orchestration.test.ts (7 tests) 11ms
+ ✓ src/test/business-check.test.ts (7 tests) 11ms
+ ✓ src/test/run-summary.test.ts (4 tests) 11ms
+ ✓ src/test/cost-rollup.test.ts (5 tests) 7ms
+ ✓ src/test/strategy-compare.test.ts (5 tests) 8ms
+ ✓ src/test/content-draft.test.ts (3 tests) 16ms
+ ✓ src/test/budget-allocation.test.ts (9 tests) 11ms
+ ✓ src/test/decision-memory.test.ts (13 tests) 21ms
+ ✓ src/test/next-step.test.ts (13 tests) 20ms
+ ✓ src/test/spend-consistency.test.ts (3 tests) 26ms
+ ✓ src/test/rules.test.ts (37 tests) 20ms
+ ✓ src/test/answer-layout.test.ts (4 tests) 10ms
+ ✓ src/test/competitor-intel.test.ts (4 tests) 9ms
+ ✓ src/test/campaign-limit-signals.test.ts (5 tests) 13ms
+ ✓ src/test/cn-type-scale.test.ts (2 tests) 11ms
+ ✓ src/test/command-center.test.ts (6 tests) 9ms
+ ✓ src/test/growth-draft.test.ts (6 tests) 9ms
+ ✓ src/test/plan-draft-structured.test.ts (3 tests) 9ms
+ ✓ src/test/facts-read.test.ts (4 tests) 10ms
+ ✓ src/test/campaign-ai-cost.test.ts (4 tests) 5ms
+ ✓ src/test/home-insights.test.ts (3 tests) 6ms
+ ✓ src/test/budget-scenarios.test.ts (8 tests) 6ms
+ ✓ src/test/experiment-stats.test.ts (14 tests) 14ms
+ ✓ src/test/execution.test.ts (10 tests) 16ms
+ ✓ src/test/request-limits.test.ts (5 tests) 6ms
+ ✓ src/test/evidence-refs.test.ts (7 tests) 6ms
+ ✓ src/test/action-dedupe.test.ts (4 tests) 9ms
+ ✓ src/test/consent-head.test.ts (10 tests) 12ms
+ ✓ src/test/draft-writer.test.ts (2 tests) 6ms
+ ✓ src/test/kpi-definitions.test.ts (8 tests) 11ms
+ ✓ src/test/report-claims.test.ts (5 tests) 5ms
+ ✓ src/test/performance-workspace.test.ts (3 tests) 6ms
+ ✓ src/test/campaign-lifecycle.test.ts (9 tests) 7ms
+ ✓ src/test/growth-chain.test.ts (5 tests) 11ms
+ ✓ src/test/setup-goal.test.ts (6 tests) 12ms
+ ✓ src/test/growth-levers.test.ts (3 tests) 10ms
+ ✓ src/test/integration-probe.test.ts (5 tests) 7ms
+ ✓ src/test/kpi-progress.test.ts (11 tests) 11ms
+ ✓ src/test/read-only-integrations.test.ts (4 tests) 6ms
+ ✓ src/test/navigation.test.ts (7 tests) 11ms
+ ✓ src/test/security-hardening.test.ts (10 tests) 7ms
+ ✓ src/test/situation.test.ts (9 tests) 13ms
+ ✓ src/test/learning.test.ts (8 tests) 10ms
+ ✓ src/test/five-sector-measurement-chain.test.ts (10 tests) 11ms
+ ✓ src/test/owner.test.ts (8 tests) 13ms
+ ✓ src/test/environment.test.ts (8 tests) 7ms
+ ✓ src/test/campaign-budget.test.ts (8 tests) 12ms
+ ✓ src/test/evidence.test.ts (19 tests) 11ms
+ ✓ src/test/content-review-state.test.ts (3 tests) 3ms
+ ✓ src/test/pipeline-entry.test.ts (3 tests) 10ms
+ ✓ src/test/outside-fetch-limits.test.ts (2 tests) 7ms
+ ✓ src/test/nova-guidance.test.ts (2 tests) 5ms
+ ✓ src/test/staging-target.test.ts (8 tests) 7ms
+ ✓ src/test/goal-measurement.test.ts (4 tests) 5ms
+ ✓ src/test/home-converted.test.ts (4 tests) 9ms
+ ✓ src/test/staging-app-env.test.ts (3 tests) 7ms
+ ✓ src/test/plan-review-goal.test.ts (4 tests) 5ms
+ ✓ src/test/ai-accounting.test.ts (6 tests) 6ms
+ ✓ src/test/nova-measurement-provenance.test.ts (5 tests) 7ms
+ ✓ src/test/campaign-proposal-tasks.test.ts (6 tests) 10ms
+ ✓ src/test/legal-content.test.ts (2 tests) 6ms
+ ✓ src/test/growth-plan.test.ts (3 tests) 4ms
+ ✓ src/test/business-identity.test.ts (3 tests) 6ms
+ ✓ src/test/single-ai-request.test.ts (3 tests) 5ms
+ ✓ src/test/campaign-overview.test.ts (4 tests) 5ms
+ ✓ src/test/campaign-spend.test.ts (6 tests) 7ms
+ ✓ src/test/growth-summary.test.ts (3 tests) 13ms
+ ✓ src/test/text-preview.test.ts (4 tests) 5ms
+ ✓ src/test/agent-key-name.test.ts (2 tests) 3ms
+ ✓ src/test/content.test.ts (2 tests) 6ms
+ ✓ src/test/growth-journey.test.ts (9 tests) 10ms
+ ✓ src/test/bi-context.test.ts (4 tests) 7ms
+ ✓ src/test/content-preview.test.ts (2 tests) 8ms
+
+ Test Files  173 passed (173)
+      Tests  1274 passed (1274)
+   Start at  06:29:41
+   Duration  261.49s (transform 11.38s, setup 53.32s, import 47.60s, tests 31.79s, environment 328.39s)
+
