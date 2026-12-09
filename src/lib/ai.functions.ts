@@ -376,13 +376,17 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
           (history ?? []).find((m) => m.role === "user")?.content ?? null,
         );
         const ctx = await workspaceContext(sb, data, { focus: focus.sections });
+        // Stored history is caller-writable, so it is replayed as quoted context, never as assistant-role turns.
+        const prior = [...(history ?? [])]
+          .reverse()
+          .map(
+            (m) => `${m.role === "assistant" ? "Earlier reply" : "Earlier question"}: ${m.content}`,
+          )
+          .join("\n\n");
         const input = [
-          ...(history ?? [])
-            .reverse()
-            .map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
           {
             role: "user" as const,
-            content: `${ctx}\n\n${selected.text}\n\n${quoteUntrusted("question", data.message, 4000)}`,
+            content: `${ctx}\n\n${selected.text}\n\n${prior ? `${quoteUntrusted("conversation_history", prior, 12000)}\n\n` : ""}${quoteUntrusted("question", data.message, 4000)}`,
           },
         ];
         const r = await meteredGenerate(
@@ -1692,6 +1696,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
         .eq("workspace_id", data.workspaceId)
         .eq("review_status", "relevant")
         .eq("kind", "verified_fact")
+        .not("snapshot_id", "is", null) // only facts captured by a server-side page check, not hand-entered rows
         .order("observed_at", { ascending: false })
         .limit(20);
       if (comp.error) throw new Error("Could not read competitor observations.");

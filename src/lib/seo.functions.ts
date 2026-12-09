@@ -24,10 +24,13 @@ export const runSeoAudit = createServerFn({ method: "POST" })
         .eq("id", data.workspaceId)
         .maybeSingle();
       if (!ws) return { ok: false, error: "Workspace not found." };
-      const access = await sb.rpc("has_workspace_role", { _workspace: ws.id, _min: "member" });
+      const access = await sb.rpc("has_workspace_role", {
+        _workspace: ws.id,
+        _min: "editor" as "admin",
+      });
       if (access.error || !access.data) {
         await noteFailure(sb, "seo", ws.id);
-        return { ok: false, error: "You need member access to run an SEO check." };
+        return { ok: false, error: "You need editor access to run an SEO check." };
       }
       const start = validatePublicUrl(
         /^https?:\/\//i.test(data.url) ? data.url : `https://${data.url}`,

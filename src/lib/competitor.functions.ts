@@ -30,10 +30,10 @@ export const checkCompetitor = createServerFn({ method: "POST" })
       if (c.data.status !== "active") return { ok: false, error: "This competitor is archived." };
       const access = await sb.rpc("has_workspace_role", {
         _workspace: c.data.workspace_id,
-        _min: "member",
+        _min: "editor" as "admin",
       });
       if (access.error || !access.data)
-        return { ok: false, error: "You need member access to check a competitor." };
+        return { ok: false, error: "You need editor access to check a competitor." };
       if (!c.data.website) return { ok: false, error: "Add the competitor's website first." };
       const start = validatePublicUrl(
         /^https?:\/\//i.test(c.data.website) ? c.data.website : `https://${c.data.website}`,
