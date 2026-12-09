@@ -1,6 +1,6 @@
 # Masterplan — productvolledigheid binnen de bestaande fasen 0–7 (9 dec 2026)
 
-- [ ] Growthly-merktransitie: inventaris klaar (docs/brand), wacht op goedkeuring + domein/mail
+- [ ] Upnova-merktransitie: inventaris klaar (docs/brand), wacht op goedkeuring + domein/mail
 
 ## Actuele werklijst — afronding tot een testbaar SaaS-product
 

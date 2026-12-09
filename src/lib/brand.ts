@@ -1,14 +1,14 @@
-// Prepared brand values for the Growthly transition. NOT wired into the app yet:
-// the owner approves the visible switch separately (see docs/brand/growthly-transition.md).
+// Prepared brand values for the Upnova transition. NOT wired into the app yet:
+// the owner approves the visible switch separately (see docs/brand/upnova-transition.md).
 export const NEXT_BRAND = {
-  name: "Growthly",
-  domain: "growthly.be",
+  name: "Upnova",
+  domain: "upnova.be",
   email: {
     /** General contact; replaces info@mona.be only after owner approval. */
-    info: "info@growthly.be",
+    info: "info@upnova.be",
     /** Sender for automatic (test) mails once the sending domain is verified. */
-    noreply: "noreply@growthly.be",
-    support: "support@growthly.be",
+    noreply: "noreply@upnova.be",
+    support: "support@upnova.be",
   },
 } as const;
 
