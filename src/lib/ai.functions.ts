@@ -776,7 +776,6 @@ export const analyzeWebsite = createServerFn({ method: "POST" })
       .object({
         workspaceId: z.guid(),
         url: z.string().max(500),
-        confirmOtherDomain: z.boolean().optional(),
       })
       .parse(d),
   )
@@ -820,7 +819,7 @@ export const analyzeWebsite = createServerFn({ method: "POST" })
       const scope = decideWebsiteScope({
         requestedUrl: data.url,
         registeredWebsite: prof?.website ?? null,
-        confirmOtherDomain: data.confirmOtherDomain === true,
+        confirmOtherDomain: false, // only the registered site and its subdomains are fetched
         otherHostsToday,
       });
       if (!scope.ok) throw new Error(WEBSITE_SCOPE_MESSAGES[scope.reason]);

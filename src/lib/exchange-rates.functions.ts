@@ -15,6 +15,20 @@ const ECB_ERRORS = {
   future_date: "The ECB response carried a publication date in the future. No rates were changed.",
 } as const;
 
+/** Official rate imports are a finance administration action (finance.consolidated = org admin), checked on the server. */
+async function requireFinanceAdmin(
+  sb: SupabaseClient<PendingDatabase>,
+  orgId: string,
+): Promise<string | null> {
+  const { data, error } = await sb.rpc(
+    "has_org_role" as never,
+    { _org: orgId, _min: "admin" } as never,
+  );
+  return error || data !== true
+    ? "Only organization administrators can import official rates."
+    : null;
+}
+
 export type OfficialRatesResult =
   { ok: true; date: string; added: number; currencies: number } | { ok: false; error: string };
 
@@ -22,12 +36,13 @@ export const syncOfficialRates = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ orgId: z.guid() }).parse(d))
   .handler(async ({ data, context }): Promise<OfficialRatesResult> => {
+    const denied = await requireFinanceAdmin(sb, data.orgId);
+    if (denied) return { ok: false, error: denied };
     const proof = process.env["AI_ACCOUNTING_SECRET"];
     if (!proof) return { ok: false, error: "Server verification is not configured." };
     const got = await fetchEcbDaily(fetch, new Date().toISOString().slice(0, 10));
     if (!got.ok) return { ok: false, error: ECB_ERRORS[got.reason] };
     const parsed = got.daily;
-    const sb = context.supabase as unknown as SupabaseClient<PendingDatabase>;
     const r = await sb.rpc("import_official_rates_verified", {
       _org: data.orgId,
       _date: parsed.date,
@@ -53,11 +68,12 @@ export const syncOfficialRateHistory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ orgId: z.guid() }).parse(d))
   .handler(async ({ data, context }): Promise<RateHistoryResult> => {
+    const denied = await requireFinanceAdmin(sb, data.orgId);
+    if (denied) return { ok: false, error: denied };
     const proof = process.env["AI_ACCOUNTING_SECRET"];
     if (!proof) return { ok: false, error: "Server verification is not configured." };
     const got = await fetchEcbHistory(fetch, new Date().toISOString().slice(0, 10));
     if (!got.ok) return { ok: false, error: ECB_ERRORS[got.reason] };
-    const sb = context.supabase as unknown as SupabaseClient<PendingDatabase>;
     let added = 0,
       refused = 0;
     for (const day of got.days) {

@@ -50,9 +50,7 @@ export const WEBSITE_SCOPE_MESSAGES: Record<
   string
 > = {
   invalid_url: "Enter a valid website address.",
-  no_registered_site:
-    "Add the business website to the profile first, or confirm that you want to analyze this other website.",
-  needs_confirmation:
-    "This website is not the business's registered website. Confirm that you want to analyze it.",
+  no_registered_site: "Add the business website to the profile first.",
+  needs_confirmation: "Only the business's registered website can be analyzed.",
   daily_cap: "Only one website outside the registered site can be analyzed per business per day.",
 };
