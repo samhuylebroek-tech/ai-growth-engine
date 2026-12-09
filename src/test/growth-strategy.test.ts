@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseStrategy } from "@/lib/growth-strategy";
+import { goalBrief, parseStrategy } from "@/lib/growth-strategy";
 import { parseRepurpose } from "@/lib/content-repurpose";
 import { reallocationProposals } from "@/lib/growth-plan";
 
@@ -26,6 +26,30 @@ describe("growth strategy", () => {
   });
   it("rejects a plan without actions", () => {
     expect(() => parseStrategy(JSON.stringify({ ...base, channels: [], actions: [] }))).toThrow();
+  });
+  it("keeps each budget in its own currency and does not present a month as a 90/180-day total", () => {
+    const brief = goalBrief(
+      {
+        title: "Grow revenue",
+        objective: "revenue",
+        metric: "sales",
+        baseline: null,
+        target: null,
+        current_value: null,
+        due_date: null,
+        rationale: "",
+      },
+      [
+        { channel: "Search", planned: 500, actual: 100, currency: "USD" },
+        { channel: "Social", planned: 300, actual: 50, currency: "EUR" },
+      ],
+      13,
+      90,
+    );
+    expect(brief).toContain("planned 500 USD, spent 100 USD");
+    expect(brief).toContain("planned 300 EUR, spent 50 EUR");
+    expect(brief).toContain("not a total for the planning horizon");
+    expect(brief).not.toContain("Current month budget (EUR)");
   });
 });
 describe("repurpose", () => {

@@ -51,8 +51,14 @@ export async function runSync(
     untracked: [],
     mismatched: [],
   };
-  if (run.existing && run.status !== "running")
-    return { runId: run.runId, status: run.status, ...empty, message: "This import already ran." };
+  if (run.existing)
+    return {
+      runId: run.runId,
+      status: run.status,
+      ...empty,
+      message:
+        run.status === "running" ? "This import is already running." : "This import already ran.",
+    };
   const window = completeMonths(now, months);
   const range = { startDate: window[0]!.start, endDate: window.at(-1)!.end };
   let fetched: FetchResult;

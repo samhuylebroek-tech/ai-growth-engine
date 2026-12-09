@@ -7,6 +7,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { PAID_PLANS, priceIdFor, type StripeSubFields } from "./billing";
 import { sameOriginReturnUrl } from "./billing-return-url";
+import { checkoutIdempotencyKey } from "./billing-request";
 import { createStripeClient, getStripeErrorMessage } from "./stripe.server";
 
 const env = z.enum(["sandbox", "live"]);
@@ -28,6 +29,7 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
         cycle: z.enum(["monthly", "yearly"]),
         returnUrl,
         environment: env,
+        requestKey: z.guid(),
       })
       .parse(d),
   )
@@ -64,22 +66,42 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
         customer =
           found.data[0]?.id ??
           (
-            await stripe.customers.create({
-              ...(u.user?.email && { email: u.user.email }),
-              metadata: { orgId: data.orgId, userId },
-            })
+            await stripe.customers.create(
+              {
+                ...(u.user?.email && { email: u.user.email }),
+                metadata: { orgId: data.orgId, userId },
+              },
+              {
+                idempotencyKey: checkoutIdempotencyKey(
+                  data.environment,
+                  data.orgId,
+                  data.requestKey,
+                  "customer",
+                ),
+              },
+            )
           ).id;
       }
-      const session = await stripe.checkout.sessions.create({
-        line_items: [{ price: price.id, quantity: 1 }],
-        mode: "subscription",
-        ui_mode: "embedded_page",
-        return_url: returnUrl,
-        customer,
-        managed_payments: { enabled: true },
-        metadata: { orgId: data.orgId, userId, managed_payments: "true" },
-        subscription_data: { metadata: { orgId: data.orgId, userId } },
-      } as Stripe.Checkout.SessionCreateParams);
+      const session = await stripe.checkout.sessions.create(
+        {
+          line_items: [{ price: price.id, quantity: 1 }],
+          mode: "subscription",
+          ui_mode: "embedded_page",
+          return_url: returnUrl,
+          customer,
+          managed_payments: { enabled: true },
+          metadata: { orgId: data.orgId, userId, managed_payments: "true" },
+          subscription_data: { metadata: { orgId: data.orgId, userId } },
+        } as Stripe.Checkout.SessionCreateParams,
+        {
+          idempotencyKey: checkoutIdempotencyKey(
+            data.environment,
+            data.orgId,
+            data.requestKey,
+            "session",
+          ),
+        },
+      );
       return { clientSecret: session.client_secret ?? "" };
     } catch (e) {
       return { error: getStripeErrorMessage(e) };

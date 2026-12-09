@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PlanDetails } from "@/components/growth/plan-details";
 import { normalizeSteps } from "@/lib/growth-strategy";
+import { recoverPaidStrategy } from "@/lib/strategy-recovery";
 
 const sel = "h-9 rounded-md border border-input bg-background px-2 text-sm";
 
@@ -46,7 +47,7 @@ export function StrategyPanel({
   const [open, setOpen] = useState(initialOpen);
   const [busy, setBusy] = useState(false);
   const [weeks, setWeeks] = useState(13);
-  const [requestKey, setRequestKey] = useState(() => crypto.randomUUID());
+  const [requestKey, setRequestKey] = useState<string>(() => crypto.randomUUID());
   const [result, setResult] = useState<{
     strategy: Strategy;
     key: string;
@@ -74,6 +75,25 @@ export function StrategyPanel({
     },
   });
 
+  const paid = useQuery({
+    enabled: open,
+    queryKey: ["paid-growth-strategies", orgId, wsId, goalId, userId],
+    queryFn: async () => {
+      const r = await supabase
+        .from("single_ai_requests")
+        .select("request_key,reply,input")
+        .eq("org_id", orgId)
+        .eq("workspace_id", wsId)
+        .eq("user_id", userId)
+        .eq("kind", "strategy")
+        .eq("status", "succeeded")
+        .order("created_at", { ascending: false })
+        .limit(10);
+      if (r.error) throw r.error;
+      return r.data;
+    },
+  });
+
   // Returning to this goal reopens its latest saved strategy, so the next step is visible.
   const latest = saved.data?.[0];
   useEffect(() => {
@@ -83,6 +103,19 @@ export function StrategyPanel({
     setResult({ strategy: p.data, key: latest.request_key, saved: true });
     setStrategyId(latest.id);
   }, [latest, result]);
+
+  const recovered = recoverPaidStrategy(
+    paid.data ?? [],
+    goalId,
+    new Set((saved.data ?? []).map((row) => row.request_key)),
+  );
+  useEffect(() => {
+    if (result || latest || !recovered) return;
+    setResult({ strategy: recovered.strategy, key: recovered.key, saved: false });
+    setRequestKey(recovered.key);
+    setStrategyId(null);
+    setPlanDraftCreated(false);
+  }, [latest, recovered, result]);
 
   const generate = async () => {
     setBusy(true);

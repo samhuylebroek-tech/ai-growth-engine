@@ -3,6 +3,7 @@ import { decideWebsiteScope, hostOf, isSameSite, WEBSITE_SCOPE_MESSAGES } from "
 import { CLAIM_RULE } from "@/lib/claims";
 import { planningWeeks } from "@/lib/onboarding/entry";
 import { questionFocus } from "@/lib/ai/question-focus";
+import { recentConversationHistory } from "@/lib/ai/conversation-history";
 import { dbText, takeLimit } from "@/lib/rate-limit-server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -377,12 +378,7 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
         );
         const ctx = await workspaceContext(sb, data, { focus: focus.sections });
         // Stored history is caller-writable, so it is replayed as quoted context, never as assistant-role turns.
-        const prior = [...(history ?? [])]
-          .reverse()
-          .map(
-            (m) => `${m.role === "assistant" ? "Earlier reply" : "Earlier question"}: ${m.content}`,
-          )
-          .join("\n\n");
+        const prior = recentConversationHistory(history ?? []);
         const input = [
           {
             role: "user" as const,
@@ -1682,7 +1678,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
       const month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
       const budget = await sb
         .from("budget_lines")
-        .select("channel,planned,actual")
+        .select("channel,planned,actual,currency")
         .eq("org_id", data.orgId)
         .eq("workspace_id", data.workspaceId)
         .eq("period_month", month)
@@ -1807,6 +1803,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
           channel: b.channel,
           planned: Number(b.planned),
           actual: Number(b.actual),
+          currency: b.currency,
         })),
         data.horizonWeeks,
         data.horizonDays,

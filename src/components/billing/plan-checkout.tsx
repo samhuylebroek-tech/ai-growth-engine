@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -38,8 +38,18 @@ export function PlanCheckoutButton({
   const { t } = useI18n();
   const start = useServerFn(createPlanCheckout);
   const [cycle, setCycle] = useState<BillingCycle | null>(null);
+  const requestKey = useRef<string | null>(null);
   if (!paymentsConfigured) return null;
+  const openCheckout = (next: BillingCycle) => {
+    requestKey.current = crypto.randomUUID();
+    setCycle(next);
+  };
+  const closeCheckout = () => {
+    requestKey.current = null;
+    setCycle(null);
+  };
   const fetchClientSecret = async () => {
+    const key = requestKey.current ?? (requestKey.current = crypto.randomUUID());
     const r = await start({
       data: {
         orgId,
@@ -47,11 +57,12 @@ export function PlanCheckoutButton({
         cycle: cycle ?? "monthly",
         environment: getStripeEnvironment(),
         returnUrl: `${window.location.origin}/app/billing?checkout=done`,
+        requestKey: key,
       },
     });
     if ("error" in r) {
       toast.error(t("account.checkout.failed", { error: r.error }));
-      setCycle(null);
+      closeCheckout();
       throw new Error(r.error);
     }
     return r.clientSecret;
@@ -59,14 +70,14 @@ export function PlanCheckoutButton({
   return (
     <>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Button size="sm" onClick={() => setCycle("monthly")}>
+        <Button size="sm" onClick={() => openCheckout("monthly")}>
           {t("account.checkout.monthly")}
         </Button>
-        <Button size="sm" variant="outline" onClick={() => setCycle("yearly")}>
+        <Button size="sm" variant="outline" onClick={() => openCheckout("yearly")}>
           {t("account.checkout.yearly")}
         </Button>
       </div>
-      <Dialog open={cycle !== null} onOpenChange={(o) => !o && setCycle(null)}>
+      <Dialog open={cycle !== null} onOpenChange={(o) => !o && closeCheckout()}>
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{t("account.checkout.title", { plan: name })}</DialogTitle>

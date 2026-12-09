@@ -1,3 +1,4 @@
+-- PROPOSED migration 0103
 -- 0103: verified competitor facts must come from a page snapshot of the same competitor, and their content is
 -- immutable afterwards (only review_status may change). Closes hand-entered or edited "verified" facts.
 CREATE OR REPLACE FUNCTION public.competitor_observation_integrity()

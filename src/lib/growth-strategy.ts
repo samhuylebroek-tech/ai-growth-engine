@@ -212,14 +212,19 @@ export type GoalInput = {
 };
 export function goalBrief(
   goal: GoalInput,
-  budget: { channel: string; planned: number; actual: number }[],
+  budget: { channel: string; planned: number; actual: number; currency: string }[],
   horizonWeeks: number,
   horizonDays?: 90 | 180,
 ) {
   const lines = budget.length
-    ? budget.map((b) => `- ${b.channel}: planned ${b.planned}, spent ${b.actual}`).join("\n")
+    ? budget
+        .map(
+          (b) =>
+            `- ${b.channel}: planned ${b.planned} ${b.currency}, spent ${b.actual} ${b.currency}`,
+        )
+        .join("\n")
     : "- No budget planned";
-  return `Goal: ${goal.title}\nObjective type: ${goal.objective}\nMetric: ${goal.metric || "not set"}\nBaseline: ${goal.baseline ?? "unknown"}; current: ${goal.current_value ?? "unknown"}; target: ${goal.target ?? "unknown"}\nDeadline: ${goal.due_date ?? "none"}\nPlanning horizon: ${horizonDays ? `${horizonDays} days (${horizonWeeks} weeks, last week may be partial)` : `${horizonWeeks} weeks`}\nUser rationale: ${goal.rationale || "none"}\nCurrent month budget (EUR):\n${lines}`;
+  return `Goal: ${goal.title}\nObjective type: ${goal.objective}\nMetric: ${goal.metric || "not set"}\nBaseline: ${goal.baseline ?? "unknown"}; current: ${goal.current_value ?? "unknown"}; target: ${goal.target ?? "unknown"}\nDeadline: ${goal.due_date ?? "none"}\nPlanning horizon: ${horizonDays ? `${horizonDays} days (${horizonWeeks} weeks, last week may be partial)` : `${horizonWeeks} weeks`}\nUser rationale: ${goal.rationale || "none"}\nCurrent month budget by currency (not a total for the planning horizon):\n${lines}`;
 }
 
 export const STRATEGY_INSTRUCTIONS = `You are a pragmatic growth strategist for a small business. Build a concrete, actionable strategy to reach the goal, starting from the growth opportunity when one is given.

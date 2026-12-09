@@ -1,6 +1,18 @@
-# Masterplan — fase 7 (9 dec 2026) — technische afronding binnen beschikbare mogelijkheden; vrijgave en praktijktests geblokkeerd
+# Masterplan — productvolledigheid binnen de bestaande fasen 0–7 (9 dec 2026)
 
-## Actuele fase-7-werklijst
+## Actuele werklijst — afronding tot een testbaar SaaS-product
+
+- [ ] Actuele code, GitHub/CI, modules, integraties en blokkades inventariseren vanaf b35653d; geen tweede applicatie of nieuwe fase introduceren.
+- [ ] Geïsoleerde staging afronden met normale registratie/herstel, afgeschermde mailopvang, rollen, vijf sectorwerkruimtes, testopslag en Stripe-testmodus; geen directe authenticatiemutaties.
+- [ ] Volledige klantreis en sectorervaringen aansluiten en in een echte browser testen; ontbrekende gegevens en niet-gekoppelde diensten eerlijk uitleggen.
+- [ ] Nova als bestaande centrale groeiassistent controleren en verbeteren: context, bewijslabels, strategie, 90/180-dagenplan, campagnes, goedkeuringen, meting en optimalisatie.
+- [ ] Integraties per levenscyclusfase inventariseren en veilig testen; externe accounts en acties zonder toestemming expliciet geblokkeerd houden. Eigenaar kan testtoegang voor Stripe, Google, HubSpot, Meta/LinkedIn en andere relevante diensten beschikbaar stellen; concrete autorisaties nog per dienst verzamelen.
+- [ ] Bestaande UX, mobiel gebruik, toegankelijkheid en NL/FR/EN gericht verbeteren zonder onnodige nieuwe modules.
+- [x] Voorstellen 0099–0103 afzonderlijk op geïsoleerde staging toegepast; 68/68 SQL-suites groen en alle testrijen teruggedraaid, rollbacks behouden. Geen gedeelde/productiedatabase gewijzigd.
+- [x] Gerichte betrouwbaarheidsfixes: Stripe-checkout krijgt een vaste idempotentiesleutel per poging, een lopende import haalt niet opnieuw bij de aanbieder op, auth-time-out is browsergetest, en Nova behoudt valuta's, recente gesprekscontext en betaalde strategieantwoorden. Gerichte tests groen; volledige praktijkreis blijft open.
+- [ ] Gerichte acceptatietests uitvoeren, CI op exacte eindcommit controleren en één geconsolideerd eindrapport met testhandleiding opleveren.
+
+## Afgeronde fase-7-werklijst — technische afronding binnen beschikbare mogelijkheden
 
 - [x] Toegankelijkheid: publieke en gedeelde schermen deels gecontroleerd; toetsenbordmodaliteit en publieke reflow op 1280/640/320 px getest (30 aanvullende browsercontroles). Screenlezer, echte apparaten, echte browserzoom en de volledige ingelogde matrix blijven niet getest/geblokkeerd.
 - [x] Privacy en juridisch: Mona als aanbieder, meertalige privacy-/cookie-/voorwaardenpagina's en cookiebanner gebouwd en browsergetest; info@mona.be bevestigd als contactadres; professionele juridische controle blijft een aparte vrijgave.

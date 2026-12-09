@@ -227,4 +227,18 @@ describe("import run", () => {
     expect(r.status).toBe("succeeded");
     expect(again.log).toEqual([]);
   });
+  it("never fetches the provider again for the same running request", async () => {
+    let fetches = 0;
+    const { d, log } = deps({
+      beginRun: async () => ({ runId: "r1", existing: true, status: "running" }),
+      fetchValues: async () => {
+        fetches++;
+        return { values: [], truncated: false };
+      },
+    });
+    const r = await runSync(d, 1, now);
+    expect(r).toMatchObject({ status: "running", message: "This import is already running." });
+    expect(fetches).toBe(0);
+    expect(log).toEqual([]);
+  });
 });

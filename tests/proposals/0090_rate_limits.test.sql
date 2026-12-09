@@ -112,8 +112,8 @@ begin
   exception when others then pass:=pass+1; end;
   begin delete from public.rate_limit_events; fail:=fail+1; failures:=failures||' events_deletable';
   exception when others then pass:=pass+1; end;
-  select count(*) into n from public.rate_limit_policies;
-  if n>=14 then pass:=pass+1; else fail:=fail+1; failures:=failures||' policies_unreadable:'||n; end if;
+  begin select count(*) into n from public.rate_limit_policies; fail:=fail+1; failures:=failures||' policies_readable';
+  exception when others then pass:=pass+1; end;
   begin update public.rate_limit_policies set max_count=100000; get diagnostics n = row_count;
     if n=0 then pass:=pass+1; else fail:=fail+1; failures:=failures||' policies_writable'; end if;
   exception when others then pass:=pass+1; end;

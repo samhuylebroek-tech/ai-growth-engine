@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/lib/i18n";
 import { AccessLayout } from "@/components/public/access-layout";
+import { withAuthTimeout } from "@/lib/auth-request";
 
 function safeRedirect(r: unknown): string {
   if (typeof r !== "string") return "/app";
@@ -54,21 +55,33 @@ function AuthPage() {
     setBusy(true);
     try {
       if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await withAuthTimeout(
+          supabase.auth.signInWithPassword({ email, password }),
+          tx("pages.au.timeout"),
+        );
         if (error) throw error;
         navigate({ to: target as "/app" });
       } else if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin + target, data: { full_name: name } },
-        });
+        const { error } = await withAuthTimeout(
+          supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: window.location.origin + target,
+              data: { full_name: name },
+            },
+          }),
+          tx("pages.au.timeout"),
+        );
         if (error) throw error;
         setSent(tx("pages.au.confirm"));
       } else {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/reset-password`,
-        });
+        const { error } = await withAuthTimeout(
+          supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: `${window.location.origin}/reset-password`,
+          }),
+          tx("pages.au.timeout"),
+        );
         if (error) throw error;
         setSent(tx("pages.au.resetSent"));
       }

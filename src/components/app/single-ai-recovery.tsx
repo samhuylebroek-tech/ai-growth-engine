@@ -168,8 +168,8 @@ export function SingleAIRecovery({
                   size="sm"
                   disabled={!!busy}
                   onClick={() => {
-                    if (row.status === "succeeded" && row.conversation_id) {
-                      if (onRecovered) onRecovered(row.conversation_id);
+                    if (row.status === "succeeded") {
+                      if (row.conversation_id && onRecovered) onRecovered(row.conversation_id);
                       else setOpened(row.reply);
                     } else restore(row.id);
                   }}

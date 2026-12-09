@@ -156,6 +156,8 @@ export const pages = defineArea("pages", {
     "pages.au.email": "Email",
     "pages.au.password": "Password",
     "pages.au.wait": "Please wait…",
+    "pages.au.timeout":
+      "The request took too long. Check whether it completed before trying again.",
     "pages.au.signIn": "Sign in",
     "pages.au.createAccount": "Create account",
     "pages.au.sendReset": "Send reset link",
@@ -353,6 +355,8 @@ export const pages = defineArea("pages", {
     "pages.au.email": "E-mail",
     "pages.au.password": "Wachtwoord",
     "pages.au.wait": "Even geduld…",
+    "pages.au.timeout":
+      "De aanvraag duurde te lang. Controleer of ze is afgerond voordat je opnieuw probeert.",
     "pages.au.signIn": "Aanmelden",
     "pages.au.createAccount": "Account maken",
     "pages.au.sendReset": "Link versturen",
@@ -549,6 +553,8 @@ export const pages = defineArea("pages", {
     "pages.au.email": "E-mail",
     "pages.au.password": "Mot de passe",
     "pages.au.wait": "Veuillez patienter…",
+    "pages.au.timeout":
+      "La demande a pris trop de temps. Vérifiez si elle est terminée avant de réessayer.",
     "pages.au.signIn": "Se connecter",
     "pages.au.createAccount": "Créer un compte",
     "pages.au.sendReset": "Envoyer le lien",
