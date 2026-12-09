@@ -2,7 +2,7 @@
 
 ## Actuele werklijst — afronding tot een testbaar SaaS-product
 
-- [ ] Actuele code, GitHub/CI, modules, integraties en blokkades inventariseren vanaf b35653d; geen tweede applicatie of nieuwe fase introduceren.
+- [x] Actuele code, GitHub/CI, modules, integraties en blokkades geïnventariseerd vanaf b35653d; bestaande applicatie en masterplan behouden, geen tweede applicatie of nieuwe fase geïntroduceerd.
 - [ ] Geïsoleerde staging afronden met normale registratie/herstel, afgeschermde mailopvang, rollen, vijf sectorwerkruimtes, testopslag en Stripe-testmodus; geen directe authenticatiemutaties.
 - [ ] Volledige klantreis en sectorervaringen aansluiten en in een echte browser testen; ontbrekende gegevens en niet-gekoppelde diensten eerlijk uitleggen.
 - [ ] Nova als bestaande centrale groeiassistent controleren en verbeteren: context, bewijslabels, strategie, 90/180-dagenplan, campagnes, goedkeuringen, meting en optimalisatie.
@@ -10,7 +10,7 @@
 - [ ] Externe toegang voor staging-e-mailbeheer en aanvullende datatests blijft geblokkeerd tot de eigenaar die heeft; Search Console-accounttoegang is wel gelezen, maar geen property voor een datatest gekozen.
 - [ ] Bestaande UX, mobiel gebruik, toegankelijkheid en NL/FR/EN gericht verbeteren zonder onnodige nieuwe modules.
 - [x] Voorstellen 0099–0103 afzonderlijk op geïsoleerde staging toegepast; 68/68 SQL-suites groen en alle testrijen teruggedraaid, rollbacks behouden. Geen gedeelde/productiedatabase gewijzigd.
-- [x] Gerichte betrouwbaarheidsfixes: Stripe-checkout krijgt een vaste idempotentiesleutel per poging, een lopende import haalt niet opnieuw bij de aanbieder op, auth-time-out is browsergetest, en Nova behoudt valuta's, recente gesprekscontext en betaalde strategieantwoorden. Gerichte tests groen; volledige praktijkreis blijft open.
+- [x] Gerichte betrouwbaarheidsfixes: Stripe-checkout krijgt een vaste idempotentiesleutel per poging, een lopende import haalt niet opnieuw bij de aanbieder op, Search Console herverifieert de property, provider-wachttijden zijn zichtbaar, auth-time-out is browsergetest, en Nova behoudt valuta's, recente gesprekscontext, beoordeelde voorgangers, feitactualiteit en betaalde strategieantwoorden. Gerichte tests groen; volledige praktijkreis blijft open.
 - [ ] Gerichte acceptatietests uitvoeren, CI op exacte eindcommit controleren en één geconsolideerd eindrapport met testhandleiding opleveren.
 
 ## Afgeronde fase-7-werklijst — technische afronding binnen beschikbare mogelijkheden

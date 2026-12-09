@@ -1,0 +1,9 @@
+PASS Stripe test card payment makes the subscription active
+PASS upgrade applies immediately
+PASS every Stripe event was recorded
+PASS a repeated event is ignored
+PASS plan is Professional after the upgrade
+PASS cancellation keeps access until period end
+PASS recorded as test mode
+PASS plan counts as active
+PAYMENT_E2E_RESULT pass=8 fail=0 (rolled back)
