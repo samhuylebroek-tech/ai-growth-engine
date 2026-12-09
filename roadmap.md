@@ -2,15 +2,26 @@
 
 - [x] Upnova-merktransitie: inventaris goedgekeurd en zichtbare overstap uitgevoerd op 9 dec; domein/mail blijven voorbereid, niet geconfigureerd.
 
-## Actuele uitvoeringsronde — Upnova en fase 4 (9 dec 2026)
+## Actuele opdracht — volledige masterplanafronding met UX en integraties (9 dec 2026, 21:42 UTC)
+
+De eigenaar geeft nu expliciet aan om **alle masterplanfasen**, integraties en UX verder te bouwen. Dit vervangt de eerdere instructie om na het fase-4-rapport te stoppen voor code-side werk; hij geeft géén toestemming voor productie, merge, publicatie, echte betalingen/mails/campagnes of externe accountwijzigingen.
+
+| Gewenst resultaat | Status | Implementatie en testmethode | Acceptatie / bewijs / blokkade |
+| --- | --- | --- | --- |
+| Lopende Upnova/fase-4-wijzigingen afronden | Getest | Volledige suite op ongewijzigde eindcode, exacte commit en vijf CI-controles | 180 bestanden/1.299 tests groen; commit `cfec457` gesynchroniseerd; vijf CI-controles groen; eindrapport bijgewerkt |
+| Resterende code-side masterplan- en UX-hiaten herstellen | In uitvoering | Bestaande schermen en workflows verbeteren, geen tweede applicatie of nieuw designproject | Gerichte regressies plus echte publieke browsercontroles; ingelogde praktijktests alleen met veilige QA-toegang |
+| Integraties en levenscyclus maximaal afwerken | In uitvoering | Bestaande providers/statussen/foutafhandeling verbeteren zonder schijnverbindingen | Interne/mocked tests eerlijk benoemen; echte provideracceptatie blijft geblokkeerd zonder geautoriseerde testaccounts |
+| Geblokkeerde praktijkvrijgave behouden | Geblokkeerd | Geen omweg via directe accountmutaties of gesimuleerde live data | Stagingmail, QA-aanmelding, vijf sectorreizen, interactieve Nova en externe integraties wachten op benodigde toegang |
+
+## Afgeronde uitvoeringsronde — Upnova en fase 4 (9 dec 2026)
 
 | Gewenst resultaat | Status | Implementatie en testmethode | Acceptatie / bewijs / blokkade |
 | --- | --- | --- | --- |
 | Upnova zichtbaar en consistent in website, app, toegang, Nova, metadata en juridische teksten | Getest | Gedeelde merkwaarden, nieuw U/pijl-beeldmerk, vertalingen en AI-instructies; technische identifiers, repository en databasewaarden bevroren | 28 gerichte merk-/privacytests en 18/18 browserroutes groen; geen oude zichtbare namen; bewijs docs/phase-4/evidence/upnova-brand |
 | Fase 4 maximaal afronden zonder eerder bewezen werk te herhalen | Getest (intern) | Drie hiaten hersteld: zichtbare weglatingsmelding bij oudere gesprekken, nieuwer betaald strategieherstel krijgt voorrang, handmatige metingen zonder integratie blijven bruikbaar met bronlabel | 60 gerichte tests groen; geen nieuwe AI-oproep of synthetische test als echte AI-kwaliteit bestempeld |
 | Publieke merkervaring op desktop en mobiel verifiëren | Getest | NL/FR desktop en EN mobiel; home, prijzen, toegang, privacy, cookies en voorwaarden; PWA/offline en contactlink | 18 routes plus 3 metadata/controle-resultaten; geen consolefouten of horizontale overloop; screenshots bewaard |
-| Volledige regressiereeks en fase-4-rapport met exacte commit/CI | In uitvoering | Volledige suite op eindcode, daarna commit en GitHub-controle | Resultaat en exacte commit in eindrapport; CI van nieuwe commit nooit uit oudere run afleiden |
-| Fase-4-rapport opleveren | Niet gestart | Bewijs, commits, GitHub-status en resterende blokkades consolideren | Stop na rapport; fase 5 niet starten |
+| Volledige regressiereeks en fase-4-rapport met exacte commit/CI | Getest | Volledige suite op eindcode, daarna commit en GitHub-controle | 180 bestanden/1.299 tests groen; exacte commit `cfec457` en vijf groene CI-controles in `docs/phase-4/UPNOVA_FINAL.md` |
+| Fase-4-rapport opleveren | In uitvoering | Bewijs, commits, GitHub-status en resterende blokkades consolideren | Latere expliciete opdracht van 21:42 UTC laat code-side fase 5 en alle overige masterplanfasen toe; externe acties blijven geblokkeerd |
 | Stagingmail, herstel, QA-toegang, vijf volledige sectorreizen en interactieve Nova | Geblokkeerd | Geen omweg of directe accountmutatie | Externe stagingmail/QA-toegang ontbreekt; geen echte mails |
 | Externe integraties live verifiëren | Geblokkeerd | Alleen niet-afhankelijke code en tests verbeteren | Geautoriseerde testaccounts en expliciete externe toestemming ontbreken |
 

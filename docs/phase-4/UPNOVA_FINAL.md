@@ -4,7 +4,7 @@
 
 - Branch: `product/operating-system-experience-blueprint`.
 - Gecontroleerde startcommit: `06445a071ca8d8def247f48a4242826764e6ac72` (`06445a0`). Lokaal en GitHub waren gesynchroniseerd; PR #1 was open naar `main` en alle vijf CI-controles op die startcommit waren groen.
-- Definitieve commit van deze ronde: **wordt na de laatste verificatie ingevuld**.
+- Definitieve commit van deze ronde: `cfec4574e255dd8d871335943b2f26fa49a718bf` (`cfec457`).
 - Er is geen merge, publicatie, productiewijziging of externe configuratiewijziging uitgevoerd.
 
 Statusvolgorde in dit rapport: **gebouwd**, **intern getest**, **end-to-end bewezen**, **geblokkeerd**. Een interne of synthetische test wordt nooit als echte AI-kwaliteit of volledige klantreis gepresenteerd.
@@ -72,7 +72,7 @@ Drie aantoonbare resterende hiaten zijn hersteld zonder migratie, externe toegan
 - Typecontrole `oj typecheck -b --noEmit`: **geslaagd**.
 - Formatteringscontrole `scripts/ci/format-changed.sh`: **geslaagd**.
 - Platformbouw: **build OK** op de laatste codewijziging.
-- Volledige testreeks: **wordt na afronding ingevuld**.
+- Volledige testreeks op de ongewijzigde eindcode: **180 testbestanden en 1.299 tests geslaagd** (duur 276,63 seconden). De run is na de laatste juridische datumswijziging volledig opnieuw uitgevoerd.
 
 ## 5. Echte browsercontroles
 
@@ -132,14 +132,14 @@ Deze onderdelen blijven **geblokkeerd**, niet “afgerond”.
 | Fase 4 — betrouwbare context | Intern getest; echte nieuwe AI-kwaliteit niet getest |
 | Fase 4 — strategieherstel zonder dubbele kosten | Intern getest; ingelogde browserherstelreis niet opnieuw getest |
 | Fase 4 — resultaten en optimalisatie | Contextregel intern getest; geen nieuwe externe meetintegratie |
-| Fase 5 — integraties | Niet gestart; wacht op expliciete fasegoedkeuring en externe toegang |
+| Fase 5 — integraties | Code-side vervolg is door de latere opdracht van 9 december 21:42 UTC goedgekeurd; echte provideracceptatie blijft afhankelijk van externe testtoegang |
 | Fase 6 — vijf sectorreizen | Geblokkeerd door veilige stagingmail/QA-toegang |
 | Fase 7 — kwaliteit/vrijgave | Bestaande technische afronding behouden; geen nieuwe volledige vrijgave geclaimd |
 
 ## 12. Volgende noodzakelijke stap
 
-De eigenaar moet eerst veilige stagingmail/QA-toegang en de gewenste externe testautorisaties beschikbaar maken. Daarna kunnen de geblokkeerde praktijkreizen worden uitgevoerd. **Fase 5 wordt niet gestart zonder de expliciete goedkeuring die het masterplan vereist.**
+Voor de geblokkeerde praktijkreizen moet de eigenaar veilige stagingmail/QA-toegang en de gewenste externe testautorisaties beschikbaar maken. De latere opdracht van 9 december 21:42 UTC geeft ondertussen expliciete toestemming om alle resterende masterplanfasen, integraties en UX code-side verder af te werken. Productie, externe accountwijzigingen en echte acties blijven daarbij uitgesloten.
 
 ## 13. GitHub en CI van de definitieve commit
 
-**Wordt na commit en post-commitcontrole ingevuld.** De vijf groene controles op startcommit `06445a0` gelden niet als bewijs voor de nieuwe code.
+De definitieve commit `cfec4574e255dd8d871335943b2f26fa49a718bf` is lokaal en op GitHub gesynchroniseerd op branch `product/operating-system-experience-blueprint`. PR #1 is open naar `main` en niet gemerged. De CI-run **Validate pull request** op exact deze commit is geslaagd, met vijf groene controles: Dependency audit, ESLint, Unit tests, Production build en Secret scan. Deze controle is na de commit uitgelezen en niet van de startcommit overgenomen.
