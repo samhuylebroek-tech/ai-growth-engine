@@ -1,5 +1,13 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — volledige uitvoering en bewijsrapport
+
+- [x] SMTP TLS/authenticatie-preflight uitgevoerd, niet bevestigd; geen bericht verstuurd en geen oorzaak over credentials verondersteld.
+- [x] 21/21 gemarkeerde-QA rollbacktests (147 tabellen onveranderd, authMutations=0), 1.406/1.406 unit-tests, lint 0 fouten/59 waarschuwingen, Python 4/4, tien gesimuleerde herstelchecks en zestien uitgelogde scherm-/reloadchecks groen. Herstelrunner maakt nu eerst de echte cookiekeuze.
+- [x] 37dbf18 exact op GitHub met vijf groene CI-jobs; PR #1 open. Securityresultaten zonder bevindingen maar grotendeels verouderd; geen algemene securitygoedkeuring. CI nieuwe afrondingscommit nog apart te controleren.
+- [x] Volledig rapport: docs/product-architecture/MAILTRAP_FULL_VALIDATION_2026-12-10.md; echte mail/login/schrijfreis expliciet geblokkeerd. Live domeinen uit actuele projectcontext geen staginghost.
+- [ ] Provider-SMTP-koppeling, echte aflevering, herstel en ingelogde schrijfreizen wachten op ontbrekende stagingbeheer-/inboxinzage; geweigerde koppeling niet opnieuw aanvragen of omzeilen.
+
 ## Actueel — gehoste Mailtrap Sandbox-authvalidatie
 
 - [x] Eigenaar bevestigt beheer van de afzonderlijke staging-authinstellingen; dit verleent de agent nog geen beheer/API-toegang.

@@ -26,6 +26,9 @@ async def main():
    await page.route('**/auth/v1/**',auth_route)
    try:
     await page.goto('http://127.0.0.1:8091/auth',wait_until='domcontentloaded')
+    await expect(page.get_by_role('button',name='Alles weigeren',exact=True)).to_be_visible()
+    await page.get_by_role('button',name='Alles weigeren',exact=True).click()
+    await expect(page.get_by_role('dialog',name='Cookie-instellingen',exact=True)).not_to_be_visible()
     await expect(page.get_by_role('button',name='Wachtwoord vergeten?',exact=True)).to_be_visible()
     await page.wait_for_function("Array.from(document.querySelectorAll('button')).some(b=>Object.keys(b).some(k=>k.startsWith('__reactProps$')))")
     await page.get_by_role('button',name='Wachtwoord vergeten?',exact=True).click()
