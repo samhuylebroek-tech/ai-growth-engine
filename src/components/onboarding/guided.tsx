@@ -7,6 +7,9 @@ import {
   inferRepeat,
   inferSalesCycle,
 } from "@/lib/onboarding/suggest";
+import { z } from "zod";
+import { useWorkspaceDraft } from "./use-workspace-draft";
+import { DraftNotice } from "./draft-status";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -174,6 +177,17 @@ export function GuidedOverview({ data }: { data: GuidedData }) {
             </Link>
           </Button>
         </li>
+        <li className="flex flex-wrap items-center gap-3 p-4">
+          <div className="min-w-0 flex-1">
+            <p className="font-medium">{t("ux.ob.documents")}</p>
+            <p className="text-sm text-muted-foreground">{t("pg.doc.intro")}</p>
+          </div>
+          <Button size="sm" variant="outline" asChild>
+            <Link to="/app/onboarding" search={{ section: "documents" }}>
+              {t("ob.basics.open")}
+            </Link>
+          </Button>
+        </li>
         {progress.map((p) => {
           const status = p.done
             ? t("ob.status.done")
@@ -300,6 +314,15 @@ function knownHint(q: Question, data: GuidedData): { value: string; status: Summ
     : null;
 }
 
+const answerConcept = z.record(
+  z.string(),
+  z.object({
+    choices: z.array(z.string()).max(50),
+    other: z.string().max(1000),
+    text: z.string().max(1000),
+  }),
+);
+
 export function SectionForm({ section, data }: { section: SectionId; data: GuidedData }) {
   const { t, locale } = useI18n();
   const o = useOrg();
@@ -312,7 +335,18 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
     draftsFromFacts(data.facts, labelsOf),
   );
   const questions = sectionQuestions(section);
-  const optional = questions.filter((q) => !q.core);
+  const baseline = JSON.stringify(
+    questions.map((q) => [q.id, saved.get(q.key)?.id ?? "", saved.get(q.key)?.value ?? ""]),
+  );
+  const concept = useWorkspaceDraft({
+    name: section,
+    baseline,
+    ready: data.complete,
+    editable,
+    value: drafts,
+    restore: (payload) => setDrafts(answerConcept.parse(payload)),
+  });
+  const optional = questions.filter((q) => !q.core && q.id !== "geography");
   const [more, setMore] = useState(() => optional.some((q) => saved.has(q.key)));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -325,6 +359,7 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
 
   async function save() {
     if (!o.workspace || busy || !editable) return;
+    if (!(await concept.flush())) return;
     const rows = changedAnswers(section, drafts, saved, labelIn(locale));
     setError("");
     if (!rows.length) {
@@ -345,7 +380,10 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
             queryKey: ["onboarding-answers", o.org?.id, o.workspace.id],
             staleTime: 0,
           })) as GuidedData | undefined;
-          if (fresh) setDrafts(draftsFromFacts(fresh.facts, labelsOf));
+          if (fresh)
+            await qc.invalidateQueries({
+              queryKey: ["onboarding-answers", o.org?.id, o.workspace.id],
+            });
           setError(t("ob.changed"));
         } else
           setError(
@@ -367,14 +405,22 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
       setBusy(false);
     }
   }
-  function skip() {
+  async function skip() {
+    if (editable && !(await concept.flush())) return;
     setSkip(section, true);
     goNext();
   }
 
+  if (editable && !concept.loaded)
+    return (
+      <div className="mx-auto max-w-3xl">
+        <DraftNotice status={concept.status} save={concept.flush} />
+      </div>
+    );
   const visible = (q: Question) => isVisible(q, drafts);
   return (
     <div className="mx-auto max-w-3xl">
+      {editable && <DraftNotice status={concept.status} save={concept.flush} />}
       <p className="text-xs font-medium text-muted-foreground">
         {t("ob.stepOf", { n: index + 1, total: SECTIONS.length })}
       </p>
@@ -399,7 +445,7 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
       )}
       <div className="mt-8 space-y-8">
         {questions
-          .filter((q) => q.core && visible(q))
+          .filter((q) => (q.core || q.id === "geography") && visible(q))
           .map((q) => (
             <QuestionField
               key={q.id}
@@ -442,17 +488,26 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
         </div>
       )}
       <div className="mt-10 flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <Button variant="ghost" asChild>
-          <Link to="/app/onboarding">{t("ob.back")}</Link>
+        <Button
+          variant="ghost"
+          onClick={async () => {
+            if (!editable || (await concept.flush())) navigate({ to: "/app/onboarding" });
+          }}
+        >
+          {t("ob.back")}
         </Button>
         <div className="flex flex-col gap-2 sm:flex-row">
           {editable && (
-            <Button variant="outline" onClick={skip} disabled={busy}>
+            <Button
+              variant="outline"
+              onClick={skip}
+              disabled={busy || concept.status === "conflict"}
+            >
               {t("ob.skip")}
             </Button>
           )}
           {editable ? (
-            <Button onClick={save} disabled={busy}>
+            <Button onClick={save} disabled={busy || concept.status === "conflict"}>
               {busy ? <Loader2 className="animate-spin" /> : <Check />}
               {nextSection ? t("ob.save") : t("ob.saveLast")}
             </Button>

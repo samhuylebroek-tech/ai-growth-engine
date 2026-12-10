@@ -88,3 +88,5 @@ use the editor.
 - Setup and planning rules live in `src/lib/AGENTS.md`.
 - Payments (0095): test mode; only the signed webhook uses service role, solely for `apply_stripe_subscription`, so browsers cannot change billing.
 - Masterplan phases: docs under `docs/phase-<n>/`, status atop `roadmap.md`; one report per phase.
+
+- Onboarding draft rules: see src/lib/onboarding/AGENTS.md.

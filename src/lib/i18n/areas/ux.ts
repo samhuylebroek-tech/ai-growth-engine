@@ -2,6 +2,26 @@ import { defineArea } from "../define";
 /** Plain-language texts for the A–Z redesign: shell tools, identity card, recovery screens. */
 export const ux = defineArea("ux", {
   en: {
+    "ux.ob.draft.unavailable":
+      "Draft storage is currently available only to organization owners and administrators. Your editor confirmation still works, but unconfirmed edits are not saved after reloading.",
+    "ux.ob.draft.loading": "Loading your workspace draft…",
+    "ux.ob.draft.saved": "Draft saved for this workspace",
+    "ux.ob.draft.saving": "Saving draft… Wait before reloading.",
+    "ux.ob.draft.failed": "The draft could not be saved. Keep this page open and retry.",
+    "ux.ob.draft.conflict":
+      "Another tab changed this draft. Copy your changes before reloading; nothing was overwritten.",
+    "ux.ob.draft.note":
+      "Drafts are not confirmed facts. Only your explicit confirmation updates business knowledge.",
+    "ux.ob.draft.retry": "Save draft again",
+    "ux.ob.title": "Get to know your business",
+    "ux.ob.intro": "Website, documents and your answers form one basis for the business analysis.",
+    "ux.ob.documents": "Documents",
+    "ux.ob.continue": "Continue to customers",
+    "ux.ob.back": "Back to business details",
+    "ux.ob.analysis": "Open business analysis",
+    "ux.ob.analysisNote":
+      "Review the information below. The business analysis uses confirmed facts; missing information stays visible. Strategy preparation remains available separately.",
+    "ux.ob.plan": "Prepare a growth plan",
     "ux.dest.today": "Today",
     "ux.destQ.today": "What needs me now?",
     "ux.nova.s.today.1": "What should I do first today?",
@@ -140,6 +160,28 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Post / article",
   },
   nl: {
+    "ux.ob.draft.unavailable":
+      "Conceptbewaring is momenteel alleen beschikbaar voor organisatie-eigenaars en beheerders. Je kunt als bewerker nog bevestigen, maar onbevestigde wijzigingen blijven niet bewaard na herladen.",
+    "ux.ob.draft.loading": "Je werkruimteconcept wordt geladen…",
+    "ux.ob.draft.saved": "Concept bewaard voor deze werkruimte",
+    "ux.ob.draft.saving": "Concept wordt bewaard… Wacht voordat je herlaadt.",
+    "ux.ob.draft.failed":
+      "Het concept kon niet worden bewaard. Houd deze pagina open en probeer opnieuw.",
+    "ux.ob.draft.conflict":
+      "Een ander tabblad wijzigde dit concept. Kopieer je wijzigingen vóór herladen; er is niets overschreven.",
+    "ux.ob.draft.note":
+      "Concepten zijn geen bevestigde feiten. Alleen jouw expliciete bevestiging werkt de bedrijfskennis bij.",
+    "ux.ob.draft.retry": "Concept opnieuw bewaren",
+    "ux.ob.title": "Je bedrijf leren kennen",
+    "ux.ob.intro":
+      "Website, documenten en jouw antwoorden vormen samen de basis voor de bedrijfsanalyse.",
+    "ux.ob.documents": "Documenten",
+    "ux.ob.continue": "Verder naar klanten",
+    "ux.ob.back": "Terug naar bedrijfsgegevens",
+    "ux.ob.analysis": "Bedrijfsanalyse openen",
+    "ux.ob.analysisNote":
+      "Controleer de informatie hieronder. De bedrijfsanalyse gebruikt bevestigde feiten; ontbrekende informatie blijft zichtbaar. Een groeiplan voorbereiden blijft afzonderlijk beschikbaar.",
+    "ux.ob.plan": "Groeiplan voorbereiden",
     "ux.dest.today": "Vandaag",
     "ux.destQ.today": "Wat vraagt nu mijn aandacht?",
     "ux.nova.s.today.1": "Wat doe ik vandaag het eerst?",
@@ -281,6 +323,28 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Bericht / artikel",
   },
   fr: {
+    "ux.ob.draft.unavailable":
+      "Les brouillons sont actuellement réservés aux propriétaires et administrateurs de l’organisation. Les éditeurs peuvent toujours confirmer, mais leurs modifications non confirmées ne sont pas conservées après rechargement.",
+    "ux.ob.draft.loading": "Chargement du brouillon de cet espace…",
+    "ux.ob.draft.saved": "Brouillon enregistré pour cet espace",
+    "ux.ob.draft.saving": "Enregistrement… Attendez avant de recharger.",
+    "ux.ob.draft.failed":
+      "Le brouillon n’a pas pu être enregistré. Gardez cette page ouverte et réessayez.",
+    "ux.ob.draft.conflict":
+      "Un autre onglet a modifié ce brouillon. Copiez vos changements avant de recharger ; rien n’a été écrasé.",
+    "ux.ob.draft.note":
+      "Les brouillons ne sont pas des faits confirmés. Seule votre confirmation explicite actualise les connaissances.",
+    "ux.ob.draft.retry": "Réenregistrer le brouillon",
+    "ux.ob.title": "Comprendre votre entreprise",
+    "ux.ob.intro":
+      "Site, documents et réponses constituent une base commune pour l’analyse de l’entreprise.",
+    "ux.ob.documents": "Documents",
+    "ux.ob.continue": "Continuer vers les clients",
+    "ux.ob.back": "Retour aux informations",
+    "ux.ob.analysis": "Ouvrir l’analyse de l’entreprise",
+    "ux.ob.analysisNote":
+      "Vérifiez les informations ci-dessous. L’analyse utilise les faits confirmés ; les informations manquantes restent visibles. La préparation d’un plan reste disponible séparément.",
+    "ux.ob.plan": "Préparer un plan de croissance",
     "ux.dest.today": "Aujourd’hui",
     "ux.destQ.today": "Qu’est-ce qui demande mon attention ?",
     "ux.nova.s.today.1": "Que dois-je faire en premier aujourd’hui ?",

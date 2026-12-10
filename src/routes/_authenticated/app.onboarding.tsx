@@ -1,6 +1,6 @@
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -11,7 +11,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { useOrg } from "@/lib/org-context";
 import { can } from "@/lib/permissions";
 import { discoverBusiness } from "@/lib/ai.functions";
-import { DISCOVERY_FIELDS, type Discovery, type DiscoveryFact } from "@/lib/discovery";
+import {
+  DISCOVERY_FIELDS,
+  DiscoverySchema,
+  type Discovery,
+  type DiscoveryFact,
+} from "@/lib/discovery";
 import { pageHead } from "@/lib/page-head";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,10 +33,13 @@ import { SECTIONS, type SectionId } from "@/lib/onboarding/questions";
 import { GrowthJourney } from "@/components/growth/growth-journey";
 import { PlanLaunch } from "@/components/onboarding/plan-launch";
 import { ensureSetupGoal, setupNumbers, type SetupGoal } from "@/lib/onboarding/goal";
+import { useWorkspaceDraft } from "@/components/onboarding/use-workspace-draft";
+import { DraftNotice } from "@/components/onboarding/draft-status";
+import { DocumentsWorkspace } from "@/components/documents/workspace";
 import { NovaGuide } from "@/components/app/nova";
 
-type Step = "basics" | SectionId | "summary" | "plan";
-const STEPS: readonly string[] = ["basics", ...SECTIONS, "summary", "plan"];
+type Step = "basics" | "documents" | SectionId | "summary" | "plan";
+const STEPS: readonly string[] = ["basics", "documents", ...SECTIONS, "summary", "plan"];
 export const Route = createFileRoute("/_authenticated/app/onboarding")({
   validateSearch: (s: Record<string, unknown>): { section?: Step; goal?: string } => ({
     ...(typeof s["section"] === "string" && STEPS.includes(s["section"])
@@ -55,11 +63,68 @@ export const Route = createFileRoute("/_authenticated/app/onboarding")({
  */
 function Onboarding() {
   const { t } = useI18n();
+  const { section } = Route.useSearch();
+  return (
+    <div className="space-y-6">
+      <header className="mx-auto max-w-4xl rounded-2xl border border-border bg-card p-4 sm:p-6">
+        <h2 className="text-lg font-semibold">{t("ux.ob.title")}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t("ux.ob.intro")}</p>
+        <ol
+          aria-label={t("account.discovery.progress")}
+          className="mt-4 flex flex-wrap gap-2 text-xs"
+        >
+          {(["basics", "documents", ...SECTIONS, "summary"] as const).map((item, index) => (
+            <li
+              key={item}
+              aria-current={(section ?? "basics") === item ? "step" : undefined}
+              className={
+                (section ?? "basics") === item
+                  ? "rounded-full bg-primary px-3 py-1 text-primary-foreground"
+                  : "rounded-full bg-muted px-3 py-1 text-muted-foreground"
+              }
+            >
+              {index + 1}.{" "}
+              {item === "basics"
+                ? t("account.discovery.step1")
+                : item === "documents"
+                  ? t("ux.ob.documents")
+                  : item === "summary"
+                    ? t("ob.sum.title")
+                    : t(`ob.section.${item}.title`)}
+            </li>
+          ))}
+        </ol>
+      </header>
+      <OnboardingContent />
+    </div>
+  );
+}
+function OnboardingContent() {
+  const { t } = useI18n();
   const o = useOrg();
   const { section, goal } = Route.useSearch();
   const data = useGuidedData();
   const scope = `${o.org?.id ?? ""}:${o.workspace?.id ?? ""}`;
   if (section === "basics") return <BasicsFlow key={scope} />;
+  if (section === "documents")
+    return (
+      <div key={scope} className="mx-auto max-w-4xl space-y-5">
+        <DocumentsWorkspace />
+        <div className="flex flex-wrap justify-between gap-3">
+          <Button variant="outline" asChild>
+            <Link to="/app/onboarding" search={{ section: "basics" }}>
+              {t("ux.ob.back")}
+            </Link>
+          </Button>
+          <Button asChild>
+            <Link to="/app/onboarding" search={{ section: "customers" }}>
+              {t("ux.ob.continue")}
+              <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </div>
+    );
   if (section === "plan")
     return <PlanLaunch key={`${scope}:${goal ?? "main"}`} {...(goal ? { goalId: goal } : {})} />;
   if (data.isPending)
@@ -93,7 +158,21 @@ function Onboarding() {
       <div key={scope}>
         <NovaGuide />
         <UnderstandingSummary data={data.data} />
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto mt-6 max-w-3xl space-y-3">
+          <p className="text-sm text-muted-foreground">{t("ux.ob.analysisNote")}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild>
+              <Link to="/app/profile">
+                {t("ux.ob.analysis")}
+                <ArrowRight />
+              </Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/app/onboarding" search={{ section: "plan" }}>
+                {t("ux.ob.plan")}
+              </Link>
+            </Button>
+          </div>
           <GrowthJourney />
         </div>
       </div>
@@ -106,6 +185,26 @@ function Onboarding() {
   );
 }
 type ReviewFact = DiscoveryFact & { accepted: boolean };
+const basicsDraft = z.object({
+  step: z.enum(["website", "review", "goals"]),
+  website: z.string().max(4000),
+  facts: z
+    .array(
+      DiscoverySchema.shape.facts.element.extend({
+        accepted: z.boolean(),
+        value: z.string().max(20000),
+      }),
+    )
+    .max(30),
+  suggestions: DiscoverySchema.shape.suggestions,
+  choices: z.record(z.string(), z.enum(["accepted", "saved", "rejected"])),
+  goals: z.string(),
+  budget: z.string(),
+  first: z.object({ title: z.string(), metric: z.string(), target: z.string(), due: z.string() }),
+  sources: z.array(z.string()),
+  moreReview: z.boolean(),
+  goalAttempt: z.object({ id: z.string(), fingerprint: z.string() }).nullable(),
+});
 const list = (text: string) =>
   text
     .split("\n")
@@ -136,6 +235,7 @@ function BasicsFlow() {
   const [profileLoading, setProfileLoading] = useState(true);
   const [profileError, setProfileError] = useState(false);
   const [profileRetry, setProfileRetry] = useState(0);
+  const [profileRevision, setProfileRevision] = useState("");
   const editable = can(o.workspaceRole, "profile.confirm");
   const stepIndex = step === "website" ? 0 : step === "review" ? 1 : 2;
   useEffect(() => {
@@ -158,6 +258,7 @@ function BasicsFlow() {
           return;
         }
         if (!data) return;
+        setProfileRevision(data.updated_at);
         setAlreadyCompleted(!!data.onboarding_completed_at);
         setWebsite(data.website ?? "");
         setGoals(Array.isArray(data.objectives) ? data.objectives.join("\n") : "");
@@ -196,9 +297,45 @@ function BasicsFlow() {
     };
   }, [o.org?.id, o.workspace?.id, profileRetry]);
 
+  const basicsValue = {
+    step,
+    website,
+    facts,
+    suggestions,
+    choices,
+    goals,
+    budget,
+    first,
+    sources,
+    moreReview,
+    goalAttempt: goalAttempt.current,
+  };
+  const draft = useWorkspaceDraft({
+    name: "basics",
+    baseline: profileRevision,
+    ready: !profileLoading && !profileError,
+    editable,
+    value: basicsValue,
+    restore: (payload) => {
+      const d = basicsDraft.parse(payload);
+      setStep(d.step);
+      setWebsite(d.website);
+      setFacts(d.facts);
+      setSuggestions(d.suggestions);
+      setChoices(d.choices);
+      setGoals(d.goals);
+      setBudget(d.budget);
+      setFirst(d.first);
+      setSources(d.sources);
+      setMoreReview(d.moreReview);
+      goalAttempt.current = d.goalAttempt;
+    },
+  });
+
   async function analyze(e: React.FormEvent) {
     e.preventDefault();
     if (!o.workspace || busy || !editable) return;
+    if (!(await draft.flush())) return;
     setBusy(true);
     setError("");
     try {
@@ -260,6 +397,7 @@ function BasicsFlow() {
   }
   async function confirm() {
     if (!o.org || !o.workspace || busy || !editable) return;
+    if (!(await draft.flush())) return;
     const numbers = setupNumbers(budget, first.target);
     if (!numbers || (!alreadyCompleted && !goals.trim() && !first.title.trim())) {
       setError(t("mp.invalid"));
@@ -319,6 +457,17 @@ function BasicsFlow() {
         _facts: [...rows, ...acceptedSuggestions],
       });
       if (saveError) throw new Error(t("account.discovery.saveFailedAtomic"));
+      const refreshed = await supabase
+        .from("business_profiles")
+        .select("updated_at")
+        .eq("org_id", o.org.id)
+        .eq("workspace_id", o.workspace.id)
+        .single();
+      if (refreshed.error) throw new Error(t("account.discovery.saveFailed"));
+      const confirmedRevision = refreshed.data.updated_at;
+      setProfileRevision(confirmedRevision);
+      if (!(await draft.flush(basicsValue, confirmedRevision)))
+        throw new Error(t("ux.ob.draft.failed"));
       const goalTitle = first.title.trim() || (!alreadyCompleted ? (list(goals)[0] ?? "") : "");
       let goalId: string | undefined;
       if (goalTitle) {
@@ -343,6 +492,13 @@ function BasicsFlow() {
         const fingerprint = JSON.stringify(fields);
         if (!goalAttempt.current || goalAttempt.current.fingerprint !== fingerprint)
           goalAttempt.current = { id: crypto.randomUUID(), fingerprint };
+        if (
+          !(await draft.flush(
+            { ...basicsValue, goalAttempt: goalAttempt.current },
+            confirmedRevision,
+          ))
+        )
+          throw new Error(t("ux.ob.draft.failed"));
         const id = goalAttempt.current.id;
         // Preserve priority on retries: once the row exists, the primary-goal count has changed.
         const persisted = await supabase
@@ -391,7 +547,7 @@ function BasicsFlow() {
       );
       navigate({
         to: "/app/onboarding",
-        search: { section: "plan", ...(goalId ? { goal: goalId } : {}) },
+        search: { section: "documents", ...(goalId ? { goal: goalId } : {}) },
       });
     } catch (e) {
       setError(e instanceof Error ? e.message : t("account.discovery.saveFailed"));
@@ -400,7 +556,7 @@ function BasicsFlow() {
     }
   }
 
-  if (profileLoading)
+  if (profileLoading || (draft.status === "loading" && !profileError))
     return (
       <p role="status" className="mx-auto max-w-3xl py-10 text-sm text-muted-foreground">
         {t("ob.loading")}
@@ -415,8 +571,15 @@ function BasicsFlow() {
         </Button>
       </div>
     );
+  if (editable && !draft.loaded)
+    return (
+      <div className="mx-auto max-w-4xl">
+        <DraftNotice status={draft.status} save={draft.flush} />
+      </div>
+    );
   return (
     <div className="mx-auto max-w-4xl">
+      {editable && <DraftNotice status={draft.status} save={draft.flush} />}
       <div className="mb-9 rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs font-medium text-muted-foreground">{t("account.discovery.time")}</p>
@@ -490,7 +653,10 @@ function BasicsFlow() {
                 maxLength={500}
                 className="min-h-12 flex-1"
               />
-              <Button disabled={busy || !editable} className="min-h-12">
+              <Button
+                disabled={busy || !editable || !draft.loaded || draft.status === "conflict"}
+                className="min-h-12"
+              >
                 {busy ? <Loader2 className="animate-spin" /> : <Sparkles />}
                 {busy ? t("account.discovery.busy") : t("account.discovery.discover")}
               </Button>
@@ -498,7 +664,11 @@ function BasicsFlow() {
           </form>
           <div className="mt-5 flex items-center justify-between gap-3 text-xs text-muted-foreground">
             <span>{t("account.discovery.public")}</span>
-            <Button variant="link" disabled={busy || !editable} onClick={manual}>
+            <Button
+              variant="link"
+              disabled={busy || !editable || !draft.loaded || draft.status === "conflict"}
+              onClick={manual}
+            >
               {t("account.discovery.manual")}
             </Button>
           </div>
@@ -789,7 +959,10 @@ function BasicsFlow() {
               <Pencil />
               {t("account.review")}
             </Button>
-            <Button onClick={confirm} disabled={busy || !editable}>
+            <Button
+              onClick={confirm}
+              disabled={busy || !editable || !draft.loaded || draft.status === "conflict"}
+            >
               {busy ? <Loader2 className="animate-spin" /> : <Check />}
               {busy ? t("account.saving") : t("mp.confirm")}
             </Button>

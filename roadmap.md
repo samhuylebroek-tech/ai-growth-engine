@@ -1,6 +1,16 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
-## Actueel — nieuwe masterplanopdracht, fase 0 en eerste fase-1-werk
+## Actueel — referentiearchitectuur fase C
+
+- [x] Eén onboardingreis: website/bevestiging, gedeelde documenten, bestaande vragen en samenvatting vóór bedrijfsanalyse.
+- [x] Werkruimteconcepten voor organisatiebeheerders met passende workspace-rechten, herladen en conflictcontrole; geen migratie.
+- [ ] Conceptbewaring voor bewerkers: bestaande workspace_extensions-policies staan schrijven niet toe; vereist afzonderlijk expliciet goedgekeurde rechtenwijziging. Bestaande bevestiging blijft beschikbaar.
+- [x] Gerichte tests: 57/57; navigatie 8/8; 12 echte desktop-/mobiele aanmeldgrenscontroles; lint 0 fouten/59 waarschuwingen; platformtypecontrole build OK.
+- [x] Definitieve volledige regressie: 200 bestanden/1.375 tests groen; production build exit 0.
+- [ ] Commit en exacte GitHub/CI-controle.
+- [ ] Echte ingelogde website-/upload-/analyseacceptatie: geblokkeerd zonder veilige QA-toegang.
+
+## Historisch — nieuwe masterplanopdracht, fase 0 en eerste fase-1-werk
 
 De nieuwe opdracht vervangt de oude fasenummering voor vervolgwerk; historische secties hieronder blijven bewijs, geen actuele toestemming. Startcommit `435b114` staat op de productbranch en in open PR #1, met vijf groene CI-jobs. Werkbranch bij start `edit/ast-SC4NR74Z`; platform terug op productbranch bij latere controle. Geen merge.
 
