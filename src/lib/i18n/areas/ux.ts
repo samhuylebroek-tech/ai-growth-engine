@@ -2,6 +2,27 @@ import { defineArea } from "../define";
 /** Plain-language texts for the A–Z redesign: shell tools, identity card, recovery screens. */
 export const ux = defineArea("ux", {
   en: {
+    "ux.research.sector": "Research perspective",
+    "ux.research.generic": "General / mixed business",
+    "ux.research.hospitality": "Restaurant & hospitality",
+    "ux.research.fitness": "Fitness & wellness",
+    "ux.research.saas_b2b": "B2B software",
+    "ux.research.ecommerce": "E-commerce",
+    "ux.research.local_services": "Local services",
+    "ux.research.sectorNote":
+      "This only changes your editable question, not your saved business information. Changing the perspective replaces the current question. No research has been performed yet.",
+    "ux.research.source": "Recorded source",
+    "ux.research.sourceUnknown": "Source not specified",
+    "ux.research.question.hospitality":
+      "For hospitality, assess guest occasions, local catchment, booking barriers, seat capacity, opening hours and repeat visits. Ask for missing data before proposing acquisition channels.",
+    "ux.research.question.fitness":
+      "For fitness and wellness, assess trial booking and attendance, membership barriers, retention, trainer capacity and catchment. Do not infer sensitive health attributes or invent transformation claims.",
+    "ux.research.question.saas_b2b":
+      "For B2B software, assess ideal customer roles, buying committees, procurement barriers, demo qualification, sales cycle and language coverage. Do not assume local walk-in demand.",
+    "ux.research.question.ecommerce":
+      "For e-commerce, assess purchase intent, checkout barriers, delivery markets, stock, margin, repeat purchase and returns. Do not invent conversion rates or propose paid acquisition without budget and margin evidence.",
+    "ux.research.question.local_services":
+      "For local services, assess service radius, urgent versus planned demand, quote barriers, staff capacity and qualified calls. Ask for actual quote-to-job conversion before estimating outcomes.",
     "ux.research.title": "From business knowledge to growth strategy",
     "ux.research.intro":
       "Review the foundation for your audience and market analysis. Only confirmed business facts shown here enter Nova’s verified knowledge; missing details and suggestions remain separate.",
@@ -14,7 +35,7 @@ export const ux = defineArea("ux", {
     "ux.research.note":
       "Your question opens as a draft. Nothing is generated or charged until you send it in the conversation. Market conclusions remain hypotheses without sources.",
     "ux.research.question":
-      "Use my confirmed offering, audience, region and positioning to assess my target market and growth opportunities. Name missing information, keep facts and hypotheses separate, and suggest the next step toward a growth strategy. Do not invent market figures or competitor claims.",
+      "Use my confirmed offering, audience, region and positioning to assess my target market and growth opportunities. Name missing information, keep facts and hypotheses separate, and suggest the next step toward a growth strategy. For each important insight, state the finding, source, reliability, commercial meaning and next action. If external research data is unavailable, say so explicitly. Do not invent market figures or competitor claims.",
     "ux.research.strategy": "Turn understanding into a growth plan",
     "ux.research.strategyNote":
       "Choose a concrete goal to prepare its strategy, review the proposed actions and create a draft growth plan. None of these steps publishes or executes marketing.",
@@ -229,6 +250,27 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Post / article",
   },
   nl: {
+    "ux.research.sector": "Onderzoeksperspectief",
+    "ux.research.generic": "Algemeen / gemengd bedrijf",
+    "ux.research.hospitality": "Horeca",
+    "ux.research.fitness": "Fitness en wellness",
+    "ux.research.saas_b2b": "B2B-software",
+    "ux.research.ecommerce": "E-commerce",
+    "ux.research.local_services": "Lokale dienstverlening",
+    "ux.research.sectorNote":
+      "Dit verandert alleen je bewerkbare vraag, niet je bewaarde bedrijfsgegevens. Een ander perspectief vervangt de huidige vraag. Er is nog geen onderzoek uitgevoerd.",
+    "ux.research.source": "Vastgelegde bron",
+    "ux.research.sourceUnknown": "Bron niet opgegeven",
+    "ux.research.question.hospitality":
+      "Onderzoek voor horeca bezoekmomenten, lokaal werkgebied, reserveringsdrempels, zitplaatsen, openingsuren en herhaalbezoek. Vraag ontbrekende gegevens voordat je acquisitiekanalen voorstelt.",
+    "ux.research.question.fitness":
+      "Onderzoek voor fitness en wellness proefboekingen en opkomst, lidmaatschapsdrempels, behoud, trainerscapaciteit en werkgebied. Leid geen gevoelige gezondheidskenmerken af en verzin geen transformatieresultaten.",
+    "ux.research.question.saas_b2b":
+      "Onderzoek voor B2B-software ideale klantrollen, beslissers, inkoopdrempels, demokwalificatie, verkoopcyclus en taalgebied. Veronderstel geen lokale inloopvraag.",
+    "ux.research.question.ecommerce":
+      "Onderzoek voor e-commerce koopintentie, afrekendrempels, leveringsgebied, voorraad, marge, herhaalaankopen en retouren. Verzin geen conversiepercentages en stel geen betaalde acquisitie voor zonder onderbouwd budget en marge.",
+    "ux.research.question.local_services":
+      "Onderzoek voor lokale dienstverlening werkgebied, urgente versus geplande vraag, offertedrempels, personeelscapaciteit en gekwalificeerde oproepen. Vraag de echte offerte-naar-opdrachtconversie voordat je resultaten inschat.",
     "ux.research.title": "Van bedrijfskennis naar groeistrategie",
     "ux.research.intro":
       "Controleer de basis voor je doelgroep- en marktanalyse. Alleen bevestigde bedrijfsfeiten hieronder behoren tot Nova’s betrouwbare kennis; ontbrekende details en suggesties blijven apart.",
@@ -241,7 +283,7 @@ export const ux = defineArea("ux", {
     "ux.research.note":
       "Je vraag opent als concept. Er wordt niets gegenereerd of aangerekend tot je die in het gesprek verstuurt. Marktconclusies blijven hypotheses zonder bronnen.",
     "ux.research.question":
-      "Gebruik mijn bevestigde aanbod, doelgroep, regio en positionering om mijn doelmarkt en groeikansen te beoordelen. Benoem ontbrekende informatie, houd feiten en hypotheses apart en stel de volgende stap naar een groeistrategie voor. Verzin geen marktcijfers of concurrentieclaims.",
+      "Gebruik mijn bevestigde aanbod, doelgroep, regio en positionering om mijn doelmarkt en groeikansen te beoordelen. Benoem ontbrekende informatie, houd feiten en hypotheses apart en stel de volgende stap naar een groeistrategie voor. Vermeld bij ieder belangrijk inzicht de vaststelling, bron, betrouwbaarheid, commerciële betekenis en volgende actie. Zeg expliciet wanneer externe onderzoeksgegevens ontbreken. Verzin geen marktcijfers of concurrentieclaims.",
     "ux.research.strategy": "Maak van inzicht een groeiplan",
     "ux.research.strategyNote":
       "Kies een concreet doel om de strategie voor te bereiden, voorgestelde acties te controleren en een conceptgroeiplan te maken. Geen van deze stappen publiceert of voert marketing uit.",
@@ -461,6 +503,27 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Bericht / artikel",
   },
   fr: {
+    "ux.research.sector": "Perspective de recherche",
+    "ux.research.generic": "Entreprise générale / mixte",
+    "ux.research.hospitality": "Restauration et hôtellerie",
+    "ux.research.fitness": "Fitness et bien-être",
+    "ux.research.saas_b2b": "Logiciel B2B",
+    "ux.research.ecommerce": "E-commerce",
+    "ux.research.local_services": "Services locaux",
+    "ux.research.sectorNote":
+      "Cela modifie seulement votre question, pas vos informations enregistrées. Changer de perspective remplace la question actuelle. Aucune recherche n’a encore été effectuée.",
+    "ux.research.source": "Source enregistrée",
+    "ux.research.sourceUnknown": "Source non précisée",
+    "ux.research.question.hospitality":
+      "Pour la restauration, examinez les occasions de visite, la zone locale, les freins à la réservation, la capacité, les horaires et les visites répétées. Demandez les données manquantes avant de proposer des canaux.",
+    "ux.research.question.fitness":
+      "Pour le fitness et le bien-être, examinez les essais et la présence, les freins à l’adhésion, la fidélisation, la capacité et la zone locale. Ne déduisez pas de données de santé sensibles et n’inventez pas de transformations.",
+    "ux.research.question.saas_b2b":
+      "Pour les logiciels B2B, examinez les rôles clients, les décideurs, les freins aux achats, la qualification des démos, le cycle commercial et les langues. Ne supposez pas une demande de passage local.",
+    "ux.research.question.ecommerce":
+      "Pour l’e-commerce, examinez l’intention d’achat, les freins au paiement, les zones de livraison, le stock, la marge, le réachat et les retours. N’inventez pas de taux de conversion ni d’acquisition payante sans budget et marge étayés.",
+    "ux.research.question.local_services":
+      "Pour les services locaux, examinez la zone, la demande urgente ou planifiée, les freins aux devis, la capacité et les appels qualifiés. Demandez la conversion réelle des devis avant d’estimer les résultats.",
     "ux.research.title": "Des connaissances à la stratégie de croissance",
     "ux.research.intro":
       "Vérifiez la base de votre analyse du marché et des publics. Seuls les faits confirmés ci-dessous font partie des connaissances fiables de Nova ; les détails manquants et suggestions restent séparés.",
@@ -473,7 +536,7 @@ export const ux = defineArea("ux", {
     "ux.research.note":
       "Votre question s’ouvre en brouillon. Rien n’est généré ni facturé avant votre envoi dans la conversation. Sans sources, les conclusions restent des hypothèses.",
     "ux.research.question":
-      "Utilise mon offre, mon public, ma région et mon positionnement confirmés pour évaluer mon marché cible et les opportunités de croissance. Identifie les informations manquantes, sépare faits et hypothèses et propose la prochaine étape vers une stratégie de croissance. N’invente ni chiffres de marché ni affirmations sur les concurrents.",
+      "Utilise mon offre, mon public, ma région et mon positionnement confirmés pour évaluer mon marché cible et les opportunités de croissance. Identifie les informations manquantes, sépare faits et hypothèses et propose la prochaine étape vers une stratégie de croissance. Pour chaque insight important, indique le constat, la source, la fiabilité, le sens commercial et la prochaine action. Signale explicitement les données externes indisponibles. N’invente ni chiffres de marché ni affirmations sur les concurrents.",
     "ux.research.strategy": "Transformer les connaissances en plan",
     "ux.research.strategyNote":
       "Choisissez un objectif concret pour préparer sa stratégie, vérifier les actions et créer un brouillon de plan. Aucune étape ne publie ni n’exécute le marketing.",

@@ -1,5 +1,12 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — masterbrief: sectorgerichte onderzoeksvragen
+
+- [x] Bestaande analyse uitbreiden met expliciete sectorkeuze en sectorgerichte bewerkbare Nova-vragen; geen automatische bedrijfsclassificatie of AI-aanroep.
+- [x] Herkomst van bevestigde kennis direct tonen, zonder broninhoud tot onderzoeksbewijs te promoveren.
+- [x] Vijf sectorfixtures en 13 gerichte tests groen; 212 bestanden/1.422 regressietests groen, lint 0 fouten/59 waarschuwingen, types en volledige build groen. Desktop/mobiel aanmeldgrens en reload gecontroleerd; ingelogde analyse en echte AI-reis niet bewezen. Preview-consolemeldingen in rapport benoemd.
+- [x] Afzonderlijke productcommit voorbereid; GitHub op 911fd99 gesynchroniseerd met vijf groene jobs, PR #1 open. Nieuwe commit/CI afsluitend apart controleren. Rapport: docs/product-completion/MASTER_BRIEF_RESEARCH_2026-12-10.md.
+
 ## Actueel — productfocus: betrouwbare analyse naar strategie
 
 - [x] Op de bestaande analysepagina zichtbaar maken welke bevestigde basis beschikbaar is voor aanbod, doelgroep, regio en positionering; onbevestigde informatie blijft controlewerk, nooit AI-feit.

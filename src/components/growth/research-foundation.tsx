@@ -1,9 +1,41 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { researchFoundation, type ResearchTopic } from "@/lib/brain/research-foundation";
 import type { FactRow } from "@/lib/fact-conflicts";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { GrowthQuestion } from "@/components/app/growth-question";
+import { Field } from "@/components/app/field";
+import { INDUSTRY_FRAMEWORKS } from "@/lib/marketing-framework";
+
+const SECTORS = INDUSTRY_FRAMEWORKS.filter((f) =>
+  ["hospitality", "fitness", "saas_b2b", "ecommerce", "local_services"].includes(f.industry),
+);
+const SECTOR_LABEL = {
+  hospitality: "ux.research.hospitality",
+  fitness: "ux.research.fitness",
+  saas_b2b: "ux.research.saas_b2b",
+  ecommerce: "ux.research.ecommerce",
+  local_services: "ux.research.local_services",
+  healthcare: "ux.research.generic",
+  professional_b2b: "ux.research.generic",
+} as const;
+const SECTOR_QUESTION = {
+  hospitality: "ux.research.question.hospitality",
+  fitness: "ux.research.question.fitness",
+  saas_b2b: "ux.research.question.saas_b2b",
+  ecommerce: "ux.research.question.ecommerce",
+  local_services: "ux.research.question.local_services",
+  healthcare: "ux.research.question",
+  professional_b2b: "ux.research.question",
+} as const;
+
+const SOURCE_LABEL = {
+  user: "account.profile.source.user",
+  document: "account.profile.source.document",
+  website: "account.profile.source.website",
+  ai_assumption: "account.profile.source.ai_assumption",
+} as const;
 
 const SECTION: Record<ResearchTopic, "basics" | "customers" | "constraints"> = {
   offering: "basics",
@@ -21,6 +53,11 @@ const LABEL = {
 /** An actionable bridge from confirmed business knowledge to research and existing strategy work. */
 export function ResearchFoundation({ facts }: { facts: readonly FactRow[] }) {
   const { t } = useI18n();
+  const [sector, setSector] = useState("");
+  const selected = SECTORS.find((f) => f.industry === sector);
+  const question = selected
+    ? `${t("ux.research.question")}\n\n${t(SECTOR_QUESTION[selected.industry])}`
+    : t("ux.research.question");
   return (
     <section
       aria-labelledby="research-foundation-title"
@@ -51,6 +88,13 @@ export function ResearchFoundation({ facts }: { facts: readonly FactRow[] }) {
                   <li key={f.id} className="break-words">
                     <span className="font-medium">{f.key}: </span>
                     {f.value}
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {t("ux.research.source")}:{" "}
+                      {f.source_type in SOURCE_LABEL
+                        ? t(SOURCE_LABEL[f.source_type as keyof typeof SOURCE_LABEL])
+                        : t("ux.research.sourceUnknown")}
+                      {f.source_ref?.trim() ? ` · ${f.source_ref}` : ""}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -81,7 +125,26 @@ export function ResearchFoundation({ facts }: { facts: readonly FactRow[] }) {
         <div>
           <h3 className="text-sm font-semibold">{t("ux.research.ask")}</h3>
           <p className="mb-3 mt-2 text-sm text-muted-foreground">{t("ux.research.note")}</p>
-          <GrowthQuestion compact initialQuestion={t("ux.research.question")} />
+          <Field
+            label={t("ux.research.sector")}
+            hint={t("ux.research.sectorNote")}
+            className="mb-3"
+          >
+            <select
+              aria-label={t("ux.research.sector")}
+              value={sector}
+              onChange={(e) => setSector(e.target.value)}
+              className="min-h-11 w-full rounded-md border border-input bg-background px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="">{t("ux.research.generic")}</option>
+              {SECTORS.map((f) => (
+                <option key={f.industry} value={f.industry}>
+                  {t(SECTOR_LABEL[f.industry])}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <GrowthQuestion key={sector} compact initialQuestion={question} />
         </div>
         <div className="space-y-3">
           <h3 className="text-sm font-semibold">{t("ux.research.strategy")}</h3>

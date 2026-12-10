@@ -4,3 +4,4 @@
 - Plan decisions (approve, reject with reason, request changes) are append-only rows written by a role-checked RPC on draft plans only; edits always become a new strategy and plan version, never an in-place change.
 
 - Duplicate strategy recovery must compare parsed stored content with the requested body; mismatches remain unsaved, and paid recovery scopes the goal before applying its row limit.
+- Research sector selection is an explicit, unsaved question lens using the existing industry manifest; it resets the editable question only, never classifies a business, confirms facts or dispatches AI.
