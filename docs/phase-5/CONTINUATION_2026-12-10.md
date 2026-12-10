@@ -64,10 +64,31 @@ Dit is geen volledige WCAG-audit of volledige masterplanacceptatie. Overige sche
 - Echte browser: 6 controles op 1280×1800 en 390×844, voor Content Studio (incl. filter-URL), Nova en integraties. Alle routes vragen normaal aanmelden; geen paginafouten. Dit test alleen de toegangsgrens, NIET de schermen achter aanmelden. Geen inloggegevens, mails of accounts gebruikt.
 - Nieuwste platformcontrole na source/formattering: `build OK` (10 december 2026, 06:02:10 UTC).
 - Eerste volledige regressiereeks: 193 bestanden / 1.339 tests geslaagd, 06:02 UTC. Tijdens deze reeks zijn aansluitende CRM-wijzigingen gedaan; zij hebben aanvullend 28/28 gerichte tests. Dit is daarom nog geen volledige run op de definitieve code. De volgende volledige run wordt op de vastgelegde eindcode gedaan.
-- Functionele codecommit: `1ef9cde`. Aansluitende UX-code wordt afzonderlijk vastgelegd; definitieve volledige regressie en exacte GitHub/CI-status volgen na controle. Een eerdere groene CI-run is geen bewijs voor deze wijzigingen.
+- Functionele codecommit: `1ef9cde`; aansluitende UX-codecommit: `a96a0c6`.
+- Volledige regressie op vastgelegde source `a96a0c6`: **196 bestanden / 1.348 tests geslaagd**, start 06:05:21 UTC, duur 320,54 seconden, exit 0. Geen sourcewijzigingen tijdens die reeks.
+- Daarna vond de volledige lintcontrole twee `prefer-const`-fouten in contacthistoriek. Alleen `let` naar `const` voor twee niet-herwezen arrays aangepast; volledige lint herhaald: **0 fouten / 59 waarschuwingen**, exit 0. De vier betrokken historiektests opnieuw geslaagd. De volledige suite is na die declaratiecorrectie niet nogmaals herhaald; gedrag is niet veranderd.
+- Nieuwste platformcontrole na de declaratiecorrectie: `build OK`, 06:11:49 UTC.
+- Laatst gelezen GitHub-status: lokale `a96a0c6` nog niet gesynchroniseerd; GitHub op `4c8b789`, PR #1 open en niet gemerged. Op `4c8b789` zijn alle vijf CI-controles groen; voor de nieuwe commits bestaat nog geen bevestigde CI-run. De platformopslag synchroniseert agentcommits na de beurt; er is geen handmatige push/merge/publicatie gedaan.
+
+### Mislukte controles en herstel
+- Eerste previewtest faalde door een onvolledige testmock van het framework; gedeeltelijke mock hersteld, tests groen.
+- Webhookschermtest zocht een exact los label dat in een samengestelde regel stond; de specifieke lijstregel gecontroleerd, tests groen.
+- Nieuwe verplichte previewrevisie onthulde een ontbrekend selectveld bij campagnetijdlijn; `updated_at` toegevoegd, typecheck groen.
+- Nieuwe filterparameters waren aanvankelijk verplicht/onjuist nullable; optional searchwaarden en weglaten van lege velden hersteld, bestaande links geldig, typecheck groen.
+- Geen mislukte praktijktest is als groene interne test opgevoerd. Deze ronde heeft geen echte ingelogde klantstroom, provideraccount of AI-call uitgevoerd.
 
 ## Blijvende blokkades
 
 - Veilige stagingmail en normale QA-aanmelding ontbreken; volledige ingelogde klantreizen en interactieve Nova-acceptatie zijn daardoor niet opnieuw uitvoerbaar.
 - Externe provideracceptatie vereist geautoriseerde testaccounts en configuratie; alleen de eerder gemelde Search Console-accountlezing is echt uitgevoerd.
 - Databasevoorstellen 0099–0103 blijven op de gedeelde/preview/productiedatabase onuitgevoerd.
+
+## Resterende werkzaamheden — geen volledige productoplevering
+
+- Echte ingelogde Content Studio/CRM/MFA-acceptatie, mobiel gebruik achter aanmelden en de vijf sectorreizen: geblokkeerd op veilige QA-toegang; geen accountomweg.
+- Interactieve Nova/strategie-evaluatie met echte modellen en prioritaire volledige in-app providerkoppelingen: benodigde geautoriseerde testaccounts/configuratie ontbreken; interne mocks zijn geen alternatief bewijs.
+- 0099–0103, harde unieke gelijktijdige klantwerktaken en atomaire verwachte revisie bij content-versieherstel: afzonderlijke SQL-/toestemmingsgrens; niet uitgevoerd.
+- Volledige UX-/WCAG 2.2 AA-acceptatie van ieder ingelogd scherm en verdere masterplanvolledigheid zijn niet bewezen met deze ronde. De gerichte code-audit en de genoemde fixes zijn geen certificering.
+- GitHub-synchronisatie en de vijf CI-controles op de nieuwe code wachten op platform-synchronisatie en de nieuwe Actions-run. De oude groene run dekt deze code niet.
+
+Geen gegevens, database, productieconfiguratie, DNS/mailbox/SMTP, OAuth, externe rechten, live betalingen, advertenties, publicaties of mails gewijzigd. Geen bevinding verborgen of gesloten en geen databasevoorstel uitgevoerd.

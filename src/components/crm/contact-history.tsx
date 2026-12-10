@@ -66,9 +66,9 @@ export function ContactHistory({
         if (cursor) query = query.gt("id", cursor);
         return query;
       });
-      let submissions: LeadSubmissionRow[] = [],
-        decisions: LeadDecisionRow[] = [],
-        followups: LeadFollowupRow[] = [];
+      let submissions: LeadSubmissionRow[] = [];
+      const decisions: LeadDecisionRow[] = [];
+      const followups: LeadFollowupRow[] = [];
       if (staging) {
         submissions = await collectPages(async (cursor, size) => {
           let query = leadDb
