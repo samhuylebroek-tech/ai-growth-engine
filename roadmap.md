@@ -2,6 +2,18 @@
 
 - [x] Upnova-merktransitie: inventaris goedgekeurd en zichtbare overstap uitgevoerd op 9 dec; domein/mail blijven voorbereid, niet geconfigureerd.
 
+## Actuele opdracht — onmiddellijke autonome voortzetting (10 dec 2026, 05:41 UTC)
+
+Startpunt `aabf7ae` is lokaal en op GitHub gesynchroniseerd; PR #1 blijft open en niet gemerged. Alle vijf CI-controles op die exacte commit zijn groen: dependency audit, unittests, ESLint, production build en secret scan.
+
+| Gewenst resultaat | Status | Werkwijze / acceptatie |
+| --- | --- | --- |
+| Content Studio volledig afbouwen | In uitvoering | Dupliceren, afwijzen, inplannen, kanaal- en gecombineerde filters, veilige statusovergangen, bewerken/opslaan, fouten/lege toestanden, mobiel en NL/FR/EN; uitsluitend planning, geen externe publicatie |
+| CRM verder afbouwen | In uitvoering | Duplicaten/conflicten, veilige updates, historiek, leadstatussen, zoeken/filters, activiteiten en opvolgtaken binnen bestaand schema; geen gedeelde databasewijziging |
+| Overige applicatie-UX en masterplanhiaten | Open na bovenstaande | Dashboard/onboarding, Nova, strategie/groeiplan, campagnes, automatiseringen, rapportage, integraties, security en accessibility gericht verbeteren |
+| Regressie, E2E en oplevering | In uitvoering | Gerichte en volledige tests na elke implementatie; echte ingelogde praktijktests alleen met veilige QA-toegang; commits en exacte CI-status rapporteren |
+| Veiligheidsgrenzen | Actief | Geen uitvoering 0099–0103 op gedeelde/preview/productiedatabase, geen externe publicaties/mails/uitgaven/betalingen, geen DNS/mailbox/SMTP/OAuth/rechtenwijzigingen en geen merge |
+
 ## Actuele opdracht — volledige masterplanafronding met UX en integraties (9 dec 2026, 21:42 UTC)
 
 De eigenaar geeft nu expliciet aan om **alle masterplanfasen**, integraties en UX verder te bouwen. Dit vervangt de eerdere instructie om na het fase-4-rapport te stoppen voor code-side werk; hij geeft géén toestemming voor productie, merge, publicatie, echte betalingen/mails/campagnes of externe accountwijzigingen.
