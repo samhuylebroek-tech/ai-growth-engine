@@ -1,5 +1,15 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — gehoste Mailtrap Sandbox-authvalidatie
+
+- [x] Eigenaar bevestigt beheer van de afzonderlijke staging-authinstellingen; dit verleent de agent nog geen beheer/API-toegang.
+- [x] Opnieuw guarded read-only stagingcontrole: acht gemarkeerde en bevestigde QA-accounts, e-mailaanmelding aan, automatische bevestiging uit; geen normale QA-credentials of staging-beheertoken aanwezig. Geen auth-POST verstuurd.
+- [ ] Mailtrap Email Testing Sandbox gereedmelding en veilige SMTP-configuratie ontbreken; nooit Email Sending gebruiken. Credentials niet via chat.
+- [ ] Alleen staging-auth SMTP koppelen na afgeschermde beheertoegang of door eigenaar ingestelde configuratie; host/poort/afzender, sandbox SMTP-gebruikersnaam/wachtwoord en veilige inboxinzage nodig. Forwarding/relay uit controleren vóór verzending.
+- [ ] Echte provideraflevering aantonen met sandbox-bericht en providerstatus (zonder credentials, herstellinks of tokens in bewijs); daarna normale herstelprocedure voor één bestaand expliciet gemarkeerd QA-account.
+- [ ] Normale login/logout/sessievernieuwing en desktop-/mobiele schrijfreizen onboarding, Bedrijfsbrein, documenten en Nova; behoud na herladen. Geblokkeerd op voorgaande stappen; niet technisch bewijs als geslaagde E2E presenteren.
+- Productie-instellingen niet aangeroepen of gewijzigd. Huidige productieconfiguratie niet onafhankelijk uitgelezen: geen claim van een voor/na-vergelijking. Geen nieuwe accounts, directe credential-/rechtenwrites, migratie, merge of deployment.
+
 ## Actueel — staging-QA-login en veilige mailopvang
 
 - [x] Lokale Mailpit-opvang met acht exacte gemarkeerde QA-ontvangers gestart; echte lokale SMTP-opvang en niet-QA-afwijzing geslaagd, geen relay of externe verzending. Niet verbonden met hosted auth.
