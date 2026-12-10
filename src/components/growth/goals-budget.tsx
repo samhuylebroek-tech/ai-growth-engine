@@ -56,7 +56,13 @@ const monthStart = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
 };
 
-export function GoalsAndBudget() {
+export function GoalsAndBudget({
+  analysisMessageId,
+  focusGoalId,
+}: {
+  analysisMessageId?: string;
+  focusGoalId?: string;
+}) {
   const { workspace, org, workspaceRole, loading, userId } = useOrg();
   const { t: tr } = useI18n();
   if (loading) return <p className="p-6 text-muted-foreground">{tr("goals.loading")}</p>;
@@ -64,7 +70,9 @@ export function GoalsAndBudget() {
     return <p className="p-6 text-muted-foreground">{tr("goals.chooseWorkspace")}</p>;
   return (
     <Planner
-      key={workspace.id}
+      key={`${org.id}.${workspace.id}.${analysisMessageId ?? ""}.${focusGoalId ?? ""}`}
+      {...(analysisMessageId ? { analysisMessageId } : {})}
+      {...(focusGoalId ? { focusGoalId } : {})}
       orgId={org.id}
       wsId={workspace.id}
       canEdit={hasRole(workspaceRole, "member")}
@@ -82,6 +90,8 @@ function Planner({
   canBudget,
   canApprove,
   userId,
+  analysisMessageId,
+  focusGoalId,
 }: {
   orgId: string;
   wsId: string;
@@ -89,6 +99,8 @@ function Planner({
   canBudget: boolean;
   canApprove: boolean;
   userId: string;
+  analysisMessageId?: string;
+  focusGoalId?: string;
 }) {
   const qc = useQueryClient();
   const { t: tr, tag } = useI18n();
@@ -374,6 +386,15 @@ function Planner({
   return (
     <div className="max-w-6xl space-y-8">
       <PageHeader title={tr("goals.title")} description={tr("goals.intro")} />
+      {analysisMessageId && (
+        <div className="rounded-xl border border-border bg-card p-4 text-sm" role="status">
+          <p>{tr("goals.analysis.selected")}</p>
+          <p className="mt-1 text-muted-foreground">{tr("goals.analysis.note")}</p>
+          <Button asChild variant="outline" className="mt-3 min-h-11">
+            <Link to="/app/goals">{tr("goals.analysis.clear")}</Link>
+          </Button>
+        </div>
+      )}
       <BudgetSimulator />
 
       <section className="space-y-3">
@@ -431,7 +452,9 @@ function Planner({
                 {(() => {
                   const open =
                     openGoals[x.id] ??
-                    (x.priority === "primary" || (goals.data ?? []).length === 1);
+                    (focusGoalId === x.id ||
+                      x.priority === "primary" ||
+                      (goals.data ?? []).length === 1);
                   return (
                     <>
                       <Button
@@ -481,6 +504,10 @@ function Planner({
                           />
                           {canEdit && x.status === "active" && (
                             <StrategyPanel
+                              {...(analysisMessageId ? { analysisMessageId } : {})}
+                              initialOpen={
+                                !!analysisMessageId && (!focusGoalId || focusGoalId === x.id)
+                              }
                               orgId={orgId}
                               wsId={wsId}
                               goalId={x.id}

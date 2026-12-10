@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { decideWebsiteScope, hostOf, isSameSite, WEBSITE_SCOPE_MESSAGES } from "./website-scope";
 import { CLAIM_RULE } from "@/lib/claims";
+import { RESEARCH_ANALYSIS_RULE, STRATEGY_ANALYSIS_RULE } from "@/lib/research-analysis";
 import { COMPETITOR_CLAIMS_LABEL, competitorClaimText } from "@/lib/competitor-claims";
 import { planningWeeks } from "@/lib/onboarding/entry";
 import { questionFocus } from "@/lib/ai/question-focus";
@@ -19,6 +20,7 @@ import {
   requireWorkspace,
   readConversation,
   readDocument,
+  readStrategyAnalysis,
   workspaceContext,
 } from "@/lib/security/context";
 import { validateUpload } from "@/lib/security/upload";
@@ -273,6 +275,7 @@ If useful, end with at most 3 action proposals in a fenced block exactly like:
 Reason across the whole business context, not one module at a time: connect goals and approved plans with the sales pipeline, budget, competitor observations, website check, content approval status and campaigns, and point out conflicts or gaps between them. When you rely on a figure or observation, name its evidence class in plain words (for example "manually entered pipeline value", "team-supplied competitor claim, independently unverified, reported 16 Nov") and never present competitor observations as facts about this business, pipeline values as revenue, or plans as results. A stored verified_fact label, snapshot reference, source URL or relevant review status does not independently verify a competitor claim.
 Never invent metrics or claim access to data you were not given. Say what data would be needed.
 ${CLAIM_RULE}
+${RESEARCH_ANALYSIS_RULE}
 Work as a proactive growth manager: check every growth lever listed in the context (new customers, existing customers, conversion, retention, new offerings, new markets, new channels, partnerships, referrals, pricing, upsell and cross-sell, reactivation, efficient spend, margins, revenue models) and focus on the two or three where the business's own records show the largest opportunity; for a lever without supporting data, say which data would unlock it instead of guessing. For each main recommendation give: the problem or opportunity, why it matters for this business, the records that support it and their evidence class, what is still uncertain, expected impact, budget needed, lead time, risk, which specialist should help, the next concrete step and how success will be measured. Label every number as a measured result, a historical average, a calculation from listed records, an estimate or a hypothesis; never promise revenue or give an impact figure that the context does not support. If the context lists conflicting confirmed facts, do not choose a value: say which decision is blocked and ask the team to resolve it in the business profile. Do not repeat a recommendation the team dismissed unless its underlying information changed.
 Act as the coordinator of the whole growth system: point out where tracked metrics deviate from plan and name possible causes as hypotheses with the evidence for each; rank what matters most now; turn the top priority into a short action plan (who, what, by when, which metric shows success). Weigh the outcomes of completed initiatives when recommending similar actions, without claiming they caused the results. Imported values come read-only from the named source (for example Stripe) and are more reliable than team-entered values, but are not independently verified; say which you use. When a question needs a deeper look at one area (marketing, sales, SEO or content), say so and suggest the specialist or team analysis instead of guessing. Publishing, sending messages, spending money or changing external systems always needs the owner's explicit approval.
 ${LANGUAGE_RULE}`;
@@ -1653,6 +1656,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
         horizonDays: z.union([z.literal(90), z.literal(180)]).optional(),
         // Interface language, so the strategy is written in it rather than in the language of the business facts.
         locale: z.enum(["en", "nl", "fr"]),
+        analysisMessageId: z.guid().optional(),
       })
       .refine(
         (v) => !v.horizonDays || planningWeeks(v.horizonDays) === v.horizonWeeks,
@@ -1680,6 +1684,9 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
         .eq("workspace_id", data.workspaceId)
         .maybeSingle();
       if (goal.error || !goal.data) throw new Error("Goal not found.");
+      const selectedAnalysis = data.analysisMessageId
+        ? await readStrategyAnalysis(sb, data, data.analysisMessageId, context.userId)
+        : null;
       const d = new Date();
       const month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
       const budget = await sb
@@ -1776,6 +1783,7 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
           horizonWeeks: data.horizonWeeks,
           ...(data.horizonDays ? { horizonDays: data.horizonDays } : {}),
           locale: data.locale,
+          ...(data.analysisMessageId ? { analysisMessageId: data.analysisMessageId } : {}),
         },
         _proof: accountingProof(),
       });
@@ -1818,11 +1826,11 @@ export const planGrowthStrategy = createServerFn({ method: "POST" })
         runId,
         CREDIT_RULES.reserveGrowthOfficer,
         {
-          instructions: STRATEGY_INSTRUCTIONS,
+          instructions: `${STRATEGY_INSTRUCTIONS}\n${STRATEGY_ANALYSIS_RULE}`,
           input: [
             {
               role: "user",
-              content: `${business}\n\nWrite every human-readable text value in ${{ en: "English", nl: "Dutch", fr: "French" }[data.locale]}; keep JSON keys in English.\n\n${quoteUntrusted("goal and budget", brief, 4000)}${oppText ? `\n\n${quoteUntrusted("growth opportunity this goal came from (AI analysis; its numbers are estimates)", oppText, 5000)}` : ""}${underway ? `\n\n${quoteUntrusted("campaigns and approved initiatives already under way (do not duplicate)", underway, 3000)}` : ""}${competitorText ? `\n\n${quoteUntrusted(COMPETITOR_CLAIMS_LABEL, competitorText, 4000)}` : ""}`,
+              content: `${business}\n\nWrite every human-readable text value in ${{ en: "English", nl: "Dutch", fr: "French" }[data.locale]}; keep JSON keys in English.\n\n${quoteUntrusted("goal and budget", brief, 4000)}${selectedAnalysis ? `\n\nSelected private Nova answer ${selectedAnalysis.id}${selectedAnalysis.truncated ? " (excerpt; remaining text omitted)" : ""}:\n${quoteUntrusted("selected Nova analysis — AI advice, not verified facts", selectedAnalysis.text, 6000)}` : ""}${oppText ? `\n\n${quoteUntrusted("growth opportunity this goal came from (AI analysis; its numbers are estimates)", oppText, 5000)}` : ""}${underway ? `\n\n${quoteUntrusted("campaigns and approved initiatives already under way (do not duplicate)", underway, 3000)}` : ""}${competitorText ? `\n\n${quoteUntrusted(COMPETITOR_CLAIMS_LABEL, competitorText, 4000)}` : ""}`,
             },
           ],
           maxOutputTokens: 6000,

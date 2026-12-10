@@ -33,7 +33,7 @@ export const ux = defineArea("ux", {
     "ux.research.sources": "Review facts & sources",
     "ux.research.ask": "Discuss your market with Nova",
     "ux.research.note":
-      "Your question opens as a draft. Nothing is generated or charged until you send it in the conversation. Market conclusions remain hypotheses without sources.",
+      "Your question opens as a draft. Nothing is generated or charged until you send it in the conversation. Nova analyses your confirmed knowledge and supplied sources; live web research is not connected to this conversation. Market conclusions remain hypotheses without sources.",
     "ux.research.question":
       "Use my confirmed offering, audience, region and positioning to assess my target market and growth opportunities. Name missing information, keep facts and hypotheses separate, and suggest the next step toward a growth strategy. For each important insight, state the finding, source, reliability, commercial meaning and next action. If external research data is unavailable, say so explicitly. Do not invent market figures or competitor claims.",
     "ux.research.strategy": "Turn understanding into a growth plan",
@@ -281,7 +281,7 @@ export const ux = defineArea("ux", {
     "ux.research.sources": "Feiten en bronnen controleren",
     "ux.research.ask": "Bespreek je markt met Nova",
     "ux.research.note":
-      "Je vraag opent als concept. Er wordt niets gegenereerd of aangerekend tot je die in het gesprek verstuurt. Marktconclusies blijven hypotheses zonder bronnen.",
+      "Je vraag opent als concept. Er wordt niets gegenereerd of aangerekend tot je die in het gesprek verstuurt. Nova analyseert je bevestigde kennis en aangeleverde bronnen; live webonderzoek is niet verbonden met dit gesprek. Marktconclusies blijven hypotheses zonder bronnen.",
     "ux.research.question":
       "Gebruik mijn bevestigde aanbod, doelgroep, regio en positionering om mijn doelmarkt en groeikansen te beoordelen. Benoem ontbrekende informatie, houd feiten en hypotheses apart en stel de volgende stap naar een groeistrategie voor. Vermeld bij ieder belangrijk inzicht de vaststelling, bron, betrouwbaarheid, commerciële betekenis en volgende actie. Zeg expliciet wanneer externe onderzoeksgegevens ontbreken. Verzin geen marktcijfers of concurrentieclaims.",
     "ux.research.strategy": "Maak van inzicht een groeiplan",
@@ -534,7 +534,7 @@ export const ux = defineArea("ux", {
     "ux.research.sources": "Vérifier les faits et sources",
     "ux.research.ask": "Discutez du marché avec Nova",
     "ux.research.note":
-      "Votre question s’ouvre en brouillon. Rien n’est généré ni facturé avant votre envoi dans la conversation. Sans sources, les conclusions restent des hypothèses.",
+      "Votre question s’ouvre en brouillon. Rien n’est généré ni facturé avant votre envoi dans la conversation. Nova analyse vos connaissances confirmées et les sources fournies ; la recherche web en direct n’est pas connectée à cette conversation. Sans sources, les conclusions restent des hypothèses.",
     "ux.research.question":
       "Utilise mon offre, mon public, ma région et mon positionnement confirmés pour évaluer mon marché cible et les opportunités de croissance. Identifie les informations manquantes, sépare faits et hypothèses et propose la prochaine étape vers une stratégie de croissance. Pour chaque insight important, indique le constat, la source, la fiabilité, le sens commercial et la prochaine action. Signale explicitement les données externes indisponibles. N’invente ni chiffres de marché ni affirmations sur les concurrents.",
     "ux.research.strategy": "Transformer les connaissances en plan",

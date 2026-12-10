@@ -176,6 +176,42 @@ describe("strategy recovery confirmation (mocked data, no AI calls)", () => {
     expect(db.run).not.toHaveBeenCalled();
   });
 
+  it.each([
+    [90, 13],
+    [180, 26],
+  ])("sends only the selected source ID for an explicit %i-day strategy", async (days, weeks) => {
+    const source = "22222222-2222-4222-8222-222222222222";
+    db.run.mockResolvedValue({ ok: false, error: "Safe test refusal" });
+    render(
+      <StrategyPanel
+        orgId="org"
+        wsId="ws"
+        userId="user"
+        goalId={goal}
+        goalTitle="Goal"
+        analysisMessageId={source}
+        initialOpen
+      />,
+    );
+    expect(db.run).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByRole("combobox", { name: text("goals.s.horizon") }), {
+      target: { value: String(weeks) },
+    });
+    fireEvent.click(screen.getByRole("button", { name: text("mp.generate") }));
+    await waitFor(() => expect(db.run).toHaveBeenCalledTimes(1));
+    expect(db.run.mock.calls[0]?.[0]).toMatchObject({
+      data: {
+        orgId: "org",
+        workspaceId: "ws",
+        goalId: goal,
+        analysisMessageId: source,
+        horizonDays: days,
+        horizonWeeks: weeks,
+      },
+    });
+    expect(db.run.mock.calls[0]?.[0].data).not.toHaveProperty("analysisText");
+  });
+
   it("offers recovery retry and blocks generation when saved-work reads fail", async () => {
     db.failures = ["paid-growth-strategies"];
     render(

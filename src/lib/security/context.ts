@@ -58,6 +58,48 @@ export async function readDocument(sb: DB, scope: WorkspaceScope, id: string) {
   return result.data;
 }
 
+/** Refetch the exact selected answer and authorize its private parent before using paid AI advice. */
+export async function readStrategyAnalysis(
+  sb: DB,
+  scope: WorkspaceScope,
+  messageId: string,
+  userId: string,
+) {
+  const message = await sb
+    .from("messages")
+    .select("id,conversation_id,role")
+    .eq("id", messageId)
+    .eq("org_id", scope.orgId)
+    .eq("role", "assistant")
+    .maybeSingle();
+  if (message.error || !message.data) throw new Error("Selected analysis is unavailable.");
+  const parent = await sb
+    .from("conversations")
+    .select("id")
+    .eq("id", message.data.conversation_id)
+    .eq("org_id", scope.orgId)
+    .eq("workspace_id", scope.workspaceId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (parent.error || !parent.data)
+    throw new Error("Selected analysis is unavailable in this workspace.");
+  const answer = await sb
+    .from("messages")
+    .select("id,content")
+    .eq("id", messageId)
+    .eq("org_id", scope.orgId)
+    .eq("conversation_id", parent.data.id)
+    .eq("role", "assistant")
+    .maybeSingle();
+  if (answer.error || !answer.data || !answer.data.content.trim())
+    throw new Error("Selected analysis is unavailable.");
+  return {
+    id: answer.data.id,
+    text: answer.data.content.slice(0, 6000),
+    truncated: answer.data.content.length > 6000,
+  };
+}
+
 /**
  * Unified business context for every AI surface: explicit org/workspace scope on every read,
  * evidence-classified sections, fail-closed on read errors, hard-capped at BUSINESS_CONTEXT_LIMIT.

@@ -407,6 +407,11 @@ export function GrowthOfficer() {
                     {m.role === "assistant" && allowed && (
                       <div className="mt-3">
                         <PlanReview sourceId={m.id} content={m.content} />
+                        <Button asChild variant="outline" className="mt-3 min-h-11">
+                          <Link to="/app/goals" search={{ analysis: m.id }}>
+                            {t("goals.analysis.use")}
+                          </Link>
+                        </Button>
                       </div>
                     )}
                   </div>

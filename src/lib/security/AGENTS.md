@@ -1,4 +1,5 @@
 # Security helpers
+- Selected Nova strategy sources are exact assistant message IDs refetched under caller RLS; their parent must match organization, workspace and requester, and the bounded excerpt remains untrusted AI advice so a URL cannot import another user's research or upgrade it to fact.
 
 - All AI surfaces get business context from `business-context.ts`: every read goes through its org+workspace-scoped helper, every section carries an evidence class, and the rendered text is hard-capped at 12,000 characters (background sections shortened, then dropped, before essential or question-focused ones), so modules stay consistent and prompts stay bounded.
 - Growth Officer questions get a focus from pure keyword rules in `src/lib/ai/question-focus.ts` (EN/NL/FR, no AI, no credits) that orders and protects the matching sections; focus never widens access, since every section is already read under the asker's RLS.

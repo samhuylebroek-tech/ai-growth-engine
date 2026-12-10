@@ -34,6 +34,7 @@ export function StrategyPanel({
   goalId,
   userId,
   initialOpen = false,
+  analysisMessageId,
 }: {
   orgId: string;
   wsId: string;
@@ -41,6 +42,7 @@ export function StrategyPanel({
   goalTitle: string;
   userId: string;
   initialOpen?: boolean;
+  analysisMessageId?: string;
 }) {
   const run = useServerFn(planGrowthStrategy);
   const qc = useQueryClient();
@@ -134,6 +136,7 @@ export function StrategyPanel({
           requestKey,
           horizonWeeks: weeks,
           locale,
+          ...(analysisMessageId ? { analysisMessageId } : {}),
           ...(weeks === 13
             ? { horizonDays: 90 as const }
             : weeks === 26

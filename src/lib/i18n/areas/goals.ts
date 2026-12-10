@@ -3,6 +3,11 @@ import { defineArea } from "../define";
 // Interface texts for the "goals" area. Keys start with "goals.".
 export const goals = defineArea("goals", {
   en: {
+    "goals.analysis.use": "Use this analysis for a growth strategy",
+    "goals.analysis.selected": "Nova answer selected for your next strategy",
+    "goals.analysis.note":
+      "Choose a goal and explicitly generate a new strategy for 90 or 180 days. The answer is AI advice, not verified evidence. Existing saved strategies remain unchanged; the source is checked against your current workspace and access before AI starts.",
+    "goals.analysis.clear": "Continue without this analysis",
     "goals.obj.revenue": "Increase revenue",
     "goals.obj.leads": "Qualified leads",
     "goals.obj.customers": "New customers",
@@ -369,6 +374,11 @@ export const goals = defineArea("goals", {
     "goals.chain.duplicates": "Possible duplicate work linked to this goal: {list}.",
   },
   nl: {
+    "goals.analysis.use": "Gebruik deze analyse voor een groeistrategie",
+    "goals.analysis.selected": "Nova-antwoord geselecteerd voor je volgende strategie",
+    "goals.analysis.note":
+      "Kies een doel en genereer expliciet een nieuwe strategie voor 90 of 180 dagen. Het antwoord is AI-advies, geen geverifieerd bewijs. Bestaande bewaarde strategieën blijven ongewijzigd; de bron wordt vóór AI-uitvoering gecontroleerd op je huidige werkruimte en toegang.",
+    "goals.analysis.clear": "Verder zonder deze analyse",
     "goals.obj.revenue": "Meer omzet",
     "goals.obj.leads": "Gekwalificeerde leads",
     "goals.obj.customers": "Nieuwe klanten",
@@ -740,6 +750,11 @@ export const goals = defineArea("goals", {
     "goals.chain.duplicates": "Mogelijk dubbel werk gekoppeld aan dit doel: {list}.",
   },
   fr: {
+    "goals.analysis.use": "Utiliser cette analyse pour une stratégie",
+    "goals.analysis.selected": "Réponse Nova sélectionnée pour votre prochaine stratégie",
+    "goals.analysis.note":
+      "Choisissez un objectif et générez explicitement une nouvelle stratégie de 90 ou 180 jours. La réponse est un conseil IA, pas une preuve vérifiée. Les stratégies enregistrées restent inchangées ; la source et votre accès sont vérifiés avant l’IA.",
+    "goals.analysis.clear": "Continuer sans cette analyse",
     "goals.obj.revenue": "Augmenter le chiffre d’affaires",
     "goals.obj.leads": "Prospects qualifiés",
     "goals.obj.customers": "Nouveaux clients",

@@ -1,5 +1,13 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — echte groeianalyse naar doelstrategie
+
+- [x] Nova-onderzoek verduidelijken: zes inzichtvelden, prioriteit, kanaal-/budget-/KPI-onderbouwing en expliciete beperkingen.
+- [x] Private bewaarde Nova-analyse als expliciete, opnieuw geautoriseerde bron aan doelstrategie koppelen; behoud bestaande 90/180-dagenplannen.
+- [x] Definitieve regressie: 213 bestanden/1.433 tests groen, bronisolatie en beide 90/180-dagenaanvragen getest; types en volledige build groen, lint 0 fouten/59 waarschuwingen. Desktop/mobiel analyse/doelbron/Nova/reload uitsluitend aanmeldgrens gecontroleerd.
+- [x] Bewijsrapport: docs/product-completion/GROWTH_ANALYSIS_TO_STRATEGY_2026-12-10.md; startcommit 4f2e172 vijf groene GitHub-jobs, PR #1 open. Afrondingscommit en CI apart controleren.
+- [ ] Echte vijfsector-AI-, externe bron- en ingelogde planbewaringsacceptatie: wacht op normale veilige staging-QA-aanmelding en beschikbare toegestane onderzoeksverbinding; geen account- of productieomweg.
+
 ## Actueel — masterbrief: sectorgerichte onderzoeksvragen
 
 - [x] Bestaande analyse uitbreiden met expliciete sectorkeuze en sectorgerichte bewerkbare Nova-vragen; geen automatische bedrijfsclassificatie of AI-aanroep.
