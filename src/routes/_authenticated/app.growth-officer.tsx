@@ -444,7 +444,12 @@ export function GrowthOfficer() {
                   placeholder={t("officer.placeholder")}
                   className="min-h-14 resize-none border-0 bg-transparent p-1 text-base shadow-none focus-visible:ring-0 sm:min-h-20 sm:text-sm"
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
+                    if (
+                      e.key === "Enter" &&
+                      !e.shiftKey &&
+                      !e.nativeEvent.isComposing &&
+                      e.keyCode !== 229
+                    ) {
                       e.preventDefault();
                       send(text);
                     }

@@ -171,6 +171,8 @@ export const goals = defineArea("goals", {
     "goals.s.unconfirmed":
       "The request could not be confirmed. Check saved requests before trying again.",
     "goals.s.saved": "Strategy saved",
+    "goals.s.saveConflict":
+      "A different strategy is already saved for this request. Your edits remain unsaved. Compare the saved strategy before creating a new version.",
     "goals.s.saveFailed":
       "Could not confirm the saved strategy. Check saved strategies before retrying.",
     "goals.s.inApproved": "This strategy is already in approved Growth Plan V{v}",
@@ -533,6 +535,8 @@ export const goals = defineArea("goals", {
     "goals.s.unconfirmed":
       "Het verzoek kon niet bevestigd worden. Bekijk bewaarde verzoeken voor je het opnieuw probeert.",
     "goals.s.saved": "Strategie bewaard",
+    "goals.s.saveConflict":
+      "Voor dit verzoek is al een andere strategie bewaard. Je wijzigingen blijven onopgeslagen. Vergelijk de bewaarde strategie voor je een nieuwe versie maakt.",
     "goals.s.saveFailed":
       "Kon de bewaarde strategie niet bevestigen. Bekijk de bewaarde strategieën voor je het opnieuw probeert.",
     "goals.s.inApproved": "Deze strategie zit al in goedgekeurd groeiplan V{v}",
@@ -897,6 +901,8 @@ export const goals = defineArea("goals", {
     "goals.s.unconfirmed":
       "La demande n’a pas pu être confirmée. Consultez les demandes enregistrées avant de réessayer.",
     "goals.s.saved": "Stratégie enregistrée",
+    "goals.s.saveConflict":
+      "Une stratégie différente est déjà enregistrée pour cette demande. Vos modifications restent non enregistrées. Comparez la stratégie enregistrée avant de créer une nouvelle version.",
     "goals.s.saveFailed":
       "Impossible de confirmer la stratégie enregistrée. Consultez les stratégies enregistrées avant de réessayer.",
     "goals.s.inApproved": "Cette stratégie figure déjà dans le plan validé V{v}",

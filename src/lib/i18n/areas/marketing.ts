@@ -64,6 +64,27 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.dealFailed": "Could not save the deal.",
     "marketing.crm.lostWhy": "Why was this deal lost? (optional)",
     "marketing.crm.updateFailed": "Could not update the deal.",
+    "marketing.crm.contactStatus": "Contact status",
+    "marketing.crm.activeContacts": "Active contacts",
+    "marketing.crm.archivedContacts": "Archived contacts",
+    "marketing.crm.allSources": "All sources",
+    "marketing.crm.history": "Contact history",
+    "marketing.crm.historyLoading": "Loading recorded history…",
+    "marketing.crm.historyFailed": "History could not be read. Nothing is treated as absent.",
+    "marketing.crm.historyNote":
+      "Recorded enquiries, decisions, sales and task creation only. Current statuses are not historical transitions and do not prove customer contact.",
+    "marketing.crm.historyLeadsUnavailable":
+      "Enquiry history is not available in this environment. Sales and internal task sources remain separate.",
+    "marketing.crm.historyEmpty": "No linked source events recorded.",
+    "marketing.crm.currentState": "Recorded status",
+    "marketing.crm.event.enquiry": "Enquiry received",
+    "marketing.crm.event.decision": "Human qualification decision",
+    "marketing.crm.event.sale": "Sale created",
+    "marketing.crm.event.task": "Internal task created",
+    "marketing.crm.conflict":
+      "This sale changed or is no longer available. The latest data has been loaded; your reason is kept. Review it before making a new decision.",
+    "marketing.crm.duplicateContact":
+      "A contact with this email already exists in this business. Check existing and archived contacts; nothing was merged.",
     "marketing.crm.archiveFailed": "Could not archive.",
     "marketing.crm.loadingPipe": "Loading pipeline…",
     "marketing.crm.loadFailed": "Could not load the pipeline.",
@@ -246,6 +267,20 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.loading": "Loading…",
     "marketing.cs.chooseWs": "Choose a workspace to use the Content Studio.",
     "marketing.cs.untitled": "Untitled content",
+    "marketing.cs.compareSaved": "Compare saved draft",
+    "marketing.cs.savedComparison": "Latest saved draft · your local text is still kept",
+    "marketing.cs.loadSaved": "Discard my local changes and load this draft",
+    "marketing.cs.lifecycle": "Editorial status",
+    "marketing.cs.lifecycleNote":
+      "Editorial status is separate from the exact-version review. A planned date does not publish or schedule sending.",
+    "marketing.cs.currentReview": "Review of the current text",
+    "marketing.cs.allChannels": "All channels",
+    "marketing.cs.clearFilters": "Clear filters",
+    "marketing.cs.noMatches": "No content matches these filters.",
+    "marketing.cs.duplicate": "Duplicate draft",
+    "marketing.cs.copySuffix": "(copy)",
+    "marketing.cs.copyFailed":
+      "The copy could not be confirmed. Retry here: the same copy is recovered, with no inherited approval or planned date.",
     "marketing.cs.createFailed": "Could not create content.",
     "marketing.cs.intro":
       "Write, version and approve each exact version before it is used anywhere. Nothing is published from here.",
@@ -538,6 +573,28 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.dealFailed": "Kon de deal niet bewaren.",
     "marketing.crm.lostWhy": "Waarom ging deze deal verloren? (optioneel)",
     "marketing.crm.updateFailed": "Kon de deal niet bijwerken.",
+    "marketing.crm.contactStatus": "Contactstatus",
+    "marketing.crm.activeContacts": "Actieve contacten",
+    "marketing.crm.archivedContacts": "Gearchiveerde contacten",
+    "marketing.crm.allSources": "Alle bronnen",
+    "marketing.crm.history": "Contacthistoriek",
+    "marketing.crm.historyLoading": "Vastgelegde historiek laden…",
+    "marketing.crm.historyFailed":
+      "De historiek kon niet gelezen worden. Er wordt niets als afwezig beschouwd.",
+    "marketing.crm.historyNote":
+      "Alleen vastgelegde aanvragen, beslissingen, verkopen en aangemaakte taken. Huidige statussen zijn geen historische overgangen en bewijzen geen klantcontact.",
+    "marketing.crm.historyLeadsUnavailable":
+      "Aanvraaghistoriek is niet beschikbaar in deze omgeving. Verkopen en interne taken blijven afzonderlijke bronnen.",
+    "marketing.crm.historyEmpty": "Geen gekoppelde brongebeurtenissen vastgelegd.",
+    "marketing.crm.currentState": "Vastgelegde status",
+    "marketing.crm.event.enquiry": "Aanvraag ontvangen",
+    "marketing.crm.event.decision": "Menselijke kwalificatiebeslissing",
+    "marketing.crm.event.sale": "Verkoop aangemaakt",
+    "marketing.crm.event.task": "Interne taak aangemaakt",
+    "marketing.crm.conflict":
+      "Deze verkoop is gewijzigd of niet meer beschikbaar. De nieuwste gegevens zijn geladen; je reden blijft bewaard. Controleer ze voor een nieuwe beslissing.",
+    "marketing.crm.duplicateContact":
+      "Er bestaat al een contact met dit e-mailadres in dit bedrijf. Controleer bestaande en gearchiveerde contacten; er is niets samengevoegd.",
     "marketing.crm.archiveFailed": "Kon niet archiveren.",
     "marketing.crm.loadingPipe": "Verkoopkansen laden…",
     "marketing.crm.loadFailed": "Kon de verkoopkansen niet laden.",
@@ -723,6 +780,21 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.loading": "Laden…",
     "marketing.cs.chooseWs": "Kies een werkruimte om de Content Studio te gebruiken.",
     "marketing.cs.untitled": "Content zonder titel",
+    "marketing.cs.compareSaved": "Bewaard concept vergelijken",
+    "marketing.cs.savedComparison":
+      "Nieuwste bewaarde concept · je lokale tekst blijft nog bewaard",
+    "marketing.cs.loadSaved": "Mijn lokale wijzigingen weggooien en dit concept laden",
+    "marketing.cs.lifecycle": "Redactionele status",
+    "marketing.cs.lifecycleNote":
+      "De redactionele status staat los van de beoordeling van de exacte versie. Een geplande datum publiceert of verstuurt niets.",
+    "marketing.cs.currentReview": "Beoordeling van de huidige tekst",
+    "marketing.cs.allChannels": "Alle kanalen",
+    "marketing.cs.clearFilters": "Filters wissen",
+    "marketing.cs.noMatches": "Geen content komt overeen met deze filters.",
+    "marketing.cs.duplicate": "Concept dupliceren",
+    "marketing.cs.copySuffix": "(kopie)",
+    "marketing.cs.copyFailed":
+      "De kopie kon niet bevestigd worden. Probeer hier opnieuw: dezelfde kopie wordt hersteld, zonder overgenomen goedkeuring of geplande datum.",
     "marketing.cs.createFailed": "Kon de content niet maken.",
     "marketing.cs.intro":
       "Schrijf, bewaar versies en keur elke exacte versie goed voordat ze ergens gebruikt wordt. Van hieruit wordt niets gepubliceerd.",
@@ -1016,6 +1088,27 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.dealFailed": "Impossible d’enregistrer l’affaire.",
     "marketing.crm.lostWhy": "Pourquoi cette affaire a-t-elle été perdue ? (facultatif)",
     "marketing.crm.updateFailed": "Impossible de mettre à jour l’affaire.",
+    "marketing.crm.contactStatus": "Statut du contact",
+    "marketing.crm.activeContacts": "Contacts actifs",
+    "marketing.crm.archivedContacts": "Contacts archivés",
+    "marketing.crm.allSources": "Toutes les sources",
+    "marketing.crm.history": "Historique du contact",
+    "marketing.crm.historyLoading": "Chargement de l’historique…",
+    "marketing.crm.historyFailed": "L’historique est illisible. Rien n’est considéré comme absent.",
+    "marketing.crm.historyNote":
+      "Uniquement les demandes, décisions, affaires et créations de tâches enregistrées. Les statuts actuels ne sont pas des transitions historiques et ne prouvent aucun contact client.",
+    "marketing.crm.historyLeadsUnavailable":
+      "L’historique des demandes n’est pas disponible ici. Les affaires et tâches restent des sources distinctes.",
+    "marketing.crm.historyEmpty": "Aucun événement source lié enregistré.",
+    "marketing.crm.currentState": "Statut enregistré",
+    "marketing.crm.event.enquiry": "Demande reçue",
+    "marketing.crm.event.decision": "Décision humaine de qualification",
+    "marketing.crm.event.sale": "Affaire créée",
+    "marketing.crm.event.task": "Tâche interne créée",
+    "marketing.crm.conflict":
+      "Cette affaire a changé ou n’est plus accessible. Les données ont été actualisées ; votre motif est conservé. Vérifiez-les avant une nouvelle décision.",
+    "marketing.crm.duplicateContact":
+      "Un contact avec cet e-mail existe déjà dans cette entreprise. Vérifiez les contacts existants et archivés ; aucune fusion n’a été faite.",
     "marketing.crm.archiveFailed": "Impossible d’archiver.",
     "marketing.crm.loadingPipe": "Chargement du pipeline…",
     "marketing.crm.loadFailed": "Impossible de charger le pipeline.",
@@ -1200,6 +1293,20 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.loading": "Chargement…",
     "marketing.cs.chooseWs": "Choisissez un espace pour utiliser le Content Studio.",
     "marketing.cs.untitled": "Contenu sans titre",
+    "marketing.cs.compareSaved": "Comparer le brouillon enregistré",
+    "marketing.cs.savedComparison": "Dernier brouillon enregistré · votre texte local est conservé",
+    "marketing.cs.loadSaved": "Abandonner mes modifications locales et charger ce brouillon",
+    "marketing.cs.lifecycle": "Statut éditorial",
+    "marketing.cs.lifecycleNote":
+      "Le statut éditorial est distinct de la validation de la version exacte. Une date prévue ne publie rien et ne programme aucun envoi.",
+    "marketing.cs.currentReview": "Validation du texte actuel",
+    "marketing.cs.allChannels": "Tous les canaux",
+    "marketing.cs.clearFilters": "Effacer les filtres",
+    "marketing.cs.noMatches": "Aucun contenu ne correspond à ces filtres.",
+    "marketing.cs.duplicate": "Dupliquer le brouillon",
+    "marketing.cs.copySuffix": "(copie)",
+    "marketing.cs.copyFailed":
+      "La copie n’a pas pu être confirmée. Réessayez ici : la même copie sera retrouvée, sans validation ni date de planification héritée.",
     "marketing.cs.createFailed": "Impossible de créer le contenu.",
     "marketing.cs.intro":
       "Rédigez, versionnez et validez chaque version exacte avant toute utilisation. Rien n’est publié d’ici.",

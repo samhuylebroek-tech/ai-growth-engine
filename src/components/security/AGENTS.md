@@ -1,0 +1,1 @@
+- Removing a verified MFA factor from an AAL1 session challenges that existing factor first and only continues after verified authentication; failures preserve the factor and expose retry.

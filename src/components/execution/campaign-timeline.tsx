@@ -49,7 +49,7 @@ export function CampaignTimeline({ campaign }: { campaign: Campaign }) {
       const [a, tk] = await Promise.all([
         supabase
           .from("content_assets")
-          .select("id,title,channel,status,draft_body,campaign_id,planned_date")
+          .select("id,title,channel,status,draft_body,campaign_id,planned_date,updated_at")
           .eq("org_id", orgId)
           .eq("workspace_id", wsId)
           .eq("campaign_id", campaign.id)

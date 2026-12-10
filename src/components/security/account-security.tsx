@@ -22,6 +22,7 @@ export function AccountSecurity() {
         supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
       ]);
       if (f.error) throw f.error;
+      if (a.error) throw a.error;
       return {
         verified: f.data.totp,
         pending: f.data.all.filter((x) => x.factor_type === "totp" && x.status !== "verified"),
@@ -31,6 +32,7 @@ export function AccountSecurity() {
   });
   const [enrolling, setEnrolling] = useState<Enrolling | null>(null);
   const [code, setCode] = useState("");
+  const [removing, setRemoving] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const refresh = () => qc.invalidateQueries({ queryKey: ["mfa-factors"] });
 
@@ -77,17 +79,52 @@ export function AccountSecurity() {
     setCode("");
     await refresh();
   }
-  async function remove(id: string) {
-    if (!window.confirm(t("sec.acc.confirmRemove"))) return;
+  async function finishRemoval(id: string) {
     const r = await supabase.auth.mfa.unenroll({ factorId: id });
-    if (r.error) {
-      toast.error(t("sec.acc.needVerify"));
-      return;
-    }
-    await supabase.auth.refreshSession();
+    if (r.error) throw r.error;
+    const session = await supabase.auth.refreshSession();
+    if (session.error) throw session.error;
+    setRemoving(null);
+    setCode("");
     toast.success(t("sec.acc.removed"));
     await refresh();
   }
+  async function remove(id: string) {
+    if (busy || !window.confirm(t("sec.acc.confirmRemove"))) return;
+    if (q.data?.level !== "aal2") {
+      setRemoving(id);
+      setCode("");
+      return;
+    }
+    setBusy(true);
+    try {
+      await finishRemoval(id);
+    } catch {
+      setRemoving(id);
+      setCode("");
+      toast.error(t("sec.acc.needVerify"));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function verifyRemoval(e: React.FormEvent) {
+    e.preventDefault();
+    if (!removing || busy || !/^\d{6}$/.test(code)) return;
+    setBusy(true);
+    try {
+      const r = await supabase.auth.mfa.challengeAndVerify({ factorId: removing, code });
+      if (r.error) {
+        toast.error(t("sec.acc.badCode"));
+        return;
+      }
+      await finishRemoval(removing);
+    } catch {
+      toast.error(t("sec.acc.failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function signOutOthers() {
     if (!window.confirm(t("sec.acc.confirmOthers"))) return;
     const r = await supabase.auth.signOut({ scope: "others" });
@@ -127,12 +164,46 @@ export function AccountSecurity() {
                     <KeyRound className="h-4 w-4 text-muted-foreground" />
                     {t("sec.acc.enabled", { date: new Date(f.created_at).toLocaleDateString(tag) })}
                   </span>
-                  <Button size="sm" variant="outline" onClick={() => remove(f.id)}>
+                  <Button size="sm" variant="outline" disabled={busy} onClick={() => remove(f.id)}>
                     {t("sec.acc.remove")}
                   </Button>
                 </li>
               ))}
             </ul>
+          )}
+          {removing && (
+            <form
+              onSubmit={verifyRemoval}
+              className="mt-4 space-y-3 rounded-md border border-border p-4"
+            >
+              <p className="text-sm">{t("sec.acc.needVerify")}</p>
+              <Label htmlFor="mfa-remove-code">{t("sec.acc.code")}</Label>
+              <Input
+                id="mfa-remove-code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                value={code}
+                disabled={busy}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+              />
+              <div className="flex gap-2">
+                <Button type="submit" disabled={busy || code.length !== 6}>
+                  {t("sec.acc.verify")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={busy}
+                  onClick={() => {
+                    setRemoving(null);
+                    setCode("");
+                  }}
+                >
+                  {t("sec.acc.cancel")}
+                </Button>
+              </div>
+            </form>
           )}
           {!enrolling && verified.length === 0 && (
             <Button className="mt-4" onClick={start} disabled={busy || q.isLoading}>

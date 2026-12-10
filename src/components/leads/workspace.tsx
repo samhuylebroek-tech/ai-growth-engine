@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FollowupStatus } from "@/components/crm/followup-status";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -609,6 +610,14 @@ function LeadItem({
           </Button>
         )}
       </div>
+      {followup && (
+        <FollowupStatus
+          orgId={s.org_id}
+          wsId={s.workspace_id}
+          taskId={followup.task_id}
+          noLongerFit={decision?.decision === "not_fit"}
+        />
+      )}
       <details className="text-sm">
         <summary className="min-h-11 cursor-pointer py-3 font-medium">{t("lead.details")}</summary>
         <div className="space-y-3 border-l border-border pl-4">

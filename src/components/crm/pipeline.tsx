@@ -1,3 +1,4 @@
+import { ContactHistory } from "@/components/crm/contact-history";
 import { CrmGuidance } from "@/components/crm/guidance";
 import { CustomerCare } from "@/components/crm/customer-care";
 import { collectPages } from "@/lib/pagination";
@@ -91,7 +92,6 @@ function Board({
           .select("*")
           .eq("org_id", orgId)
           .eq("workspace_id", wsId)
-          .eq("status", "active")
           .lte("created_at", watermark)
           .order("id")
           .limit(size);
@@ -135,8 +135,11 @@ function Board({
   const [tab, setTab] = useState<"deals" | "contacts" | "care">(
     initialContact && !initialSale ? "contacts" : "deals",
   );
+  const [historyContact, setHistoryContact] = useState<string | null>(null);
+  const [contactStatus, setContactStatus] = useState(initialContact ? "all" : "active");
+  const [sourceFilter, setSourceFilter] = useState("");
   const [contactScope, setContactScope] = useState(initialContact);
-  const [loss, setLoss] = useState<{ id: string; title: string } | null>(null);
+  const [loss, setLoss] = useState<{ id: string; title: string; updatedAt: string } | null>(null);
   const [lossReason, setLossReason] = useState("");
   const [creating, setCreating] = useState(!!initialSale && !!initialContact);
   const [busy, setBusy] = useState(false);
@@ -171,7 +174,13 @@ function Board({
         workspace_id: wsId,
         ...valid.data,
       });
-      if (r.error) throw new Error("contact refused");
+      if (r.error) {
+        if (r.error.message.includes("lead_contact_duplicate")) {
+          toast.error(tx("marketing.crm.duplicateContact"));
+          return;
+        }
+        throw new Error("contact refused");
+      }
       setCreating(false);
       setC({ name: "", company: "", email: "", phone: "", source: "" });
       await refresh();
@@ -211,19 +220,25 @@ function Board({
       setBusy(false);
     }
   };
-  const setStage = async (id: string, stage: string, lost_reason = "") => {
+  const setStage = async (id: string, updatedAt: string, stage: string, lost_reason = "") => {
     if (busy || !canEdit) return;
     setBusy(true);
     try {
       const r = await supabase
         .from("crm_deals")
         .update({ stage, lost_reason: lost_reason.trim().slice(0, 500) })
+        .eq("updated_at", updatedAt)
         .eq("id", id)
         .eq("org_id", orgId)
         .eq("workspace_id", wsId)
         .select("id")
-        .single();
-      if (r.error || !r.data) throw new Error("update refused");
+        .maybeSingle();
+      if (r.error) throw new Error("update refused");
+      if (!r.data) {
+        toast.error(tx("marketing.crm.conflict"));
+        await refresh();
+        return;
+      }
       setLoss(null);
       setLossReason("");
       await refresh();
@@ -240,6 +255,7 @@ function Board({
       const r = await supabase
         .from("crm_contacts")
         .update({ status: "archived" })
+        .eq("status", "active")
         .eq("id", id)
         .eq("org_id", orgId)
         .eq("workspace_id", wsId)
@@ -265,19 +281,31 @@ function Board({
         </Button>
       </div>
     );
-  const { contacts, deals, goals } = data.data;
+  const { contacts: allContacts, deals, goals } = data.data;
+  const contacts = allContacts.filter((contact) => contact.status === "active");
   const s = pipelineSummary(deals.map((d) => ({ stage: d.stage, value: 0 })));
   const currencies = pipelineCurrencies(deals);
-  const contactName = (id: string | null) => contacts.find((x) => x.id === id)?.name;
-  const visibleContacts = contacts.filter(
+  const contactName = (id: string | null) => allContacts.find((x) => x.id === id)?.name;
+  const visibleContacts = allContacts.filter(
     (c) =>
       (!contactScope || c.id === contactScope) &&
+      (contactStatus === "all" || c.status === contactStatus) &&
+      (!sourceFilter || c.source === sourceFilter) &&
       pipelineMatches([c.name, c.company, c.email, c.phone, c.source], search),
   );
   const visibleDeals = deals.filter(
     (d) =>
       (!contactScope || d.contact_id === contactScope) &&
-      pipelineMatches([d.title, contactName(d.contact_id) ?? null], search) &&
+      pipelineMatches(
+        [
+          d.title,
+          contactName(d.contact_id) ?? null,
+          ...allContacts
+            .filter((c) => c.id === d.contact_id)
+            .flatMap((c) => [c.company, c.email, c.source]),
+        ],
+        search,
+      ) &&
       (filter === "all" ||
         (filter === "open" ? d.stage !== "won" && d.stage !== "lost" : d.stage === filter)),
   );
@@ -349,7 +377,7 @@ function Board({
             setCreating(false);
           }}
         >
-          {tx("marketing.crm.contactsTab", { n: contacts.length })}
+          {tx("marketing.crm.contactsTab", { n: allContacts.length })}
         </Button>
         <Button
           variant={tab === "care" ? "default" : "outline"}
@@ -384,6 +412,37 @@ function Board({
               onChange={(e) => setSearch(e.target.value)}
             />
           </Field>
+          {tab === "contacts" && (
+            <>
+              <Field label={tx("marketing.crm.contactStatus")}>
+                <select
+                  className={sel}
+                  value={contactStatus}
+                  onChange={(e) => setContactStatus(e.target.value)}
+                >
+                  <option value="active">{tx("marketing.crm.activeContacts")}</option>
+                  <option value="archived">{tx("marketing.crm.archivedContacts")}</option>
+                  <option value="all">{tx("lead.allCustomers")}</option>
+                </select>
+              </Field>
+              <Field label={tx("marketing.crm.source")}>
+                <select
+                  className={sel}
+                  value={sourceFilter}
+                  onChange={(e) => setSourceFilter(e.target.value)}
+                >
+                  <option value="">{tx("marketing.crm.allSources")}</option>
+                  {[...new Set(allContacts.map((c) => c.source).filter(Boolean))]
+                    .sort()
+                    .map((source) => (
+                      <option key={source} value={source}>
+                        {source}
+                      </option>
+                    ))}
+                </select>
+              </Field>
+            </>
+          )}
           {tab === "deals" && (
             <Field label={tx("lead.showDeals")}>
               <select className={sel} value={filter} onChange={(e) => setFilter(e.target.value)}>
@@ -403,7 +462,7 @@ function Board({
           wsId={wsId}
           canEdit={canEdit}
           deals={deals}
-          contacts={contacts}
+          contacts={allContacts}
           contactScope={contactScope}
         />
       ) : tab === "deals" ? (
@@ -534,7 +593,7 @@ function Board({
                                   size="sm"
                                   variant="outline"
                                   className="h-7 px-2 text-xs"
-                                  onClick={() => setStage(x.id, n)}
+                                  onClick={() => setStage(x.id, x.updated_at, n)}
                                   disabled={busy}
                                 >
                                   → {stageLabel(n)}
@@ -546,7 +605,7 @@ function Board({
                                     size="sm"
                                     variant="outline"
                                     className="h-7 px-2 text-xs"
-                                    onClick={() => setStage(x.id, "won")}
+                                    onClick={() => setStage(x.id, x.updated_at, "won")}
                                     disabled={busy}
                                   >
                                     {tx("marketing.crm.won")}
@@ -557,7 +616,11 @@ function Board({
                                     className="h-7 px-2 text-xs"
                                     disabled={busy}
                                     onClick={() => {
-                                      setLoss({ id: x.id, title: x.title });
+                                      setLoss({
+                                        id: x.id,
+                                        title: x.title,
+                                        updatedAt: x.updated_at,
+                                      });
                                       setLossReason("");
                                     }}
                                   >
@@ -569,7 +632,7 @@ function Board({
                                   size="sm"
                                   variant="ghost"
                                   className="h-7 px-2 text-xs"
-                                  onClick={() => setStage(x.id, "negotiation")}
+                                  onClick={() => setStage(x.id, x.updated_at, "negotiation")}
                                   disabled={busy}
                                 >
                                   {tx("marketing.crm.reopen")}
@@ -646,7 +709,9 @@ function Board({
           )}
           {visibleContacts.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              {search ? tx("lead.noMatches") : tx("marketing.crm.noContacts")}
+              {search || sourceFilter || contactStatus !== "active"
+                ? tx("lead.noMatches")
+                : tx("marketing.crm.noContacts")}
             </p>
           ) : (
             <ul className="divide-y rounded-lg border bg-card">
@@ -672,11 +737,17 @@ function Board({
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
+                      <Button size="sm" variant="outline" onClick={() => setHistoryContact(x.id)}>
+                        {tx("marketing.crm.history")}
+                      </Button>
+                      {x.status === "archived" && (
+                        <Badge variant="secondary">{tx("marketing.crm.archivedContacts")}</Badge>
+                      )}
                       <CrmGuidance kind="crm_contacts" id={x.id} />
                       <Badge variant="outline">
                         {tx("marketing.crm.openDealsBadge", { n: open })}
                       </Badge>
-                      {canEdit && (
+                      {canEdit && x.status === "active" && (
                         <Button
                           size="sm"
                           variant="outline"
@@ -698,7 +769,7 @@ function Board({
                           {tx("marketing.crm.addDeal")}
                         </Button>
                       )}
-                      {canEdit && (
+                      {canEdit && x.status === "active" && (
                         <Button size="sm" variant="ghost" onClick={() => archiveContact(x.id)}>
                           {tx("marketing.crm.archive")}
                         </Button>
@@ -711,6 +782,27 @@ function Board({
           )}
         </>
       )}
+      <Dialog
+        open={historyContact !== null}
+        onOpenChange={(open) => {
+          if (!open) setHistoryContact(null);
+        }}
+      >
+        <DialogContent className="max-h-[85dvh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>{tx("marketing.crm.history")}</DialogTitle>
+            <DialogDescription>{tx("marketing.crm.historyNote")}</DialogDescription>
+          </DialogHeader>
+          {historyContact && (
+            <ContactHistory
+              key={`${orgId}/${wsId}/${historyContact}`}
+              orgId={orgId}
+              wsId={wsId}
+              contactId={historyContact}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
       <Dialog
         open={loss !== null}
         onOpenChange={(open) => {
@@ -726,7 +818,7 @@ function Board({
             className="space-y-4"
             onSubmit={(e) => {
               e.preventDefault();
-              if (loss) void setStage(loss.id, "lost", lossReason);
+              if (loss) void setStage(loss.id, loss.updatedAt, "lost", lossReason);
             }}
           >
             <Field label={tx("marketing.crm.lostWhy")}>

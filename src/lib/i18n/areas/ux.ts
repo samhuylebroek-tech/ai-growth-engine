@@ -76,6 +76,8 @@ export const ux = defineArea("ux", {
     "ux.pv.files": "{n} files",
     "ux.pv.comments": "{n} remarks",
     "ux.pv.use": "Use this version",
+    "ux.pv.conflict":
+      "This content changed or is no longer available. Your suggestion is kept. Open the editor to compare it with the latest text; nothing was overwritten.",
     "ux.pv.keep": "Keep the old text",
     "ux.pv.quick.shorter": "Make it shorter",
     "ux.pv.quick.warmer": "Make it warmer and more personal",
@@ -184,6 +186,8 @@ export const ux = defineArea("ux", {
     "ux.pv.files": "{n} bestanden",
     "ux.pv.comments": "{n} opmerkingen",
     "ux.pv.use": "Deze versie gebruiken",
+    "ux.pv.conflict":
+      "Deze content is gewijzigd of niet meer beschikbaar. Je voorstel blijft bewaard. Open de editor om het met de nieuwste tekst te vergelijken; er is niets overschreven.",
     "ux.pv.keep": "Oude tekst houden",
     "ux.pv.quick.shorter": "Maak het korter",
     "ux.pv.quick.warmer": "Maak het warmer en persoonlijker",
@@ -293,6 +297,8 @@ export const ux = defineArea("ux", {
     "ux.pv.files": "{n} fichiers",
     "ux.pv.comments": "{n} remarques",
     "ux.pv.use": "Utiliser cette version",
+    "ux.pv.conflict":
+      "Ce contenu a changé ou n’est plus accessible. Votre proposition est conservée. Ouvrez l’éditeur pour la comparer au texte actuel ; rien n’a été écrasé.",
     "ux.pv.keep": "Garder l’ancien texte",
     "ux.pv.quick.shorter": "Plus court",
     "ux.pv.quick.warmer": "Plus chaleureux et personnel",

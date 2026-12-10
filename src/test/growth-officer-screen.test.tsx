@@ -101,6 +101,17 @@ describe("Nova conversation screen (mocked data and server, not authenticated E2
   });
   afterEach(cleanup);
 
+  it("does not send a paid question on IME confirmation or Shift+Enter", async () => {
+    render(<GrowthOfficer />);
+    const input = screen.getByLabelText("Question for Nova");
+    fireEvent.change(input, { target: { value: "Composed question" } });
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(input, { key: "Enter", keyCode: 229 });
+    fireEvent.keyDown(input, { key: "Enter", shiftKey: true });
+    expect(state.ask).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: "Enter" });
+    await waitFor(() => expect(state.ask).toHaveBeenCalledOnce());
+  });
   it("starts a genuinely fresh conversation without inherited references or paid deep mode", async () => {
     render(<GrowthOfficer />);
     fireEvent.click(screen.getByRole("button", { name: "Add execution reference" }));

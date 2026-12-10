@@ -86,6 +86,7 @@ export function StrategyPanel({
         .eq("workspace_id", wsId)
         .eq("user_id", userId)
         .eq("kind", "strategy")
+        .eq("input->>goalId", goalId)
         .eq("status", "succeeded")
         .order("created_at", { ascending: false })
         .limit(10);
@@ -191,13 +192,21 @@ export function StrategyPanel({
       if (inserted.error?.code === "23505") {
         const existing = await supabase
           .from("growth_strategies")
-          .select("id")
+          .select("id,body")
           .eq("org_id", orgId)
           .eq("workspace_id", wsId)
           .eq("request_key", key)
           .maybeSingle();
         if (existing.error || !existing.data)
           throw new Error("Saved strategy could not be recovered.");
+        const stored = strategySchema.safeParse(existing.data.body);
+        if (
+          !stored.success ||
+          JSON.stringify(normalizeSteps(stored.data)) !== JSON.stringify(body)
+        ) {
+          toast.error(tr("goals.s.saveConflict"));
+          return;
+        }
         id = existing.data.id;
       } else if (inserted.error) {
         throw inserted.error;

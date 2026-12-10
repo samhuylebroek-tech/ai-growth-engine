@@ -107,7 +107,13 @@ export function BusinessReports() {
     optionalFailed(rp.error)
   )
     return <p className="text-sm text-destructive">{t("rep.failed")}</p>;
-  if (!bi.data || !work.data || quality.isLoading || (spend.isLoading && !spend.error))
+  if (
+    !bi.data ||
+    !work.data ||
+    quality.isLoading ||
+    (rp.isLoading && !rp.error) ||
+    (spend.isLoading && !spend.error)
+  )
     return <p className="text-sm text-muted-foreground">{t("rep.loading")}</p>;
 
   const decisions = rp.data?.decisions ?? [];

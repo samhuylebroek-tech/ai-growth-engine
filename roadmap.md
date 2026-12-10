@@ -8,9 +8,9 @@ Startpunt `aabf7ae` is lokaal en op GitHub gesynchroniseerd; PR #1 blijft open e
 
 | Gewenst resultaat | Status | Werkwijze / acceptatie |
 | --- | --- | --- |
-| Content Studio volledig afbouwen | In uitvoering | Dupliceren, afwijzen, inplannen, kanaal- en gecombineerde filters, veilige statusovergangen, bewerken/opslaan, fouten/lege toestanden, mobiel en NL/FR/EN; uitsluitend planning, geen externe publicatie |
-| CRM verder afbouwen | In uitvoering | Duplicaten/conflicten, veilige updates, historiek, leadstatussen, zoeken/filters, activiteiten en opvolgtaken binnen bestaand schema; geen gedeelde databasewijziging |
-| Overige applicatie-UX en masterplanhiaten | Open na bovenstaande | Dashboard/onboarding, Nova, strategie/groeiplan, campagnes, automatiseringen, rapportage, integraties, security en accessibility gericht verbeteren |
+| Content Studio afbouwen | Code-ronde intern getest; praktijkacceptatie geblokkeerd | Gedeelde URL-filters, veilige duplicatie, lifecycle ≠ versiebeoordeling, previewrevisiecontrole, bewaarde tekst vergelijken en mobiele kalender; geen publicatie. Atomair versieherstel wacht op afzonderlijk SQL-besluit |
+| CRM verder afbouwen | Conflict-/zoekronde intern getest; historiekronde intern getest | Revisiecontrole, specifieke duplicaatmelding, historische contactnamen en uitgebreid verkoopzoeken klaar. Read-only bronhistoriek, contact-/bronfilters en gekoppelde taakstatus toegevoegd; 28/28 gerichte tests groen; definitieve volledige regressie nog open. Telefoon-RPC-fix en harde gelijktijdigheid wachten op afzonderlijk SQL-besluit |
+| Overige applicatie-UX | Zeven gerichte codebevindingen intern getest | Eerlijke cyclusreceipt, identiek strategieherstel, complete herplanningslezing, MFA-challenge, doelspecifiek betaald herstel, webhookfoutstatus en IME-veilige Nova; geen volledige WCAG-/masterplanacceptatie |
 | Regressie, E2E en oplevering | In uitvoering | Gerichte en volledige tests na elke implementatie; echte ingelogde praktijktests alleen met veilige QA-toegang; commits en exacte CI-status rapporteren |
 | Veiligheidsgrenzen | Actief | Geen uitvoering 0099–0103 op gedeelde/preview/productiedatabase, geen externe publicaties/mails/uitgaven/betalingen, geen DNS/mailbox/SMTP/OAuth/rechtenwijzigingen en geen merge |
 

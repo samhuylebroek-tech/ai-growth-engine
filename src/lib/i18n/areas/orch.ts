@@ -22,6 +22,8 @@ export const orch = defineArea("orch", {
     "orch.startScheduled": "Start scheduled cycle",
     "orch.cyclePlanned": "Cycle planned: {q} to run, {a} waiting for approval, {s} skipped",
     "orch.cycleDone": "Cycle finished: {ok} done, {failed} not completed, {credits} credits",
+    "orch.cycleUnconfirmed":
+      "Cycle completion could not be confirmed. Check cycle history before starting another; no work is automatically replayed.",
     "orch.cycleNothing":
       "Nothing could run in this cycle. The cycle history shows why for each task.",
     "orch.cyclesTitle": "Execution cycles",
@@ -125,6 +127,8 @@ export const orch = defineArea("orch", {
     "orch.cyclePlanned":
       "Cyclus gepland: {q} uit te voeren, {a} wachtend op goedkeuring, {s} overgeslagen",
     "orch.cycleDone": "Cyclus klaar: {ok} afgerond, {failed} niet voltooid, {credits} tegoed",
+    "orch.cycleUnconfirmed":
+      "De afronding kon niet bevestigd worden. Controleer de cyclusgeschiedenis voor je opnieuw start; werk wordt niet automatisch herhaald.",
     "orch.cycleNothing":
       "Niets kon draaien in deze cyclus. De cyclusgeschiedenis toont per taak waarom.",
     "orch.cyclesTitle": "Uitvoeringscycli",
@@ -230,6 +234,8 @@ export const orch = defineArea("orch", {
     "orch.cyclePlanned":
       "Cycle planifié : {q} à exécuter, {a} en attente de validation, {s} ignorée(s)",
     "orch.cycleDone": "Cycle terminé : {ok} terminée(s), {failed} non abouties, {credits} crédits",
+    "orch.cycleUnconfirmed":
+      "La fin du cycle n’a pas pu être confirmée. Vérifiez son historique avant de recommencer ; aucune exécution n’est répétée automatiquement.",
     "orch.cycleNothing":
       "Rien n’a pu s’exécuter dans ce cycle. L’historique indique pourquoi pour chaque tâche.",
     "orch.cyclesTitle": "Cycles d’exécution",

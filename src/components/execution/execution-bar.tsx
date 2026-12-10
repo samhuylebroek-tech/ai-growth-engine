@@ -123,7 +123,8 @@ export function ExecutionBar() {
         .select("run_id,decision")
         .eq("cycle_id", c.id)
         .eq("decision", "queued");
-      const runIds = (items.data ?? []).map((x) => x.run_id).filter((x): x is string => !!x);
+      if (items.error || !items.data) throw new Error("Cycle items could not be read");
+      const runIds = items.data.map((x) => x.run_id).filter((x): x is string => !!x);
       await refresh();
       // Controlled parallelism: never more than the workspace limit at once (the database enforces it too).
       const results: { ok: boolean; status?: string }[] = [];
@@ -143,10 +144,12 @@ export function ExecutionBar() {
         await refresh();
       }
       const f = await growthDb.rpc("finish_execution_cycle", { _cycle: c.id });
-      const sm = ((f.data as unknown as ExecutionCycleRow | null)?.summary ?? {}) as Record<
-        string,
-        number
-      >;
+      const receipt = f.data as unknown as ExecutionCycleRow | null;
+      if (f.error || !receipt || receipt.id !== c.id || receipt.status !== "completed") {
+        toast.error(t("orch.cycleUnconfirmed"));
+        return;
+      }
+      const sm = (receipt.summary ?? {}) as Record<string, number>;
       const ok = results.filter((r) => r.status === "succeeded").length;
       toast.success(
         t("orch.cycleDone", { ok, failed: results.length - ok, credits: sm["credits"] ?? 0 }),

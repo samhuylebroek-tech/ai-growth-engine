@@ -31,6 +31,7 @@ export type PreviewAsset = {
   channel: string;
   status: string;
   draft_body: string;
+  updated_at: string;
   campaign_id: string | null;
 };
 const AI_LANGUAGE = { en: "English", nl: "Dutch", fr: "French" } as const;
@@ -61,7 +62,7 @@ export function PreviewGallery({
     queryFn: async () => {
       const r = await supabase
         .from("content_assets")
-        .select("id,title,channel,status,draft_body,campaign_id")
+        .select("id,title,channel,status,draft_body,campaign_id,updated_at")
         .eq("org_id", orgId)
         .eq("workspace_id", wsId)
         .order("updated_at", { ascending: false })
@@ -125,6 +126,7 @@ export function PreviewCard({
   const [feedback, setFeedback] = useState("");
   const [busy, setBusy] = useState(false);
   const [suggestion, setSuggestion] = useState<string | null>(null);
+  const suggestionRevision = useRef(asset.updated_at);
   const [requestKey, setRequestKey] = useState(() => crypto.randomUUID());
   const file = useRef<HTMLInputElement>(null);
 
@@ -180,6 +182,7 @@ export function PreviewCard({
         });
         void refreshFiles();
       }
+      suggestionRevision.current = asset.updated_at;
       const r = await run({
         data: {
           orgId,
@@ -210,19 +213,37 @@ export function PreviewCard({
   }
 
   async function useSuggestion() {
-    if (!suggestion) return;
-    const r = await supabase
-      .from("content_assets")
-      .update({ draft_body: suggestion })
-      .eq("id", asset.id)
-      .eq("org_id", orgId)
-      .eq("workspace_id", wsId);
-    if (r.error) return void toast.error(t("ux.pv.saveFailed"));
-    setSuggestion(null);
-    setMode("idle");
-    setFeedback("");
-    toast.success(t("ux.pv.saved"));
-    void qc.invalidateQueries({ queryKey: ["content-preview", orgId, wsId] });
+    if (!suggestion || busy || !canEdit) return;
+    setBusy(true);
+    try {
+      const r = await supabase
+        .from("content_assets")
+        .update({ draft_body: suggestion })
+        .eq("id", asset.id)
+        .eq("org_id", orgId)
+        .eq("workspace_id", wsId)
+        .eq("updated_at", suggestionRevision.current)
+        .select("id")
+        .maybeSingle();
+      if (r.error) throw r.error;
+      if (!r.data) {
+        toast.error(t("ux.pv.conflict"));
+        return;
+      }
+      setSuggestion(null);
+      setMode("idle");
+      setFeedback("");
+      toast.success(t("ux.pv.saved"));
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["content-preview", orgId, wsId] }),
+        qc.invalidateQueries({ queryKey: ["content-assets", wsId] }),
+        qc.invalidateQueries({ queryKey: ["content-asset", asset.id] }),
+      ]);
+    } catch {
+      toast.error(t("ux.pv.saveFailed"));
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function upload(f: File | undefined) {
@@ -367,10 +388,10 @@ export function PreviewCard({
 
         {suggestion ? (
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={useSuggestion}>
+            <Button size="sm" disabled={busy || !canEdit} onClick={useSuggestion}>
               {t("ux.pv.use")}
             </Button>
-            <Button size="sm" variant="outline" onClick={() => setSuggestion(null)}>
+            <Button size="sm" variant="outline" disabled={busy} onClick={() => setSuggestion(null)}>
               {t("ux.pv.keep")}
             </Button>
           </div>

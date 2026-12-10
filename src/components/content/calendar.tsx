@@ -27,13 +27,11 @@ export function EditorialCalendar({
   const chLabel = (ch: string) =>
     `marketing.cs.ch.${ch}` in MESSAGES.en ? tx(`marketing.cs.ch.${ch}` as MessageKey) : ch;
   const [view, setView] = useState<CalendarView>("month");
-  const [status, setStatus] = useState<string>("all");
   const [cursor, setCursor] = useState(() => new Date());
   const days = useMemo(() => calendarDays(view, cursor), [view, cursor]);
   const stLabel = (st: string) =>
     `marketing.cs.st.${st}` in MESSAGES.en ? tx(`marketing.cs.st.${st}` as MessageKey) : st;
-  const statuses = useMemo(() => [...new Set(assets.map((a) => a.status))].sort(), [assets]);
-  const shown = status === "all" ? assets : assets.filter((a) => a.status === status);
+  const shown = assets;
   const byDay = useMemo(() => {
     const m = new Map<string, Asset[]>();
     for (const a of shown)
@@ -54,7 +52,7 @@ export function EditorialCalendar({
             year: "numeric",
           })
         : `${days[0]!.toLocaleDateString(tag, { day: "numeric", month: "short" })} – ${days[6]!.toLocaleDateString(tag, { day: "numeric", month: "short", year: "numeric" })}`;
-  const cols = view === "day" ? "grid-cols-1" : "grid-cols-7";
+  const cols = view === "day" ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-7";
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -79,22 +77,6 @@ export function EditorialCalendar({
               </Button>
             ))}
           </div>
-          <label className="sr-only" htmlFor="cal-status">
-            {tx("marketing.cs.cal.status")}
-          </label>
-          <select
-            id="cal-status"
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="h-9 rounded-md border bg-background px-2 text-sm"
-          >
-            <option value="all">{tx("marketing.cs.cal.allStatuses")}</option>
-            {statuses.map((st) => (
-              <option key={st} value={st}>
-                {stLabel(st)}
-              </option>
-            ))}
-          </select>
           <Button size="sm" variant="outline" onClick={() => setCursor(new Date())}>
             {tx("marketing.cs.cal.today")}
           </Button>
@@ -122,7 +104,7 @@ export function EditorialCalendar({
           [0, 1, 2, 3, 4, 5, 6]
             .map((i) => new Date(2024, 0, 1 + i).toLocaleDateString(tag, { weekday: "short" }))
             .map((d) => (
-              <div key={d} className="bg-muted p-1 text-center font-medium">
+              <div key={d} className="hidden bg-muted p-1 text-center font-medium sm:block">
                 {d}
               </div>
             ))}
@@ -132,11 +114,14 @@ export function EditorialCalendar({
           return (
             <div
               key={k}
-              className={`${view === "month" ? "min-h-20" : "min-h-40"} bg-card p-1 ${view === "month" && d.getMonth() !== cursor.getMonth() ? "opacity-50" : ""}`}
+              className={`min-w-0 ${view === "month" ? "min-h-20" : "min-h-40"} bg-card p-1 ${view === "month" && d.getMonth() !== cursor.getMonth() ? "opacity-50" : ""}`}
             >
               <div
                 className={`mb-1 ${k === today ? "font-bold text-primary" : "text-muted-foreground"}`}
               >
+                <span className="sm:hidden">
+                  {d.toLocaleDateString(tag, { weekday: "short", month: "short" })}{" "}
+                </span>
                 {d.getDate()}
               </div>
               {items.map((a) => (
@@ -161,7 +146,7 @@ export function EditorialCalendar({
         <div className="text-sm">
           <p className="font-medium">{tx("marketing.cs.unplanned", { n: unplanned.length })}</p>
           <div className="flex flex-wrap gap-2 pt-1">
-            {unplanned.slice(0, 30).map((a) => (
+            {unplanned.map((a) => (
               <button
                 key={a.id}
                 type="button"

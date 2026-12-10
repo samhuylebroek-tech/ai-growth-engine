@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Pipeline } from "@/components/crm/pipeline";
+const notifications = vi.hoisted(() => ({ error: vi.fn() }));
+vi.mock("sonner", () => ({ toast: { error: notifications.error } }));
 const db = vi.hoisted(() => ({
+  archived: false,
   insert: vi.fn(),
   invalidate: vi.fn(),
   update: vi.fn(),
@@ -36,7 +39,7 @@ vi.mock("@tanstack/react-query", () => ({
           email: "elodie@example.test",
           phone: "",
           source: "lead-form:website",
-          status: "active",
+          status: db.archived ? "archived" : "active",
         },
       ],
       deals: [
@@ -70,14 +73,69 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 describe("CRM workflows (mocked caller data, not authenticated E2E)", () => {
   beforeEach(() => {
+    notifications.error.mockReset();
+    db.archived = false;
     db.insert.mockReset().mockResolvedValue({ error: null });
     db.invalidate.mockReset().mockResolvedValue(undefined);
-    const query = { eq: db.eq, select: () => query, single: db.single };
+    const query = { eq: db.eq, select: () => query, single: db.single, maybeSingle: db.single };
     db.eq.mockReset().mockReturnValue(query);
     db.update.mockReset().mockReturnValue(query);
     db.single.mockReset().mockResolvedValue({ data: { id: "deal-a" }, error: null });
   });
   afterEach(cleanup);
+  it("keeps archived contact identity on historical sales, without offering it for a new sale", () => {
+    db.archived = true;
+    render(<Pipeline />);
+    fireEvent.change(screen.getByLabelText("Search customers or sales"), {
+      target: { value: "elodie@example.test" },
+    });
+    expect(screen.getByText("Design proposal")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add deal" }));
+    expect(screen.queryByRole("option", { name: "Élodie" })).toBeNull();
+  });
+  it("rejects a stale sale change and keeps the reason after loading current records", async () => {
+    db.single.mockResolvedValueOnce({ data: null, error: null });
+    render(<Pipeline />);
+    fireEvent.click(screen.getByRole("button", { name: "Lost" }));
+    fireEvent.change(screen.getByLabelText("Why was this deal lost? (optional)"), {
+      target: { value: "Old decision" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Record decision" }));
+    await waitFor(() => expect(db.invalidate).toHaveBeenCalledTimes(1));
+    expect(db.eq).toHaveBeenCalledWith("updated_at", "2026-11-26");
+    expect(screen.getByLabelText("Why was this deal lost? (optional)")).toHaveValue("Old decision");
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+  it("explains a concurrent duplicate without discarding or merging contact input", async () => {
+    db.insert.mockResolvedValueOnce({ error: { message: "lead_contact_duplicate" } });
+    render(<Pipeline />);
+    fireEvent.click(screen.getByRole("button", { name: /Contacts/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Add contact" }));
+    fireEvent.change(screen.getByLabelText("Contact name"), { target: { value: "New contact" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "elodie@example.test" } });
+    const save = screen.getAllByRole("button", { name: "Add contact" }).at(-1);
+    if (!save) throw new Error("Missing save");
+    fireEvent.click(save);
+    await waitFor(() =>
+      expect(notifications.error).toHaveBeenCalledWith(
+        "A contact with this email already exists in this business. Check existing and archived contacts; nothing was merged.",
+      ),
+    );
+    expect(screen.getByLabelText("Contact name")).toHaveValue("New contact");
+    expect(db.invalidate).not.toHaveBeenCalled();
+  });
+  it("combines archived-contact and source filters without offering mutating actions", () => {
+    db.archived = true;
+    render(<Pipeline />);
+    fireEvent.click(screen.getByRole("button", { name: /Contacts/ }));
+    expect(screen.queryByText("Élodie")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Contact status"), { target: { value: "archived" } });
+    fireEvent.change(screen.getByLabelText("Source"), { target: { value: "lead-form:website" } });
+    expect(screen.getByText("Élodie")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Archive" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Add deal" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Contact history" })).toBeInTheDocument();
+  });
   it("opens sale preparation from a qualified enquiry without automatically saving", () => {
     render(<Pipeline initialContact="contact-a" initialSale />);
     expect(screen.getByLabelText("Contact")).toHaveValue("contact-a");
@@ -148,6 +206,7 @@ describe("CRM workflows (mocked caller data, not authenticated E2E)", () => {
     await waitFor(() => expect(db.single).toHaveBeenCalledTimes(1));
     expect(db.update).toHaveBeenCalledWith({ stage: "lost", lost_reason: "Timing" });
     expect(db.eq).toHaveBeenCalledWith("id", "deal-a");
+    expect(db.eq).toHaveBeenCalledWith("updated_at", "2026-11-26");
     expect(db.eq).toHaveBeenCalledWith("org_id", "org-a");
     expect(db.eq).toHaveBeenCalledWith("workspace_id", "ws-a");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

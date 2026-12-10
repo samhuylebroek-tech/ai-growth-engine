@@ -1,6 +1,7 @@
 // Signed inbound webhooks (proposal 0097): admins create one per metric and see the secret once; everyone with
 // access sees status and recent deliveries, including refusals, so nothing silently disappears.
 import { useState } from "react";
+import { IntegrationReadState } from "@/components/integrations/integration-read-state";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -86,9 +87,19 @@ export function InboundWebhooks() {
         metrics: m.data ?? [],
         hooks: (h.data ?? []) as Hook[],
         deliveries: (d.data ?? []) as Delivery[],
+        deliveriesFailed: !!d.error,
       };
     },
   });
+  if (q.isLoading || q.isError)
+    return (
+      <IntegrationReadState
+        loading={q.isLoading}
+        error={q.isError}
+        message="pages.int.connectionsFailed"
+        onRetry={() => void q.refetch()}
+      />
+    );
   if (q.data === null) return null;
   const metrics = q.data?.metrics ?? [];
   const code = (c: string) => {
@@ -134,6 +145,12 @@ export function InboundWebhooks() {
           <p className="mt-1 text-xs text-muted-foreground">{t("wh.body")}</p>
         </div>
       </div>
+      <IntegrationReadState
+        loading={false}
+        error={!!q.data?.deliveriesFailed}
+        message="pages.int.connectionsFailed"
+        onRetry={() => void q.refetch()}
+      />
       {admin ? (
         metrics.length ? (
           <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] sm:items-end">

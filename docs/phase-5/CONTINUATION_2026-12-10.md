@@ -15,19 +15,54 @@ Dit logboek wordt tijdens de uitvoering bijgewerkt. Het bewijst alleen wat hiero
 
 ### Content Studio en contentkalender
 
-In uitvoering. De bestaande dag-, week- en maandweergave, vandaag-knop en statusfilter uit `aabf7ae` blijven behouden.
+Gebouwd en gericht intern getest:
+- Bibliotheek en kalender delen gecombineerde zoek-, kanaal-, lifecycle- en campagnefilters. Zoek-, kanaal- en statuskeuzes staan in de URL; bestaande campagne-/assetlinks blijven geldig.
+- Kalender behoudt dag/week/maand en Vandaag; smalle schermen tonen dagen onder elkaar. Ongeplande stukken verdwijnen niet meer na item 30.
+- Dupliceren maakt uitsluitend een nieuw concept met geselecteerde velden, een vast herstel-ID, zonder geplande datum, versies of goedkeuringen. Onbevestigde opslag behoudt het verzoek voor retry.
+- Redactionele lifecycle is apart instelbaar; de beoordeling van de huidige tekst is afgeleid van de exact passende versie. Datum/status publiceert niets.
+- Previewvoorstellen controleren de oorspronkelijke revisie én een teruggelezen rij; fout/conflict bewaart het voorstel en succes vernieuwt detail, bibliotheek en preview.
+- Editor laat bij fouten de laatst bewaarde tekst vergelijken zonder lokale tekst te verliezen; laden/verwerpen van lokale wijzigingen is een afzonderlijke expliciete keuze.
+- Titel en body respecteren de bestaande veldgrenzen; snapshot/kopie-acties blokkeren gelijktijdig bewerken.
+
+De bestaande versiegebonden admin-goedkeuring en -afwijzing blijven behouden. De versie-/herstel-RPC accepteert nog geen verwachte revisie: volledige atomaire bescherming van dat afzonderlijke pad vereist een later SQL-besluit. Deze ronde claimt die race niet opgelost.
 
 ### CRM
 
-In uitvoering. Bestaande gegevens en telefoonbescherming mogen niet verslechteren; er wordt geen gedeelde databasewijziging gedaan.
+Gebouwd en gericht intern getest:
+- Verkoopfasewijzigingen vergelijken de oorspronkelijke `updated_at` binnen organisatie en werkruimte. Een nulrij-conflict wordt geen succes; verliesreden blijft lokaal en de lijst herlaadt.
+- Archiveren vereist de oorspronkelijke actieve status.
+- Gearchiveerde contacten blijven beschikbaar voor historische naamresolutie en zoekcontext van bestaande verkopen, maar niet voor nieuwe verkoopselectie.
+- Verkoopzoeken gebruikt ook bedrijf, e-mail en bron van het gekoppelde contact.
+- De bestaande databaseweigering `lead_contact_duplicate` krijgt een specifieke melding; geen automatische samenvoeging.
+
+Tweede aansluitende CRM-ronde gebouwd en gericht intern getest (28/28 inclusief vertaalsleutels):
+- Contactstatusfilter (actief/gearchiveerd/alle) en bronfilter combineren met zoeken; gearchiveerde contacten krijgen geen nieuwe verkoop-/archiveeractie.
+- Een read-only contacthistoriek controleert eerst het exacte scoped contact en leest gekoppelde verkopen, aanvragen, menselijke kwalificatiebeslissingen en aangemaakte interne taken met volledige keysets. Huidige verkoop-/taakstatus is geen gereconstrueerde fasehistoriek of bewijs van klantcontact. Aanvraagbronnen blijven staging-only; buiten staging staat hun beperking expliciet vermeld.
+- Leadopvolging leest de exacte gekoppelde taak als de kijker; onleesbare/verwijderde taken zijn onbekend, niet voltooid. Een latere niet-passend-beslissing annuleert een eerdere taak niet stilzwijgend.
+
+Nog niet geleverd: database-afgedwongen unieke klantwerktaken bij verschillende gelijktijdige request-ID’s en volledige historische verkoopfaseovergangen. Telefoonbescherming van het anonieme intakepad blijft afhankelijk van voorstel 0099; deze ronde voert dat niet uit. Een codecheck kan volledige gelijktijdige zakelijke uniciteit van klantwerktaken niet vervangen.
 
 ### Overige applicatie-UX en masterplanhiaten
 
-Wordt na de twee prioritaire onderdelen verder uitgewerkt. Ontbrekende QA- en providertoegang wordt niet omzeild met schijnverbindingen of directe accountwijzigingen.
+De zeven concrete bevindingen van het read-only onderzoek zijn in code aangepakt:
+1. Cyclusitems moeten leesbaar zijn; afronding vereist een passende receipt met status `completed`. Fout/open status geeft nooit een succesmelding of fictieve nulcredits.
+2. Strategieherstel na een duplicate-key controleert de opgeslagen body. Afwijkende lokale tekst blijft onopgeslagen.
+3. Herplanningsvoorstellen én beslissingen worden onafhankelijk met scoped ID-keysets en dezelfde creation watermark verzameld. Rapporten wachten op deze lezing; 201 voorstellen/1.001 beslissingen zijn intern getest.
+4. MFA verwijderen bij AAL1 biedt een challenge van de bestaande factor; weigering verwijdert niets.
+5. Betaalde strategieaanvragen worden op het doel gefilterd vóór de begrenzing; herstel maakt geen nieuwe AI-call.
+6. Webhookconfiguratie toont laden/fout/retry; onleesbare deliveryhistorie blijft zichtbaar als fout terwijl bestaande hooks zichtbaar blijven.
+7. Nova verzendt niet tijdens IME-composition of Shift+Enter; gewone Enter behoudt de expliciete vraagflow.
+
+Dit is geen volledige WCAG-audit of volledige masterplanacceptatie. Overige schermen en echte ingelogde stromen blijven afzonderlijk te verifiëren.
 
 ## Tests en commits
 
-Nog in te vullen per afgeronde implementatie. Een eerdere groene testreeks of CI-run geldt niet als bewijs voor latere wijzigingen.
+- Nieuwe/bijgewerkte regressies: `content-workflow`, `content-library`, `preview-gallery-workflow`, `pipeline-workflow`, `execution-bar`, `replan-data`, `account-security`, `strategy-panel`, `inbound-webhooks-screen`, `growth-officer-screen`, `crm-history`, `contact-history-screen` en `followup-status`.
+- Dit zijn interne tests met nagebootste callerdata/auth/providertransport. Ze bewijzen geen werkende QA-login, echte AI-kwaliteit, actieve SQL-deployment of externe klantkoppeling.
+- Echte browser: 6 controles op 1280×1800 en 390×844, voor Content Studio (incl. filter-URL), Nova en integraties. Alle routes vragen normaal aanmelden; geen paginafouten. Dit test alleen de toegangsgrens, NIET de schermen achter aanmelden. Geen inloggegevens, mails of accounts gebruikt.
+- Nieuwste platformcontrole na source/formattering: `build OK` (10 december 2026, 06:02:10 UTC).
+- Eerste volledige regressiereeks: 193 bestanden / 1.339 tests geslaagd, 06:02 UTC. Tijdens deze reeks zijn aansluitende CRM-wijzigingen gedaan; zij hebben aanvullend 28/28 gerichte tests. Dit is daarom nog geen volledige run op de definitieve code. De volgende volledige run wordt op de vastgelegde eindcode gedaan.
+- Definitieve commit en exacte GitHub/CI-status worden na controle toegevoegd. Een eerdere groene CI-run is geen bewijs voor deze wijzigingen.
 
 ## Blijvende blokkades
 

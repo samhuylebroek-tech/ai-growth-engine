@@ -4,3 +4,6 @@
 - Repurposing is an explicit metered single request (kind `content`); each channel result becomes a new unapproved draft piece only on user action. The editorial calendar reads planned dates only and never schedules or publishes.
 - Draft saves are serialized and revision-checked; unconfirmed drafts block new versions and warn before navigation, so stale requests cannot overwrite acknowledged edits.
 - Campaign draft preparation refetches the scoped campaign/proposal, creates only on confirmation and recovers a stable insert ID through exact read-back; no upsert or inherited content approval.
+
+- Preview adoption checks the generation-source revision and a returned row, preserving suggestions on conflicts; copies use frozen IDs and explicit field whitelists with no inherited approval or date.
+- Library and calendar share pure filters in `src/lib/content/library.ts`; route-owned URL state keeps campaign and asset links valid.

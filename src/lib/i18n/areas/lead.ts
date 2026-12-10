@@ -2,6 +2,10 @@ import { defineArea } from "../define";
 export const lead = defineArea("lead", {
   en: {
     "lead.prepareSale": "Prepare a sale",
+    "lead.taskLoading": "Loading follow-up status…",
+    "lead.taskUnknown": "This task is unavailable or could not be read. Its progress is unknown.",
+    "lead.taskAfterRejection":
+      "An earlier follow-up task still exists after this lead was marked not a fit. Review it separately; it was not automatically cancelled.",
     "lead.searchInbox": "Search enquiries",
     "lead.triage": "Follow-up status",
     "lead.allEnquiries": "All enquiries",
@@ -102,6 +106,11 @@ export const lead = defineArea("lead", {
   },
   nl: {
     "lead.prepareSale": "Verkoop voorbereiden",
+    "lead.taskLoading": "Opvolgstatus laden…",
+    "lead.taskUnknown":
+      "Deze taak is niet beschikbaar of kon niet gelezen worden. De voortgang is onbekend.",
+    "lead.taskAfterRejection":
+      "Een eerdere opvolgtaak bestaat nog nadat deze lead als niet passend werd beoordeeld. Controleer die apart; ze is niet automatisch geannuleerd.",
     "lead.searchInbox": "Aanvragen zoeken",
     "lead.triage": "Opvolgstatus",
     "lead.allEnquiries": "Alle aanvragen",
@@ -204,6 +213,10 @@ export const lead = defineArea("lead", {
   },
   fr: {
     "lead.prepareSale": "Préparer une vente",
+    "lead.taskLoading": "Chargement du suivi…",
+    "lead.taskUnknown": "Cette tâche est inaccessible ou illisible. Son avancement est inconnu.",
+    "lead.taskAfterRejection":
+      "Une tâche de suivi antérieure existe toujours après la qualification négative. Vérifiez-la séparément ; elle n’a pas été annulée automatiquement.",
     "lead.searchInbox": "Rechercher des demandes",
     "lead.triage": "État du suivi",
     "lead.allEnquiries": "Toutes les demandes",

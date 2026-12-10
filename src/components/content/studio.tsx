@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  contentCopy,
+  filterContent,
+  EMPTY_CONTENT_FILTERS,
+  type ContentFilters,
+} from "@/lib/content/library";
 import { useBlocker } from "@tanstack/react-router";
 import { collectPages, pageSlice } from "@/lib/pagination";
 import { createDraftWriter } from "@/lib/draft-writer";
+import { contentReviewState } from "@/lib/content-review-state";
 import { PageHeader } from "@/components/app/status";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Save, History, GitCompare, RotateCcw, Check, X, PenLine } from "lucide-react";
@@ -41,7 +48,14 @@ const sel = "h-9 rounded-md border border-input bg-background px-2 text-sm";
 export function ContentStudio({
   initialCampaign,
   initialAsset,
-}: { initialCampaign?: string | undefined; initialAsset?: string | undefined } = {}) {
+  filters = EMPTY_CONTENT_FILTERS,
+  onFiltersChange = () => {},
+}: {
+  initialCampaign?: string | undefined;
+  initialAsset?: string | undefined;
+  filters?: ContentFilters;
+  onFiltersChange?: (filters: ContentFilters) => void;
+} = {}) {
   const { workspace, org, workspaceRole, loading, userId } = useOrg();
   const { t: tx } = useI18n();
   if (loading) return <p className="p-6 text-muted-foreground">{tx("marketing.cs.loading")}</p>;
@@ -56,6 +70,8 @@ export function ContentStudio({
       userId={userId}
       initialCampaign={initialCampaign}
       initialAsset={initialAsset}
+      filters={filters}
+      onFiltersChange={onFiltersChange}
     />
   );
 }
@@ -67,6 +83,8 @@ function Studio({
   userId,
   initialCampaign,
   initialAsset,
+  filters,
+  onFiltersChange,
 }: {
   orgId: string;
   wsId: string;
@@ -74,6 +92,8 @@ function Studio({
   userId: string;
   initialCampaign?: string | undefined;
   initialAsset?: string | undefined;
+  filters: ContentFilters;
+  onFiltersChange: (filters: ContentFilters) => void;
 }) {
   const [tab, setTab] = useState(initialAsset ? "library" : "preview");
   const { t: tx, tag } = useI18n();
@@ -111,7 +131,6 @@ function Studio({
   });
   const [creating, setCreating] = useState(false);
   const [campaignDraftOpen, setCampaignDraftOpen] = useState(false);
-  const [search, setSearch] = useState("");
   const [libraryPage, setLibraryPage] = useState(1);
   const create = async () => {
     if (creating || !canEdit || dirty) return;
@@ -140,11 +159,11 @@ function Studio({
       setCreating(false);
     }
   };
-  const visibleAssets = (assets.data ?? []).filter(
-    (a) =>
-      (!initialCampaign || a.campaign_id === initialCampaign) &&
-      a.title.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()),
-  );
+  const visibleAssets = filterContent(assets.data ?? [], filters, initialCampaign);
+  const changeFilters = (next: ContentFilters) => {
+    setLibraryPage(1);
+    onFiltersChange(next);
+  };
   const library = pageSlice(visibleAssets, libraryPage);
   return (
     <div className="space-y-6">
@@ -174,6 +193,47 @@ function Studio({
           }}
         />
       )}
+      {(tab === "library" || tab === "calendar") && (
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
+          <Input
+            type="search"
+            aria-label={tx("marketing.care.searchContent")}
+            placeholder={tx("marketing.care.searchContent")}
+            maxLength={100}
+            value={filters.q}
+            onChange={(e) => changeFilters({ ...filters, q: e.target.value })}
+          />
+          <select
+            className={sel}
+            aria-label={tx("marketing.cs.channel")}
+            value={filters.channel}
+            onChange={(e) => changeFilters({ ...filters, channel: e.target.value })}
+          >
+            <option value="">{tx("marketing.cs.allChannels")}</option>
+            {CHANNELS.map((ch) => (
+              <option key={ch} value={ch}>
+                {csLabel(tx, "ch", ch)}
+              </option>
+            ))}
+          </select>
+          <select
+            className={sel}
+            aria-label={tx("marketing.cs.cal.status")}
+            value={filters.status}
+            onChange={(e) => changeFilters({ ...filters, status: e.target.value })}
+          >
+            <option value="">{tx("marketing.cs.cal.allStatuses")}</option>
+            {["draft", "in_review", "archived"].map((st) => (
+              <option key={st} value={st}>
+                {csLabel(tx, "st", st)}
+              </option>
+            ))}
+          </select>
+          <Button variant="ghost" onClick={() => changeFilters(EMPTY_CONTENT_FILTERS)}>
+            {tx("marketing.cs.clearFilters")}
+          </Button>
+        </div>
+      )}
       <Tabs
         value={tab}
         onValueChange={(next) => {
@@ -201,17 +261,6 @@ function Studio({
         </TabsContent>
         <TabsContent value="library" className="grid gap-4 lg:grid-cols-[280px_1fr]">
           <aside className="space-y-1 rounded-lg border bg-card p-2">
-            <Input
-              type="search"
-              aria-label={tx("marketing.care.searchContent")}
-              placeholder={tx("marketing.care.searchContent")}
-              maxLength={100}
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setLibraryPage(1);
-              }}
-            />
             {assets.isError && (
               <p className="p-2 text-sm text-destructive">
                 {tx("marketing.cs.loadFailed")}{" "}
@@ -222,8 +271,13 @@ function Studio({
             )}
             {assets.data && visibleAssets.length === 0 && (
               <p className="p-3 text-sm text-muted-foreground">
-                {tx("marketing.cs.none")}{" "}
-                {canEdit ? tx("marketing.cs.createFirst") : tx("marketing.cs.askMember")}
+                {filters.q || filters.channel || filters.status
+                  ? tx("marketing.cs.noMatches")
+                  : tx("marketing.cs.none")}{" "}
+                {!filters.q &&
+                  !filters.channel &&
+                  !filters.status &&
+                  (canEdit ? tx("marketing.cs.createFirst") : tx("marketing.cs.askMember"))}
               </p>
             )}
             {library.rows.map((a) => (
@@ -282,6 +336,7 @@ function Studio({
               canDecide={hasRole(role, "admin")}
               userId={userId}
               onDirty={setDirty}
+              onDuplicated={setSelected}
             />
           ) : (
             <div className="grid place-items-center rounded-lg border border-dashed p-10 text-sm text-muted-foreground">
@@ -290,16 +345,24 @@ function Studio({
           )}
         </TabsContent>
         <TabsContent value="calendar">
-          <EditorialCalendar
-            assets={
-              assets.data?.filter((a) => !initialCampaign || a.campaign_id === initialCampaign) ??
-              []
-            }
-            onOpen={(id) => {
-              setSelected(id);
-              setTab("library");
-            }}
-          />
+          {assets.isLoading ? (
+            <p role="status">{tx("marketing.cs.loading")}</p>
+          ) : assets.isError ? (
+            <div role="alert">
+              <p>{tx("marketing.cs.loadFailed")}</p>
+              <Button variant="outline" onClick={() => void assets.refetch()}>
+                {tx("marketing.cs.retry")}
+              </Button>
+            </div>
+          ) : (
+            <EditorialCalendar
+              assets={visibleAssets}
+              onOpen={(id) => {
+                setSelected(id);
+                setTab("library");
+              }}
+            />
+          )}
         </TabsContent>
         <TabsContent value="profiles">
           <Profiles orgId={orgId} wsId={wsId} canEdit={canEdit} />
@@ -338,6 +401,7 @@ function Editor({
   canDecide,
   userId,
   onDirty,
+  onDuplicated,
 }: {
   id: string;
   wsId: string;
@@ -346,6 +410,7 @@ function Editor({
   canDecide: boolean;
   userId: string;
   onDirty: (dirty: boolean) => void;
+  onDuplicated: (id: string) => void;
 }) {
   const qc = useQueryClient();
   const { t: tx, tag } = useI18n();
@@ -424,6 +489,7 @@ function Editor({
     planned_date: string;
     campaign_id: string;
     writing_profile_id: string;
+    status: string;
   } | null>(null);
   const [saveState, setSaveState] = useState<"saved" | "pending" | "error">("saved");
   useEffect(() => {
@@ -434,7 +500,12 @@ function Editor({
   const loaded = useRef(false);
   const persistedAt = useRef<string | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
+  const [savedDraft, setSavedDraft] = useState<{
+    form: NonNullable<typeof form>;
+    updatedAt: string;
+  } | null>(null);
   const actionLock = useRef(false);
+  const duplicateRequest = useRef<ReturnType<typeof contentCopy> | null>(null);
   const writer = useRef<ReturnType<typeof createDraftWriter<NonNullable<typeof form>>> | null>(
     null,
   );
@@ -450,6 +521,7 @@ function Editor({
         planned_date: a.planned_date ?? "",
         campaign_id: a.campaign_id ?? "",
         writing_profile_id: a.writing_profile_id ?? "",
+        status: a.status ?? "draft",
       });
     }
   }, [data.data]);
@@ -469,6 +541,7 @@ function Editor({
           planned_date: draft.planned_date || null,
           campaign_id: draft.campaign_id || null,
           writing_profile_id: draft.writing_profile_id || null,
+          status: draft.status,
         })
         .eq("id", id)
         .eq("org_id", orgId)
@@ -494,6 +567,7 @@ function Editor({
     };
   }, [form, saveState, canEdit, id, orgId, wsId, qc, tx]);
   const set = (k: keyof NonNullable<typeof form>, v: string) => {
+    if (actionLock.current) return;
     onDirty(true);
     setForm((f) => f && { ...f, [k]: v });
     setSaveState("pending");
@@ -525,6 +599,82 @@ function Editor({
       await refresh();
     } catch {
       toast.error(tx("marketing.cs.versionFailed"));
+    } finally {
+      actionLock.current = false;
+      setActionBusy(false);
+    }
+  };
+  const compareSavedDraft = async () => {
+    if (actionLock.current) return;
+    actionLock.current = true;
+    setActionBusy(true);
+    try {
+      const r = await supabase
+        .from("content_assets")
+        .select("*")
+        .eq("id", id)
+        .eq("org_id", orgId)
+        .eq("workspace_id", wsId)
+        .single();
+      if (r.error || !r.data) throw new Error("saved_draft_unreadable");
+      const a = r.data;
+      setSavedDraft({
+        updatedAt: a.updated_at,
+        form: {
+          title: a.title,
+          draft_body: a.draft_body,
+          channel: a.channel,
+          status: a.status,
+          planned_date: a.planned_date ?? "",
+          campaign_id: a.campaign_id ?? "",
+          writing_profile_id: a.writing_profile_id ?? "",
+        },
+      });
+    } catch {
+      toast.error(tx("marketing.cs.loadOne"));
+    } finally {
+      actionLock.current = false;
+      setActionBusy(false);
+    }
+  };
+  const duplicate = async () => {
+    if (!canEdit || !form || actionLock.current || saveState !== "saved") return;
+    actionLock.current = true;
+    setActionBusy(true);
+    duplicateRequest.current ??= contentCopy(
+      form,
+      crypto.randomUUID(),
+      orgId,
+      wsId,
+      tx("marketing.cs.copySuffix"),
+    );
+    const payload = duplicateRequest.current;
+    try {
+      const r = await supabase.from("content_assets").insert(payload).select("id").single();
+      if (r.error || !r.data) {
+        const recovered = await supabase
+          .from("content_assets")
+          .select("*")
+          .eq("id", payload.id)
+          .eq("org_id", orgId)
+          .eq("workspace_id", wsId)
+          .maybeSingle();
+        if (
+          recovered.error ||
+          !recovered.data ||
+          Object.entries(payload).some(
+            ([key, value]) => Reflect.get(recovered.data!, key) !== value,
+          )
+        )
+          throw new Error("copy_unconfirmed");
+      }
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["content-assets", wsId] }),
+        qc.invalidateQueries({ queryKey: ["content-preview", orgId, wsId] }),
+      ]);
+      onDuplicated(payload.id);
+    } catch {
+      toast.error(tx("marketing.cs.copyFailed"));
     } finally {
       actionLock.current = false;
       setActionBusy(false);
@@ -584,7 +734,8 @@ function Editor({
           <Input
             aria-label={tx("marketing.cs.title")}
             value={form.title}
-            disabled={!canEdit}
+            maxLength={200}
+            disabled={!canEdit || actionBusy}
             onChange={(e) => set("title", e.target.value)}
             className="text-lg font-medium"
           />
@@ -599,8 +750,38 @@ function Editor({
         {saveState === "error" && (
           <div role="alert" className="space-y-2">
             <p className="text-sm text-destructive">{tx("marketing.care.contentUnconfirmed")}</p>
-            <Button size="sm" variant="outline" onClick={() => setSaveState("pending")}>
+            <Button
+              size="sm"
+              disabled={actionBusy}
+              variant="outline"
+              onClick={() => setSaveState("pending")}
+            >
               {tx("marketing.cs.retry")}
+            </Button>
+            <Button size="sm" disabled={actionBusy} variant="outline" onClick={compareSavedDraft}>
+              {tx("marketing.cs.compareSaved")}
+            </Button>
+          </div>
+        )}
+        {savedDraft && (
+          <div className="space-y-2 rounded-md border p-3">
+            <h3 className="text-sm font-medium">{tx("marketing.cs.savedComparison")}</h3>
+            <p className="text-sm font-medium">{savedDraft.form.title}</p>
+            <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words text-sm">
+              {savedDraft.form.draft_body}
+            </pre>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={actionBusy}
+              onClick={() => {
+                persistedAt.current = savedDraft.updatedAt;
+                setForm(savedDraft.form);
+                setSaveState("saved");
+                setSavedDraft(null);
+              }}
+            >
+              {tx("marketing.cs.loadSaved")}
             </Button>
           </div>
         )}
@@ -609,7 +790,7 @@ function Editor({
             aria-label={tx("marketing.cs.channel")}
             className={sel}
             value={form.channel}
-            disabled={!canEdit}
+            disabled={!canEdit || actionBusy}
             onChange={(e) => set("channel", e.target.value)}
           >
             {CHANNELS.map((c) => (
@@ -618,19 +799,32 @@ function Editor({
               </option>
             ))}
           </select>
+          <select
+            aria-label={tx("marketing.cs.lifecycle")}
+            className={sel}
+            value={form.status}
+            disabled={!canEdit || actionBusy}
+            onChange={(e) => set("status", e.target.value)}
+          >
+            {["draft", "in_review", "archived"].map((st) => (
+              <option key={st} value={st}>
+                {csLabel(tx, "st", st)}
+              </option>
+            ))}
+          </select>
           <Input
             aria-label={tx("marketing.cs.plannedDate")}
             type="date"
             className="w-40"
             value={form.planned_date}
-            disabled={!canEdit}
+            disabled={!canEdit || actionBusy}
             onChange={(e) => set("planned_date", e.target.value)}
           />
           <select
             aria-label={tx("marketing.cs.campaign")}
             className={sel}
             value={form.campaign_id}
-            disabled={!canEdit}
+            disabled={!canEdit || actionBusy}
             onChange={(e) => set("campaign_id", e.target.value)}
           >
             <option value="">{tx("marketing.cs.noCampaign")}</option>
@@ -644,7 +838,7 @@ function Editor({
             aria-label={tx("marketing.cs.profile")}
             className={sel}
             value={form.writing_profile_id}
-            disabled={!canEdit}
+            disabled={!canEdit || actionBusy}
             onChange={(e) => set("writing_profile_id", e.target.value)}
           >
             <option value="">{tx("marketing.cs.noProfile")}</option>
@@ -690,10 +884,28 @@ function Editor({
             userId={userId}
           />
         )}
+        <p className="text-xs text-muted-foreground">{tx("marketing.cs.lifecycleNote")}</p>
+        <p role="status" className="text-xs text-muted-foreground">
+          {tx("marketing.cs.currentReview")}:{" "}
+          {(() => {
+            const version = versions[0] ?? null;
+            const state = contentReviewState(
+              form,
+              version,
+              decisions.find((d) => d.version_id === version?.id)?.decision,
+            );
+            return state === "draft"
+              ? csLabel(tx, "st", "draft")
+              : state === "awaiting"
+                ? tx("marketing.cs.awaiting")
+                : csLabel(tx, "dec", state);
+          })()}
+        </p>
         <Textarea
           aria-label={tx("marketing.cs.content")}
           value={form.draft_body}
-          disabled={!canEdit}
+          maxLength={100000}
+          disabled={!canEdit || actionBusy}
           onChange={(e) => set("draft_body", e.target.value)}
           className="min-h-[360px] font-[inherit] leading-relaxed"
           placeholder={tx("marketing.cs.writePh")}
@@ -707,6 +919,13 @@ function Editor({
               onChange={(e) => setNote(e.target.value)}
               className="max-w-xs"
             />
+            <Button
+              variant="outline"
+              onClick={duplicate}
+              disabled={actionBusy || saveState !== "saved"}
+            >
+              {tx("marketing.cs.duplicate")}
+            </Button>
             <Button
               onClick={() => saveVersion()}
               disabled={
