@@ -1,4 +1,4 @@
-"""Five commercial E2E journeys for isolated staging. Prepared, NOT yet run.
+"""Six commercial E2E journeys (five required + beauty) for isolated staging. Prepared, NOT yet run.
 
 Safety: refuses to run unless STAGING_BASE_URL is set, is not the live/preview
 host, and every QA credential comes from the environment (never from files or
@@ -16,7 +16,8 @@ JOURNEYS = {
     "horeca":   ["/app/onboarding", "/app/business", "/app/growth-officer", "/app/content", "/app/leads"],
     "fitness":  ["/app/onboarding", "/app/goals", "/app/campaigns", "/app/pipeline", "/app/reports"],
     "beauty":   ["/app/onboarding", "/app/content", "/app/approvals", "/app/tasks", "/app/performance"],
-    "b2b":      ["/app/onboarding", "/app/leads", "/app/pipeline", "/app/opportunities", "/app/economics"],
+    "b2b_software": ["/app/onboarding", "/app/leads", "/app/pipeline", "/app/opportunities", "/app/economics"],
+    "local_services": ["/app/onboarding", "/app/business", "/app/tasks", "/app/growth-officer", "/app/reports"],
     "webshop":  ["/app/onboarding", "/app/integrations", "/app/revenue", "/app/experiments", "/app/billing"],
 }
 

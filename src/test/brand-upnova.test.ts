@@ -69,3 +69,15 @@ describe("technical identity remains frozen", () => {
     );
   });
 });
+
+import { describe as d2, it as i2, expect as e2 } from "vitest";
+import { readFileSync as rf, readdirSync as rd } from "node:fs";
+d2("retired provider name", () => {
+  i2("never shows Mona in interface text or legal provider", () => {
+    const files = [
+      "src/lib/legal.ts",
+      ...rd("src/lib/i18n/areas").map((f) => `src/lib/i18n/areas/${f}`),
+    ];
+    for (const f of files) e2(rf(f, "utf8")).not.toMatch(/\bMona\b/);
+  });
+});

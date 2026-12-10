@@ -1,6 +1,6 @@
 import { BRAND } from "@/lib/brand";
 
-export const LEGAL_PROVIDER = "Mona";
+export const LEGAL_PROVIDER = "Upnova";
 export const CUSTOMER_RETENTION_DAYS = 90;
 
 /** Desired public support/privacy contact; mailbox delivery is not verified. */

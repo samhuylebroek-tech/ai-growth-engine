@@ -3,7 +3,7 @@ import { defineArea } from "../define";
 // Public legal, privacy, cookie and consent text. The provider and retention values are owner-confirmed.
 export const legal = defineArea("legal", {
   en: {
-    "legal.provider": "Mona",
+    "legal.provider": "Upnova",
     "legal.version": "Version 9 December 2026",
     "legal.nav.privacy": "Privacy",
     "legal.nav.cookies": "Cookies",
@@ -13,10 +13,10 @@ export const legal = defineArea("legal", {
       "A monitored public support and privacy email address has not been configured yet. Signed-in users can use Settings → Privacy & data for an export or deletion request.",
     "legal.p.title": "Privacy policy",
     "legal.p.intro":
-      "This policy explains how Mona processes personal data through Upnova. It describes the current service; it is not a compliance certification.",
+      "This policy explains how Upnova processes personal data. It describes the current service; it is not a compliance certification.",
     "legal.p.controller.t": "Who is responsible",
     "legal.p.controller.d":
-      "Mona provides Upnova. Mona is responsible for account, billing and website-visitor data. For business content that a customer enters or uploads, the customer determines the purpose and Mona processes it to provide the service.",
+      "Upnova provides the Upnova service and is responsible for account, billing and website-visitor data. For business content that a customer enters or uploads, the customer determines the purpose and Upnova processes it to provide the service.",
     "legal.p.data.t": "Data we process",
     "legal.p.data.d":
       "Depending on how you use the service, this can include your name, email address, organization and workspace memberships, business details and confirmed facts, documents, tasks, campaigns, CRM contacts, enquiries and their consent text, conversations with Nova, recorded results and costs, plan and credit usage, and security or audit events. Integration data is processed only after you configure a connection.",
@@ -58,7 +58,7 @@ export const legal = defineArea("legal", {
       "Hosting, AI, sign-in and integration providers can process data in other countries. Where required, the customer contract and provider terms must include an appropriate transfer mechanism. The applicable provider and destination depend on the features you enable.",
     "legal.p.contact.t": "Contact and complaints",
     "legal.p.contact.d":
-      "You can contact Mona about privacy or use the in-product privacy controls. You can also complain to the data-protection authority where you live or work.",
+      "You can contact Upnova about privacy or use the in-product privacy controls. You can also complain to the data-protection authority where you live or work.",
     "legal.c.title": "Cookie and browser-storage notice",
     "legal.c.intro":
       "This notice lists the cookies and browser storage used by Upnova. Necessary storage supports sign-in, security, language and saved preferences. Optional measurement follows your analytics choice.",
@@ -80,7 +80,7 @@ export const legal = defineArea("legal", {
       "Google Fonts loads typefaces from Google. Choosing Google or Microsoft sign-in takes you to that provider, which processes data under its own policies. No advertising pixel or advertising-cookie category is active in this app.",
     "legal.t.title": "Terms of use",
     "legal.t.intro":
-      "These terms govern business use of Upnova, provided by Mona. A signed customer agreement or order form takes precedence where it expressly differs.",
+      "These terms govern business use of the Upnova service. A signed customer agreement or order form takes precedence where it expressly differs.",
     "legal.t.service.t": "The service",
     "legal.t.service.d":
       "Upnova helps businesses prepare, review and measure growth work. Features can depend on plan, credits, configuration and external providers. Illustrations and synthetic demonstrations are not customer results.",
@@ -98,7 +98,7 @@ export const legal = defineArea("legal", {
       "Preparing a task, campaign or content item does not prove execution. External publication, sending, spending or other configured actions require the stated approval and connection. Approval applies only to the exact approved version and parameters.",
     "legal.t.results.t": "No guaranteed results",
     "legal.t.results.d":
-      "Mona does not guarantee visibility, enquiries, sales, revenue, rankings or other business outcomes. Recorded and estimated figures remain distinguishable, and missing data is not proof of zero performance.",
+      "Upnova does not guarantee visibility, enquiries, sales, revenue, rankings or other business outcomes. Recorded and estimated figures remain distinguishable, and missing data is not proof of zero performance.",
     "legal.t.billing.t": "Plans, credits and external costs",
     "legal.t.billing.d":
       "Displayed prices remain indicative until confirmed in an order. AI credits pay for eligible AI usage and are not money. External advertising, provider or sending costs are separate. Test-mode billing does not create a live charge.",
@@ -116,7 +116,7 @@ export const legal = defineArea("legal", {
       "After an account ends, customer content and workspace data are retained for 90 days before deletion through the deletion procedure. Export needed records beforehand. Legal, billing and security records can require separate retention.",
     "legal.t.contact.t": "Contact",
     "legal.t.contact.d":
-      "Questions about these terms can be raised with Mona through the configured support channel.",
+      "Questions about these terms can be raised with Upnova through the configured support channel.",
     "legal.account.tab": "Privacy & data",
     "legal.account.title": "Your privacy and data",
     "legal.account.desc":
@@ -132,9 +132,9 @@ export const legal = defineArea("legal", {
     "legal.account.loadFailed": "Your request history could not be loaded. No changes were made.",
     "legal.account.retry": "Retry loading",
     "legal.account.historyLimited":
-      "Only the latest 100 requests are shown. Prepare an export or contact Mona for additional history.",
+      "Only the latest 100 requests are shown. Prepare an export or contact Upnova for additional history.",
     "legal.account.help":
-      "This page records requests, not account closure or automatic deletion. For additional access, omitted data or help with a request, contact Mona.",
+      "This page records requests, not account closure or automatic deletion. For additional access, omitted data or help with a request, contact Upnova.",
     "legal.account.explain.pending":
       "Your request is awaiting review. Nothing has been deleted or closed.",
     "legal.account.explain.retained":
@@ -142,9 +142,9 @@ export const legal = defineArea("legal", {
     "legal.account.explain.cancelled":
       "This request is no longer active. This does not undo any separately completed action.",
     "legal.account.explain.rejected":
-      "This request was rejected after review. Contact Mona for the reason or further assistance.",
+      "This request was rejected after review. Contact Upnova for the reason or further assistance.",
     "legal.account.explain.completed":
-      "The request is marked completed. Ask Mona for confirmation of which actions were carried out.",
+      "The request is marked completed. Ask Upnova for confirmation of which actions were carried out.",
     "legal.account.failed":
       "Your data could not be exported. Nothing was downloaded; please retry.",
     "legal.account.requests": "Deletion requests",
@@ -196,7 +196,7 @@ export const legal = defineArea("legal", {
     "legal.consent.dialog": "Cookie settings",
   },
   nl: {
-    "legal.provider": "Mona",
+    "legal.provider": "Upnova",
     "legal.version": "Versie 9 december 2026",
     "legal.nav.privacy": "Privacy",
     "legal.nav.cookies": "Cookies",
@@ -206,10 +206,10 @@ export const legal = defineArea("legal", {
       "Er is nog geen beheerd openbaar e-mailadres voor support en privacy ingesteld. Ingelogde gebruikers kunnen via Instellingen → Privacy & gegevens een export of verwijderverzoek doen.",
     "legal.p.title": "Privacybeleid",
     "legal.p.intro":
-      "Dit beleid legt uit hoe Mona persoonsgegevens verwerkt via Upnova. Het beschrijft de huidige dienst en is geen compliancecertificering.",
+      "Dit beleid legt uit hoe Upnova persoonsgegevens verwerkt. Het beschrijft de huidige dienst en is geen compliancecertificering.",
     "legal.p.controller.t": "Wie is verantwoordelijk",
     "legal.p.controller.d":
-      "Mona levert Upnova. Mona is verantwoordelijk voor account-, facturatie- en websitebezoekgegevens. Voor bedrijfscontent die een klant invoert of uploadt, bepaalt de klant het doel en verwerkt Mona die content om de dienst te leveren.",
+      "Upnova levert de Upnova-dienst en is verantwoordelijk voor account-, facturatie- en websitebezoekgegevens. Voor bedrijfscontent die een klant invoert of uploadt, bepaalt de klant het doel en verwerkt Upnova die content om de dienst te leveren.",
     "legal.p.data.t": "Gegevens die we verwerken",
     "legal.p.data.d":
       "Afhankelijk van je gebruik kan dit gaan om je naam, e-mailadres, organisatie- en werkruimtelidmaatschappen, bedrijfsgegevens en bevestigde feiten, documenten, taken, campagnes, CRM-contacten, aanvragen met hun toestemmingstekst, gesprekken met Nova, vastgelegde resultaten en kosten, plan- en creditgebruik en beveiligings- of auditgebeurtenissen. Integratiegegevens verwerken we pas nadat je een koppeling instelt.",
@@ -251,7 +251,7 @@ export const legal = defineArea("legal", {
       "Hosting-, AI-, aanmeld- en integratieproviders kunnen gegevens in andere landen verwerken. Waar nodig moeten de klantovereenkomst en providervoorwaarden een passend doorgiftemechanisme bevatten. De provider en bestemming hangen af van de functies die je inschakelt.",
     "legal.p.contact.t": "Contact en klachten",
     "legal.p.contact.d":
-      "Je kunt Mona benaderen over privacy of de privacyfuncties in het product gebruiken. Je kunt ook klacht indienen bij de gegevensbeschermingsautoriteit waar je woont of werkt.",
+      "Je kunt Upnova benaderen over privacy of de privacyfuncties in het product gebruiken. Je kunt ook klacht indienen bij de gegevensbeschermingsautoriteit waar je woont of werkt.",
     "legal.c.title": "Cookie- en browseropslagverklaring",
     "legal.c.intro":
       "Deze verklaring noemt de cookies en browseropslag van Upnova. Noodzakelijke opslag ondersteunt aanmelden, beveiliging, taal en voorkeuren. Optionele meting volgt jouw analysekeuze.",
@@ -273,7 +273,7 @@ export const legal = defineArea("legal", {
       "Google Fonts laadt lettertypen van Google. Als je Google- of Microsoft-aanmelding kiest, ga je naar die provider, die gegevens onder zijn eigen beleid verwerkt. Er is geen advertentiepixel of advertentiecookiecategorie actief in deze app.",
     "legal.t.title": "Gebruiksvoorwaarden",
     "legal.t.intro":
-      "Deze voorwaarden gelden voor zakelijk gebruik van Upnova, geleverd door Mona. Een ondertekende klantovereenkomst of opdrachtbevestiging gaat voor waar die uitdrukkelijk afwijkt.",
+      "Deze voorwaarden gelden voor zakelijk gebruik van de Upnova-dienst. Een ondertekende klantovereenkomst of opdrachtbevestiging gaat voor waar die uitdrukkelijk afwijkt.",
     "legal.t.service.t": "De dienst",
     "legal.t.service.d":
       "Upnova helpt bedrijven groeiwerk voor te bereiden, beoordelen en meten. Functies kunnen afhangen van plan, credits, configuratie en externe providers. Illustraties en synthetische demonstraties zijn geen klantresultaten.",
@@ -291,7 +291,7 @@ export const legal = defineArea("legal", {
       "Een taak, campagne of contentitem voorbereiden bewijst geen uitvoering. Externe publicatie, verzending, besteding of andere ingestelde acties vereisen de vermelde goedkeuring en koppeling. Goedkeuring geldt alleen voor de exact goedgekeurde versie en parameters.",
     "legal.t.results.t": "Geen gegarandeerde resultaten",
     "legal.t.results.d":
-      "Mona garandeert geen zichtbaarheid, aanvragen, verkoop, omzet, rankings of andere bedrijfsresultaten. Vastgelegde en geschatte cijfers blijven onderscheiden en ontbrekende gegevens bewijzen geen nulresultaat.",
+      "Upnova garandeert geen zichtbaarheid, aanvragen, verkoop, omzet, rankings of andere bedrijfsresultaten. Vastgelegde en geschatte cijfers blijven onderscheiden en ontbrekende gegevens bewijzen geen nulresultaat.",
     "legal.t.billing.t": "Plannen, credits en externe kosten",
     "legal.t.billing.d":
       "Getoonde prijzen blijven indicatief tot ze in een opdracht zijn bevestigd. AI-credits betalen in aanmerking komend AI-gebruik en zijn geen geld. Externe advertentie-, provider- of verzendkosten zijn apart. Facturatie in testmodus veroorzaakt geen echte afschrijving.",
@@ -309,7 +309,7 @@ export const legal = defineArea("legal", {
       "Nadat een account eindigt, worden klantcontent en werkruimtegegevens 90 dagen bewaard en daarna via de verwijderprocedure verwijderd. Exporteer vooraf de nodige gegevens. Juridische, facturatie- en beveiligingsgegevens kunnen aparte bewaring vereisen.",
     "legal.t.contact.t": "Contact",
     "legal.t.contact.d":
-      "Vragen over deze voorwaarden kun je aan Mona stellen via het ingestelde supportkanaal.",
+      "Vragen over deze voorwaarden kun je aan Upnova stellen via het ingestelde supportkanaal.",
     "legal.account.tab": "Privacy & gegevens",
     "legal.account.title": "Jouw privacy en gegevens",
     "legal.account.desc":
@@ -326,9 +326,9 @@ export const legal = defineArea("legal", {
       "Je verzoekgeschiedenis kon niet worden geladen. Er is niets gewijzigd.",
     "legal.account.retry": "Opnieuw laden",
     "legal.account.historyLimited":
-      "Alleen de laatste 100 verzoeken worden getoond. Bereid een export voor of contacteer Mona voor aanvullende geschiedenis.",
+      "Alleen de laatste 100 verzoeken worden getoond. Bereid een export voor of contacteer Upnova voor aanvullende geschiedenis.",
     "legal.account.help":
-      "Deze pagina registreert verzoeken, geen accountsluiting of automatische verwijdering. Contacteer Mona voor aanvullende inzage, ontbrekende gegevens of hulp bij een verzoek.",
+      "Deze pagina registreert verzoeken, geen accountsluiting of automatische verwijdering. Contacteer Upnova voor aanvullende inzage, ontbrekende gegevens of hulp bij een verzoek.",
     "legal.account.explain.pending":
       "Je verzoek wacht op beoordeling. Er is niets verwijderd of gesloten.",
     "legal.account.explain.retained":
@@ -336,9 +336,9 @@ export const legal = defineArea("legal", {
     "legal.account.explain.cancelled":
       "Dit verzoek is niet langer actief. Dit maakt een afzonderlijk uitgevoerde handeling niet ongedaan.",
     "legal.account.explain.rejected":
-      "Dit verzoek is na beoordeling afgewezen. Contacteer Mona voor de reden of verdere hulp.",
+      "Dit verzoek is na beoordeling afgewezen. Contacteer Upnova voor de reden of verdere hulp.",
     "legal.account.explain.completed":
-      "Het verzoek staat als afgehandeld geregistreerd. Vraag Mona welke handelingen daadwerkelijk zijn uitgevoerd.",
+      "Het verzoek staat als afgehandeld geregistreerd. Vraag Upnova welke handelingen daadwerkelijk zijn uitgevoerd.",
     "legal.account.failed":
       "Je gegevens konden niet worden geëxporteerd. Er is niets gedownload; probeer opnieuw.",
     "legal.account.requests": "Verwijderverzoeken",
@@ -390,7 +390,7 @@ export const legal = defineArea("legal", {
     "legal.consent.dialog": "Cookie-instellingen",
   },
   fr: {
-    "legal.provider": "Mona",
+    "legal.provider": "Upnova",
     "legal.version": "Version du 9 décembre 2026",
     "legal.nav.privacy": "Confidentialité",
     "legal.nav.cookies": "Cookies",
@@ -400,10 +400,10 @@ export const legal = defineArea("legal", {
       "Aucune adresse e-mail publique et supervisée pour l’assistance et la confidentialité n’est encore configurée. Les utilisateurs connectés peuvent demander un export ou une suppression dans Paramètres → Confidentialité et données.",
     "legal.p.title": "Politique de confidentialité",
     "legal.p.intro":
-      "Cette politique explique comment Mona traite les données personnelles via Upnova. Elle décrit le service actuel et ne constitue pas une certification de conformité.",
+      "Cette politique explique comment Upnova traite les données personnelles. Elle décrit le service actuel et ne constitue pas une certification de conformité.",
     "legal.p.controller.t": "Responsabilité",
     "legal.p.controller.d":
-      "Mona fournit Upnova. Mona est responsable des données de compte, de facturation et des visiteurs du site. Pour le contenu professionnel saisi ou téléversé par un client, celui-ci détermine la finalité et Mona le traite pour fournir le service.",
+      "Upnova fournit le service Upnova et est responsable des données de compte, de facturation et des visiteurs du site. Pour le contenu professionnel saisi ou téléversé par un client, celui-ci détermine la finalité et Upnova le traite pour fournir le service.",
     "legal.p.data.t": "Données traitées",
     "legal.p.data.d":
       "Selon votre utilisation, cela peut inclure nom, adresse e-mail, appartenances aux organisations et espaces, informations professionnelles et faits confirmés, documents, tâches, campagnes, contacts CRM, demandes et texte de consentement, conversations avec Nova, résultats et coûts enregistrés, utilisation du forfait et des crédits, et événements de sécurité ou d’audit. Les données d’intégration ne sont traitées qu’après configuration d’une connexion.",
@@ -445,7 +445,7 @@ export const legal = defineArea("legal", {
       "Les fournisseurs d’hébergement, d’IA, de connexion et d’intégration peuvent traiter les données dans d’autres pays. Si nécessaire, le contrat client et les conditions du fournisseur doivent prévoir un mécanisme de transfert approprié. Le fournisseur et la destination dépendent des fonctions activées.",
     "legal.p.contact.t": "Contact et réclamations",
     "legal.p.contact.d":
-      "Vous pouvez contacter Mona au sujet de la confidentialité ou utiliser les contrôles intégrés. Vous pouvez également saisir l’autorité de protection des données de votre lieu de résidence ou de travail.",
+      "Vous pouvez contacter Upnova au sujet de la confidentialité ou utiliser les contrôles intégrés. Vous pouvez également saisir l’autorité de protection des données de votre lieu de résidence ou de travail.",
     "legal.c.title": "Notice sur les cookies et le stockage navigateur",
     "legal.c.intro":
       "Cette notice énumère les cookies et le stockage utilisés par Upnova. Le stockage nécessaire prend en charge connexion, sécurité, langue et préférences. La mesure facultative suit votre choix d’analyse.",
@@ -467,7 +467,7 @@ export const legal = defineArea("legal", {
       "Google Fonts charge les polices depuis Google. Choisir Google ou Microsoft pour se connecter vous conduit chez ce fournisseur, qui traite les données selon ses propres règles. Aucun pixel publicitaire ni catégorie de cookies publicitaires n’est actif.",
     "legal.t.title": "Conditions d’utilisation",
     "legal.t.intro":
-      "Ces conditions régissent l’utilisation professionnelle d’Upnova, fourni par Mona. Un contrat client ou bon de commande signé prévaut lorsqu’il diffère expressément.",
+      "Ces conditions régissent l’utilisation professionnelle du service Upnova. Un contrat client ou bon de commande signé prévaut lorsqu’il diffère expressément.",
     "legal.t.service.t": "Le service",
     "legal.t.service.d":
       "Upnova aide les entreprises à préparer, examiner et mesurer leur croissance. Les fonctions dépendent du forfait, des crédits, de la configuration et des fournisseurs. Les illustrations et démonstrations synthétiques ne sont pas des résultats clients.",
@@ -485,7 +485,7 @@ export const legal = defineArea("legal", {
       "Préparer une tâche, campagne ou contenu ne prouve pas son exécution. Publication, envoi, dépense ou autre action externe configurée exigent l’approbation et la connexion indiquées. L’approbation ne vaut que pour la version et les paramètres exacts approuvés.",
     "legal.t.results.t": "Aucun résultat garanti",
     "legal.t.results.d":
-      "Mona ne garantit ni visibilité, demandes, ventes, revenus, classements ni autres résultats. Les chiffres enregistrés et estimés restent distincts et une donnée manquante ne prouve pas un résultat nul.",
+      "Upnova ne garantit ni visibilité, demandes, ventes, revenus, classements ni autres résultats. Les chiffres enregistrés et estimés restent distincts et une donnée manquante ne prouve pas un résultat nul.",
     "legal.t.billing.t": "Forfaits, crédits et coûts externes",
     "legal.t.billing.d":
       "Les prix affichés restent indicatifs jusqu’à confirmation dans une commande. Les crédits IA paient l’utilisation IA éligible et ne sont pas de l’argent. Les coûts publicitaires, fournisseurs ou d’envoi sont distincts. La facturation en mode test ne crée aucun prélèvement réel.",
@@ -503,7 +503,7 @@ export const legal = defineArea("legal", {
       "À la fin d’un compte, le contenu client et les données des espaces sont conservés 90 jours puis supprimés selon la procédure. Exportez au préalable les données nécessaires. Les données juridiques, de facturation et de sécurité peuvent exiger une conservation distincte.",
     "legal.t.contact.t": "Contact",
     "legal.t.contact.d":
-      "Les questions sur ces conditions peuvent être adressées à Mona via le canal d’assistance configuré.",
+      "Les questions sur ces conditions peuvent être adressées à Upnova via le canal d’assistance configuré.",
     "legal.account.tab": "Confidentialité et données",
     "legal.account.title": "Votre confidentialité et vos données",
     "legal.account.desc":
@@ -519,9 +519,9 @@ export const legal = defineArea("legal", {
     "legal.account.loadFailed": "Votre historique n’a pas pu être chargé. Rien n’a été modifié.",
     "legal.account.retry": "Recharger",
     "legal.account.historyLimited":
-      "Seules les 100 dernières demandes sont affichées. Préparez un export ou contactez Mona pour un historique supplémentaire.",
+      "Seules les 100 dernières demandes sont affichées. Préparez un export ou contactez Upnova pour un historique supplémentaire.",
     "legal.account.help":
-      "Cette page enregistre des demandes, pas la fermeture du compte ni une suppression automatique. Contactez Mona pour un accès supplémentaire, des données manquantes ou une aide.",
+      "Cette page enregistre des demandes, pas la fermeture du compte ni une suppression automatique. Contactez Upnova pour un accès supplémentaire, des données manquantes ou une aide.",
     "legal.account.explain.pending":
       "Votre demande attend un examen. Rien n’a été supprimé ni fermé.",
     "legal.account.explain.retained":
@@ -529,9 +529,9 @@ export const legal = defineArea("legal", {
     "legal.account.explain.cancelled":
       "Cette demande n’est plus active. Cela n’annule pas une action réalisée séparément.",
     "legal.account.explain.rejected":
-      "Cette demande a été rejetée après examen. Contactez Mona pour connaître le motif ou obtenir de l’aide.",
+      "Cette demande a été rejetée après examen. Contactez Upnova pour connaître le motif ou obtenir de l’aide.",
     "legal.account.explain.completed":
-      "La demande est marquée comme traitée. Demandez à Mona quelles actions ont effectivement été réalisées.",
+      "La demande est marquée comme traitée. Demandez à Upnova quelles actions ont effectivement été réalisées.",
     "legal.account.failed":
       "Vos données n’ont pas pu être exportées. Rien n’a été téléchargé ; réessayez.",
     "legal.account.requests": "Demandes de suppression",

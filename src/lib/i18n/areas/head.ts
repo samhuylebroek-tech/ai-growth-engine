@@ -108,11 +108,11 @@ export const head = defineArea("head", {
     "head.pricing.d":
       "Simple plans for businesses, agencies and enterprises. Start with a 14-day free trial.",
     "head.privacy.t": "Privacy policy",
-    "head.privacy.d": "How Mona processes account, customer and visitor data in Upnova.",
+    "head.privacy.d": "How Upnova processes account, customer and visitor data in Upnova.",
     "head.cookies.t": "Cookie and browser-storage notice",
     "head.cookies.d": "Necessary storage, visitor analytics and your privacy choices.",
     "head.terms.t": "Terms of use",
-    "head.terms.d": "Terms for business use of Upnova, provided by Mona.",
+    "head.terms.d": "Terms for business use of Upnova.",
   },
   nl: {
     "head.campaignHome.t": "Campagneoverzicht",
@@ -221,11 +221,11 @@ export const head = defineArea("head", {
     "head.pricing.d":
       "Eenvoudige abonnementen voor bedrijven, bureaus en ondernemingen. Start met 14 dagen gratis proberen.",
     "head.privacy.t": "Privacybeleid",
-    "head.privacy.d": "Hoe Mona account-, klant- en bezoekersgegevens verwerkt in Upnova.",
+    "head.privacy.d": "Hoe Upnova account-, klant- en bezoekersgegevens verwerkt in Upnova.",
     "head.cookies.t": "Cookie- en browseropslagverklaring",
     "head.cookies.d": "Noodzakelijke opslag, bezoekersanalyse en jouw privacykeuzes.",
     "head.terms.t": "Gebruiksvoorwaarden",
-    "head.terms.d": "Voorwaarden voor zakelijk gebruik van Upnova, geleverd door Mona.",
+    "head.terms.d": "Voorwaarden voor zakelijk gebruik van Upnova.",
   },
   fr: {
     "head.campaignHome.t": "Vue d’ensemble des campagnes",
@@ -338,10 +338,10 @@ export const head = defineArea("head", {
       "Des offres simples pour entreprises, agences et grands comptes. Commencez par 14 jours d'essai gratuit.",
     "head.privacy.t": "Politique de confidentialité",
     "head.privacy.d":
-      "Comment Mona traite les données des comptes, clients et visiteurs dans Upnova.",
+      "Comment Upnova traite les données des comptes, clients et visiteurs dans Upnova.",
     "head.cookies.t": "Notice sur les cookies et le stockage",
     "head.cookies.d": "Stockage nécessaire, analyse des visiteurs et choix de confidentialité.",
     "head.terms.t": "Conditions d’utilisation",
-    "head.terms.d": "Conditions d’utilisation professionnelle d’Upnova, fourni par Mona.",
+    "head.terms.d": "Conditions d’utilisation professionnelle d’Upnova.",
   },
 });
