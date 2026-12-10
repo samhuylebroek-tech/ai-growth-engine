@@ -680,6 +680,27 @@
       "when": 1796712116801,
       "tag": "0096_campaign_proposal_decisions",
       "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1796906508084,
+      "tag": "0097_lead_contact_phone_protection",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1796906520295,
+      "tag": "0098_rate_limit_policies_least_privilege",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1796906526973,
+      "tag": "0099_competitor_observation_integrity",
+      "breakpoints": true
     }
   ]
 }
