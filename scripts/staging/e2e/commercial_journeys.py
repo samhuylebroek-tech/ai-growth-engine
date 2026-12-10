@@ -1,0 +1,76 @@
+"""Five commercial E2E journeys for isolated staging. Prepared, NOT yet run.
+
+Safety: refuses to run unless STAGING_BASE_URL is set, is not the live/preview
+host, and every QA credential comes from the environment (never from files or
+the database). It never creates, confirms or changes accounts, never sends mail,
+never pays and never publishes; it only signs in and reads screens.
+
+Usage:  python3 commercial_journeys.py --dry-run   (config check only)
+        python3 commercial_journeys.py             (needs safe QA access)
+"""
+import asyncio, os, re, sys
+from urllib.parse import urlparse
+
+FORBIDDEN_HOSTS = ("lovable.app", "upnova.be", "localhost:8080")
+JOURNEYS = {
+    "horeca":   ["/app/onboarding", "/app/business", "/app/growth-officer", "/app/content", "/app/leads"],
+    "fitness":  ["/app/onboarding", "/app/goals", "/app/campaigns", "/app/pipeline", "/app/reports"],
+    "beauty":   ["/app/onboarding", "/app/content", "/app/approvals", "/app/tasks", "/app/performance"],
+    "b2b":      ["/app/onboarding", "/app/leads", "/app/pipeline", "/app/opportunities", "/app/economics"],
+    "webshop":  ["/app/onboarding", "/app/integrations", "/app/revenue", "/app/experiments", "/app/billing"],
+}
+
+def config():
+    base = os.environ.get("STAGING_BASE_URL", "")
+    problems = []
+    if not base.startswith("https://"):
+        problems.append("STAGING_BASE_URL ontbreekt of is geen https")
+    elif any(h in urlparse(base).netloc for h in FORBIDDEN_HOSTS):
+        problems.append("STAGING_BASE_URL wijst naar live/preview; geweigerd")
+    creds = {}
+    for s in JOURNEYS:
+        e, p = os.environ.get(f"QA_{s.upper()}_EMAIL"), os.environ.get(f"QA_{s.upper()}_PASSWORD")
+        if not e or not p:
+            problems.append(f"QA_{s.upper()}_EMAIL/PASSWORD ontbreekt")
+        elif not e.endswith("@staging.example.com"):
+            problems.append(f"{s}: geen gemarkeerd QA-adres")
+        creds[s] = (e, p)
+    return base, creds, problems
+
+async def run(base, creds):
+    from playwright.async_api import async_playwright, expect
+    results = []
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch()
+        for sector, paths in JOURNEYS.items():
+            for vp in ({"width": 1280, "height": 1800}, {"width": 390, "height": 844}):
+                ctx = await browser.new_context(viewport=vp)
+                page = await ctx.new_page()
+                errors = []
+                page.on("pageerror", lambda e: errors.append(str(e)))
+                # Block anything that could mutate the outside world.
+                await page.route("**/*stripe.com/**", lambda r: r.abort())
+                email, pwd = creds[sector]
+                await page.goto(f"{base}/auth?mode=signin")
+                await page.locator("#email").fill(email)
+                await page.locator("#password").fill(pwd)
+                await page.locator("form button[type=submit]").click()
+                await expect(page).to_have_url(re.compile(r"/app"), timeout=20000)
+                for path in paths:
+                    await page.goto(base + path)
+                    await expect(page.locator("main h1").first).to_be_visible()
+                    overflow = await page.evaluate("document.documentElement.scrollWidth > innerWidth")
+                    results.append((sector, vp["width"], path, not errors and not overflow))
+                await ctx.close()
+        await browser.close()
+    for r in results:
+        print(("PASS" if r[3] else "FAIL"), *r[:3])
+    return all(r[3] for r in results)
+
+if __name__ == "__main__":
+    base, creds, problems = config()
+    if problems:
+        print("GEBLOKKEERD:\n- " + "\n- ".join(problems)); sys.exit(2)
+    if "--dry-run" in sys.argv:
+        print("Configuratie geldig; niets uitgevoerd."); sys.exit(0)
+    sys.exit(0 if asyncio.run(run(base, creds)) else 1)
