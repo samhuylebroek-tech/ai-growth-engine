@@ -832,3 +832,5 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - Applied live: 0057, 0058. STOPPED at 0059: the platform migration tool refuses SQL that touches the secrets vault ("Agent access to secrets is not allowed"). Later proposals depend on 0059, so the chain is paused. (0059 split applied live without vault; key storage off)
 
 - Referentiearchitectuur goedgekeurd: `docs/product-architecture/UPNOVA_ARCHITECTURE.md`; bouw per fase A–H.
+
+- [ ] Volledig overzicht: functies (werkt/niet), te bouwen, integraties, commercieel, klantreis, campagnes

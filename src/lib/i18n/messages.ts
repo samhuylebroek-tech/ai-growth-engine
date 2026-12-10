@@ -175,6 +175,7 @@ const en = {
   // shell
   "shell.workspace": "Workspace",
   "shell.signOut": "Sign out",
+  "shell.account": "Account and settings",
   "shell.theme": "Toggle color theme",
   "shell.language": "Interface language",
   "shell.skip": "Skip to content",
@@ -556,6 +557,7 @@ const nl: Dictionary = {
   "nav./app/billing": "Abonnement & tegoed",
   "shell.workspace": "Werkruimte",
   "shell.signOut": "Afmelden",
+  "shell.account": "Account en instellingen",
   "shell.theme": "Licht of donker",
   "shell.language": "Taal van de app",
   "shell.skip": "Naar de inhoud",
@@ -936,6 +938,7 @@ const fr: Dictionary = {
   "nav./app/billing": "Abonnement & crédits",
   "shell.workspace": "Espace de travail",
   "shell.signOut": "Se déconnecter",
+  "shell.account": "Compte et paramètres",
   "shell.theme": "Thème clair ou sombre",
   "shell.language": "Langue de l’interface",
   "shell.skip": "Aller au contenu",

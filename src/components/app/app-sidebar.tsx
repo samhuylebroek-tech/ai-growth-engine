@@ -14,10 +14,18 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Brand } from "@/components/app/brand";
 import { NAVIGATION, primaryNavigation, navigationPageKey } from "@/lib/navigation";
 import { useI18n } from "@/lib/i18n";
-import { LOCALES, LOCALE_NAME, isLocale } from "@/lib/i18n/messages";
+import { LOCALES, LOCALE_NAME } from "@/lib/i18n/messages";
 import type { useOrg } from "@/lib/org-context";
 
 type Props = {
@@ -131,7 +139,12 @@ export function AppSidebar(p: Props) {
         </button>
       </div>
 
-      <nav className={cn("mt-3 flex-1 overflow-y-auto pb-4", mini ? "px-2" : "px-3")}>
+      <nav
+        className={cn(
+          "mt-3 flex-1 overflow-y-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          mini ? "px-2" : "px-3",
+        )}
+      >
         {primaryNavigation.map((d) => {
           const active = p.activeDomain === d.domain;
           const items = pagesOf(d.groups);
@@ -159,32 +172,49 @@ export function AppSidebar(p: Props) {
               </Link>
             );
           return (
-            <div key={d.domain} className="mb-4">
-              <p className="mb-1 flex items-center gap-2 px-2.5 text-2xs font-semibold uppercase tracking-wider text-sidebar-muted">
-                <d.icon className={cn("size-3.5", active && "text-sidebar-primary")} />
-                {label}
-              </p>
-              <ul className="space-y-0.5">
-                {items.map((it) => {
-                  const here = p.isAt(it.to);
-                  return (
-                    <li key={it.to}>
-                      <Link
-                        to={it.to}
-                        onClick={close}
-                        aria-current={here ? "page" : undefined}
-                        className={cn(
-                          ITEM,
-                          "pl-8",
-                          here && "bg-sidebar-accent font-medium text-sidebar-foreground",
-                        )}
-                      >
-                        <span className="truncate">{t(navigationPageKey(it.to))}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+            <div key={d.domain} className="mb-0.5">
+              <Link
+                to={d.to}
+                onClick={close}
+                aria-current={active ? "location" : undefined}
+                aria-expanded={active}
+                className={cn(
+                  ITEM,
+                  "h-10 font-medium",
+                  active && "bg-sidebar-accent text-sidebar-foreground",
+                )}
+              >
+                <d.icon
+                  className={cn(
+                    "size-[18px] shrink-0",
+                    active ? "text-sidebar-primary" : "text-sidebar-muted",
+                  )}
+                />
+                <span className="truncate">{label}</span>
+              </Link>
+              {active && items.length > 1 && (
+                <ul className="my-1 ml-[19px] space-y-0.5 border-l border-sidebar-border pl-2">
+                  {items.map((it) => {
+                    const here = p.isAt(it.to);
+                    return (
+                      <li key={it.to}>
+                        <Link
+                          to={it.to}
+                          onClick={close}
+                          aria-current={here ? "page" : undefined}
+                          className={cn(
+                            ITEM,
+                            "min-h-8 text-[13px]",
+                            here && "font-medium text-sidebar-primary",
+                          )}
+                        >
+                          <span className="truncate">{t(navigationPageKey(it.to))}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
           );
         })}
@@ -241,114 +271,109 @@ export function AppSidebar(p: Props) {
       </nav>
 
       <div
-        className={cn("space-y-0.5 border-t border-sidebar-border py-3", mini ? "px-2" : "px-3")}
-      >
-        <Link
-          to="/app/settings"
-          onClick={close}
-          className={cn(
-            ITEM,
-            mini && "justify-center px-0",
-            p.activeGroup === "Organization" && "bg-sidebar-accent text-sidebar-foreground",
-          )}
-          {...tip(t("lead.domain.settings"))}
-        >
-          <Settings className="size-4 shrink-0 text-sidebar-muted" />
-          {!mini && <span>{t("lead.domain.settings")}</span>}
-        </Link>
-        <Link
-          to="/app/projects"
-          onClick={close}
-          className={cn(ITEM, mini && "justify-center px-0")}
-          {...tip(t("ux.expert"))}
-        >
-          <Wrench className="size-4 shrink-0 text-sidebar-muted" />
-          {!mini && <span>{t("ux.expert")}</span>}
-        </Link>
-        {p.org.isPlatformStaff && (
-          <Link
-            to="/admin"
-            className={cn(ITEM, mini && "justify-center px-0")}
-            {...tip(t("shell.ownerCenter"))}
-          >
-            <Shield className="size-4 shrink-0 text-sidebar-muted" />
-            {!mini && <span>{t("shell.ownerCenter")}</span>}
-          </Link>
+        className={cn(
+          "flex items-center gap-1 border-t border-sidebar-border py-3",
+          mini ? "flex-col px-2" : "px-3",
         )}
-        {!mini && (
-          <div className="mt-2 flex items-center gap-2 px-2.5 py-1.5">
+      >
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            className={cn(
+              ITEM,
+              "min-h-11 min-w-0 flex-1",
+              mini && "w-full flex-none justify-center px-0",
+            )}
+            aria-label={t("shell.account")}
+            title={mini ? p.org.email : undefined}
+          >
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">
               {p.org.email.slice(0, 1).toUpperCase()}
             </span>
-            <div className="min-w-0">
-              <p className="truncate text-xs font-medium">{p.org.email}</p>
-              <p className="mt-0.5 truncate text-2xs text-sidebar-muted">{p.roleText}</p>
-            </div>
-          </div>
-        )}
-        {!mini && (
-          <select
-            aria-label={t("shell.language")}
-            value={locale}
-            onChange={(e) => {
-              if (isLocale(e.target.value)) setLocale(e.target.value);
-            }}
-            className="mx-2.5 mt-1 h-8 w-[calc(100%-1.25rem)] rounded-md border border-sidebar-border bg-sidebar px-1.5 text-xs text-sidebar-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-          >
-            {LOCALES.map((l) => (
-              <option key={l} value={l}>
-                {LOCALE_NAME[l]}
-              </option>
-            ))}
-          </select>
-        )}
-        <div
-          className={cn(
-            "flex pt-1",
-            mini ? "flex-col items-center gap-0.5" : "items-center justify-between",
-          )}
-        >
-          <button
-            type="button"
-            onClick={p.onSignOut}
-            className={cn(ITEM, "w-auto", mini && "w-full justify-center px-0")}
-            {...tip(t("shell.signOut"))}
-          >
-            <LogOut className="size-4 shrink-0 text-sidebar-muted" />
-            {!mini && <span className="text-xs">{t("shell.signOut")}</span>}
-          </button>
-          <div className={cn("flex", mini && "flex-col")}>
-            <button
-              type="button"
-              className={cn(ITEM, "w-9 justify-center px-0")}
-              aria-label={t("shell.theme")}
-              title={t("shell.theme")}
-              onClick={() => {
+            {!mini && (
+              <span className="min-w-0 text-left">
+                <span className="block truncate text-xs font-medium text-sidebar-foreground">
+                  {p.org.email}
+                </span>
+                <span className="block truncate text-2xs text-sidebar-muted">{p.roleText}</span>
+              </span>
+            )}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="top" align="start" className="w-60">
+            <DropdownMenuLabel className="truncate text-xs font-normal text-muted-foreground">
+              {p.org.email}
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link to="/app/settings" onClick={close}>
+                <Settings className="size-4" /> {t("lead.domain.settings")}
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link to="/app/projects" onClick={close}>
+                <Wrench className="size-4" /> {t("ux.expert")}
+              </Link>
+            </DropdownMenuItem>
+            {p.org.isPlatformStaff && (
+              <DropdownMenuItem asChild>
+                <Link to="/admin">
+                  <Shield className="size-4" /> {t("shell.ownerCenter")}
+                </Link>
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onSelect={() => {
                 const dark = document.documentElement.classList.toggle("dark");
                 localStorage.setItem("ago.theme", dark ? "dark" : "light");
               }}
             >
               <Sun className="hidden size-4 dark:block" />
-              <Moon className="size-4 dark:hidden" />
-            </button>
-            {p.desktop && (
-              <button
-                type="button"
-                className={cn(ITEM, "w-9 justify-center px-0")}
-                onClick={p.onToggleCollapsed}
-                aria-expanded={!p.collapsed}
-                aria-label={p.collapsed ? t("ux.sidebar.expand") : t("ux.sidebar.collapse")}
-                title={p.collapsed ? t("ux.sidebar.expand") : t("ux.sidebar.collapse")}
-              >
-                {p.collapsed ? (
-                  <ChevronsRight className="size-4" />
-                ) : (
-                  <ChevronsLeft className="size-4" />
-                )}
-              </button>
+              <Moon className="size-4 dark:hidden" /> {t("shell.theme")}
+            </DropdownMenuItem>
+            <DropdownMenuLabel className="pb-0 text-2xs font-normal text-muted-foreground">
+              {t("shell.language")}
+            </DropdownMenuLabel>
+            <div className="flex gap-1 px-2 pb-1.5 pt-1">
+              {LOCALES.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={locale === l}
+                  onClick={() => setLocale(l)}
+                  className={cn(
+                    "rounded-md border px-2 py-1 text-xs",
+                    locale === l
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border",
+                  )}
+                  title={LOCALE_NAME[l]}
+                >
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={p.onSignOut}>
+              <LogOut className="size-4" /> {t("shell.signOut")}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        {p.desktop && (
+          <button
+            type="button"
+            className={cn(ITEM, "w-9 shrink-0 justify-center px-0")}
+            onClick={p.onToggleCollapsed}
+            aria-expanded={!p.collapsed}
+            aria-label={p.collapsed ? t("ux.sidebar.expand") : t("ux.sidebar.collapse")}
+            title={p.collapsed ? t("ux.sidebar.expand") : t("ux.sidebar.collapse")}
+          >
+            {p.collapsed ? (
+              <ChevronsRight className="size-4" />
+            ) : (
+              <ChevronsLeft className="size-4" />
             )}
-          </div>
-        </div>
+          </button>
+        )}
       </div>
     </aside>
   );
