@@ -150,7 +150,7 @@ function Board({ wsId, canEdit }: { wsId: string; canEdit: boolean }) {
   }
   return (
     <PerformanceShell>
-      {active.length > 0 && (
+      {active.length > 0 && values.isSuccess && (
         <dl className="grid grid-cols-3 gap-3 rounded-lg border bg-card p-4 text-sm">
           <div>
             <dt className="text-xs text-muted-foreground">{t("performance.onTrack")}</dt>
@@ -242,6 +242,17 @@ function Board({ wsId, canEdit }: { wsId: string; canEdit: boolean }) {
         <p className="text-sm text-destructive">{t("performance.loadFailed")}</p>
       ) : (metrics.data ?? []).length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("performance.none")}</p>
+      ) : values.isPending ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          {t("performance.valuesLoading")}
+        </p>
+      ) : values.isError ? (
+        <div role="alert" className="space-y-2 text-sm text-destructive">
+          <p>{t("performance.valuesFailed")}</p>
+          <Button variant="outline" size="sm" onClick={() => void values.refetch()}>
+            {t("performance.retry")}
+          </Button>
+        </div>
       ) : visible.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("performance.noMatch")}</p>
       ) : (
@@ -261,9 +272,6 @@ function Board({ wsId, canEdit }: { wsId: string; canEdit: boolean }) {
             />
           ))}
         </div>
-      )}
-      {values.isError && !isNotInstalled(values.error) && (
-        <p className="text-sm text-destructive">{t("performance.valuesFailed")}</p>
       )}
     </PerformanceShell>
   );

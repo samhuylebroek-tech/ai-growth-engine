@@ -188,6 +188,10 @@ export const goals = defineArea("goals", {
     "goals.s.horizon": "Planning horizon",
     "goals.s.weeks": "{n} weeks",
     "goals.s.planning": "Planning…",
+    "goals.s.recovering": "Checking saved strategies and paid results…",
+    "goals.s.recoveryFailed":
+      "Saved work could not be checked. A new strategy is paused so existing paid work cannot be overlooked.",
+    "goals.s.retryRecovery": "Check saved work again",
     "goals.s.generate": "Generate strategy",
     "goals.s.aiSuggestion": "AI suggestion",
     "goals.s.savedBadge": "Saved",
@@ -205,6 +209,7 @@ export const goals = defineArea("goals", {
     "goals.s.creatingDraft": "Creating draft…",
     "goals.s.draftCreated": "Draft created",
     "goals.s.createDraft": "Create Growth Plan draft",
+    "goals.s.reviewDraft": "Review Growth Plan",
     "goals.s.discard": "Discard",
     "goals.s.needsApproval":
       "The draft requires approval by a workspace admin or owner before it can create Work.",
@@ -552,6 +557,10 @@ export const goals = defineArea("goals", {
     "goals.s.horizon": "Planningshorizon",
     "goals.s.weeks": "{n} weken",
     "goals.s.planning": "Plannen…",
+    "goals.s.recovering": "Bewaarde strategieën en betaalde resultaten controleren…",
+    "goals.s.recoveryFailed":
+      "Bewaard werk kon niet worden gecontroleerd. Een nieuwe strategie is gepauzeerd zodat bestaand betaald werk niet over het hoofd wordt gezien.",
+    "goals.s.retryRecovery": "Bewaard werk opnieuw controleren",
     "goals.s.generate": "Strategie maken",
     "goals.s.aiSuggestion": "AI-voorstel",
     "goals.s.savedBadge": "Bewaard",
@@ -569,6 +578,7 @@ export const goals = defineArea("goals", {
     "goals.s.creatingDraft": "Ontwerp maken…",
     "goals.s.draftCreated": "Ontwerp gemaakt",
     "goals.s.createDraft": "Ontwerp van groeiplan maken",
+    "goals.s.reviewDraft": "Groeiplan controleren",
     "goals.s.discard": "Verwerpen",
     "goals.s.needsApproval":
       "Het ontwerp moet goedgekeurd worden door een beheerder of eigenaar voor het werk kan aanmaken.",
@@ -918,6 +928,10 @@ export const goals = defineArea("goals", {
     "goals.s.horizon": "Horizon de planification",
     "goals.s.weeks": "{n} semaines",
     "goals.s.planning": "Planification…",
+    "goals.s.recovering": "Vérification des stratégies et résultats payants enregistrés…",
+    "goals.s.recoveryFailed":
+      "Le travail enregistré n’a pas pu être vérifié. Une nouvelle stratégie est suspendue pour ne pas ignorer un résultat payant existant.",
+    "goals.s.retryRecovery": "Vérifier à nouveau le travail enregistré",
     "goals.s.generate": "Générer la stratégie",
     "goals.s.aiSuggestion": "Suggestion IA",
     "goals.s.savedBadge": "Enregistrée",
@@ -935,6 +949,7 @@ export const goals = defineArea("goals", {
     "goals.s.creatingDraft": "Création du brouillon…",
     "goals.s.draftCreated": "Brouillon créé",
     "goals.s.createDraft": "Créer un brouillon de plan",
+    "goals.s.reviewDraft": "Vérifier le plan de croissance",
     "goals.s.discard": "Abandonner",
     "goals.s.needsApproval":
       "Le brouillon doit être validé par un administrateur ou propriétaire avant de créer du travail.",

@@ -122,8 +122,12 @@ function useSkipped() {
   return { skipped, set };
 }
 
-export function GuidedOverview({ data }: { data: GuidedData }) {
+export function GuidedOverview({ data, goalId }: { data: GuidedData; goalId?: string }) {
   const { t } = useI18n();
+  const searchFor = (section: "basics" | "documents" | SectionId | "summary") => ({
+    section,
+    ...(goalId ? { goal: goalId } : {}),
+  });
   const { skipped } = useSkipped();
   const progress = sectionProgress(data.facts);
   const overall = overallProgress(data.facts);
@@ -172,7 +176,7 @@ export function GuidedOverview({ data }: { data: GuidedData }) {
             {basicsDone ? t("ob.basics.done") : t("ob.basics.todo")}
           </span>
           <Button size="sm" variant="outline" asChild>
-            <Link to="/app/onboarding" search={{ section: "basics" }}>
+            <Link to="/app/onboarding" search={searchFor("basics")}>
               {basicsDone ? t("ob.edit") : t("ob.start")}
             </Link>
           </Button>
@@ -183,7 +187,7 @@ export function GuidedOverview({ data }: { data: GuidedData }) {
             <p className="text-sm text-muted-foreground">{t("pg.doc.intro")}</p>
           </div>
           <Button size="sm" variant="outline" asChild>
-            <Link to="/app/onboarding" search={{ section: "documents" }}>
+            <Link to="/app/onboarding" search={searchFor("documents")}>
               {t("ob.basics.open")}
             </Link>
           </Button>
@@ -207,7 +211,7 @@ export function GuidedOverview({ data }: { data: GuidedData }) {
               </div>
               <span className="text-xs text-muted-foreground">{status}</span>
               <Button size="sm" variant={p.section === next ? "default" : "outline"} asChild>
-                <Link to="/app/onboarding" search={{ section: p.section }}>
+                <Link to="/app/onboarding" search={searchFor(p.section)}>
                   {p.answered
                     ? t("ob.edit")
                     : p.section === next
@@ -221,7 +225,7 @@ export function GuidedOverview({ data }: { data: GuidedData }) {
       </ol>
       <div className="mt-6 flex justify-end">
         <Button variant="link" asChild>
-          <Link to="/app/onboarding" search={{ section: "summary" }}>
+          <Link to="/app/onboarding" search={searchFor("summary")}>
             {t("ob.summaryLink")} <ArrowRight />
           </Link>
         </Button>
@@ -323,7 +327,15 @@ const answerConcept = z.record(
   }),
 );
 
-export function SectionForm({ section, data }: { section: SectionId; data: GuidedData }) {
+export function SectionForm({
+  section,
+  data,
+  goalId,
+}: {
+  section: SectionId;
+  data: GuidedData;
+  goalId?: string;
+}) {
   const { t, locale } = useI18n();
   const o = useOrg();
   const qc = useQueryClient();
@@ -353,7 +365,10 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
   const index = SECTIONS.indexOf(section);
   const nextSection = SECTIONS[index + 1];
   const goNext = () =>
-    navigate({ to: "/app/onboarding", search: { section: nextSection ?? "summary" } });
+    navigate({
+      to: "/app/onboarding",
+      search: { section: nextSection ?? "summary", ...(goalId ? { goal: goalId } : {}) },
+    });
   const update = (id: string, patch: Partial<Draft>) =>
     setDrafts((d) => ({ ...d, [id]: { ...(d[id] ?? emptyDraft()), ...patch } }));
 
@@ -491,7 +506,11 @@ export function SectionForm({ section, data }: { section: SectionId; data: Guide
         <Button
           variant="ghost"
           onClick={async () => {
-            if (!editable || (await concept.flush())) navigate({ to: "/app/onboarding" });
+            if (!editable || (await concept.flush()))
+              navigate({
+                to: "/app/onboarding",
+                search: goalId ? { goal: goalId } : {},
+              });
           }}
         >
           {t("ob.back")}

@@ -47,6 +47,7 @@ function Profile() {
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
   const [value, setValue] = useState("");
+  const [pending, setPending] = useState<string | null>(null);
   const q = useQuery({
     queryKey: ["profile", ws],
     enabled: !!ws,
@@ -77,21 +78,27 @@ function Profile() {
 
   async function addFact(e: React.FormEvent) {
     e.preventDefault();
-    if (!o.org || !ws) return;
-    // Members add suggestions; only editors and above add confirmed facts (enforced in the database).
-    const { error } = await supabase.from("business_facts").insert({
-      org_id: o.org.id,
-      workspace_id: ws,
-      key: k.trim(),
-      value: v.trim(),
-      source_type: "user",
-      verified: confirmFacts,
-    });
-    if (error) toast.error(t("account.profile.addFailed"));
-    else {
-      setK("");
-      setV("");
-      refresh();
+    if (!o.org || !ws || pending || !k.trim() || !v.trim()) return;
+    setPending("add");
+    try {
+      // Members add suggestions; only editors and above add confirmed facts (enforced in the database).
+      const { error } = await supabase.from("business_facts").insert({
+        org_id: o.org.id,
+        workspace_id: ws,
+        key: k.trim(),
+        value: v.trim(),
+        source_type: "user",
+        verified: confirmFacts,
+      });
+      if (error) toast.error(t("account.profile.addFailed"));
+      else {
+        setK("");
+        setV("");
+        toast.success(t("account.saved"));
+        await refresh();
+      }
+    } finally {
+      setPending(null);
     }
   }
   async function setCurrency(cur: string) {
@@ -107,25 +114,48 @@ function Profile() {
     }
   }
   async function verify(id: string) {
-    const { error } = await supabase.from("business_facts").update({ verified: true }).eq("id", id);
-    if (error) toast.error(t("account.notAllowed"));
-    refresh();
+    if (pending) return;
+    setPending(`verify:${id}`);
+    try {
+      const { error } = await supabase
+        .from("business_facts")
+        .update({ verified: true })
+        .eq("id", id);
+      if (error) toast.error(t("account.notAllowed"));
+      else toast.success(t("account.confirmed"));
+      await refresh();
+    } finally {
+      setPending(null);
+    }
   }
   async function remove(id: string) {
-    const { error } = await supabase.from("business_facts").delete().eq("id", id);
-    if (error) toast.error(t("account.notAllowed"));
-    refresh();
+    if (pending) return;
+    setPending(`delete:${id}`);
+    try {
+      const { error } = await supabase.from("business_facts").delete().eq("id", id);
+      if (error) toast.error(t("account.notAllowed"));
+      else toast.success(t("account.profile.deleted"));
+      await refresh();
+    } finally {
+      setPending(null);
+    }
   }
   async function saveFact(id: string) {
-    if (!value.trim()) return;
-    const { error } = await supabase
-      .from("business_facts")
-      .update({ value: value.trim(), verified: false })
-      .eq("id", id);
-    if (error) toast.error(t("account.profile.saveFailed"));
-    else {
-      setEditing(null);
-      refresh();
+    if (!value.trim() || pending) return;
+    setPending(`save:${id}`);
+    try {
+      const { error } = await supabase
+        .from("business_facts")
+        .update({ value: value.trim(), verified: false })
+        .eq("id", id);
+      if (error) toast.error(t("account.profile.saveFailed"));
+      else {
+        setEditing(null);
+        toast.success(t("account.saved"));
+        await refresh();
+      }
+    } finally {
+      setPending(null);
     }
   }
 
@@ -145,11 +175,18 @@ function Profile() {
         title={t("account.profile.title")}
         description={o.workspace?.name ?? t("account.workspace")}
         actions={
-          edit && (
+          <>
             <Button variant="outline" asChild>
-              <Link to="/app/onboarding">{t("account.profile.edit")}</Link>
+              <Link to="/app/intelligence">{t("ux.ob.analysis")}</Link>
             </Button>
-          )
+            {edit && (
+              <Button asChild>
+                <Link to="/app/onboarding" search={{ section: "basics" }}>
+                  {t("account.profile.edit")}
+                </Link>
+              </Button>
+            )}
+          </>
         }
       />
       {q.data && <BrainMap profile={q.data.bp} facts={q.data.facts} complete={q.data.complete} />}
@@ -159,8 +196,14 @@ function Profile() {
         </div>
       )}
       {q.isError && (
-        <div role="alert" className="py-4 text-sm text-destructive">
-          {t("account.profile.failed")}
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 py-4 text-sm text-destructive"
+        >
+          <p>{t("account.profile.failed")}</p>
+          <Button variant="outline" size="sm" onClick={() => void q.refetch()}>
+            {t("account.retry")}
+          </Button>
         </div>
       )}
       {q.data && (
@@ -180,7 +223,7 @@ function Profile() {
               {confirmFacts ? (
                 <select
                   aria-label={t("account.profile.currency")}
-                  className="rounded-md border border-input bg-background px-2 py-1 text-sm"
+                  className="min-h-11 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   value={bp.reporting_currency}
                   onChange={(e) => setCurrency(e.target.value)}
                 >
@@ -279,7 +322,7 @@ function Profile() {
         />
         <select
           aria-label={t("account.profile.status")}
-          className="rounded-md border border-border bg-card px-3 text-xs"
+          className="min-h-11 rounded-md border border-border bg-card px-3 text-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
@@ -302,7 +345,9 @@ function Profile() {
           <Field label={t("account.profile.fact")} className="min-w-0 flex-1">
             <Input value={v} onChange={(e) => setV(e.target.value)} required maxLength={1000} />
           </Field>
-          <Button type="submit">{t("account.profile.add")}</Button>
+          <Button type="submit" disabled={!!pending}>
+            {pending === "add" ? t("account.saving") : t("account.profile.add")}
+          </Button>
         </form>
       )}
       {visibleFacts.length ? (

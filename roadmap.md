@@ -1,5 +1,21 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — samenhangende productafronding na Order 2
+
+- [x] Bedrijfsbrein: elke kennisrij opent de juiste bestaande bewerker; bevestigde identiteit, positionering, tone of voice, troeven en kanalen worden bij heropenen hersteld zonder tweede gegevensbron. Documentextractie ververst dezelfde profiel- en Nova-lezingen.
+- [x] Klantreis: het aangemaakte doel blijft door documenten, vragen en samenvatting behouden; analyse opent de echte analysepagina; strategie herstelt eerst betaald werk; plan- en projectreceipts krijgen directe vervolglinks.
+- [x] Centrale UX: dubbele feitinvoer geblokkeerd met feedback en behoud van invoer bij fouten; laad-/fout-/leegtoestanden voor goedkeuringen en metingen gescheiden; goedkeuringsdraagwijdte en andere reviewbestemmingen zichtbaar; mobiele cookieknop compacter.
+- [x] Verificatie: 206 bestanden/1.399 tests groen; lint 0 fouten/59 bestaande waarschuwingen; platformtypecontrole/build OK. Tien echte ingelogde, uitsluitend lezende schermchecks op desktop/mobiel zonder overloop of paginafouten; navigatie en strategieherstel lezend gecontroleerd zonder AI of writes.
+- [ ] Exacte GitHub/CI-status op de nieuwe commit wordt na synchronisatie gecontroleerd; geen eerdere CI als bewijs gebruikt.
+- [ ] Nog niet bewezen: volledige schrijfreizen, sectoracceptatie, interactieve Nova-kwaliteit en echte externe integraties. Huidige growth_initiatives hebben geen campagne-ID; aangemaakt planwerk opent daarom eerlijk het bestaande project en claimt geen campagne.
+- [ ] Ongewijzigd/geblokkeerd: bewerkersconcepten vereisen nog een apart goedgekeurde rechtenwijziging; mail/domein/externe accounts ontbreken. Geen databasewijzigingen, migraties, externe acties, merge of deployment.
+
+## Order 2 — centraal Bedrijfsbrein
+
+- [x] Elf kennisonderdelen met bekend/controleren/ontbreekt/onleesbaar, bevestigde versus externe en AI-herkomst, en directe vervolglinks toegevoegd op bestaande profielopslag.
+- [x] 5 nieuwe tests; volledige regressie 1.385/1.385 groen; typecontrole en build OK; aanmeldgrens gecontroleerd. Commit e6d4bbb.
+- [x] Centrale bewerking en praktische doorstroom naar analyse/groeiplan verder afgewerkt in de huidige samenhangende productafronding; bewijs en resterende grenzen staan hierboven.
+
 ## Order 1 — premium design system
 
 - [x] Gedeelde kleur-, typografie-, oppervlak-, ruimte- en interactiestandaarden toegepast op website en app.

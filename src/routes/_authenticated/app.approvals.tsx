@@ -1,6 +1,6 @@
 import { localHead } from "@/lib/page-head";
 import { AiMarkdown } from "@/components/ai/ai-markdown";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -134,6 +134,21 @@ function Approvals() {
           </Button>
         ))}
       </div>
+      <nav
+        aria-label={t("apv.otherReviews")}
+        className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+      >
+        <span className="text-xs text-muted-foreground">{t("apv.otherReviews")}:</span>
+        <Button variant="link" size="sm" className="px-0" asChild>
+          <Link to="/app/goals">{t("apv.reviewPlans")}</Link>
+        </Button>
+        <Button variant="link" size="sm" className="px-0" asChild>
+          <Link to="/app/campaigns">{t("apv.reviewCampaigns")}</Link>
+        </Button>
+        <Button variant="link" size="sm" className="px-0" asChild>
+          <Link to="/app/content">{t("apv.reviewContent")}</Link>
+        </Button>
+      </nav>
       {q.isLoading && (
         <p role="status" className="py-8 text-sm text-muted-foreground">
           {t("apv.loading")}
@@ -147,87 +162,94 @@ function Approvals() {
           </Button>
         </p>
       )}
-      {q.data?.length ? (
-        <div className="space-y-3">
-          {q.data.map((a) => {
-            const cap = capabilityByKey(a.capability_key);
-            const isBlocked =
-              policies.data?.some(
-                (p) => p.capability_key === a.capability_key && p.mode === "blocked",
-              ) ?? false;
-            return (
-              <Panel key={a.id}>
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="font-semibold">{a.title}</div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      <span>
-                        {cap ? capText(t as (k: string) => string, cap).name : a.capability_key}
-                      </span>
-                      <StatusChip status={a.risk}>
-                        {t("apv.risk", { r: t(`apv.risk.${a.risk}` as MessageKey) })}
-                      </StatusChip>
-                      <StatusChip status={a.status} />
-                      {cap?.status === "planned" && (
-                        <StatusChip status="planned">{t("apv.notAvailable")}</StatusChip>
-                      )}
+      {q.data ? (
+        q.data.length ? (
+          <div className="space-y-3">
+            {q.data.map((a) => {
+              const cap = capabilityByKey(a.capability_key);
+              const isBlocked =
+                policies.data?.some(
+                  (p) => p.capability_key === a.capability_key && p.mode === "blocked",
+                ) ?? false;
+              return (
+                <Panel key={a.id}>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="font-semibold">{a.title}</div>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <span>
+                          {cap ? capText(t as (k: string) => string, cap).name : a.capability_key}
+                        </span>
+                        <StatusChip status={a.risk}>
+                          {t("apv.risk", { r: t(`apv.risk.${a.risk}` as MessageKey) })}
+                        </StatusChip>
+                        <StatusChip status={a.status} />
+                        {cap?.status === "planned" && (
+                          <StatusChip status="planned">{t("apv.notAvailable")}</StatusChip>
+                        )}
+                      </div>
                     </div>
+                    {a.status === "pending" && canDecide && (
+                      <div className="flex flex-col items-start gap-2 sm:items-end">
+                        <p className="max-w-xs text-xs text-muted-foreground sm:text-right">
+                          {t("apv.decisionScope")}
+                        </p>
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={!!busy}
+                            onClick={() => decide(a.id, false)}
+                          >
+                            {t("apv.reject")}
+                          </Button>
+                          <Button
+                            size="sm"
+                            disabled={!!busy || isBlocked}
+                            title={isBlocked ? t("apv.blockedPolicy") : undefined}
+                            onClick={() => decide(a.id, true)}
+                          >
+                            {busy === a.id ? t("apv.saving") : t("apv.approve")}
+                          </Button>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  {a.status === "pending" && canDecide && (
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={!!busy}
-                        onClick={() => decide(a.id, false)}
-                      >
-                        {t("apv.reject")}
-                      </Button>
-                      <Button
-                        size="sm"
-                        disabled={!!busy || isBlocked}
-                        title={isBlocked ? t("apv.blockedPolicy") : undefined}
-                        onClick={() => decide(a.id, true)}
-                      >
-                        {busy === a.id ? t("apv.saving") : t("apv.approve")}
-                      </Button>
+                  {a.run_id && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <QualityBadge q="hypothesis" />
+                      <span className="text-xs text-muted-foreground">{t("apv.aiNote")}</span>
                     </div>
                   )}
-                </div>
-                {a.run_id && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <QualityBadge q="hypothesis" />
-                    <span className="text-xs text-muted-foreground">{t("apv.aiNote")}</span>
-                  </div>
-                )}
-                {a.reasoning && (
-                  <div className="mt-3 text-sm">
-                    <p className="text-muted-foreground">{t("apv.why")}</p>
-                    <AiMarkdown content={a.reasoning} legend={false} />
-                  </div>
-                )}
-                {a.expected_impact && (
-                  <div className="mt-1 text-sm">
-                    <p className="text-muted-foreground">{t("apv.impact")}</p>
-                    <AiMarkdown content={a.expected_impact} legend={false} />
-                  </div>
-                )}
-                {a.status !== "pending" && a.decided_at && (
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {t("apv.decidedAt", { d: new Date(a.decided_at).toLocaleString(tag) })}
-                  </p>
-                )}
-              </Panel>
-            );
-          })}
-        </div>
-      ) : (
-        <EmptyState
-          icon={<CheckSquare className="h-5 w-5" />}
-          title={tab === "pending" ? t("apv.emptyPending") : t("apv.emptyDecided")}
-          text={t("apv.emptyText")}
-        />
-      )}
+                  {a.reasoning && (
+                    <div className="mt-3 text-sm">
+                      <p className="text-muted-foreground">{t("apv.why")}</p>
+                      <AiMarkdown content={a.reasoning} legend={false} />
+                    </div>
+                  )}
+                  {a.expected_impact && (
+                    <div className="mt-1 text-sm">
+                      <p className="text-muted-foreground">{t("apv.impact")}</p>
+                      <AiMarkdown content={a.expected_impact} legend={false} />
+                    </div>
+                  )}
+                  {a.status !== "pending" && a.decided_at && (
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      {t("apv.decidedAt", { d: new Date(a.decided_at).toLocaleString(tag) })}
+                    </p>
+                  )}
+                </Panel>
+              );
+            })}
+          </div>
+        ) : (
+          <EmptyState
+            icon={<CheckSquare className="h-5 w-5" />}
+            title={tab === "pending" ? t("apv.emptyPending") : t("apv.emptyDecided")}
+            text={t("apv.emptyText")}
+          />
+        )
+      ) : null}
       {canManage && showPolicies && (
         <section className="mt-10">
           <h2 className="font-semibold">{t("apv.policies")}</h2>
@@ -253,7 +275,7 @@ function Approvals() {
                   aria-label={t("apv.policyFor", {
                     c: capText(t as (k: string) => string, c).name,
                   })}
-                  className="rounded-md border border-input bg-background px-3 text-sm"
+                  className="min-h-11 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   disabled={policyBusy === c.key || policies.isLoading}
                   value={
                     policies.data?.find((p) => p.capability_key === c.key)?.mode === "blocked"

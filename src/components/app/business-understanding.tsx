@@ -94,6 +94,10 @@ export function BusinessUnderstanding({
         : ["website", "objectives", "budget"].includes(a.key)
           ? t(`gx.u.area.${a.key}` as MessageKey)
           : t(`account.field.${a.key}` as MessageKey);
+  const sectionFor = (a: Area): "basics" | Exclude<GuidedArea, "horizon"> => {
+    const section = guided(a) ? (a.key as GuidedArea) : "basics";
+    return section === "horizon" ? "ambitions" : section;
+  };
   const how = (a: Area) =>
     !canConfirm && !["confirmed", "unknown"].includes(a.status)
       ? t("gx.u.how.askEditor")
@@ -145,7 +149,7 @@ export function BusinessUnderstanding({
           {shown.map((a) => (
             <li
               key={a.key}
-              className="grid gap-1 py-3 sm:grid-cols-[200px_170px_minmax(0,1fr)] sm:items-center sm:gap-3"
+              className="grid gap-2 py-3 sm:grid-cols-[180px_150px_minmax(0,1fr)_auto] sm:items-center sm:gap-3"
             >
               <span className="text-sm font-medium">{name(a)}</span>
               <span>
@@ -159,6 +163,18 @@ export function BusinessUnderstanding({
                 </span>
               </span>
               <span className="text-xs leading-relaxed text-muted-foreground">{how(a)}</span>
+              {canConfirm && (
+                <Button size="sm" variant="ghost" className="justify-start px-0" asChild>
+                  <Link
+                    to="/app/onboarding"
+                    search={{ section: sectionFor(a) }}
+                    aria-label={`${name(a)} — ${t("ux.brain.fix")}`}
+                  >
+                    {t("ux.brain.fix")}
+                    <ArrowUpRight />
+                  </Link>
+                </Button>
+              )}
             </li>
           ))}
         </ul>

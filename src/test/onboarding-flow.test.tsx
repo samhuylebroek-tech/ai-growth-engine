@@ -49,7 +49,9 @@ vi.mock("@/components/onboarding/guided", () => ({
   }),
   GuidedOverview: () => <div data-testid="overview" />,
   UnderstandingSummary: () => <div data-testid="confirmed-summary" />,
-  SectionForm: ({ section }: { section: string }) => <div data-testid="questions">{section}</div>,
+  SectionForm: ({ section, goalId }: { section: string; goalId?: string }) => (
+    <div data-testid="questions">{`${section}:${goalId ?? ""}`}</div>
+  ),
 }));
 import { Route } from "@/routes/_authenticated/app.onboarding";
 afterEach(cleanup);
@@ -77,7 +79,26 @@ describe("onboarding route composition (mocked child workflows)", () => {
     expect(screen.getByTestId("confirmed-summary")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "ux.ob.analysis" })).toHaveAttribute(
       "href",
-      "/app/profile",
+      "/app/intelligence",
+    );
+  });
+  it("keeps the newly created goal through documents, questions and the planning handoff", () => {
+    state.search = { section: "documents", goal: "saved-goal" };
+    open();
+    expect(screen.getByRole("link", { name: "ux.ob.continue" })).toHaveAttribute(
+      "href",
+      "/app/onboarding?section=customers&goal=saved-goal",
+    );
+
+    state.search = { section: "customers", goal: "saved-goal" };
+    open();
+    expect(screen.getAllByTestId("questions").at(-1)).toHaveTextContent("customers:saved-goal");
+
+    state.search = { section: "summary", goal: "saved-goal" };
+    open();
+    expect(screen.getByRole("link", { name: "ux.ob.plan" })).toHaveAttribute(
+      "href",
+      "/app/onboarding?section=plan&goal=saved-goal",
     );
   });
   it("preserves direct access to the existing goal-specific planning flow", () => {

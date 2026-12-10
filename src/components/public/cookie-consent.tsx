@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useI18n } from "@/lib/i18n";
@@ -111,14 +112,17 @@ export function CookieConsent() {
           type="button"
           variant="ghost"
           size="sm"
-          className="fixed bottom-20 left-3 z-40 border border-border bg-background text-xs shadow-sm lg:bottom-4"
+          className="fixed bottom-20 right-3 z-40 h-11 w-11 rounded-full border border-border bg-background text-xs shadow-sm sm:h-9 sm:w-auto sm:rounded-md lg:bottom-4"
+          aria-label={t("legal.consent.settings")}
+          title={t("legal.consent.settings")}
           onClick={() => {
             setAnalytics(readChoice("analytics") === "granted");
             setSettings(true);
             setOpen(true);
           }}
         >
-          {t("legal.consent.settings")}
+          <Settings2 className="sm:hidden" aria-hidden />
+          <span className="hidden sm:inline">{t("legal.consent.settings")}</span>
         </Button>
       )}
       {open && !policyRoute && (

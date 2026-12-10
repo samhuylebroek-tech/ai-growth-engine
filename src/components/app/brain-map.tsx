@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { useOrg } from "@/lib/org-context";
@@ -35,7 +36,7 @@ const DEST: Record<BrainSectionKey, Dest> = {
   audiences: { to: "/app/onboarding", section: "customers" },
   icp: { to: "/app/onboarding", section: "customers" },
   region: { to: "/app/onboarding", section: "constraints" },
-  market: { to: "/app/competitors" },
+  market: { to: "/app/onboarding", section: "basics" },
   competitors: { to: "/app/competitors" },
   website: { to: "/app/seo" },
   documents: { to: "/app/documents" },
@@ -145,6 +146,10 @@ export function BrainMap({
                 <span>{t("ux.brain.prov.external", { n: s.provenance.external })}</span>
                 <span>{t("ux.brain.prov.ai", { n: s.provenance.ai })}</span>
                 {s.records > 0 && <span>{t("ux.brain.records", { n: s.records })}</span>}
+              </span>
+              <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary">
+                {t(d.to === null || s.state === "known" ? "ux.brain.fix" : "ux.brain.add")}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </span>
             </>
           );

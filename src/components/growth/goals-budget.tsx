@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/app/status";
 import { Field } from "@/components/app/field";
 import { useI18n } from "@/lib/i18n";
@@ -1452,7 +1453,11 @@ function GrowthPlanPanel({
                       </p>
                     )}
                     {item.project_id ? (
-                      <p className="text-xs text-muted-foreground">{tr("goals.projectCreated")}</p>
+                      <Button size="sm" variant="link" className="h-auto px-0 text-xs" asChild>
+                        <Link to="/app/projects" search={{ item: item.project_id }}>
+                          {tr("goals.projectCreated")}
+                        </Link>
+                      </Button>
                     ) : ["completed", "cancelled"].includes(item.status) ? (
                       <p className="text-xs text-muted-foreground">
                         {tr("goals.noWork", { s: tr(statusKey(item.status)) })}

@@ -9,6 +9,10 @@ export const apv = defineArea("apv", {
     "apv.closePolicies": "Close policies",
     "apv.tab.pending": "Pending",
     "apv.tab.decided": "Decided",
+    "apv.otherReviews": "Also review",
+    "apv.reviewPlans": "Growth plans",
+    "apv.reviewCampaigns": "Campaign proposals",
+    "apv.reviewContent": "Content versions",
     "apv.loading": "Loading approvals…",
     "apv.loadFailed": "Approvals could not load.",
     "apv.retry": "Retry",
@@ -38,8 +42,9 @@ export const apv = defineArea("apv", {
     "apv.policyError": "Could not save the policy",
     "apv.onlyAdmins": "Only admins and owners can approve or reject.",
     "apv.onlyAdminsToast": "Only admins can decide.",
-    "apv.approved": "Approved",
+    "apv.approved": "Decision recorded",
     "apv.rejected": "Rejected",
+    "apv.decisionScope": "Records your decision only; nothing is published, sent or purchased.",
     "apv.footer":
       "Approving records your decision. Automatic execution through connected tools will arrive with each integration; until then, approved actions are carried out by your team.",
     "apv.aiNote":
@@ -52,6 +57,10 @@ export const apv = defineArea("apv", {
     "apv.closePolicies": "Beleid sluiten",
     "apv.tab.pending": "Wachtend",
     "apv.tab.decided": "Beslist",
+    "apv.otherReviews": "Ook beoordelen",
+    "apv.reviewPlans": "Groeiplannen",
+    "apv.reviewCampaigns": "Campagnevoorstellen",
+    "apv.reviewContent": "Contentversies",
     "apv.loading": "Goedkeuringen laden…",
     "apv.loadFailed": "De goedkeuringen konden niet laden.",
     "apv.retry": "Opnieuw",
@@ -81,8 +90,10 @@ export const apv = defineArea("apv", {
     "apv.policyError": "Het beleid kon niet worden opgeslagen",
     "apv.onlyAdmins": "Alleen beheerders en eigenaars kunnen goedkeuren of afwijzen.",
     "apv.onlyAdminsToast": "Alleen beheerders kunnen beslissen.",
-    "apv.approved": "Goedgekeurd",
+    "apv.approved": "Beslissing vastgelegd",
     "apv.rejected": "Afgewezen",
+    "apv.decisionScope":
+      "Legt alleen je beslissing vast; er wordt niets gepubliceerd, verstuurd of gekocht.",
     "apv.footer":
       "Goedkeuren legt je beslissing vast. Automatische uitvoering via gekoppelde tools komt met elke integratie; tot dan voert je team goedgekeurde acties uit.",
     "apv.aiNote":
@@ -95,6 +106,10 @@ export const apv = defineArea("apv", {
     "apv.closePolicies": "Fermer les politiques",
     "apv.tab.pending": "En attente",
     "apv.tab.decided": "Décidées",
+    "apv.otherReviews": "À examiner aussi",
+    "apv.reviewPlans": "Plans de croissance",
+    "apv.reviewCampaigns": "Propositions de campagne",
+    "apv.reviewContent": "Versions de contenu",
     "apv.loading": "Chargement des approbations…",
     "apv.loadFailed": "Les approbations n'ont pas pu être chargées.",
     "apv.retry": "Réessayer",
@@ -124,8 +139,10 @@ export const apv = defineArea("apv", {
     "apv.policyError": "La politique n'a pas pu être enregistrée",
     "apv.onlyAdmins": "Seuls les administrateurs et propriétaires peuvent approuver ou rejeter.",
     "apv.onlyAdminsToast": "Seuls les administrateurs peuvent décider.",
-    "apv.approved": "Approuvée",
+    "apv.approved": "Décision enregistrée",
     "apv.rejected": "Rejetée",
+    "apv.decisionScope":
+      "Enregistre uniquement votre décision ; rien n’est publié, envoyé ou acheté.",
     "apv.footer":
       "Approuver enregistre votre décision. L'exécution automatique via les outils connectés arrivera avec chaque intégration ; d'ici là, votre équipe réalise les actions approuvées.",
     "apv.aiNote":

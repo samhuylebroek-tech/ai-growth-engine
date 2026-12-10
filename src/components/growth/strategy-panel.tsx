@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { SingleAIRecovery } from "@/components/app/single-ai-recovery";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Compass } from "lucide-react";
 import { toast } from "sonner";
@@ -120,7 +121,9 @@ export function StrategyPanel({
     setStrategyId(latest.id);
   }, [latest, recovered, result, saved.isPending, paid.isPending]);
 
+  const recoveryReady = !saved.isPending && !paid.isPending && !saved.isError && !paid.isError;
   const generate = async () => {
+    if (busy || !recoveryReady) return;
     setBusy(true);
     try {
       const r = await run({
@@ -281,6 +284,30 @@ export function StrategyPanel({
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">{tr("goals.s.intro")}</p>
+      {(saved.isPending || paid.isPending) && !result && (
+        <p role="status" className="text-xs text-muted-foreground">
+          {tr("goals.s.recovering")}
+        </p>
+      )}
+      {(saved.isError || paid.isError) && (
+        <div
+          role="alert"
+          className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-xs"
+        >
+          <p className="text-destructive">{tr("goals.s.recoveryFailed")}</p>
+          <Button
+            size="sm"
+            variant="outline"
+            className="mt-2"
+            onClick={() => {
+              void saved.refetch();
+              void paid.refetch();
+            }}
+          >
+            {tr("goals.s.retryRecovery")}
+          </Button>
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <select
           aria-label={tr("goals.s.horizon")}
@@ -302,7 +329,7 @@ export function StrategyPanel({
             </option>
           ))}
         </select>
-        <Button size="sm" disabled={busy} onClick={generate}>
+        <Button size="sm" disabled={busy || !recoveryReady} onClick={generate}>
           {busy ? tr("goals.s.planning") : initialOpen ? tr("mp.generate") : tr("goals.s.generate")}
         </Button>
       </div>
@@ -457,6 +484,11 @@ export function StrategyPanel({
                   ? tr("goals.s.draftCreated")
                   : tr("goals.s.createDraft")}
             </Button>
+            {planDraftCreated && (
+              <Button size="sm" variant="outline" asChild>
+                <Link to="/app/goals">{tr("goals.s.reviewDraft")}</Link>
+              </Button>
+            )}
             <Button
               size="sm"
               variant="ghost"

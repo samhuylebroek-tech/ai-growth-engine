@@ -43,7 +43,12 @@ export function DocumentsWorkspace() {
       return result.data ?? [];
     },
   });
-  const refresh = () => qc.invalidateQueries({ queryKey: ["docs", orgId, ws] });
+  const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ["docs", orgId, ws] });
+    void qc.invalidateQueries({ queryKey: ["brain-counts", orgId, ws] });
+    void qc.invalidateQueries({ queryKey: ["profile", ws] });
+    void qc.invalidateQueries({ queryKey: ["onboarding-answers", orgId, ws] });
+  };
 
   async function upload(files: FileList | null) {
     if (!files || !orgId || !ws) return;

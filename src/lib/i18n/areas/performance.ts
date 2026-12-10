@@ -27,6 +27,8 @@ export const performance = defineArea("performance", {
       "No metrics yet. Add the numbers that show whether your goals are being reached — for example revenue, leads or conversion rate.",
     "performance.noMatch": "No metrics match these filters.",
     "performance.valuesFailed": "Recorded values could not be loaded. Try again in a moment.",
+    "performance.valuesLoading": "Loading recorded values…",
+    "performance.retry": "Retry",
     "performance.nameIt": "Name what you want to measure.",
     "performance.currencyCode": "Use a three-letter currency code, for example EUR.",
     "performance.conflict": "A metric with this name already exists with another unit or currency.",
@@ -218,6 +220,8 @@ export const performance = defineArea("performance", {
     "performance.noMatch": "Geen maatstaven voor deze filters.",
     "performance.valuesFailed":
       "Geregistreerde waarden konden niet laden. Probeer het zo meteen opnieuw.",
+    "performance.valuesLoading": "Geregistreerde waarden laden…",
+    "performance.retry": "Opnieuw proberen",
     "performance.nameIt": "Geef een naam aan wat je wilt meten.",
     "performance.currencyCode": "Gebruik een muntcode van drie letters, bijvoorbeeld EUR.",
     "performance.conflict":
@@ -413,6 +417,8 @@ export const performance = defineArea("performance", {
     "performance.noMatch": "Aucun indicateur ne correspond à ces filtres.",
     "performance.valuesFailed":
       "Les valeurs enregistrées n’ont pas pu être chargées. Réessayez dans un instant.",
+    "performance.valuesLoading": "Chargement des valeurs enregistrées…",
+    "performance.retry": "Réessayer",
     "performance.nameIt": "Nommez ce que vous voulez mesurer.",
     "performance.currencyCode": "Utilisez un code devise à trois lettres, par exemple EUR.",
     "performance.conflict":

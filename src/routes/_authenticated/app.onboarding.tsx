@@ -37,6 +37,8 @@ import { useWorkspaceDraft } from "@/components/onboarding/use-workspace-draft";
 import { DraftNotice } from "@/components/onboarding/draft-status";
 import { DocumentsWorkspace } from "@/components/documents/workspace";
 import { NovaGuide } from "@/components/app/nova";
+import { readFactPages } from "@/lib/facts-read";
+import { confirmedDiscoveryFacts } from "@/lib/onboarding/discovery-draft";
 
 type Step = "basics" | "documents" | SectionId | "summary" | "plan";
 const STEPS: readonly string[] = ["basics", "documents", ...SECTIONS, "summary", "plan"];
@@ -73,12 +75,12 @@ function Onboarding() {
           aria-label={t("account.discovery.progress")}
           className="mt-4 flex flex-wrap gap-2 text-xs"
         >
-          {(["basics", "documents", ...SECTIONS, "summary"] as const).map((item, index) => (
+          {(["basics", "documents", ...SECTIONS, "summary", "plan"] as const).map((item, index) => (
             <li
               key={item}
-              aria-current={(section ?? "basics") === item ? "step" : undefined}
+              aria-current={section === item ? "step" : undefined}
               className={
-                (section ?? "basics") === item
+                section === item
                   ? "rounded-full bg-primary px-3 py-1 text-primary-foreground"
                   : "rounded-full bg-muted px-3 py-1 text-muted-foreground"
               }
@@ -90,7 +92,9 @@ function Onboarding() {
                   ? t("ux.ob.documents")
                   : item === "summary"
                     ? t("ob.sum.title")
-                    : t(`ob.section.${item}.title`)}
+                    : item === "plan"
+                      ? t("ux.ob.plan")
+                      : t(`ob.section.${item}.title`)}
             </li>
           ))}
         </ol>
@@ -112,12 +116,12 @@ function OnboardingContent() {
         <DocumentsWorkspace />
         <div className="flex flex-wrap justify-between gap-3">
           <Button variant="outline" asChild>
-            <Link to="/app/onboarding" search={{ section: "basics" }}>
+            <Link to="/app/onboarding" search={{ section: "basics", ...(goal ? { goal } : {}) }}>
               {t("ux.ob.back")}
             </Link>
           </Button>
           <Button asChild>
-            <Link to="/app/onboarding" search={{ section: "customers" }}>
+            <Link to="/app/onboarding" search={{ section: "customers", ...(goal ? { goal } : {}) }}>
               {t("ux.ob.continue")}
               <ArrowRight />
             </Link>
@@ -150,7 +154,11 @@ function OnboardingContent() {
     return (
       <>
         <NovaGuide />
-        {startHere ? <BasicsFlow key={scope} /> : <GuidedOverview key={scope} data={data.data} />}
+        {startHere ? (
+          <BasicsFlow key={scope} />
+        ) : (
+          <GuidedOverview key={scope} data={data.data} {...(goal ? { goalId: goal } : {})} />
+        )}
       </>
     );
   if (section === "summary")
@@ -162,13 +170,13 @@ function OnboardingContent() {
           <p className="text-sm text-muted-foreground">{t("ux.ob.analysisNote")}</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <Link to="/app/profile">
+              <Link to="/app/intelligence">
                 {t("ux.ob.analysis")}
                 <ArrowRight />
               </Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link to="/app/onboarding" search={{ section: "plan" }}>
+              <Link to="/app/onboarding" search={{ section: "plan", ...(goal ? { goal } : {}) }}>
                 {t("ux.ob.plan")}
               </Link>
             </Button>
@@ -180,7 +188,12 @@ function OnboardingContent() {
   return (
     <>
       <NovaGuide />
-      <SectionForm key={`${scope}:${section}`} section={section} data={data.data} />
+      <SectionForm
+        key={`${scope}:${section}`}
+        section={section}
+        data={data.data}
+        {...(goal ? { goalId: goal } : {})}
+      />
     </>
   );
 }
@@ -243,48 +256,44 @@ function BasicsFlow() {
     let active = true;
     setProfileLoading(true);
     setProfileError(false);
-    Promise.resolve(
-      supabase
-        .from("business_profiles")
-        .select("*")
-        .eq("org_id", o.org.id)
-        .eq("workspace_id", o.workspace.id)
-        .maybeSingle(),
-    )
-      .then(({ data, error }) => {
+    Promise.all([
+      Promise.resolve(
+        supabase
+          .from("business_profiles")
+          .select("*")
+          .eq("org_id", o.org.id)
+          .eq("workspace_id", o.workspace.id)
+          .maybeSingle(),
+      ),
+      readFactPages((cursor, size) => {
+        const page = supabase
+          .from("business_facts")
+          .select("id,key,value,source_type,source_ref,confidence,verified,created_at")
+          .eq("org_id", o.org?.id ?? "")
+          .eq("workspace_id", o.workspace?.id ?? "")
+          .eq("verified", true)
+          .in(
+            "key",
+            DISCOVERY_FIELDS.flatMap((field) => [field.key, field.label]),
+          )
+          .order("id")
+          .limit(size);
+        return cursor ? page.gt("id", cursor) : page;
+      }),
+    ])
+      .then(([{ data, error }, knownFacts]) => {
         if (!active) return;
-        if (error) {
+        if (error || !knownFacts.complete) {
           setProfileError(true);
           return;
         }
+        setFacts(confirmedDiscoveryFacts(data, knownFacts.rows));
         if (!data) return;
         setProfileRevision(data.updated_at);
         setAlreadyCompleted(!!data.onboarding_completed_at);
         setWebsite(data.website ?? "");
         setGoals(Array.isArray(data.objectives) ? data.objectives.join("\n") : "");
         setBudget(data.monthly_budget_eur?.toString() ?? "");
-        setFacts(
-          DISCOVERY_FIELDS.flatMap((field) => {
-            const value = field.key in data ? data[field.key as keyof typeof data] : "";
-            const text = Array.isArray(value)
-              ? value.join("\n")
-              : typeof value === "string"
-                ? value
-                : "";
-            return text
-              ? [
-                  {
-                    key: field.key,
-                    value: text,
-                    confidence: 1,
-                    source: "",
-                    provenance: "extracted" as const,
-                    accepted: true,
-                  },
-                ]
-              : [];
-          }),
-        );
       })
       .catch(() => {
         if (active) setProfileError(true);
