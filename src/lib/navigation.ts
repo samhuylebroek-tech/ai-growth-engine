@@ -69,7 +69,7 @@ export const NAVIGATION = [
   {
     group: "Execution",
     items: [
-      { to: "/app", label: "Campaign overview", icon: Megaphone, exact: true },
+      { to: "/app/campaigns", label: "Campaigns", icon: Megaphone },
       { to: "/app/content", label: "Content Studio", icon: PenSquare },
       { to: "/app/approvals", label: "Review & approvals", icon: CheckSquare },
       { to: "/app/tasks", label: "Tasks", icon: ListChecks },
@@ -100,7 +100,6 @@ export const NAVIGATION = [
   {
     group: "Expert",
     items: [
-      { to: "/app/campaigns", label: "Campaign workspace", icon: Megaphone },
       { to: "/app/projects", label: "Projects", icon: FolderKanban },
       { to: "/app/agents", label: "AI specialists", icon: Bot },
       { to: "/app/intelligence", label: "Growth intelligence", icon: Compass },
@@ -129,7 +128,7 @@ export const primaryNavigation = [
   { domain: "today", to: "/app/overview", icon: LayoutDashboard, groups: ["Today"] },
   { domain: "business", to: "/app/profile", icon: Building2, groups: ["Business"] },
   { domain: "plan", to: "/app/goals", icon: Target, groups: ["Plan"] },
-  { domain: "execution", to: "/app", icon: Megaphone, groups: ["Execution"] },
+  { domain: "execution", to: "/app/campaigns", icon: Megaphone, groups: ["Execution"] },
   { domain: "results", to: "/app/business", icon: BarChart3, groups: ["Results"] },
 ] as const;
 

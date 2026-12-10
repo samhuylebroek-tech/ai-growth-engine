@@ -41,7 +41,6 @@ describe("navigation", () => {
       "/app/documents",
       "/app/notifications",
       "/app/goals",
-      "/app",
       "/app/approvals",
       "/app/content",
       "/app/tasks",

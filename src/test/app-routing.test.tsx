@@ -20,9 +20,7 @@ describe("App routing", () => {
     (path) => {
       const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
       const matched = router.matchRoutes(path).at(-1);
-      expect(matched?.routeId).toBe(
-        path === "/app" ? "/_authenticated/app/" : `/_authenticated${path}`,
-      );
+      expect(matched?.routeId).toBe(`/_authenticated${path}`);
     },
   );
 });

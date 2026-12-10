@@ -1,10 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { localHead } from "@/lib/page-head";
-import { ExecutionWorkspace } from "@/components/execution/workspace";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+// The signed-in home is Today; campaigns live at /app/campaigns. /app stays valid as a redirect.
 export const Route = createFileRoute("/_authenticated/app/")({
-  head: () => localHead("campaignHome"),
-  component: CampaignHome,
+  beforeLoad: () => {
+    throw redirect({ to: "/app/overview", replace: true });
+  },
 });
-function CampaignHome() {
-  return <ExecutionWorkspace kind="campaigns" />;
-}

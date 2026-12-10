@@ -49,6 +49,7 @@ import { needsFirstSetup } from "@/lib/onboarding/entry";
 import { can } from "@/lib/permissions";
 import { Brand } from "@/components/app/brand";
 import { NovaPanel } from "@/components/app/nova-panel";
+import { AppSidebar } from "@/components/app/app-sidebar";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => localHead("workspace"),
@@ -98,6 +99,10 @@ function Shell() {
   const [open, setOpen] = useState(false);
   const [nova, setNova] = useState(false);
   const [desktop, setDesktop] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    setCollapsed(localStorage.getItem("upnova.sidebar") === "collapsed");
+  }, []);
   const drawerRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const media = matchMedia("(min-width: 1024px)");
@@ -135,43 +140,6 @@ function Shell() {
       previous?.focus();
     };
   }, [open, desktop]);
-  const tabsRef = useRef<HTMLElement>(null);
-  // Keep the current tab visible when a destination has more tabs than fit (phones, tablets).
-  useEffect(() => {
-    const nav = tabsRef.current;
-    const active = nav?.querySelector<HTMLElement>('[data-status="active"]');
-    if (!nav || !active) return;
-    const left = active.offsetLeft - nav.offsetLeft;
-    // 40 px leaves room for the scroll arrow that covers each overflowing edge.
-    if (
-      left < nav.scrollLeft + 40 ||
-      left + active.offsetWidth > nav.scrollLeft + nav.clientWidth - 40
-    )
-      nav.scrollLeft = left - 48;
-    updateTabEdges();
-  }, [path, o.loading]);
-  // Arrows appear only when tabs are hidden on that side (tablets, phones), so every tab stays reachable by pointer.
-  const [tabEdges, setTabEdges] = useState({ left: false, right: false });
-  function updateTabEdges() {
-    const nav = tabsRef.current;
-    if (!nav) return;
-    const left = nav.scrollLeft > 4;
-    const right = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4;
-    setTabEdges((e) => (e.left === left && e.right === right ? e : { left, right }));
-  }
-  useEffect(() => {
-    const nav = tabsRef.current;
-    if (!nav || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => updateTabEdges());
-    ro.observe(nav);
-    return () => ro.disconnect();
-  });
-  function scrollTabs(dir: 1 | -1) {
-    const nav = tabsRef.current;
-    if (!nav) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    nav.scrollBy({ left: dir * nav.clientWidth * 0.6, behavior: reduce ? "instant" : "smooth" });
-  }
   const [search, setSearch] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedTerm, setDebouncedTerm] = useState("");
@@ -270,194 +238,27 @@ function Shell() {
       >
         {t("shell.skip")}
       </a>
-      <aside
-        ref={drawerRef}
-        inert={!open && !desktop}
-        aria-label={t("pages.sh.mainNav")}
-        className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[260px] shrink-0 flex-col bg-sidebar text-sidebar-foreground transition-transform lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0",
-          open ? "translate-x-0" : "-translate-x-full",
-        )}
-      >
-        <div className="flex h-20 items-center justify-between px-5">
-          <Link to="/app" aria-label="Upnova">
-            <Brand
-              subtitle={t("ux.brand.sub")}
-              className="text-sm"
-              markClassName="bg-sidebar-primary text-sidebar-primary-foreground"
-              subtitleClassName="text-sidebar-muted"
-            />
-          </Link>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground lg:hidden"
-            onClick={() => setOpen(false)}
-            aria-label={t("shell.closeMenu")}
-          >
-            <X />
-          </Button>
-        </div>
-        <div className="mx-3 rounded-xl bg-sidebar-accent px-3 py-3 text-xs text-sidebar-muted">
-          <p className="truncate font-medium text-sidebar-foreground">{o.org?.name}</p>
-          <p className="mt-1 truncate">{o.workspace?.name ?? t("shell.noWorkspace")}</p>
-        </div>
-        <nav className="flex-1 overflow-y-auto px-3 py-5">
-          <div className="space-y-1">
-            {primaryNavigation.map((it) => (
-              <Button
-                key={it.to}
-                variant="ghost"
-                asChild
-                className={cn(
-                  "h-auto min-h-14 w-full items-start justify-start gap-3 whitespace-normal rounded-xl px-3 py-2.5 text-left text-sm text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-foreground",
-                  domain?.domain === it.domain && "bg-sidebar-accent text-sidebar-foreground",
-                )}
-              >
-                <Link
-                  to={it.to}
-                  onClick={() => setOpen(false)}
-                  aria-current={domain?.domain === it.domain ? "location" : undefined}
-                >
-                  <it.icon
-                    className={cn(
-                      "mt-0.5 text-sidebar-muted",
-                      domain?.domain === it.domain && "text-sidebar-primary",
-                    )}
-                  />
-                  <span className="min-w-0">
-                    <span className="block font-medium">{t(`ux.dest.${it.domain}`)}</span>
-                    <span className="block text-2xs font-normal text-sidebar-muted">
-                      {t(`ux.destQ.${it.domain}`)}
-                    </span>
-                  </span>
-                </Link>
-              </Button>
-            ))}
-          </div>
-          {contextualGroups.length > 1 && (
-            <div className="mt-5 border-t border-sidebar-border pt-4">
-              <p className="mb-2 px-3 text-xs text-sidebar-muted">{t("lead.domain.context")}</p>
-              {contextualGroups.map((g) => (
-                <Button
-                  key={g.group}
-                  variant="ghost"
-                  asChild
-                  className={cn(
-                    "h-auto min-h-11 w-full justify-start whitespace-normal text-left text-xs text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-foreground",
-                    group?.group === g.group && "bg-sidebar-accent font-semibold",
-                  )}
-                >
-                  <Link to={g.items[0].to} onClick={() => setOpen(false)}>
-                    {groupLabel(g.group)}
-                  </Link>
-                </Button>
-              ))}
-            </div>
-          )}
-          <div className="mt-5 border-t border-sidebar-border pt-3">
-            <Button
-              variant="ghost"
-              asChild
-              className="h-auto min-h-11 w-full justify-start whitespace-normal text-left text-xs text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-foreground"
-            >
-              <Link to="/app/settings" onClick={() => setOpen(false)}>
-                <Building2 />
-                {t("lead.domain.settings")}
-              </Link>
-            </Button>
-            <Button
-              variant="ghost"
-              asChild
-              className="h-auto min-h-11 w-full justify-start whitespace-normal text-left text-xs text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground"
-            >
-              <Link to="/app/campaigns" onClick={() => setOpen(false)}>
-                <Wrench />
-                {t("ux.expert")}
-              </Link>
-            </Button>
-          </div>
-          <Button
-            variant="ghost"
-            onClick={() => {
-              setOpen(false);
-              setSearch(true);
-            }}
-            className="mt-6 w-full justify-start gap-3 px-3 text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground"
-          >
-            <Search />
-            {t("shell.searchActions")}
-          </Button>
-          {o.isPlatformStaff && (
-            <Button
-              variant="ghost"
-              className="mt-3 w-full justify-start text-sidebar-foreground/85 hover:bg-sidebar-accent hover:text-sidebar-foreground"
-              asChild
-            >
-              <Link to="/admin">
-                <Shield />
-                {t("shell.ownerCenter")}
-              </Link>
-            </Button>
-          )}
-        </nav>
-        <div className="border-t border-sidebar-border p-3">
-          <div className="flex items-center gap-2 px-2 py-2">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">
-              {o.email.slice(0, 1).toUpperCase()}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-xs font-medium">{o.email}</p>
-              <p className="mt-0.5 text-2xs capitalize text-sidebar-muted">
-                {o.role ? roleLabel(o.role) : ""} ·{" "}
-                {o.workspaceRole ? roleLabel(o.workspaceRole) : t("pages.sh.noWsAccess")}
-              </p>
-            </div>
-          </div>
-          <div className="px-2 pb-2">
-            <select
-              aria-label={t("shell.language")}
-              title={t("shell.language")}
-              value={locale}
-              onChange={(e) => {
-                if (isLocale(e.target.value)) setLocale(e.target.value);
-              }}
-              className="h-8 w-full min-w-0 rounded-md border border-sidebar-border bg-sidebar-accent px-1.5 text-xs text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {LOCALES.map((l) => (
-                <option key={l} value={l}>
-                  {LOCALE_NAME[l]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex items-center justify-between">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={signOut}
-              className="text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground"
-            >
-              <LogOut />
-              {t("shell.signOut")}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground"
-              aria-label={t("shell.theme")}
-              title={t("shell.theme")}
-              onClick={() => {
-                const dark = document.documentElement.classList.toggle("dark");
-                localStorage.setItem("ago.theme", dark ? "dark" : "light");
-              }}
-            >
-              <Sun className="hidden dark:block" />
-              <Moon className="dark:hidden" />
-            </Button>
-          </div>
-        </div>
-      </aside>
+      <AppSidebar
+        drawerRef={drawerRef}
+        open={open}
+        desktop={desktop}
+        collapsed={collapsed}
+        activeDomain={domain?.domain}
+        activeGroup={group?.group}
+        isAt={isAt}
+        org={o}
+        roleText={`${o.role ? roleLabel(o.role) : ""} · ${o.workspaceRole ? roleLabel(o.workspaceRole) : t("pages.sh.noWsAccess")}`}
+        onClose={() => setOpen(false)}
+        onToggleCollapsed={() =>
+          setCollapsed((c) => {
+            localStorage.setItem("upnova.sidebar", c ? "open" : "collapsed");
+            return !c;
+          })
+        }
+        onSearch={() => setSearch(true)}
+        onNova={() => setNova(true)}
+        onSignOut={signOut}
+      />
       {open && (
         <div
           className="fixed inset-0 z-30 bg-foreground/30 lg:hidden"
@@ -541,7 +342,7 @@ function Shell() {
         </CommandList>
       </CommandDialog>
       <main id="main-content" tabIndex={-1} inert={open && !desktop} className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-1 border-b border-border/70 bg-background/90 px-3 backdrop-blur sm:gap-3 md:px-8">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-border/70 bg-background/90 px-3 backdrop-blur sm:gap-3 md:px-8">
           <Button
             variant="ghost"
             size="icon"
@@ -579,65 +380,11 @@ function Shell() {
               <Search />
               <span className="hidden text-xs lg:inline">{t("shell.searchShort")}</span>
             </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="hidden px-2 text-muted-foreground lg:inline-flex"
-              onClick={() => setNova(true)}
-              aria-haspopup="dialog"
-            >
-              <Sparkles />
-              <span className="text-xs">{t("ux.nova.title")}</span>
-            </Button>
             <div key={`${o.userId}/${o.org?.id}/${o.workspace?.id}`}>
               <WorkspaceTools />
             </div>
           </div>
         </header>
-        {group && group.items.length > 1 && (
-          <div className="relative pt-4">
-            <nav
-              ref={tabsRef}
-              aria-label={groupLabel(group.group)}
-              onScroll={updateTabEdges}
-              className="mx-auto flex max-w-[1320px] gap-1.5 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,transparent,black_16px,black_calc(100%-24px),transparent)] [scrollbar-width:none] md:px-6 lg:px-10"
-            >
-              {group.items.map((it) => (
-                <Link
-                  key={it.to}
-                  to={it.to}
-                  activeOptions={{ exact: "exact" in it && it.exact }}
-                  className="flex min-h-10 shrink-0 items-center rounded-full border border-border bg-card px-4 text-sm text-muted-foreground hover:text-foreground data-[status=active]:border-primary data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
-                >
-                  <span>{navLabel(it.to)}</span>
-                </Link>
-              ))}
-            </nav>
-            {(["left", "right"] as const).map((side) =>
-              tabEdges[side] ? (
-                <Button
-                  key={side}
-                  type="button"
-                  variant="ghost"
-                  aria-label={side === "left" ? t("lead.previousPages") : t("lead.nextPages")}
-                  onClick={() => scrollTabs(side === "left" ? -1 : 1)}
-                  className={cn(
-                    "absolute inset-y-0 hidden w-9 items-center justify-center bg-background text-muted-foreground hover:text-foreground sm:flex",
-                    side === "left"
-                      ? "left-0 border-r border-border"
-                      : "right-0 border-l border-border",
-                  )}
-                >
-                  {side === "left" ? (
-                    <ChevronLeft className="h-4 w-4" />
-                  ) : (
-                    <ChevronRight className="h-4 w-4" />
-                  )}
-                </Button>
-              ) : null,
-            )}
-          </div>
-        )}
         <div
           key={`${o.org?.id}/${o.workspace?.id}`}
           className="app-content mx-auto max-w-[1320px] px-4 py-7 md:px-8 md:py-9 lg:px-10"
@@ -649,39 +396,6 @@ function Shell() {
           )}
           <Outlet />
         </div>
-        <div className="h-20 lg:hidden" aria-hidden />
-        <nav
-          aria-label={t("pages.sh.mainNav")}
-          className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
-        >
-          {primaryNavigation.map((it) => (
-            <Link
-              key={it.to}
-              to={it.to}
-              aria-current={domain?.domain === it.domain ? "location" : undefined}
-              className={cn(
-                "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground",
-                domain?.domain === it.domain && "font-semibold text-primary",
-              )}
-            >
-              <it.icon className="h-5 w-5 shrink-0" />
-              <span className="line-clamp-2 max-w-full text-center leading-tight">
-                {t(`ux.dest.${it.domain}`)}
-              </span>
-            </Link>
-          ))}
-          <button
-            type="button"
-            onClick={() => setNova(true)}
-            aria-haspopup="dialog"
-            className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground"
-          >
-            <Sparkles className="h-5 w-5 shrink-0" />
-            <span className="line-clamp-2 max-w-full text-center leading-tight">
-              {t("ux.tab.ask")}
-            </span>
-          </button>
-        </nav>
         <NovaPanel
           key={`${o.org?.id}/${o.workspace?.id}`}
           open={nova}

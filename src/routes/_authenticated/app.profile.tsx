@@ -20,6 +20,7 @@ import { Field } from "@/components/app/field";
 import { Textarea } from "@/components/ui/textarea";
 import { FactConflicts } from "@/components/app/fact-conflicts";
 import { BusinessUnderstanding } from "@/components/app/business-understanding";
+import { BrainMap } from "@/components/app/brain-map";
 
 export const Route = createFileRoute("/_authenticated/app/profile")({
   head: () =>
@@ -151,6 +152,7 @@ function Profile() {
           )
         }
       />
+      <BrainMap />
       {q.isLoading && (
         <div role="status" className="py-12 text-sm text-muted-foreground">
           {t("account.profile.loading")}
