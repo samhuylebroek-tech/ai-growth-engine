@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/app/section-heading";
 import { GrowthQuestion } from "@/components/app/growth-question";
 import { GrowthSituation } from "@/components/app/growth-situation";
 import { Button } from "@/components/ui/button";
+import { ResearchFoundation } from "@/components/growth/research-foundation";
 
 export const Route = createFileRoute("/_authenticated/app/intelligence")({
   head: () => localHead("intelligence"),
@@ -56,6 +57,7 @@ function Intelligence() {
       )}
       {d && (
         <>
+          <ResearchFoundation key={`${o.org?.id}:${o.workspace?.id}`} facts={d.facts} />
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <section>
               <SectionHeading

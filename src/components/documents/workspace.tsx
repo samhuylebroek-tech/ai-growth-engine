@@ -44,6 +44,7 @@ export function DocumentsWorkspace() {
     },
   });
   const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ["overview"] });
     void qc.invalidateQueries({ queryKey: ["docs", orgId, ws] });
     void qc.invalidateQueries({ queryKey: ["brain-counts", orgId, ws] });
     void qc.invalidateQueries({ queryKey: ["profile", ws] });

@@ -2,6 +2,24 @@ import { defineArea } from "../define";
 /** Plain-language texts for the A–Z redesign: shell tools, identity card, recovery screens. */
 export const ux = defineArea("ux", {
   en: {
+    "ux.research.title": "From business knowledge to growth strategy",
+    "ux.research.intro":
+      "Review the foundation for your audience and market analysis. Only confirmed business facts shown here enter Nova’s verified knowledge; missing details and suggestions remain separate.",
+    "ux.research.missing":
+      "No confirmed answer yet. Add or check this information before relying on it.",
+    "ux.research.pending": "{n} unconfirmed answers — not used as facts.",
+    "ux.research.complete": "Complete business knowledge",
+    "ux.research.sources": "Review facts & sources",
+    "ux.research.ask": "Discuss your market with Nova",
+    "ux.research.note":
+      "Your question opens as a draft. Nothing is generated or charged until you send it in the conversation. Market conclusions remain hypotheses without sources.",
+    "ux.research.question":
+      "Use my confirmed offering, audience, region and positioning to assess my target market and growth opportunities. Name missing information, keep facts and hypotheses separate, and suggest the next step toward a growth strategy. Do not invent market figures or competitor claims.",
+    "ux.research.strategy": "Turn understanding into a growth plan",
+    "ux.research.strategyNote":
+      "Choose a concrete goal to prepare its strategy, review the proposed actions and create a draft growth plan. None of these steps publishes or executes marketing.",
+    "ux.research.goals": "Open goals & strategies",
+    "ux.research.competitors": "Review competitors",
     "ux.ob.draft.unavailable":
       "Draft storage is currently available only to organization owners and administrators. Your editor confirmation still works, but unconfirmed edits are not saved after reloading.",
     "ux.ob.draft.loading": "Loading your workspace draft…",
@@ -211,6 +229,24 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Post / article",
   },
   nl: {
+    "ux.research.title": "Van bedrijfskennis naar groeistrategie",
+    "ux.research.intro":
+      "Controleer de basis voor je doelgroep- en marktanalyse. Alleen bevestigde bedrijfsfeiten hieronder behoren tot Nova’s betrouwbare kennis; ontbrekende details en suggesties blijven apart.",
+    "ux.research.missing":
+      "Nog geen bevestigd antwoord. Vul dit aan of controleer het voordat je erop vertrouwt.",
+    "ux.research.pending": "{n} onbevestigde antwoorden — niet gebruikt als feiten.",
+    "ux.research.complete": "Bedrijfskennis aanvullen",
+    "ux.research.sources": "Feiten en bronnen controleren",
+    "ux.research.ask": "Bespreek je markt met Nova",
+    "ux.research.note":
+      "Je vraag opent als concept. Er wordt niets gegenereerd of aangerekend tot je die in het gesprek verstuurt. Marktconclusies blijven hypotheses zonder bronnen.",
+    "ux.research.question":
+      "Gebruik mijn bevestigde aanbod, doelgroep, regio en positionering om mijn doelmarkt en groeikansen te beoordelen. Benoem ontbrekende informatie, houd feiten en hypotheses apart en stel de volgende stap naar een groeistrategie voor. Verzin geen marktcijfers of concurrentieclaims.",
+    "ux.research.strategy": "Maak van inzicht een groeiplan",
+    "ux.research.strategyNote":
+      "Kies een concreet doel om de strategie voor te bereiden, voorgestelde acties te controleren en een conceptgroeiplan te maken. Geen van deze stappen publiceert of voert marketing uit.",
+    "ux.research.goals": "Doelen en strategieën openen",
+    "ux.research.competitors": "Concurrenten controleren",
     "ux.ob.draft.unavailable":
       "Conceptbewaring is momenteel alleen beschikbaar voor organisatie-eigenaars en beheerders. Je kunt als bewerker nog bevestigen, maar onbevestigde wijzigingen blijven niet bewaard na herladen.",
     "ux.ob.draft.loading": "Je werkruimteconcept wordt geladen…",
@@ -425,6 +461,24 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Bericht / artikel",
   },
   fr: {
+    "ux.research.title": "Des connaissances à la stratégie de croissance",
+    "ux.research.intro":
+      "Vérifiez la base de votre analyse du marché et des publics. Seuls les faits confirmés ci-dessous font partie des connaissances fiables de Nova ; les détails manquants et suggestions restent séparés.",
+    "ux.research.missing":
+      "Aucune réponse confirmée. Complétez ou vérifiez cette information avant de vous y fier.",
+    "ux.research.pending": "{n} réponses non confirmées — non utilisées comme faits.",
+    "ux.research.complete": "Compléter les connaissances",
+    "ux.research.sources": "Vérifier les faits et sources",
+    "ux.research.ask": "Discutez du marché avec Nova",
+    "ux.research.note":
+      "Votre question s’ouvre en brouillon. Rien n’est généré ni facturé avant votre envoi dans la conversation. Sans sources, les conclusions restent des hypothèses.",
+    "ux.research.question":
+      "Utilise mon offre, mon public, ma région et mon positionnement confirmés pour évaluer mon marché cible et les opportunités de croissance. Identifie les informations manquantes, sépare faits et hypothèses et propose la prochaine étape vers une stratégie de croissance. N’invente ni chiffres de marché ni affirmations sur les concurrents.",
+    "ux.research.strategy": "Transformer les connaissances en plan",
+    "ux.research.strategyNote":
+      "Choisissez un objectif concret pour préparer sa stratégie, vérifier les actions et créer un brouillon de plan. Aucune étape ne publie ni n’exécute le marketing.",
+    "ux.research.goals": "Ouvrir objectifs et stratégies",
+    "ux.research.competitors": "Vérifier les concurrents",
     "ux.ob.draft.unavailable":
       "Les brouillons sont actuellement réservés aux propriétaires et administrateurs de l’organisation. Les éditeurs peuvent toujours confirmer, mais leurs modifications non confirmées ne sont pas conservées après rechargement.",
     "ux.ob.draft.loading": "Chargement du brouillon de cet espace…",

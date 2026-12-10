@@ -9,10 +9,16 @@ import { can } from "@/lib/permissions";
 import { growthDraftKey } from "@/lib/growth-draft";
 import { NovaAvatar } from "@/components/app/nova-avatar";
 
-export function GrowthQuestion({ compact = false }: { compact?: boolean }) {
+export function GrowthQuestion({
+  compact = false,
+  initialQuestion = "",
+}: {
+  compact?: boolean;
+  initialQuestion?: string;
+}) {
   const o = useOrg();
   const navigate = useNavigate();
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState(initialQuestion);
   const { t } = useI18n();
   const allowed = can(o.workspaceRole, "ai.use");
   function start(message: string) {

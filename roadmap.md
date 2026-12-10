@@ -1,5 +1,13 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — productfocus: betrouwbare analyse naar strategie
+
+- [x] Op de bestaande analysepagina zichtbaar maken welke bevestigde basis beschikbaar is voor aanbod, doelgroep, regio en positionering; onbevestigde informatie blijft controlewerk, nooit AI-feit.
+- [x] Direct doorstromen naar bestaande kenniseditors, Nova en doelen/strategie; geen nieuwe engine of opslag.
+- [x] Gedeelde overzichtlezing volledig en scoped maken zodat een afgekapt feitenresultaat niet als volledige bedrijfskennis wordt gepresenteerd.
+- [x] 1.416/1.416 tests (211 bestanden), 13 gerichte tests, lint 0 fouten/59 waarschuwingen en typecontrole groen. Desktop/mobiel uitsluitend aanmeldgrens en reload gecontroleerd; ingelogde acceptatie ontbreekt. Rapport: docs/product-completion/PRODUCT_FOCUS_2026-12-10.md. Nieuwe productcommit/CI apart gecontroleerd.
+- Mailtrap/SMTP/DNS/QA-infrastructuur gepauzeerd als productprioriteit; bestaande blokkades blijven bewaard, geen productie/migratie/merge/deployment.
+
 ## Actueel — volledige uitvoering en bewijsrapport
 
 - [x] SMTP TLS/authenticatie-preflight uitgevoerd, niet bevestigd; geen bericht verstuurd en geen oorzaak over credentials verondersteld.

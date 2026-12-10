@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { OrgRole } from "@/lib/permissions";
+import { newestFirst, readFactPages } from "@/lib/facts-read";
 
 export function growthSummaryOptions(
   orgId: string | undefined,
@@ -9,7 +10,7 @@ export function growthSummaryOptions(
   // The remake changed bp/docs to profile/documents and expanded fact fields.
   // Keep the invalidation prefix but never reuse an older mounted preview's cache.
   return {
-    queryKey: ["overview", "growth-summary-v3", orgId, workspaceId, role],
+    queryKey: ["overview", "growth-summary-v4", orgId, workspaceId, role],
     enabled: !!orgId && !!workspaceId,
     queryFn: async () => {
       if (!orgId || !workspaceId) throw new Error("Select a workspace.");
@@ -41,12 +42,17 @@ export function growthSummaryOptions(
             .eq("org_id", orgId)
             .eq("workspace_id", workspaceId)
             .maybeSingle(),
-          supabase
-            .from("business_facts")
-            .select("id,key,value,verified,source_type,source_ref")
-            .eq("org_id", orgId)
-            .eq("workspace_id", workspaceId)
-            .order("created_at", { ascending: false }),
+          readFactPages((cursor, size) => {
+            let query = supabase
+              .from("business_facts")
+              .select("id,key,value,verified,source_type,source_ref,created_at")
+              .eq("org_id", orgId)
+              .eq("workspace_id", workspaceId)
+              .order("id")
+              .limit(size);
+            if (cursor) query = query.gt("id", cursor);
+            return query;
+          }),
           supabase
             .from("agent_runs")
             .select("id,agent_key,status,summary,created_at")
@@ -61,15 +67,16 @@ export function growthSummaryOptions(
             .eq("workspace_id", workspaceId),
         ],
       );
-      for (const result of [balance, subscription, approvals, profile, facts, runs, documents])
+      for (const result of [balance, subscription, approvals, profile, runs, documents])
         if (result.error) throw result.error;
+      if (!facts.complete) throw new Error("Business knowledge could not be read completely.");
       return {
         balance: balance.data,
         sub: subscription.data,
         approvals: approvals.data ?? [],
         approvalCount: approvals.count ?? 0,
         profile: profile.data,
-        facts: facts.data ?? [],
+        facts: newestFirst(facts.rows),
         runs: runs.data ?? [],
         documents: documents.data ?? [],
       };

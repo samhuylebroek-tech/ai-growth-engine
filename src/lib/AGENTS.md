@@ -42,3 +42,6 @@
 - IDs are validated with `z.guid()` (Zod 4), not the strict RFC UUID check, because the database derives some keys from md5; `src/test/zod-upgrade.test.ts` guards this and the minimum Zod version.
 - Website analysis is scoped by pure `website-scope.ts` (registered site + subdomains; one confirmed other domain per day), checked before limits or credits so refusals cost nothing.
 - Company brain overview is pure `src/lib/brain/overview.ts` over the same profile, facts and workspace records Nova reads; provenance (confirmed/external/AI) is never upgraded and unreadable counts are unknown, never zero.
+
+- Research foundation uses `brain/research-foundation.ts` over verified business facts only, never profile mirrors; its scoped Nova handoff is a draft, not an inference or market-evidence claim.
+- Home and intelligence summary reads use bounded ID-keyset fact paging and fail closed when incomplete, so partial knowledge never appears complete.

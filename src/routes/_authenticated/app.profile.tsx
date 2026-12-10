@@ -74,7 +74,11 @@ function Profile() {
       return { bp: bp.data, facts: newestFirst(facts.rows), complete: facts.complete };
     },
   });
-  const refresh = () => qc.invalidateQueries({ queryKey: ["profile", ws] });
+  const refresh = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: ["profile", ws] }),
+      qc.invalidateQueries({ queryKey: ["overview"] }),
+    ]);
 
   async function addFact(e: React.FormEvent) {
     e.preventDefault();
