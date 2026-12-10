@@ -36,37 +36,43 @@ import {
 import type { MessageKey } from "@/lib/i18n/messages";
 
 /**
- * Four business domains, one tab group each, ordered along the entrepreneur's day: my business today,
- * my marketing, my customers, my results. Settings and expert tools sit apart so beginners never see them
- * by default. URLs never change when items move between groups, so saved links stay valid.
- * Keep each group to seven items or fewer.
+ * Five destinations along the growth journey (reference architecture, phase B): Today, Business,
+ * Growth plan, Execution, Results. Nova is a contextual panel, not a destination. Settings and expert
+ * tools sit apart so beginners never see them by default. URLs never change when items move between
+ * groups, so saved links stay valid. Keep each group to seven items or fewer.
  */
 export const NAVIGATION = [
   {
-    group: "Overview",
+    group: "Today",
     items: [
       { to: "/app/overview", label: "Business overview", icon: LayoutDashboard },
-      { to: "/app/growth-officer", label: "Growth assistant", icon: Sparkles },
-      { to: "/app/profile", label: "Business knowledge", icon: Building2 },
-      { to: "/app/documents", label: "Documents", icon: FileText },
       { to: "/app/notifications", label: "Notifications", icon: Bell },
+      { to: "/app/growth-officer", label: "Nova conversations", icon: Sparkles },
     ],
   },
   {
-    group: "Campaigns",
+    group: "Business",
     items: [
-      { to: "/app/goals", label: "Goals & budget", icon: Target },
-      { to: "/app", label: "Campaign overview", icon: Megaphone, exact: true },
-      { to: "/app/approvals", label: "Review & approvals", icon: CheckSquare },
-      { to: "/app/content", label: "Content Studio", icon: PenSquare },
-      { to: "/app/tasks", label: "Tasks", icon: ListChecks },
-      { to: "/app/opportunities", label: "Growth opportunities", icon: Lightbulb },
+      { to: "/app/profile", label: "Business knowledge", icon: Building2 },
+      { to: "/app/documents", label: "Documents", icon: FileText },
+      { to: "/app/competitors", label: "Competitors", icon: Eye },
       { to: "/app/seo", label: "Website check", icon: Search },
     ],
   },
   {
-    group: "Leads",
+    group: "Plan",
     items: [
+      { to: "/app/goals", label: "Goals & budget", icon: Target },
+      { to: "/app/opportunities", label: "Growth opportunities", icon: Lightbulb },
+    ],
+  },
+  {
+    group: "Execution",
+    items: [
+      { to: "/app", label: "Campaign overview", icon: Megaphone, exact: true },
+      { to: "/app/content", label: "Content Studio", icon: PenSquare },
+      { to: "/app/approvals", label: "Review & approvals", icon: CheckSquare },
+      { to: "/app/tasks", label: "Tasks", icon: ListChecks },
       { to: "/app/leads", label: "Enquiries & follow-up", icon: Handshake },
       { to: "/app/pipeline", label: "Sales pipeline", icon: Handshake },
     ],
@@ -99,7 +105,6 @@ export const NAVIGATION = [
       { to: "/app/agents", label: "AI specialists", icon: Bot },
       { to: "/app/intelligence", label: "Growth intelligence", icon: Compass },
       { to: "/app/modules", label: "Growth areas", icon: Boxes },
-      { to: "/app/competitors", label: "Competitors", icon: Eye },
       { to: "/app/actions", label: "External actions", icon: Send },
     ],
   },
@@ -114,18 +119,21 @@ export const NAVIGATION = [
   },
 ] as const;
 
-/** Groups outside the four daily destinations; reached from the menu's settings and expert links. */
+/** Groups outside the five daily destinations; reached from the menu's settings and expert links. */
 export const SECONDARY_GROUPS = ["Organization", "Expert", "ExpertResults"] as const;
 
 /** Where pages outside the menu (onboarding, detail pages without a parent) belong. */
-export const FALLBACK_GROUP = "Overview";
+export const FALLBACK_GROUP = "Today";
 
 export const primaryNavigation = [
-  { domain: "overview", to: "/app/overview", icon: LayoutDashboard, groups: ["Overview"] },
-  { domain: "campaigns", to: "/app/goals", icon: Megaphone, groups: ["Campaigns"] },
-  { domain: "leads", to: "/app/leads", icon: Handshake, groups: ["Leads"] },
-  { domain: "impact", to: "/app/business", icon: BarChart3, groups: ["Results"] },
+  { domain: "today", to: "/app/overview", icon: LayoutDashboard, groups: ["Today"] },
+  { domain: "business", to: "/app/profile", icon: Building2, groups: ["Business"] },
+  { domain: "plan", to: "/app/goals", icon: Target, groups: ["Plan"] },
+  { domain: "execution", to: "/app", icon: Megaphone, groups: ["Execution"] },
+  { domain: "results", to: "/app/business", icon: BarChart3, groups: ["Results"] },
 ] as const;
+
+export type NavigationDomain = (typeof primaryNavigation)[number]["domain"];
 
 export function navigationDomain(group: string | undefined) {
   return primaryNavigation.find((domain) => domain.groups.some((name) => name === group));
@@ -133,7 +141,8 @@ export function navigationDomain(group: string | undefined) {
 
 export function navigationGroupKey(group: string): MessageKey {
   if (group === "Expert" || group === "ExpertResults") return "ux.expert";
-  if (group === "Overview" || group === "Leads") return `lead.group.${group}`;
+  const domain = navigationDomain(group);
+  if (domain) return `ux.dest.${domain.domain}`;
   return `nav.group.${group}` as MessageKey;
 }
 export function navigationPageKey(path: string): MessageKey {

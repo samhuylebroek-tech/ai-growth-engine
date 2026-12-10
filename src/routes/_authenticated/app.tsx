@@ -48,6 +48,7 @@ import { useGuidedData } from "@/components/onboarding/guided";
 import { needsFirstSetup } from "@/lib/onboarding/entry";
 import { can } from "@/lib/permissions";
 import { Brand } from "@/components/app/brand";
+import { NovaPanel } from "@/components/app/nova-panel";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => localHead("workspace"),
@@ -95,6 +96,7 @@ function Shell() {
     domain?.groups.some((name) => name === g.group),
   );
   const [open, setOpen] = useState(false);
+  const [nova, setNova] = useState(false);
   const [desktop, setDesktop] = useState(false);
   const drawerRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -324,9 +326,9 @@ function Shell() {
                     )}
                   />
                   <span className="min-w-0">
-                    <span className="block font-medium">{t(`lead.domain.${it.domain}`)}</span>
+                    <span className="block font-medium">{t(`ux.dest.${it.domain}`)}</span>
                     <span className="block text-2xs font-normal text-sidebar-muted">
-                      {t(`ux.q.${it.domain}`)}
+                      {t(`ux.destQ.${it.domain}`)}
                     </span>
                   </span>
                 </Link>
@@ -577,6 +579,16 @@ function Shell() {
               <Search />
               <span className="hidden text-xs lg:inline">{t("shell.searchShort")}</span>
             </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="hidden px-2 text-muted-foreground lg:inline-flex"
+              onClick={() => setNova(true)}
+              aria-haspopup="dialog"
+            >
+              <Sparkles />
+              <span className="text-xs">{t("ux.nova.title")}</span>
+            </Button>
             <div key={`${o.userId}/${o.org?.id}/${o.workspace?.id}`}>
               <WorkspaceTools />
             </div>
@@ -640,7 +652,7 @@ function Shell() {
         <div className="h-20 lg:hidden" aria-hidden />
         <nav
           aria-label={t("pages.sh.mainNav")}
-          className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
         >
           {primaryNavigation.map((it) => (
             <Link
@@ -654,20 +666,29 @@ function Shell() {
             >
               <it.icon className="h-5 w-5 shrink-0" />
               <span className="line-clamp-2 max-w-full text-center leading-tight">
-                {t(`lead.domain.${it.domain}`)}
+                {t(`ux.dest.${it.domain}`)}
               </span>
             </Link>
           ))}
-          <Link
-            to="/app/growth-officer"
-            className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground data-[status=active]:font-semibold data-[status=active]:text-primary"
+          <button
+            type="button"
+            onClick={() => setNova(true)}
+            aria-haspopup="dialog"
+            className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-2xs text-muted-foreground"
           >
             <Sparkles className="h-5 w-5 shrink-0" />
             <span className="line-clamp-2 max-w-full text-center leading-tight">
               {t("ux.tab.ask")}
             </span>
-          </Link>
+          </button>
         </nav>
+        <NovaPanel
+          key={`${o.org?.id}/${o.workspace?.id}`}
+          open={nova}
+          onOpenChange={setNova}
+          domain={domain?.domain}
+          pageLabel={current ? navLabel(current.to) : undefined}
+        />
       </main>
     </div>
   );
