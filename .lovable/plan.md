@@ -78,7 +78,7 @@ De migraties worden elk apart beoordeeld in `MIGRATION_REVIEW.md` (volledige SQL
   - `src/lib/legal.ts` (`LEGAL_PROVIDER`);
   - `src/lib/i18n/areas/legal.ts` (privacy, voorwaarden en privacypaneel, NL/FR/EN, ongeveer 15 zinnen per taal);
   - `src/lib/i18n/areas/head.ts` (6 metabeschrijvingen).
-- Een juridische aanbieder moet een echte entiteit zijn: vervangen kan pas na jouw keuze (zie vraag).
+- Gekozen: **Upnova** vervangt Mona als aanbieder (zonder rechtsvorm, adres of KBO-nummer; die worden niet verzonnen).
 - Technische identifiers (`ai-growth:checkout:`, het exportformaat, de repo-naam) blijven ongewijzigd. Ze zijn onzichtbaar, en wijzigen breekt bestaande gegevens.
 
 ## 6. Vijf (zes) klantreizen
@@ -87,7 +87,7 @@ De scenario's zijn horeca, fitness, B2B-software, webshop en lokale dienstverlen
 ## 7. Geprioriteerde werkzaamheden na goedkeuring
 1. Staging-kopie, mailopvang en QA-accounts.
 2. 0099 en 0100 uitvoeren en de security opnieuw scannen.
-3. Juridische naam vervangen in alle teksten, met tests.
+3. Mona → Upnova in `legal.ts`, `i18n/areas/legal.ts` en `head.ts` (NL/FR/EN), merktest uitbreiden zodat 'Mona' nergens zichtbaar terugkomt.
 4. E2E-script uitbreiden naar zes sectoren en draaien.
 5. 0101, 0102 en 0103.
 6. WCAG-audit van de ingelogde schermen.
@@ -104,7 +104,7 @@ Bronnen:
 Een geslaagde technische test (unit, SQL of browser op een publieke pagina) is iets anders dan een geslaagde gebruikerservaring; die laatste ontbreekt voor alle ingelogde onderdelen.
 
 ## Beslissingen van de opdrachtgever
-1. De juridische naam die Mona vervangt (zie vraag).
+1. Juridische naam: beslist (Upnova). Optioneel later: rechtsvorm, adres en ondernemingsnummer aanleveren.
 2. Akkoord op een aparte staging-kopie op `staging.upnova.be`.
 3. De keuze van de vangmailbox en het aanleveren van de SMTP-gegevens.
 4. Per migratie 0099–0103 een afzonderlijk besluit.
