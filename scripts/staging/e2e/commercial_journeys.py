@@ -1,8 +1,9 @@
 """Six commercial E2E journeys (five required + beauty) for isolated staging. Prepared, NOT yet run.
 
-Safety: refuses to run unless STAGING_BASE_URL is set, is not the live/preview
-host, and every QA credential comes from the environment (never from files or
-the database). It never creates, confirms or changes accounts, never sends mail,
+Safety: refuses to run unless STAGING_BASE_URL uses HTTPS outside the live and
+preview hosts, or is exactly the sandbox-only staging app at 127.0.0.1:8091.
+Every QA credential comes from the environment (never from files or the
+database). It never creates, confirms or changes accounts, never sends mail,
 never pays and never publishes; it only signs in and reads screens.
 
 Usage:  python3 commercial_journeys.py --dry-run   (config check only)
@@ -11,7 +12,30 @@ Usage:  python3 commercial_journeys.py --dry-run   (config check only)
 import asyncio, os, re, sys
 from urllib.parse import urlparse
 
-FORBIDDEN_HOSTS = ("lovable.app", "upnova.be", "localhost:8080")
+def safe_staging_base(base):
+    try:
+        parsed = urlparse(base)
+        host = parsed.hostname or ""
+        port = parsed.port
+    except ValueError:
+        return False
+    if (
+        not host
+        or host == "localhost"
+        or "upnova.be" in host
+        or "lovable.app" in host
+        or parsed.username
+        or parsed.password
+        or parsed.query
+        or parsed.fragment
+        or parsed.path not in ("", "/")
+    ):
+        return False
+    return parsed.scheme == "https" or (
+        parsed.scheme == "http" and host == "127.0.0.1" and port == 8091
+    )
+
+
 JOURNEYS = {
     "horeca":   ["/app/onboarding", "/app/business", "/app/growth-officer", "/app/content", "/app/leads"],
     "fitness":  ["/app/onboarding", "/app/goals", "/app/campaigns", "/app/pipeline", "/app/reports"],
@@ -24,10 +48,13 @@ JOURNEYS = {
 def config():
     base = os.environ.get("STAGING_BASE_URL", "")
     problems = []
-    if not base.startswith("https://"):
-        problems.append("STAGING_BASE_URL ontbreekt of is geen https")
-    elif any(h in urlparse(base).netloc for h in FORBIDDEN_HOSTS):
-        problems.append("STAGING_BASE_URL wijst naar live/preview; geweigerd")
+    if not base:
+        problems.append("STAGING_BASE_URL ontbreekt")
+    elif not safe_staging_base(base):
+        problems.append(
+            "STAGING_BASE_URL moet een veilige https-staginghost of exact "
+            "http://127.0.0.1:8091 zijn; live/preview wordt geweigerd"
+        )
     creds = {}
     for s in JOURNEYS:
         e, p = os.environ.get(f"QA_{s.upper()}_EMAIL"), os.environ.get(f"QA_{s.upper()}_PASSWORD")

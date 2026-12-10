@@ -1,5 +1,14 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — gecontroleerde end-to-end validatie
+
+- [x] Commits ecd2da9 en 341de73, branch en PR gecontroleerd; 341de73 heeft vijf groene GitHub CI-jobs en bevat de implementatie van ecd2da9 plus alleen documentatie.
+- [x] Geïsoleerde staging: 68/68 SQL-suites en 21/21 fase-6-suites groen met volledige rollback; 12/12 signed-out desktop-/mobiele controles groen. Eigenaar bevestigt dat geen werkende staging-QA-login bestaat; echte ingelogde schrijfreizen blijven geblokkeerd.
+- [x] Per stap geslaagd/gedeeltelijk/geblokkeerd vastgelegd in `docs/product-architecture/CONTROLLED_RELEASE_VALIDATION_2026-12-10.md`; implementatie niet als E2E-bewijs gepresenteerd.
+- [x] Lokale staging-URL veilig toegelaten in de voorbereide E2E-runner met vier regressietests; 1.399 JS/TS-tests groen.
+- [ ] Externe eigenaarsblokkades: normale staging-QA-login, afgeschermde testmail, domein/mailconfiguratie en alleen de gekozen integratietestaccounts.
+- Scope gerespecteerd: geen productiegegevens, externe verzendingen, live campagnes, betalingen, migraties, rechtenwijzigingen, merge of deployment.
+
 ## Actueel — samenhangende productafronding na Order 2
 
 - [x] Bedrijfsbrein: elke kennisrij opent de juiste bestaande bewerker; bevestigde identiteit, positionering, tone of voice, troeven en kanalen worden bij heropenen hersteld zonder tweede gegevensbron. Documentextractie ververst dezelfde profiel- en Nova-lezingen.
