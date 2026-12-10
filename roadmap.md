@@ -7,9 +7,11 @@
 - [ ] Conceptbewaring voor bewerkers: bestaande workspace_extensions-policies staan schrijven niet toe; vereist afzonderlijk expliciet goedgekeurde rechtenwijziging. Bestaande bevestiging blijft beschikbaar.
 - [x] Gerichte tests: 57/57; navigatie 8/8; 12 echte desktop-/mobiele aanmeldgrenscontroles; lint 0 fouten/59 waarschuwingen; platformtypecontrole build OK.
 - [x] Definitieve volledige regressie: 200 bestanden/1.375 tests groen; production build exit 0.
-- [x] Implementatiecommit 15f95ea; exacte GitHub/CI-controle uitgevoerd. PR #1 open, niet gemerged.
-- [ ] Nieuwe GitHub-synchronisatie en vijf CI-resultaten: nog niet beschikbaar vóór platformsynchronisatie na deze ronde. Oude 61da5b6 heeft vijf groene checks; geen bewijs voor fase C.
+- [x] Implementatiecommit 15f95ea en rapportcommit 1dbcec6 op GitHub; PR #1 bevat beide, open en niet gemerged.
+- [x] Vijf CI-jobs op exact 1dbcec6 success (run 48529972129); geen afzonderlijke run op 15f95ea gevonden. Afsluitbewijs en afgebakend bewerkersvoorstel: `docs/product-architecture/PHASE_C_CLOSURE.md`.
+- [x] Afsluitcontrole: 21/21 gerichte interne onboardingtests opnieuw groen; bestaande waarschuwing over niet-bewaarde bewerkersinvoer behouden. Geen appcode- of rechtenwijziging.
 - [ ] Echte ingelogde website-/upload-/analyseacceptatie: geblokkeerd zonder veilige QA-toegang.
+- [ ] Afzonderlijke toestemming voor een begrensde onboardingconcept-schrijfprocedure, uitsluitend geïsoleerde staging; geen uitvoeringsgoedkeuring gegeven. Fase D niet gestart.
 
 ## Historisch — nieuwe masterplanopdracht, fase 0 en eerste fase-1-werk
 
