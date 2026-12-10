@@ -49,7 +49,7 @@ Alle bestaande routes blijven bestaan. Specifiek behouden: `/app/onboarding`, `s
 - Twee browserruns meldden incidentele React-herstelmeldingen en een 404; oorzaak van de React-meldingen niet bevestigd. Twee andere runs, inclusief de laatste met foutketendiagnostiek, hadden geen pageerrors; de nog zichtbare console-404 is concreet `/cdn-cgi/trace` op localhost, uit de bestaande consentregiocontrole. Niet als foutloze console of als getest wizardontwerp gepresenteerd.
 - Browserbewijs en reproduceerbaar script: `evidence/phase-c/browser-boundaries.txt` en `.py`. Geen ingelogde test.
 - Volledige definitieve regressiereeks: **200 testbestanden / 1.375 tests geslaagd**, exit 0. Een eerdere volledige run op tussencode (199/1.367) is geen eindbewijs; de afgebroken tussentijdse run is niet als geslaagd geteld.
-- Production build: **geslaagd, exit 0**. Exacte commit/CI worden na commit gecontroleerd.
+- Production build: **geslaagd, exit 0**. Implementatiecommit: **15f95ea55cfea93278d6bf6f5c6a1beb20a43fd9**. Exacte GitHub/CI-controle uitgevoerd; zie hieronder.
 - Volledige logs staan onder `evidence/phase-c/`: `tests.txt`, `lint.txt`, `build.txt`.
 - Lint: 0 fouten, 59 waarschuwingen (bestaande waarschuwingen; geen nieuwe fout).
 - Laatste platformtypecontrole: build OK; opnieuw gelezen vóór oplevering.
@@ -66,6 +66,14 @@ Deze controles wachten op veilige QA-toegang en, waar nodig, geautoriseerde test
 ## Status van fase C
 
 De samenhangende wizard is geïmplementeerd en intern getest. Volledige fase-C-acceptatie is nog niet bewezen: echte QA-doorloop ontbreekt en conceptbewaring voor bewerkers is daadwerkelijk beperkt door bestaande rechten. Geen simulatie wordt als werkende integratie of ingelogde test gepresenteerd.
+
+## Commit en GitHub-controle
+
+- Implementatie en alle test-/buildbewijzen: `15f95ea55cfea93278d6bf6f5c6a1beb20a43fd9`.
+- Read-only controle direct na commit: GitHub stond nog op `61da5b626779e16a23d1eae4f027c7cb92a43e44`; nieuwe commit nog niet gesynchroniseerd, geen CI-run op 15f95ea.
+- PR #1 is open naar main en niet gemerged. De vijf controles op de eerdere fase-B-commit 61da5b6 zijn groen: Secret scan, Production build, ESLint, Dependency audit, Unit tests. Dat bewijst geen CI op fase C.
+- De platform­synchronisatie volgt na afsluiten van deze ronde; niet handmatig gepusht. Alle vijf nieuwe CI-resultaten blijven **niet bevestigd** totdat GitHub de nieuwe commit heeft verwerkt.
+- Een aansluitende documentatiecommit legt deze controle vast; de definitieve lokale commit wordt in de chat vermeld.
 
 ## Grenzen
 
