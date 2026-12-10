@@ -8,3 +8,5 @@
 - Phase-6 recovery browser tests intercept auth POSTs and write evidence under `/tmp/browser`; real recovery requires verified isolated mail delivery, because tests must never send mail or manufacture a session.
 - `read-inventory.ts` uses a read-only transaction and reports only aggregate explicitly marked QA counts, so inventory never restores accounts or exposes credentials.
 - Commercial E2E journeys (`e2e/commercial_journeys.py`) take QA credentials only from environment variables and refuse live/preview hosts, so prepared tests can never touch production or persist secrets.
+- Local Mailpit starts with a checksum-pinned binary, a clean environment, loopback binds and exact marked-QA recipient rules; it cannot relay or prove hosted auth delivery, so remote SMTP remains a separate gated configuration.
+- QA readiness checks use read-only transactions and aggregate roles plus public auth settings; they never send auth mail, expose identities or manufacture sessions.

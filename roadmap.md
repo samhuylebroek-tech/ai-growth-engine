@@ -1,5 +1,15 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — staging-QA-login en veilige mailopvang
+
+- [x] Lokale Mailpit-opvang met acht exacte gemarkeerde QA-ontvangers gestart; echte lokale SMTP-opvang en niet-QA-afwijzing geslaagd, geen relay of externe verzending. Niet verbonden met hosted auth.
+- [x] Acht QA-accounts (alle bevestigd), org-/workspacerollen en publieke authinstellingen alleen gelezen; geen credentials of rechten gewijzigd. Geen expliciete editor-fixture.
+- [x] Permanente stagingwaarschuwing in NL/FR/EN; zes desktop-/mobiele aanmeldgrenschecks plus gewone-previewcontrole geslaagd. E2E-runner verifieert echte QA-markering vóór aanmelden.
+- [x] Eindregressie 208 bestanden/1.406 tests groen; gerichte tests 7/7, Python 4/4, lint 0 fouten/59 waarschuwingen, typecontrole build OK en volledige build exit 0. Rapport: `docs/product-architecture/STAGING_QA_ENABLEMENT_2026-12-10.md`.
+- [ ] Echte login/logout, herstel en schrijfreizen wachten op normale QA-credentials en bereikbare geïsoleerde auth-mailkoppeling; bevestiging niet getest omdat alle acht accounts al bevestigd zijn.
+- [ ] CI op de nieuwe aparte commit wacht op platformsynchronisatie/Actions; startcommit 28d8a16 exact gesynchroniseerd, vijf jobs groen en PR #1 open.
+- [x] Eigenaarsvraag beantwoord: beheerstoegang betreft de aparte test-authenticatieomgeving, niet de gewone Upnova-login of productie.
+
 ## Actueel — gecontroleerde end-to-end validatie
 
 - [x] Commits ecd2da9 en 341de73, branch en PR gecontroleerd; 341de73 heeft vijf groene GitHub CI-jobs en bevat de implementatie van ecd2da9 plus alleen documentatie.

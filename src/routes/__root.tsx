@@ -84,12 +84,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const { locale } = Route.useRouteContext();
+  const staging = import.meta.env["VITE_APP_ENVIRONMENT"] === "staging";
+  const stagingLabel =
+    locale === "nl"
+      ? "STAGING · Alleen QA-testgegevens · Geen productie"
+      : locale === "fr"
+        ? "STAGING · Données de test QA uniquement · Pas de production"
+        : "STAGING · QA test data only · Not production";
   return (
     <html lang={locale}>
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className={staging ? "pt-10" : undefined}>
+        {staging && (
+          <div
+            role="status"
+            className="fixed inset-x-0 top-0 z-[100] flex h-10 items-center justify-center border-b border-border bg-warning px-3 text-center text-xs font-semibold text-warning-foreground"
+          >
+            {stagingLabel}
+          </div>
+        )}
         {children}
         <Scripts />
       </body>
