@@ -80,11 +80,11 @@ export function PageHeader({
   meta?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
+    <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0 flex-1">
         {back && <div className="mb-2 text-xs text-muted-foreground">{back}</div>}
         {eyebrow && <p className="section-label mb-2">{eyebrow}</p>}
-        <h1 className="flex min-w-0 items-center gap-2 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+        <h1 className="flex min-w-0 items-center gap-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
           {icon}
           <span className="min-w-0 break-words">{title}</span>
         </h1>
@@ -116,12 +116,8 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center">
-      {icon && (
-        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-          {icon}
-        </div>
-      )}
+    <div className="rounded-2xl bg-surface px-6 py-12 sm:py-16 text-center">
+      {icon && <div className="mx-auto mb-3 icon-well [&_svg]:size-5">{icon}</div>}
       <h3 className="font-semibold">{title}</h3>
       <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">{text}</p>
       {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
@@ -130,14 +126,5 @@ export function EmptyState({
 }
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
-  return (
-    <div
-      className={cn(
-        "min-w-0 rounded-xl border border-border bg-card p-4 shadow-xs sm:p-5",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
+  return <div className={cn("surface-panel p-5 sm:p-6", className)}>{children}</div>;
 }

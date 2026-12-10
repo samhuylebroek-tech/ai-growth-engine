@@ -14,10 +14,10 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <label className={cn("flex min-w-0 flex-col gap-1 text-xs", className)}>
-      <span className="font-medium text-muted-foreground">{label}</span>
+    <label className={cn("flex min-w-0 flex-col gap-2 text-sm", className)}>
+      <span className="font-medium text-foreground">{label}</span>
       {children}
-      {hint && <span className="text-2xs text-muted-foreground">{hint}</span>}
+      {hint && <span className="text-xs leading-relaxed text-muted-foreground">{hint}</span>}
     </label>
   );
 }

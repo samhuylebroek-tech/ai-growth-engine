@@ -1,5 +1,13 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Order 1 — premium design system
+
+- [x] Gedeelde kleur-, typografie-, oppervlak-, ruimte- en interactiestandaarden toegepast op website en app.
+- [x] Volledige regressie 201 bestanden/1.380 tests groen; lint 0 fouten/59 waarschuwingen; platformtypecontrole en productiebuild OK. Desktop/mobiel, beide thema’s, 16 visuele checks plus 10 publieke routechecks en extra telefoon/tabletchecks; teksttokenparen ≥4,5:1 en controltokenparen ≥3:1. Bewijs: `docs/design-system/ORDER_1.md`.
+- [x] Order 1 afzonderlijk gecommitteerd; exacte GitHub-status wordt bij afsluiting alleen-lezen gecontroleerd.
+- [ ] CI op de nieuwe Order-1-commit: afhankelijk van platformsynchronisatie/Actions; niet gelijkstellen aan de vijf groene checks op uitgangscommit 9e4e0c1.
+- [ ] Ingelogde visuele schermacceptatie: vereist veilige QA-toegang; geen rechten- of gegevenswijzigingen als testomweg.
+
 ## Actueel — referentiearchitectuur fase C
 
 - [x] Eén onboardingreis: website/bevestiging, gedeelde documenten, bestaande vragen en samenvatting vóór bedrijfsanalyse.

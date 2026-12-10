@@ -1,0 +1,78 @@
+[
+  {
+    "route": "/auth",
+    "width": 1280,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "input/card",
+        "ratio": 3.059306813077069
+      },
+      {
+        "pair": "ring/card",
+        "ratio": 8.370933626764732
+      },
+      {
+        "pair": "sidebar-ring/sidebar",
+        "ratio": 9.355841068778517
+      }
+    ]
+  },
+  {
+    "route": "/auth",
+    "width": 1280,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "input/card",
+        "ratio": 3.6918584080269548
+      },
+      {
+        "pair": "ring/card",
+        "ratio": 8.719364453241896
+      },
+      {
+        "pair": "sidebar-ring/sidebar",
+        "ratio": 10.07634412636239
+      }
+    ]
+  },
+  {
+    "route": "/auth",
+    "width": 390,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "input/card",
+        "ratio": 3.059306813077069
+      },
+      {
+        "pair": "ring/card",
+        "ratio": 8.370933626764732
+      },
+      {
+        "pair": "sidebar-ring/sidebar",
+        "ratio": 9.355841068778517
+      }
+    ]
+  },
+  {
+    "route": "/auth",
+    "width": 390,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "input/card",
+        "ratio": 3.6918584080269548
+      },
+      {
+        "pair": "ring/card",
+        "ratio": 8.719364453241896
+      },
+      {
+        "pair": "sidebar-ring/sidebar",
+        "ratio": 10.07634412636239
+      }
+    ]
+  }
+]

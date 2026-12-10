@@ -1,0 +1,21 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+OK 1280 light / no overflow; 11 text token pairs >=4.5
+OK 1280 light /pricing no overflow; 11 text token pairs >=4.5
+OK 1280 light /auth no overflow; 11 text token pairs >=4.5
+OK 1280 light /sectors no overflow; 11 text token pairs >=4.5
+OK 1280 dark / no overflow; 11 text token pairs >=4.5
+OK 1280 dark /pricing no overflow; 11 text token pairs >=4.5
+OK 1280 dark /auth no overflow; 11 text token pairs >=4.5
+OK 1280 dark /sectors no overflow; 11 text token pairs >=4.5
+OK existing authenticated boundary 1280
+Failed HTTP requests: ['http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace']
+OK 390 light / no overflow; 11 text token pairs >=4.5
+OK 390 light /pricing no overflow; 11 text token pairs >=4.5
+OK 390 light /auth no overflow; 11 text token pairs >=4.5
+OK 390 light /sectors no overflow; 11 text token pairs >=4.5
+OK 390 dark / no overflow; 11 text token pairs >=4.5
+OK 390 dark /pricing no overflow; 11 text token pairs >=4.5
+OK 390 dark /auth no overflow; 11 text token pairs >=4.5
+OK 390 dark /sectors no overflow; 11 text token pairs >=4.5
+OK existing authenticated boundary 390
+Failed HTTP requests: ['http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace']

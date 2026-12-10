@@ -24,7 +24,7 @@ function ProductPreview() {
   return (
     <div
       aria-label={t("site.journey.label")}
-      className="relative mx-auto w-full max-w-lg rounded-3xl border border-border bg-card p-5 shadow-glow sm:p-7"
+      className="relative mx-auto w-full max-w-lg rounded-2xl border border-border bg-card p-5 shadow-floating sm:p-7"
     >
       <div className="flex items-center gap-3 border-b border-border pb-5">
         <NovaAvatar decorative />
@@ -32,7 +32,7 @@ function ProductPreview() {
           <p className="font-display text-lg font-semibold">Nova</p>
           <p className="text-xs text-muted-foreground">{t("site.kicker")}</p>
         </div>
-        <span className="rounded-full bg-accent px-3 py-1 text-2xs font-medium text-accent-foreground">
+        <span className="rounded-full bg-nova px-3 py-1 text-xs font-medium text-nova-foreground">
           {t("site.step.1.t")}
         </span>
       </div>
@@ -85,7 +85,7 @@ export function PublicExperience() {
       </a>
       <nav
         aria-label={t("pages.sh.mainNav")}
-        className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-2 px-5 md:px-10"
+        className="page-container flex min-h-20 items-center justify-between gap-2"
       >
         <Link to="/" aria-label="Upnova">
           <Brand nameClassName="hidden min-[430px]:block" />
@@ -114,7 +114,7 @@ export function PublicExperience() {
         </div>
       </nav>
       <main id="main-content" tabIndex={-1}>
-        <header className="border-y border-border bg-surface">
+        <header className="border-y border-border/60 bg-surface">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(380px,0.95fr)] lg:py-24">
             <div>
               <p className="section-label flex items-center gap-2 text-primary">
@@ -147,7 +147,7 @@ export function PublicExperience() {
           </div>
         </header>
         <section id="activities" className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <div className="page-container section-space">
             <p className="section-label">Upnova</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-medium sm:text-4xl">
               {t("site.channels.title")}
@@ -162,8 +162,8 @@ export function PublicExperience() {
                 { key: "email", icon: Mail },
                 { key: "sales", icon: Users },
               ].map(({ key, icon: Icon }) => (
-                <article key={key} className="min-w-0 rounded-2xl border border-border bg-card p-5">
-                  <span className="mb-5 flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <article key={key} className="surface-panel p-6">
+                  <span className="icon-well mb-5">
                     <Icon className="size-5" />
                   </span>
                   <h3 className="text-lg font-semibold">{t(`site.${key}.t` as "site.ads.t")}</h3>
@@ -176,7 +176,7 @@ export function PublicExperience() {
           </div>
         </section>
         <section id="campaign" className="scroll-mt-6 bg-surface">
-          <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <div className="page-container section-space">
             <h2 className="max-w-3xl text-3xl font-medium sm:text-4xl">
               {t("site.journey.title")}
             </h2>
@@ -276,7 +276,7 @@ export function PublicExperience() {
             </p>
           </div>
         </section>
-        <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+        <section className="page-container section-space">
           <h2 className="max-w-3xl text-3xl font-medium sm:text-4xl">{t("site.use.title")}</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {["service", "shop", "team"].map((key) => (
@@ -291,7 +291,7 @@ export function PublicExperience() {
             ))}
           </div>
         </section>
-        <section className="border-y border-border bg-surface">
+        <section className="border-y border-border/60 bg-surface">
           <div className="mx-auto max-w-7xl px-5 py-14 md:px-10">
             <h2 className="text-3xl font-medium">{t("site.pricing.title")}</h2>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
@@ -305,7 +305,7 @@ export function PublicExperience() {
             </Button>
           </div>
         </section>
-        <section id="questions" className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+        <section id="questions" className="page-container section-space">
           <h2 className="text-3xl font-medium sm:text-4xl">{t("site.faq.title")}</h2>
           <div className="mt-7 max-w-3xl">
             {steps.map((n) => (
@@ -321,7 +321,7 @@ export function PublicExperience() {
           </div>
         </section>
         <section className="border-t border-border bg-surface">
-          <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <div className="page-container section-space">
             <p className="section-label text-primary">Nova · Upnova</p>
             <h2 className="mt-3 text-3xl font-medium sm:text-4xl">{t("site.close.title")}</h2>
             <p className="mb-7 mt-4 text-base text-muted-foreground">{t("site.close.d")}</p>

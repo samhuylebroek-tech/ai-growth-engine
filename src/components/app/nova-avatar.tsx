@@ -26,10 +26,10 @@ export function NovaAvatar({
     >
       <svg
         viewBox="0 0 64 64"
-        className="h-full w-full overflow-hidden rounded-full bg-accent shadow-sm motion-safe:animate-[content-in_400ms_ease-out]"
+        className="h-full w-full overflow-hidden rounded-full bg-nova shadow-control motion-safe:animate-[content-in_400ms_ease-out]"
         aria-hidden="true"
       >
-        <circle cx="32" cy="32" r="31" className="fill-accent" />
+        <circle cx="32" cy="32" r="31" className="fill-nova" />
         <path d="M10 64c1-15 10-23 22-23s21 8 22 23" className="fill-primary" />
         <path d="M20 40c2 5 6 8 12 8s10-3 12-8v-8H20z" className="fill-primary-foreground" />
         <ellipse cx="32" cy="27" rx="15" ry="17" className="fill-primary-foreground" />
