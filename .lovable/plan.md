@@ -2,8 +2,8 @@
 
 Uitgangspunt: branch `edit/ast-BC3X3QW2`, HEAD `0c37619`, werkmap schoon. Dat is dezelfde commit als de vorige inventaris; er zijn geen verschillen. Dit plan is een ontwerp. De uitvoering gebeurt per fase en alleen na goedkeuring.
 
-## Op te leveren
-Eén document, `docs/product-architecture/UPNOVA_ARCHITECTURE.md`, plus een kopie in Bestanden. Het bevat de zes gevraagde onderdelen. Er verandert niets aan de code, de database, de configuratie of de integraties.
+## Op te leveren (enige wijziging bij goedkeuring)
+Eén documentatiebestand, `docs/product-architecture/UPNOVA_ARCHITECTURE.md`, plus een kopie in Bestanden. Het bevat de zes gevraagde onderdelen. Na goedkeuring geldt dit document als referentiearchitectuur. Er verandert niets aan de code, de database, de configuratie of de integraties.
 
 ## 1. Nieuwe hoofdstructuur (van 35 naar 5 bestemmingen)
 ```text
@@ -44,7 +44,7 @@ Het document bevat een volledige tabel met behouden, aanpassen, samenvoegen of n
 - **Behouden:** 1, 2, 4, 7, 12, 13, 21, 24, 28, 34, 36.
 - **Aanpassen:** 3, 5, 6, 11 (eerst 0103), 14, 15, 23, 25 (eerst 0099), 30, 32, 33.
 - **Samenvoegen:** 16 → 13, 17+19+20+22 → Uitvoering, 31+33 → Resultaten, 26 → 25, 29 → 23, 35 → Vandaag.
-- **Nieuw of grotendeels nieuw:** 8 Doelgroep, 9 Regio, 10 Markt (alleen met bronnen), 18 advertentieformaten, 27 automatiseringen met goedkeuring, 37 verwijderprocedure (0102), 38 helpcentrum.
+- **Nieuw of grotendeels nieuw:** 8 Doelgroep, 9 Regio, 10 Markt (alleen met bronnen, fase D), 18 advertentieformaten, 27 automatiseringen met goedkeuring, 37 verwijderprocedure (0102), 38 helpcentrum.
 
 ## 5. Afhankelijkheden, risico's en blockers
 - **Blockers:** mailaflevering voor `upnova.be` (registratie, herstelmails, uitnodigingen), bruikbare QA-accounts, een extern bereikbare staging-omgeving, testaccounts voor GA4, HubSpot, WordPress, Meta en Ads, en een besluit over 0099–0103.
@@ -56,17 +56,21 @@ Het document bevat een volledige tabel met behouden, aanpassen, samenvoegen of n
 - **Gotchas uit het projectgeheugen** (campagne-ID's, retentie, omzetlezer, consent-wrapper): die worden per fase benoemd.
 
 ## 6. Implementatievolgorde met acceptatiecriteria
-- **A. Fundament** (geblokkeerd tot er toegang is): mail, QA-toegang en 0099/0100/0103. *Acceptatie:* een echte registratie lukt in de browser.
-- **B. Navigatie naar vijf bestemmingen plus het Nova-paneel**, zonder functionele wijzigingen. *Acceptatie:* alle oude URL's werken en de navigatietest slaagt.
-- **C. Onboardingwizard met behoud van het concept.** *Acceptatie:* na herladen gaat niets verloren en de feiten staan in één opslag.
-- **D. Groeiplan met 90/180 dagen, budget in drie begrippen en een motivering per kanaal.** *Acceptatie:* elk kanaal heeft een motivering en een onzekerheid, en er staan geen verzonnen cijfers.
-- **E. Uitvoering:** een campagne als bovenliggend werk, plus goedkeuring met terugsturen en een voor/na-overzicht. *Acceptatie:* de volledige cyclus werkt op staging met een QA-account.
-- **F. Resultaten samengevoegd en Nova-lessen.** *Acceptatie:* zonder echte koppeling staat er "Niet geconfigureerd".
-- **G. Doelgroep, regio en markt met bronlabels.**
-- **H. Mobiel, NL/FR/EN en een WCAG 2.2 AA-audit per bestemming.**
+Per fase: **V** = kan veilig doorgaan zonder QA-toegang, mail of externe testaccounts (code, unit-tests, publieke browsercontrole). **B** = echte blocker.
 
-Elke fase: gerichte tests, de volledige testreeks, lint en build, browsercontroles op desktop en mobiel, een commit en CI. Er volgt geen merge en geen publicatie zonder toestemming.
+- **A. Fundament.** De blockers zijn mailaflevering voor `upnova.be`, bruikbare QA-accounts en een extern bereikbare staging-omgeving. V: de testscripts voor de klantreizen blijven klaarstaan. Daarnaast zijn er drie afzonderlijke databasebesluiten, die elk een eigen expliciete toestemming vereisen: **0099** (CRM-telefoonnummers), **0100** (leesrechten op limieten) en **0103** (geverifieerde concurrentiefeiten). Er wordt niets uitgevoerd zonder die toestemming. *Acceptatie:* een echte registratie lukt in de browser; per migratie de verificatie en terugdraaiprocedure uit `DATABASE_DECISIONS.md`.
+- **B. Navigatie naar vijf bestemmingen plus het Nova-paneel.** V: volledig. B: de ingelogde controle in de browser. *Acceptatie:* alle oude URL's werken en de navigatietest slaagt.
+- **C. Onboardingwizard met behoud van het concept.** V: de wizard, het bewaren van het concept en de tests. B: de echte doorloop met website en upload. *Acceptatie:* na herladen gaat niets verloren en er is één opslag voor feiten.
+- **D. Analyse: doelgroep, regio en markt met bronlabels** (vóór strategie, kanaalkeuze en budget). V: de schermen en de logica op basis van bevestigde feiten en `CLAIM_RULE`. B: live marktdata zonder geautoriseerde bron; concurrentiefeiten tonen pas "geverifieerd" na besluit 0103. *Acceptatie:* elke uitspraak is gelabeld als feit, bron of AI-afleiding, en er staan geen verzonnen cijfers.
+- **E. Groeiplan met 90/180 dagen, budget in drie begrippen en een motivering per kanaal**, gebouwd op de analyse uit D. V: volledig. B: de interactieve AI-run voor iemand die ingelogd is. *Acceptatie:* elk kanaal heeft een motivering, een verwacht resultaat en een onzekerheid.
+- **F. Uitvoering:** een campagne als bovenliggend werk, plus goedkeuring met terugsturen, een voor/na-overzicht, het bedrag en een terugdraaipad. V: de logica en de schermen. B: de cyclus op staging met een QA-account; echte externe uitvoering vereist testaccounts. *Acceptatie:* geen externe actie zonder goedkeuring; zonder koppeling staat er "Niet geconfigureerd".
+- **G. Resultaten samengevoegd en Nova-lessen.** V: samenvoegen en lege toestanden. B: echte data uit GA4, HubSpot of Search Console via een in-app koppeling. *Acceptatie:* lessen alleen uit gemeten data.
+- **H. Mobiel, NL/FR/EN en WCAG 2.2 AA per bestemming.** V: publieke pagina's en audit in de code. B: ingelogde schermen en echte schermlezers. *Acceptatie:* geen horizontale overflow, toetsenbordtest geslaagd.
+
+Elke fase: gerichte tests, de volledige testreeks, lint en build, browsercontroles op desktop en mobiel, een commit en CI. Geen merge en geen publicatie zonder toestemming.
 
 ## Technische details
 - Bronnen: de inventaris van 38 onderdelen (`/mnt/documents/Upnova-productinventaris-en-UX-gap-analyse.md`), de navigatiedefinitie, `src/lib/registry/`, `src/lib/next-step.ts`, `src/lib/onboarding/questions.ts`, `budget-*`, `campaign-work` en de goedkeuringsmigratie 0016.
 - Bij het opstellen van het document worden de bestanden per onderdeel opnieuw read-only gecontroleerd, zodat elke mapping naar echte code verwijst.
+- Het document krijgt per onderdeel (alle 38) een rij met de bestaande codepaden, de keuze, de afhankelijkheden, de risico's, de fase en de acceptatiecriteria.
+- Daarnaast wordt een regel toegevoegd aan `roadmap.md`. Verder worden geen projectbestanden gewijzigd.
