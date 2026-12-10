@@ -1,0 +1,102 @@
+[
+  {
+    "width": 1280,
+    "path": "/",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 1280,
+    "path": "/pricing",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 1280,
+    "path": "/sectors",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 1280,
+    "path": "/privacy",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 1280,
+    "path": "/cookies",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 1280,
+    "path": "/terms",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 1280,
+    "path": "/reset-password \u2192 /auth?mode=forgot",
+    "check": "invalid link opens correct recovery form; not submitted"
+  },
+  {
+    "width": 1280,
+    "path": "/app/content",
+    "check": "signed-out gate only; module NOT tested"
+  },
+  {
+    "width": 1280,
+    "path": "/app/growth-officer",
+    "check": "signed-out gate only; module NOT tested"
+  },
+  {
+    "width": 1280,
+    "path": "/app/integrations",
+    "check": "signed-out gate only; module NOT tested"
+  },
+  {
+    "width": 390,
+    "path": "/",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 390,
+    "path": "/pricing",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 390,
+    "path": "/sectors",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 390,
+    "path": "/privacy",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 390,
+    "path": "/cookies",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 390,
+    "path": "/terms",
+    "check": "public heading, hydrated cookie control, no horizontal overflow"
+  },
+  {
+    "width": 390,
+    "path": "/reset-password \u2192 /auth?mode=forgot",
+    "check": "invalid link opens correct recovery form; not submitted"
+  },
+  {
+    "width": 390,
+    "path": "/app/content",
+    "check": "signed-out gate only; module NOT tested"
+  },
+  {
+    "width": 390,
+    "path": "/app/growth-officer",
+    "check": "signed-out gate only; module NOT tested"
+  },
+  {
+    "width": 390,
+    "path": "/app/integrations",
+    "check": "signed-out gate only; module NOT tested"
+  }
+]

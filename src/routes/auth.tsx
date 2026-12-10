@@ -30,9 +30,9 @@ function safeRedirect(r: unknown): string {
 export const Route = createFileRoute("/auth")({
   validateSearch: (
     s: Record<string, unknown>,
-  ): { redirect?: string | undefined; mode?: "signup" | "signin" | undefined } => ({
+  ): { redirect?: string | undefined; mode?: "signup" | "signin" | "forgot" | undefined } => ({
     redirect: typeof s["redirect"] === "string" ? s["redirect"] : undefined,
-    ...(s["mode"] === "signup" ? { mode: "signup" as const } : {}),
+    ...(s["mode"] === "signup" || s["mode"] === "forgot" ? { mode: s["mode"] } : {}),
   }),
   head: () => ({ meta: [...localHead("signin").meta] }),
   component: AuthPage,

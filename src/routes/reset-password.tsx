@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { isRecoveryHash } from "@/lib/auth";
+import { withAuthTimeout } from "@/lib/auth-request";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/reset-password")({
 function ResetPassword() {
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [state, setState] = useState<"checking" | "ready" | "invalid">("checking");
   const navigate = useNavigate();
   const { t } = useI18n();
@@ -53,14 +55,20 @@ function ResetPassword() {
       return;
     }
     setBusy(true);
-    const { error } = await supabase.auth.updateUser({ password: pw });
-    setBusy(false);
-    if (error) {
-      toast.error(t("ux.reset.failed"));
-      return;
+    setFailed(false);
+    try {
+      const { error } = await withAuthTimeout(
+        supabase.auth.updateUser({ password: pw }),
+        t("ux.reset.failed"),
+      );
+      if (error) throw error;
+      toast.success(t("ux.reset.done"));
+      navigate({ to: "/app" });
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
     }
-    toast.success(t("ux.reset.done"));
-    navigate({ to: "/app" });
   }
 
   if (state === "invalid")
@@ -72,7 +80,7 @@ function ResetPassword() {
             {t("ux.reset.invalidText")}
           </p>
           <Button asChild className="mt-6 w-full">
-            <Link to="/auth" search={{ redirect: undefined }}>
+            <Link to="/auth" search={{ mode: "forgot" }}>
               {t("ux.reset.request")}
             </Link>
           </Button>
@@ -103,11 +111,24 @@ function ResetPassword() {
                 value={pw}
                 onChange={(e) => setPw(e.target.value)}
                 autoComplete="new-password"
+                disabled={busy}
               />
             </div>
             <Button className="w-full" disabled={busy}>
               {busy ? t("ux.reset.busy") : t("ux.reset.save")}
             </Button>
+            {failed && (
+              <div className="space-y-2">
+                <p role="alert" className="text-sm text-destructive">
+                  {t("ux.reset.failed")}
+                </p>
+                <Button asChild variant="link">
+                  <Link to="/auth" search={{ mode: "forgot" }}>
+                    {t("ux.reset.request")}
+                  </Link>
+                </Button>
+              </div>
+            )}
           </>
         )}
       </form>

@@ -1,4 +1,18 @@
-# Masterplan — productvolledigheid binnen de bestaande fasen 0–7 (9 dec 2026)
+# Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
+
+## Actueel — nieuwe masterplanopdracht, fase 0 en eerste fase-1-werk
+
+De nieuwe opdracht vervangt de oude fasenummering voor vervolgwerk; historische secties hieronder blijven bewijs, geen actuele toestemming. Startcommit `435b114` staat op de productbranch en in open PR #1, met vijf groene CI-jobs. Werkbranch bij start `edit/ast-SC4NR74Z`; platform terug op productbranch bij latere controle. Geen merge.
+
+- [x] Nulmeting: routes/modules/providers in code geïnventariseerd; beschermd Cloud en geïsoleerde staging alleen gelezen. Staging: acht expliciet gemarkeerde, bevestigde QA-accounts; geen wachtwoord of normale toegang daarmee bewezen. Verslag: `docs/product-completion/current-masterplan/PHASE_0.md`.
+- [x] Eerste fase-1-herstelverbetering: ongeldige herstelknop opent het juiste formulier; vastlopende/geweigerde update geeft zichtbare fout en behoudt invoer. 6/6 interne gerichte tests; 20 publieke browserchecks op desktop/mobiel, waarvan 6 uitsluitend aanmeldgrenzen. Geen auth-POST of mail.
+- [x] Definitieve regressieverificatie: 197 bestanden/1.352 tests groen (exit 0), 6/6 gerichte hersteltests, lint 0 fouten/59 waarschuwingen, laatste platformmelding build OK; bewijs bij de nulmeting. Eerste timeout-run niet als geslaagd gerapporteerd.
+- [ ] Nieuwe commit-CI apart bevestigen na platform-synchronisatie; startcommit 435b114 heeft vijf groene jobs, niet automatisch bewijs voor nieuw werk.
+- [ ] Fase-1-praktijkacceptatie: veilige staging-mailopvang, normale QA-aanmelding, echte bevestiging/herstel/MFA/sessie; benodigde mail- en accounttoegang ontbreekt. Geen directe accountmutaties.
+- [ ] Besluiten 0099–0103 en externe infrastructuur: NIEUWE opdracht verbiedt elke uitvoering zonder aparte toestemming, ook geen heruitvoering op staging. Alleen-lezen nulmeting is geen migratiegoedkeuring.
+- [ ] Fasen 2–18: niet gestart binnen deze nieuwe opdracht. Bestaande implementaties blijven; volledige ingelogde UX, nieuwe echte integraties, vijf sectorreizen, interactieve Nova, accessibility/load en commerciële validatie zijn niet bewezen. Na formele faseafronding wacht op expliciete volgende-fasegoedkeuring.
+
+Geen wijzigingen aan beschermde database, DNS/mailbox/SMTP/OAuth, externe rechten/campagnes, echte betalingen/mails, merge of publicatie.
 
 - [x] Upnova-merktransitie: inventaris goedgekeurd en zichtbare overstap uitgevoerd op 9 dec; domein/mail blijven voorbereid, niet geconfigureerd.
 
