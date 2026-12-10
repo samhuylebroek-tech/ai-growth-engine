@@ -4,7 +4,7 @@
 
 - [x] Eigenaar bevestigt beheer van de afzonderlijke staging-authinstellingen; dit verleent de agent nog geen beheer/API-toegang.
 - [x] Opnieuw guarded read-only stagingcontrole: acht gemarkeerde en bevestigde QA-accounts, e-mailaanmelding aan, automatische bevestiging uit; geen normale QA-credentials of staging-beheertoken aanwezig. Geen auth-POST verstuurd.
-- [ ] Mailtrap Email Testing Sandbox gereedmelding en veilige SMTP-configuratie ontbreken; nooit Email Sending gebruiken. Credentials niet via chat.
+- [x] Eigenaar bevestigt Mailtrap Email Testing Sandbox gereed; zes staging SMTP-/afzendervariabelen via veilige invoer opgeslagen (waarden nooit gelezen of gelogd). Dit is nog geen providerconfiguratie of aflevering.
 - [ ] Alleen staging-auth SMTP koppelen na afgeschermde beheertoegang of door eigenaar ingestelde configuratie; host/poort/afzender, sandbox SMTP-gebruikersnaam/wachtwoord en veilige inboxinzage nodig. Forwarding/relay uit controleren vóór verzending.
 - [ ] Echte provideraflevering aantonen met sandbox-bericht en providerstatus (zonder credentials, herstellinks of tokens in bewijs); daarna normale herstelprocedure voor één bestaand expliciet gemarkeerd QA-account.
 - [ ] Normale login/logout/sessievernieuwing en desktop-/mobiele schrijfreizen onboarding, Bedrijfsbrein, documenten en Nova; behoud na herladen. Geblokkeerd op voorgaande stappen; niet technisch bewijs als geslaagde E2E presenteren.
