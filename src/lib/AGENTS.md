@@ -41,3 +41,4 @@
 - CSV result entry uses bounded Papa Parse, the existing role-checked measurement RPC and exact scoped request read-back; values retain manual provenance and are saved row by row without overwriting existing months.
 - IDs are validated with `z.guid()` (Zod 4), not the strict RFC UUID check, because the database derives some keys from md5; `src/test/zod-upgrade.test.ts` guards this and the minimum Zod version.
 - Website analysis is scoped by pure `website-scope.ts` (registered site + subdomains; one confirmed other domain per day), checked before limits or credits so refusals cost nothing.
+- Company brain overview is pure `src/lib/brain/overview.ts` over the same profile, facts and workspace records Nova reads; provenance (confirmed/external/AI) is never upgraded and unreadable counts are unknown, never zero.

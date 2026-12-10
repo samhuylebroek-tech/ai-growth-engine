@@ -152,7 +152,7 @@ function Profile() {
           )
         }
       />
-      <BrainMap />
+      {q.data && <BrainMap profile={q.data.bp} facts={q.data.facts} complete={q.data.complete} />}
       {q.isLoading && (
         <div role="status" className="py-12 text-sm text-muted-foreground">
           {t("account.profile.loading")}
@@ -254,7 +254,9 @@ function Profile() {
           </div>
         </div>
       )}
-      <h2 className="mb-3 mt-10 font-semibold">{t("account.profile.knowledge")}</h2>
+      <h2 id="facts" className="mb-3 mt-10 scroll-mt-20 font-semibold">
+        {t("account.profile.knowledge")}
+      </h2>
       {q.data && (
         <FactConflicts
           facts={q.data.facts}

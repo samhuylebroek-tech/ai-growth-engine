@@ -842,3 +842,5 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - Referentiearchitectuur goedgekeurd: `docs/product-architecture/UPNOVA_ARCHITECTURE.md`; bouw per fase A–H.
 
 - [ ] Volledig overzicht: functies (werkt/niet), te bouwen, integraties, commercieel, klantreis, campagnes
+
+- [x] Order 2 Bedrijfsbrein: overzicht van 11 kennisonderdelen met herkomst (bevestigd / bronnen / AI) op /app/profile. Open: ingelogde praktijkcontrole (QA-toegang).
