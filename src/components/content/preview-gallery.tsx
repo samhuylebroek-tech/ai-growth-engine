@@ -417,6 +417,7 @@ export function PreviewCard({
               id={`fb-${asset.id}`}
               rows={3}
               maxLength={600}
+              disabled={busy}
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
               placeholder={t("ux.pv.fbPlaceholder")}
@@ -426,10 +427,15 @@ export function PreviewCard({
                 <Sparkles />
                 {busy ? t("ux.pv.working") : t("ux.pv.fbSend")}
               </Button>
-              <Button size="sm" variant="ghost" onClick={() => setMode("idle")}>
+              <Button size="sm" variant="ghost" disabled={busy} onClick={() => setMode("idle")}>
                 {t("ux.pv.cancel")}
               </Button>
             </div>
+            {busy && (
+              <p role="status" aria-live="polite" className="text-xs text-muted-foreground">
+                {t("ux.pv.working")}
+              </p>
+            )}
             <p className="text-[11px] text-muted-foreground">{t("ux.pv.fbCost")}</p>
           </div>
         ) : (

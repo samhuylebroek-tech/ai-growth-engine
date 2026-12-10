@@ -7,3 +7,5 @@
 
 - Preview adoption checks the generation-source revision and a returned row, preserving suggestions on conflicts; copies use frozen IDs and explicit field whitelists with no inherited approval or date.
 - Library and calendar share pure filters in `src/lib/content/library.ts`; route-owned URL state keeps campaign and asset links valid.
+
+- Pending feedback preserves its input and blocks dismissal until the request settles; editor fields keep visible names and icon-only controls have accessible labels.

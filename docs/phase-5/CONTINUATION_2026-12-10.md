@@ -53,6 +53,8 @@ De zeven concrete bevindingen van het read-only onderzoek zijn in code aangepakt
 6. Webhookconfiguratie toont laden/fout/retry; onleesbare deliveryhistorie blijft zichtbaar als fout terwijl bestaande hooks zichtbaar blijven.
 7. Nova verzendt niet tijdens IME-composition of Shift+Enter; gewone Enter behoudt de expliciete vraagflow.
 
+Aansluitende UX-controle: de Content Studio-editor toont blijvende veldnamen, de vergelijking-sluitknop heeft een toegankelijke naam, en feedback annuleren/bewerken is geblokkeerd zolang de expliciete AI-aanvraag loopt. Een live status en regressietest controleren behoud en herstel na weigering. De gerichte aansluitende reeks telt 26/26 groene tests.
+
 Dit is geen volledige WCAG-audit of volledige masterplanacceptatie. Overige schermen en echte ingelogde stromen blijven afzonderlijk te verifiëren.
 
 ## Tests en commits
@@ -62,7 +64,7 @@ Dit is geen volledige WCAG-audit of volledige masterplanacceptatie. Overige sche
 - Echte browser: 6 controles op 1280×1800 en 390×844, voor Content Studio (incl. filter-URL), Nova en integraties. Alle routes vragen normaal aanmelden; geen paginafouten. Dit test alleen de toegangsgrens, NIET de schermen achter aanmelden. Geen inloggegevens, mails of accounts gebruikt.
 - Nieuwste platformcontrole na source/formattering: `build OK` (10 december 2026, 06:02:10 UTC).
 - Eerste volledige regressiereeks: 193 bestanden / 1.339 tests geslaagd, 06:02 UTC. Tijdens deze reeks zijn aansluitende CRM-wijzigingen gedaan; zij hebben aanvullend 28/28 gerichte tests. Dit is daarom nog geen volledige run op de definitieve code. De volgende volledige run wordt op de vastgelegde eindcode gedaan.
-- Definitieve commit en exacte GitHub/CI-status worden na controle toegevoegd. Een eerdere groene CI-run is geen bewijs voor deze wijzigingen.
+- Functionele codecommit: `1ef9cde`. Aansluitende UX-code wordt afzonderlijk vastgelegd; definitieve volledige regressie en exacte GitHub/CI-status volgen na controle. Een eerdere groene CI-run is geen bewijs voor deze wijzigingen.
 
 ## Blijvende blokkades
 

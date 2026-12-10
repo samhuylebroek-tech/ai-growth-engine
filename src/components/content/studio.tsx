@@ -10,6 +10,7 @@ import { collectPages, pageSlice } from "@/lib/pagination";
 import { createDraftWriter } from "@/lib/draft-writer";
 import { contentReviewState } from "@/lib/content-review-state";
 import { PageHeader } from "@/components/app/status";
+import { Field } from "@/components/app/field";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Save, History, GitCompare, RotateCcw, Check, X, PenLine } from "lucide-react";
 import { toast } from "sonner";
@@ -731,14 +732,16 @@ function Editor({
     <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
       <section className="space-y-3 rounded-lg border bg-card p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Input
-            aria-label={tx("marketing.cs.title")}
-            value={form.title}
-            maxLength={200}
-            disabled={!canEdit || actionBusy}
-            onChange={(e) => set("title", e.target.value)}
-            className="text-lg font-medium"
-          />
+          <Field label={tx("marketing.cs.title")} className="w-full">
+            <Input
+              aria-label={tx("marketing.cs.title")}
+              value={form.title}
+              maxLength={200}
+              disabled={!canEdit || actionBusy}
+              onChange={(e) => set("title", e.target.value)}
+              className="text-lg font-medium"
+            />
+          </Field>
           <span className="whitespace-nowrap text-xs text-muted-foreground" aria-live="polite">
             {saveState === "pending"
               ? tx("marketing.cs.saving")
@@ -786,68 +789,78 @@ function Editor({
           </div>
         )}
         <div className="flex flex-wrap gap-2">
-          <select
-            aria-label={tx("marketing.cs.channel")}
-            className={sel}
-            value={form.channel}
-            disabled={!canEdit || actionBusy}
-            onChange={(e) => set("channel", e.target.value)}
-          >
-            {CHANNELS.map((c) => (
-              <option key={c} value={c}>
-                {tx(`marketing.cs.ch.${c}`)}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label={tx("marketing.cs.lifecycle")}
-            className={sel}
-            value={form.status}
-            disabled={!canEdit || actionBusy}
-            onChange={(e) => set("status", e.target.value)}
-          >
-            {["draft", "in_review", "archived"].map((st) => (
-              <option key={st} value={st}>
-                {csLabel(tx, "st", st)}
-              </option>
-            ))}
-          </select>
-          <Input
-            aria-label={tx("marketing.cs.plannedDate")}
-            type="date"
-            className="w-40"
-            value={form.planned_date}
-            disabled={!canEdit || actionBusy}
-            onChange={(e) => set("planned_date", e.target.value)}
-          />
-          <select
-            aria-label={tx("marketing.cs.campaign")}
-            className={sel}
-            value={form.campaign_id}
-            disabled={!canEdit || actionBusy}
-            onChange={(e) => set("campaign_id", e.target.value)}
-          >
-            <option value="">{tx("marketing.cs.noCampaign")}</option>
-            {(data.data.campaigns ?? []).map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.title}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label={tx("marketing.cs.profile")}
-            className={sel}
-            value={form.writing_profile_id}
-            disabled={!canEdit || actionBusy}
-            onChange={(e) => set("writing_profile_id", e.target.value)}
-          >
-            <option value="">{tx("marketing.cs.noProfile")}</option>
-            {(data.data.profiles ?? []).map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
+          <Field label={tx("marketing.cs.channel")}>
+            <select
+              aria-label={tx("marketing.cs.channel")}
+              className={sel}
+              value={form.channel}
+              disabled={!canEdit || actionBusy}
+              onChange={(e) => set("channel", e.target.value)}
+            >
+              {CHANNELS.map((c) => (
+                <option key={c} value={c}>
+                  {tx(`marketing.cs.ch.${c}`)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={tx("marketing.cs.lifecycle")}>
+            <select
+              aria-label={tx("marketing.cs.lifecycle")}
+              className={sel}
+              value={form.status}
+              disabled={!canEdit || actionBusy}
+              onChange={(e) => set("status", e.target.value)}
+            >
+              {["draft", "in_review", "archived"].map((st) => (
+                <option key={st} value={st}>
+                  {csLabel(tx, "st", st)}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={tx("marketing.cs.plannedDate")}>
+            <Input
+              aria-label={tx("marketing.cs.plannedDate")}
+              type="date"
+              className="w-40"
+              value={form.planned_date}
+              disabled={!canEdit || actionBusy}
+              onChange={(e) => set("planned_date", e.target.value)}
+            />
+          </Field>
+          <Field label={tx("marketing.cs.campaign")}>
+            <select
+              aria-label={tx("marketing.cs.campaign")}
+              className={sel}
+              value={form.campaign_id}
+              disabled={!canEdit || actionBusy}
+              onChange={(e) => set("campaign_id", e.target.value)}
+            >
+              <option value="">{tx("marketing.cs.noCampaign")}</option>
+              {(data.data.campaigns ?? []).map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.title}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={tx("marketing.cs.profile")}>
+            <select
+              aria-label={tx("marketing.cs.profile")}
+              className={sel}
+              value={form.writing_profile_id}
+              disabled={!canEdit || actionBusy}
+              onChange={(e) => set("writing_profile_id", e.target.value)}
+            >
+              <option value="">{tx("marketing.cs.noProfile")}</option>
+              {(data.data.profiles ?? []).map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </Field>
         </div>
         {canEdit && (
           <DraftPanel
@@ -901,15 +914,17 @@ function Editor({
                 : csLabel(tx, "dec", state);
           })()}
         </p>
-        <Textarea
-          aria-label={tx("marketing.cs.content")}
-          value={form.draft_body}
-          maxLength={100000}
-          disabled={!canEdit || actionBusy}
-          onChange={(e) => set("draft_body", e.target.value)}
-          className="min-h-[360px] font-[inherit] leading-relaxed"
-          placeholder={tx("marketing.cs.writePh")}
-        />
+        <Field label={tx("marketing.cs.content")}>
+          <Textarea
+            aria-label={tx("marketing.cs.content")}
+            value={form.draft_body}
+            maxLength={100000}
+            disabled={!canEdit || actionBusy}
+            onChange={(e) => set("draft_body", e.target.value)}
+            className="min-h-[360px] font-[inherit] leading-relaxed"
+            placeholder={tx("marketing.cs.writePh")}
+          />
+        </Field>
         {canEdit && (
           <div className="flex flex-wrap gap-2">
             <Input
@@ -941,7 +956,12 @@ function Editor({
           <div className="rounded-md border">
             <div className="flex items-center justify-between border-b px-3 py-2 text-sm">
               <span>{tx("marketing.cs.comparing", { n: cmp.version_no })}</span>
-              <Button size="sm" variant="ghost" onClick={() => setCompare(null)}>
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label={tx("marketing.cs.close")}
+                onClick={() => setCompare(null)}
+              >
                 <X className="h-4 w-4" />
               </Button>
             </div>

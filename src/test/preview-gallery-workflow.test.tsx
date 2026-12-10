@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PreviewCard } from "@/components/content/preview-gallery";
 const db = vi.hoisted(() => ({
   run: vi.fn(),
@@ -60,6 +60,29 @@ describe("preview suggestion persistence (mocked transport, no AI or authenticat
     db.invalidate.mockResolvedValue(undefined);
   });
   afterEach(cleanup);
+  it("keeps feedback visible and blocks cancellation while a request is pending", async () => {
+    let finish: ((value: unknown) => void) | undefined;
+    db.run.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    render(<PreviewCard {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Give feedback" }));
+    fireEvent.change(screen.getByLabelText("What would you like to change?"), {
+      target: { value: "Keep my feedback" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Ask for a new version" }));
+    await waitFor(() => expect(db.run).toHaveBeenCalledOnce());
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+    expect(screen.getByLabelText("What would you like to change?")).toHaveValue("Keep my feedback");
+    expect(screen.getByRole("status")).toHaveTextContent("Working on it");
+    await act(async () => {
+      finish?.({ ok: false, error: "unavailable" });
+    });
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeEnabled();
+    expect(screen.getByLabelText("What would you like to change?")).toHaveValue("Keep my feedback");
+  });
   it("requires the source revision and a receipt, then refreshes all affected views", async () => {
     const view = render(<PreviewCard {...props} />);
     await suggestion();
