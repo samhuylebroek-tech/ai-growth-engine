@@ -7,7 +7,7 @@
 - [x] Correcties worden nieuwe beoordeelbare feiten met verwijzing naar het oorspronkelijke feit; originele waarde/bron blijven behouden en bestaande conflictoplossing bewaart de beslissing. Onboarding behoudt ongewijzigde document-/externe bronnen; Nova krijgt begrensde bronverwijzingen. Geen migratie.
 - [x] Kanaalstatussen bij leesfouten niet langer als niet gekoppeld; volledige aanvraaglezing, dubbelklikbeveiliging, retries, expliciete lege historiek en eerlijke GA4/GSC/HubSpot/CRM-beschrijvingen. Geen gesimuleerde koppeling als operationeel gepresenteerd.
 - [x] 218 bestanden/1.473 tests groen; typecontrole, lint (0 fouten/58 waarschuwingen), volledige build en opmaak groen. 24/24 desktop-/mobiele aanmeldgrens- en reloadcontroles; 21/21 terugrollende staging suites, 147 tabellen ongewijzigd, authMutations=0.
-- [ ] Commits, GitHub-synchronisatie en exacte CI-status afsluitend controleren; eindrapport per reis met geslaagd/gedeeltelijk/geblokkeerd/niet getest en concreet bewijs.
+- [x] Implementatiecommit `927699855ccf942ad9455d606d7e2258622e4caa`; directe controle: nog niet gesynchroniseerd en geen eigen CI-run, GitHub-head toen `71c2967`. Eindrapport `docs/product-completion/FINAL_END_TO_END_ACCEPTANCE_2026-12-11.md`; documentatiecommit en laatste CI afzonderlijk controleren.
 - [ ] Geblokkeerde acceptatie: normale staging-QA-login en gehoste Mailtrap-aflevering; eigenaar vroeg waarom SMTP nodig is en kreeg uitleg, geen bevestiging van voltooide configuratie. Geen migraties, productieacties, externe verzendingen, advertenties, betalingen, account-/rechtenwijzigingen, merge, publicatie of deployment.
 
 ## Actueel — centrale productafronding
