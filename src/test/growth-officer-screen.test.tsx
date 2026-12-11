@@ -174,6 +174,16 @@ describe("Nova conversation screen (mocked data and server, not authenticated E2
     fireEvent.click(screen.getByRole("button", { name: /^Send$/ }));
     await waitFor(() => expect(state.ask).toHaveBeenCalledOnce());
     expect(state.ask.mock.calls[0]?.[0].data.publicResearchQuery).toBe("Belgian fitness market");
+    fireEvent.change(screen.getByLabelText("Public search region"), { target: { value: "BE" } });
+    fireEvent.change(screen.getByLabelText("Question for Nova"), {
+      target: { value: "Compare the Belgian sources" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Send$/ }));
+    await waitFor(() => expect(state.ask).toHaveBeenCalledTimes(2));
+    expect(state.ask.mock.calls[1]?.[0].data).toMatchObject({
+      publicResearchQuery: "Belgian fitness market",
+      publicResearchCountry: "BE",
+    });
     expect(state.deep).not.toHaveBeenCalled();
   });
   it("does not submit an empty public query and clears consent for a new conversation", () => {

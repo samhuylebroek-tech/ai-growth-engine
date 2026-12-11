@@ -60,9 +60,17 @@ export function ExternalActions({ initialTask }: { initialTask?: string }) {
     );
   if (q.isError || !q.data)
     return (
-      <p role="alert" className="text-sm text-destructive">
-        {t("xa.loadFailed")}
-      </p>
+      <div role="alert" className="text-sm text-destructive">
+        <p>{t("xa.loadFailed")}</p>
+        <Button
+          variant="link"
+          size="sm"
+          className="mt-1 h-auto px-0"
+          onClick={() => void q.refetch()}
+        >
+          {t("pages.int.retry")}
+        </Button>
+      </div>
     );
   const d = q.data;
   const shown = d.actions.filter(
@@ -754,7 +762,19 @@ function Details({ a, payload }: { a: ExternalActionRow; payload: Record<string,
         {h.isLoading ? (
           <p className="text-muted-foreground">{t("xa.loading")}</p>
         ) : h.isError ? (
-          <p className="text-destructive">{t("xa.loadFailed")}</p>
+          <div>
+            <p className="text-destructive">{t("xa.loadFailed")}</p>
+            <Button
+              variant="link"
+              size="sm"
+              className="h-auto px-0"
+              onClick={() => void h.refetch()}
+            >
+              {t("pages.int.retry")}
+            </Button>
+          </div>
+        ) : !h.data?.length ? (
+          <p className="text-muted-foreground">{t("xa.historyEmpty")}</p>
         ) : (
           <ol className="space-y-1">
             {(h.data ?? []).map((e) => (

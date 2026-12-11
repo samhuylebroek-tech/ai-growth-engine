@@ -10,9 +10,13 @@ export const ux = defineArea("ux", {
       "Confirmed answers disagree. Resolve this in Company brain before relying on this topic.",
     "ux.research.live": "Include public web research",
     "ux.research.publicQuery": "Public search query",
+    "ux.research.publicCountry": "Public search region",
+    "ux.research.publicCountryAny": "No country filter",
+    "ux.research.publicCountryNote":
+      "This optional filter only guides retrieval. Nova must still check whether each source actually covers your sector and region.",
     "ux.research.publicPlaceholder": "Example: Belgian fitness market trends",
     "ux.research.publicNotice":
-      "Only this query is sent to Firecrawl. Use public terms, not private company information. Up to five search excerpts are retrieved; full pages are not read. Sources are saved with the answer, not confirmed as business facts. Search uses Lovable credits (4 per 1,000 Firecrawl credits; 2 on Business), in addition to Nova’s AI credits.",
+      "Only this query and optional country filter are sent to Firecrawl. Use public terms, not private company information. Up to five search excerpts are retrieved; full pages are not read. Sources are saved with the answer, not confirmed as business facts. Search uses Lovable credits (4 per 1,000 Firecrawl credits; 2 on Business), in addition to Nova’s AI credits.",
 
     "ux.research.sector": "Research perspective",
     "ux.research.generic": "General / mixed business",
@@ -271,9 +275,13 @@ export const ux = defineArea("ux", {
       "Bevestigde antwoorden spreken elkaar tegen. Los dit op in Bedrijfsbrein voordat je op dit onderwerp vertrouwt.",
     "ux.research.live": "Publiek webonderzoek toevoegen",
     "ux.research.publicQuery": "Publieke zoekopdracht",
+    "ux.research.publicCountry": "Publieke zoekregio",
+    "ux.research.publicCountryAny": "Geen landfilter",
+    "ux.research.publicCountryNote":
+      "Dit optionele filter stuurt alleen het zoeken bij. Nova moet nog steeds controleren of elke bron jouw sector en regio echt dekt.",
     "ux.research.publicPlaceholder": "Bijvoorbeeld: Belgische fitnessmarkt trends",
     "ux.research.publicNotice":
-      "Alleen deze zoekopdracht gaat naar Firecrawl. Gebruik publieke termen, geen vertrouwelijke bedrijfsinformatie. Maximaal vijf zoekfragmenten worden opgehaald; volledige pagina’s worden niet gelezen. Bronnen worden bij het antwoord bewaard, niet als bedrijfsfeiten bevestigd. Onderzoek gebruikt Lovable-credits (4 per 1.000 Firecrawl-credits; 2 op Business), naast Nova’s AI-credits.",
+      "Alleen deze zoekopdracht en het optionele landfilter gaan naar Firecrawl. Gebruik publieke termen, geen vertrouwelijke bedrijfsinformatie. Maximaal vijf zoekfragmenten worden opgehaald; volledige pagina’s worden niet gelezen. Bronnen worden bij het antwoord bewaard, niet als bedrijfsfeiten bevestigd. Onderzoek gebruikt Lovable-credits (4 per 1.000 Firecrawl-credits; 2 op Business), naast Nova’s AI-credits.",
 
     "ux.research.sector": "Onderzoeksperspectief",
     "ux.research.generic": "Algemeen / gemengd bedrijf",
@@ -537,9 +545,13 @@ export const ux = defineArea("ux", {
       "Des réponses confirmées se contredisent. Résolvez cela dans les connaissances de l’entreprise avant de vous appuyer sur ce sujet.",
     "ux.research.live": "Ajouter une recherche web publique",
     "ux.research.publicQuery": "Requête de recherche publique",
+    "ux.research.publicCountry": "Région de recherche publique",
+    "ux.research.publicCountryAny": "Aucun filtre de pays",
+    "ux.research.publicCountryNote":
+      "Ce filtre facultatif guide uniquement la recherche. Nova doit encore vérifier que chaque source couvre réellement votre secteur et votre région.",
     "ux.research.publicPlaceholder": "Exemple : tendances du marché belge du fitness",
     "ux.research.publicNotice":
-      "Seule cette requête est envoyée à Firecrawl. Utilisez des termes publics, pas des informations confidentielles. Cinq extraits au maximum sont récupérés ; les pages complètes ne sont pas lues. Les sources sont conservées avec la réponse, jamais confirmées comme faits. La recherche utilise des crédits Lovable (4 pour 1 000 crédits Firecrawl ; 2 sur Business), en plus des crédits IA de Nova.",
+      "Seules cette requête et l’option de pays sont envoyées à Firecrawl. Utilisez des termes publics, pas des informations confidentielles. Cinq extraits au maximum sont récupérés ; les pages complètes ne sont pas lues. Les sources sont conservées avec la réponse, jamais confirmées comme faits. La recherche utilise des crédits Lovable (4 pour 1 000 crédits Firecrawl ; 2 sur Business), en plus des crédits IA de Nova.",
 
     "ux.research.sector": "Perspective de recherche",
     "ux.research.generic": "Entreprise générale / mixte",

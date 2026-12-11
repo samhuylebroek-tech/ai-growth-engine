@@ -43,6 +43,7 @@ import { ConversationHistoryStatus } from "@/components/app/conversation-history
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/app/field";
 import { newestFirst, readFactPages } from "@/lib/facts-read";
+import type { PublicResearchCountry } from "@/lib/public-research";
 
 export const Route = createFileRoute("/_authenticated/app/growth-officer")({
   validateSearch: z.object({ conversation: z.string().optional() }),
@@ -83,6 +84,7 @@ export function GrowthOfficer() {
   const [deepAnalysis, setDeepAnalysis] = useState(false);
   const [publicResearch, setPublicResearch] = useState(false);
   const [publicQuery, setPublicQuery] = useState("");
+  const [publicCountry, setPublicCountry] = useState<PublicResearchCountry | "">("");
   const end = useRef<HTMLDivElement>(null);
   const restoredDraft = useRef<string | null>(null);
   const [executionContext, setExecutionContext] = useState<ExecutionRef[]>([]);
@@ -103,6 +105,7 @@ export function GrowthOfficer() {
     setExecutionContext([]);
     setPublicResearch(false);
     setPublicQuery("");
+    setPublicCountry("");
     const question = consumeGrowthDraft(sessionStorage, orgId, workspaceId);
     setText(question);
     setExecutionContext(consumeGrowthContext(sessionStorage, orgId, workspaceId, question));
@@ -233,6 +236,9 @@ export function GrowthOfficer() {
                 message,
                 executionContext,
                 ...(publicResearch ? { publicResearchQuery: publicQuery.trim() } : {}),
+                ...(publicResearch && publicCountry
+                  ? { publicResearchCountry: publicCountry }
+                  : {}),
               }),
               () => crypto.randomUUID(),
             ),
@@ -240,6 +246,7 @@ export function GrowthOfficer() {
             message,
             executionContext,
             ...(publicResearch ? { publicResearchQuery: publicQuery.trim() } : {}),
+            ...(publicResearch && publicCountry ? { publicResearchCountry: publicCountry } : {}),
           },
         });
         if (restoredDraft.current !== requestScope) return;
@@ -274,6 +281,7 @@ export function GrowthOfficer() {
     setDeepAnalysis(false);
     setPublicResearch(false);
     setPublicQuery("");
+    setPublicCountry("");
     setPending(null);
   }
   const allowed = can(o.workspaceRole, "ai.use");
@@ -571,6 +579,28 @@ export function GrowthOfficer() {
                         onChange={(e) => setPublicQuery(e.target.value)}
                         placeholder={t("ux.research.publicPlaceholder")}
                       />
+                    </Field>
+                    <Field
+                      label={t("ux.research.publicCountry")}
+                      hint={t("ux.research.publicCountryNote")}
+                    >
+                      <select
+                        aria-label={t("ux.research.publicCountry")}
+                        value={publicCountry}
+                        disabled={busy}
+                        onChange={(e) =>
+                          setPublicCountry(e.target.value as PublicResearchCountry | "")
+                        }
+                        className="min-h-11 w-full rounded-md border border-input bg-background px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <option value="">{t("ux.research.publicCountryAny")}</option>
+                        <option value="BE">BE</option>
+                        <option value="NL">NL</option>
+                        <option value="FR">FR</option>
+                        <option value="DE">DE</option>
+                        <option value="GB">GB</option>
+                        <option value="US">US</option>
+                      </select>
                     </Field>
                     <p className="text-xs text-muted-foreground">{t("ux.research.publicNotice")}</p>
                   </div>

@@ -1,8 +1,18 @@
 import { DISCOVERY_FIELDS, type DiscoveryFact } from "@/lib/discovery";
 import type { ProfileLike } from "@/lib/business-understanding";
 
-export type ConfirmedDiscoveryFact = DiscoveryFact & { accepted: true };
+export type OriginalFactSource = {
+  id: string;
+  value: string;
+  source_type: string;
+  source_ref: string | null;
+};
+export type ConfirmedDiscoveryFact = DiscoveryFact & {
+  accepted: true;
+  original: OriginalFactSource | null;
+};
 export type DiscoveryFactRow = {
+  id: string;
   key: string;
   value: string;
   source_type: string;
@@ -33,30 +43,52 @@ const text = (value: unknown) =>
       ? value.trim()
       : "";
 
+/** Keep unchanged provenance; a changed value becomes a new user correction, never a rewritten source. */
+export function discoverySource(fact: DiscoveryFact & { original?: OriginalFactSource | null }) {
+  if (fact.original && fact.original.value === fact.value)
+    return {
+      source_type: fact.original.source_type,
+      source_ref: fact.original.source_ref,
+    };
+  if (fact.original)
+    return {
+      source_type: "user",
+      source_ref: `Customer correction of fact ${fact.original.id}`,
+    };
+  return {
+    source_type: fact.source
+      ? fact.provenance === "assumption"
+        ? "ai_assumption"
+        : "website"
+      : "user",
+    source_ref: fact.source || "Customer confirmation",
+  };
+}
+
 /**
  * Restore every confirmed discovery field when the basics editor reopens. Profile columns win;
- * fields that live only as business facts (positioning, tone, USPs, channels and identity) are
- * restored from the newest confirmed fact. Unverified source/AI claims are never silently accepted.
+ * fields that live only as business facts retain their original identity and provenance so an
+ * unchanged save cannot rename a document/external source and a changed save can add a correction.
  */
 export function confirmedDiscoveryFacts(
   profile: ProfileLike | undefined,
   facts: readonly DiscoveryFactRow[],
 ): ConfirmedDiscoveryFact[] {
-  return DISCOVERY_FIELDS.flatMap((field) => {
+  const restored: ConfirmedDiscoveryFact[] = [];
+  for (const field of DISCOVERY_FIELDS) {
     if (PROFILE_FIELDS.has(field.key)) {
       const value = text(profile?.[field.key as keyof NonNullable<ProfileLike>]);
-      return value
-        ? [
-            {
-              key: field.key,
-              value,
-              confidence: 1,
-              source: "",
-              provenance: "extracted" as const,
-              accepted: true as const,
-            },
-          ]
-        : [];
+      if (value)
+        restored.push({
+          key: field.key,
+          value,
+          confidence: 1,
+          source: "",
+          provenance: "extracted",
+          accepted: true,
+          original: null,
+        });
+      continue;
     }
     const names = new Set([field.key, field.label].map((name) => name.trim().toLowerCase()));
     const fact = [...facts]
@@ -67,20 +99,21 @@ export function confirmedDiscoveryFacts(
           !!candidate.value.trim(),
       )
       .sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""))[0];
-    return fact
-      ? [
-          {
-            key: field.key,
-            value: fact.value.trim(),
-            confidence: fact.confidence ?? 1,
-            source: /^https?:\/\//i.test(fact.source_ref ?? "") ? (fact.source_ref ?? "") : "",
-            provenance:
-              fact.source_type === "ai_assumption"
-                ? ("assumption" as const)
-                : ("extracted" as const),
-            accepted: true as const,
-          },
-        ]
-      : [];
-  });
+    if (fact)
+      restored.push({
+        key: field.key,
+        value: fact.value.trim(),
+        confidence: fact.confidence ?? 1,
+        source: /^https?:\/\//i.test(fact.source_ref ?? "") ? (fact.source_ref ?? "") : "",
+        provenance: fact.source_type === "ai_assumption" ? "assumption" : "extracted",
+        accepted: true,
+        original: {
+          id: fact.id,
+          value: fact.value.trim(),
+          source_type: fact.source_type,
+          source_ref: fact.source_ref,
+        },
+      });
+  }
+  return restored;
 }

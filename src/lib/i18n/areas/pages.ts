@@ -36,12 +36,14 @@ export const pages = defineArea("pages", {
     "pages.int.cat.revenue": "Revenue",
     "pages.int.c.website": "Analyze your public website.",
     "pages.int.c.documents": "PDF, Word, Excel, CSV and text files.",
-    "pages.int.c.google_analytics": "Traffic, conversions and audiences.",
-    "pages.int.c.search_console": "Search queries, rankings and indexing.",
+    "pages.int.c.google_analytics": "Read-only monthly import of sessions and key events.",
+    "pages.int.c.search_console":
+      "Read-only clicks, impressions, CTR and average position; no indexing changes.",
     "pages.int.c.meta_ads": "Facebook and Instagram campaigns.",
     "pages.int.c.google_ads": "Search and display campaigns.",
     "pages.int.c.linkedin": "Company page posts and analytics.",
-    "pages.int.c.hubspot": "Contacts, deals and pipelines.",
+    "pages.int.c.hubspot":
+      "Read-only monthly import of closed-won deal counts and amounts; no contact or pipeline sync.",
     "pages.int.c.mailchimp": "Audiences and campaigns.",
     "pages.int.c.stripe": "Revenue and subscription data.",
     "pages.int.c.shopify": "Orders, products and customers.",
@@ -243,13 +245,14 @@ export const pages = defineArea("pages", {
     "pages.int.c.website": "Analyseer je publieke website.",
     "pages.int.c.documents": "PDF-, Word-, Excel-, CSV- en tekstbestanden.",
     "pages.int.c.google_analytics":
-      "Websitebezoeken, gewenste acties van bezoekers en doelgroepen.",
+      "Alleen-lezen maandimport van sessies en belangrijke gebeurtenissen.",
     "pages.int.c.search_console":
-      "Zoekopdrachten, plaatsen in zoekresultaten en opname van pagina's in Google.",
+      "Alleen-lezen klikken, vertoningen, CTR en gemiddelde positie; geen indexatiewijzigingen.",
     "pages.int.c.meta_ads": "Facebook- en Instagramcampagnes.",
     "pages.int.c.google_ads": "Zoek- en displaycampagnes.",
     "pages.int.c.linkedin": "Berichten en cijfers van je bedrijfspagina.",
-    "pages.int.c.hubspot": "Contacten, deals en pijplijnen.",
+    "pages.int.c.hubspot":
+      "Alleen-lezen maandimport van aantallen en bedragen gewonnen deals; geen contact- of pijplijnsynchronisatie.",
     "pages.int.c.mailchimp": "Doelgroepen en campagnes.",
     "pages.int.c.stripe": "Omzet- en abonnementsgegevens.",
     "pages.int.c.shopify": "Bestellingen, producten en klanten.",
@@ -456,12 +459,15 @@ export const pages = defineArea("pages", {
     "pages.int.cat.revenue": "Chiffre d’affaires",
     "pages.int.c.website": "Analysez votre site web public.",
     "pages.int.c.documents": "Fichiers PDF, Word, Excel, CSV et texte.",
-    "pages.int.c.google_analytics": "Trafic, conversions et audiences.",
-    "pages.int.c.search_console": "Requêtes, positions et indexation.",
+    "pages.int.c.google_analytics":
+      "Import mensuel en lecture seule des sessions et événements clés.",
+    "pages.int.c.search_console":
+      "Clics, impressions, CTR et position moyenne en lecture seule ; aucune modification d’indexation.",
     "pages.int.c.meta_ads": "Campagnes Facebook et Instagram.",
     "pages.int.c.google_ads": "Campagnes de recherche et display.",
     "pages.int.c.linkedin": "Publications et statistiques de la page entreprise.",
-    "pages.int.c.hubspot": "Contacts, affaires et pipelines.",
+    "pages.int.c.hubspot":
+      "Import mensuel en lecture seule des nombres et montants d’affaires gagnées ; aucune synchronisation des contacts ou pipelines.",
     "pages.int.c.mailchimp": "Audiences et campagnes.",
     "pages.int.c.stripe": "Données de revenus et d’abonnements.",
     "pages.int.c.shopify": "Commandes, produits et clients.",

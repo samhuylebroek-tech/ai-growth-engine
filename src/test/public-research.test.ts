@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   parsePublicResearch,
+  publicResearchCountry,
   publicResearchQuery,
   researchContext,
   researchReceipt,
@@ -86,6 +87,27 @@ describe("explicit public research — fixtures are not live research proof", ()
       limit: 5,
     });
     expect(fetcher).toHaveBeenCalledOnce();
+  });
+  it("refuses an unsupported country instead of silently broadening or misrouting the search", () => {
+    expect(publicResearchCountry.safeParse("XX").success).toBe(false);
+    expect(publicResearchCountry.safeParse("BE").success).toBe(true);
+  });
+  it("sends an explicitly chosen public country filter and preserves it in the source register", async () => {
+    vi.stubEnv("FIRECRAWL_API_KEY", "fixture-connection");
+    vi.stubEnv("LOVABLE_API_KEY", "fixture-workspace");
+    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(result)));
+    vi.stubGlobal("fetch", fetcher);
+    const research = await searchPublicWeb("Belgian fitness market", "BE");
+    expect(JSON.parse(fetcher.mock.calls[0]?.[1].body)).toEqual({
+      query: "Belgian fitness market",
+      limit: 5,
+      country: "BE",
+    });
+    expect(research.country).toBe("BE");
+    expect(researchReceipt(research)).toContain(" · BE");
+    expect(researchContext(research)).toContain(
+      "does not prove that a source is geographically relevant",
+    );
   });
   it("requires configuration before fetching", async () => {
     vi.stubEnv("FIRECRAWL_API_KEY", "");

@@ -3,6 +3,7 @@ import { decideWebsiteScope, hostOf, isSameSite, WEBSITE_SCOPE_MESSAGES } from "
 import { CLAIM_RULE } from "@/lib/claims";
 import { RESEARCH_ANALYSIS_RULE, STRATEGY_ANALYSIS_RULE } from "@/lib/research-analysis";
 import {
+  publicResearchCountry,
   publicResearchQuery,
   researchContext,
   researchReceipt,
@@ -327,6 +328,7 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
         executionContext: executionSelectionSchema,
         message: z.string().trim().min(1).max(4000),
         publicResearchQuery: publicResearchQuery.optional(),
+        publicResearchCountry: publicResearchCountry.optional(),
       })
       .parse(d),
   )
@@ -365,6 +367,9 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
             conversationId: data.conversationId,
             executionContext: data.executionContext,
             ...(data.publicResearchQuery ? { publicResearchQuery: data.publicResearchQuery } : {}),
+            ...(data.publicResearchCountry
+              ? { publicResearchCountry: data.publicResearchCountry }
+              : {}),
           },
           _proof: accountingProof(),
         });
@@ -393,7 +398,7 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
           const limited = await takeLimit(sb, "seo", data.workspaceId);
           if (limited) throw new Error(limited);
           const { searchPublicWeb } = await import("@/lib/public-research.server");
-          research = await searchPublicWeb(data.publicResearchQuery);
+          research = await searchPublicWeb(data.publicResearchQuery, data.publicResearchCountry);
         }
 
         // Fixed keyword rules (no AI) pick the sections the question is about; a follow-up borrows the asker's previous message.

@@ -101,9 +101,17 @@ export function IntegrationHub() {
     );
   if (q.isError || !q.data)
     return (
-      <p role="alert" className="mb-8 text-xs text-destructive">
-        {t("xa.loadFailed")}
-      </p>
+      <div role="alert" className="mb-8 text-xs text-destructive">
+        <p>{t("xa.loadFailed")}</p>
+        <Button
+          variant="link"
+          size="sm"
+          className="mt-1 h-auto px-0"
+          onClick={() => void q.refetch()}
+        >
+          {t("pages.int.retry")}
+        </Button>
+      </div>
     );
   const d = q.data;
   const now = new Date();

@@ -1,11 +1,14 @@
 import { z } from "zod";
 import { validatePublicUrl } from "@/lib/security/url";
 
-/** Only this explicitly supplied public query is sent to the search provider. */
+/** Only these explicitly supplied public search settings are sent to the provider. */
 export const publicResearchQuery = z.string().trim().min(3).max(300);
+export const publicResearchCountry = z.enum(["BE", "NL", "FR", "DE", "GB", "US"]);
+export type PublicResearchCountry = z.infer<typeof publicResearchCountry>;
 export type PublicResearch = {
   query: string;
   searchedAt: string;
+  country?: PublicResearchCountry;
   sources: { ref: string; title: string; url: string; excerpt: string }[];
 };
 const responseSchema = z.object({
@@ -29,8 +32,10 @@ export function parsePublicResearch(
   raw: unknown,
   query: string,
   searchedAt: string,
+  country?: PublicResearchCountry,
 ): PublicResearch {
   const data = responseSchema.parse(raw);
+  const checkedCountry = country ? publicResearchCountry.parse(country) : undefined;
   const seen = new Set<string>();
   const sources: PublicResearch["sources"] = [];
   for (const row of data.data.web) {
@@ -47,7 +52,12 @@ export function parsePublicResearch(
     });
     if (sources.length === 5) break;
   }
-  return { query: publicResearchQuery.parse(query), searchedAt, sources };
+  return {
+    query: publicResearchQuery.parse(query),
+    searchedAt,
+    ...(checkedCountry ? { country: checkedCountry } : {}),
+    sources,
+  };
 }
 
 export function researchContext(research: PublicResearch): string {
@@ -55,7 +65,7 @@ export function researchContext(research: PublicResearch): string {
     ...research,
     evidenceClass: "external search excerpts, not verified business facts",
     limitation:
-      "Search excerpts only. Full pages not read. Search time is not publication time; relevance and freshness are unverified.",
+      "Search excerpts only. Full pages not read. Search time is not publication time; relevance and freshness are unverified. A country filter guides retrieval but does not prove that a source is geographically relevant.",
   });
 }
 const plain = (text: string) => text.replace(/[\\[\]<>*_`#\r\n]/g, " ");
@@ -68,5 +78,5 @@ export function researchReceipt(
     limitation: "Search excerpts only; not independently verified.",
   },
 ): string {
-  return `\n\n---\n\n<!-- upnova-public-research -->\n### ${plain(labels.title)}\n\n${plain(research.query)} · ${research.searchedAt}\n\n${research.sources.length ? research.sources.map((s) => `- ${s.ref}: [${plain(s.title)}](<${s.url.replace(/[<>]/g, "")}>)`).join("\n") : plain(labels.empty)}\n\n${plain(labels.limitation)}`;
+  return `\n\n---\n\n<!-- upnova-public-research -->\n### ${plain(labels.title)}\n\n${plain(research.query)} · ${research.searchedAt}${research.country ? ` · ${research.country}` : ""}\n\n${research.sources.length ? research.sources.map((s) => `- ${s.ref}: [${plain(s.title)}](<${s.url.replace(/[<>]/g, "")}>)`).join("\n") : plain(labels.empty)}\n\n${plain(labels.limitation)}`;
 }

@@ -166,6 +166,9 @@ export function Integrations() {
         </>
       )}
       <ChannelHub
+        connectionsLoading={connections.isLoading}
+        connectionsError={connections.isError}
+        onRetryConnections={() => void connections.refetch()}
         connected={
           new Set(
             [...(connections.data?.rows.values() ?? [])]
@@ -227,6 +230,11 @@ export function Integrations() {
           ))}
         </select>
       </div>
+      {!items.length && (
+        <p className="mb-6 rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground">
+          {tx("pages.int.noMatch")}
+        </p>
+      )}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {items.map((c) => (
           <article key={c.key} className="rounded-lg border border-border bg-card p-5">

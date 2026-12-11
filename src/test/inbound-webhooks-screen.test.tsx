@@ -58,5 +58,11 @@ describe("inbound webhook read status (mocked data)", () => {
     render(<InboundWebhooks />);
     expect(screen.getByRole("listitem")).toHaveTextContent("Existing hook");
     expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.queryByText("No deliveries recorded yet.")).not.toBeInTheDocument();
+  });
+  it("shows an empty delivery history only after a successful read", () => {
+    render(<InboundWebhooks />);
+    expect(screen.getByText("No deliveries recorded yet.")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

@@ -27,6 +27,10 @@ export const kh = defineArea("kh", {
     "kh.s.test": "Test mode available",
     "kh.s.requested": "Requested",
     "kh.s.open": "Not linked yet",
+    "kh.unavailable":
+      "Channel statuses are unavailable until both reads succeed. No connection or request state is assumed.",
+    "kh.requestsFailed":
+      "Connection requests could not be read. Existing requests may be hidden; retry before adding another.",
     "kh.connect": "Set up below",
     "kh.tryTest": "Try in test mode",
     "kh.request": "Request this connection",
@@ -83,6 +87,10 @@ export const kh = defineArea("kh", {
     "kh.s.test": "Testmodus beschikbaar",
     "kh.s.requested": "Aangevraagd",
     "kh.s.open": "Nog niet gekoppeld",
+    "kh.unavailable":
+      "Kanaalstatussen zijn pas bekend als beide lezingen slagen. Er wordt geen koppeling of aanvraag aangenomen.",
+    "kh.requestsFailed":
+      "Koppelingsaanvragen konden niet worden gelezen. Bestaande aanvragen kunnen ontbreken; probeer opnieuw voordat je er een toevoegt.",
     "kh.connect": "Hieronder instellen",
     "kh.tryTest": "Probeer in testmodus",
     "kh.request": "Koppeling aanvragen",
@@ -139,6 +147,10 @@ export const kh = defineArea("kh", {
     "kh.s.test": "Mode test disponible",
     "kh.s.requested": "Demandé",
     "kh.s.open": "Pas encore relié",
+    "kh.unavailable":
+      "Les statuts des canaux ne sont connus qu’après deux lectures réussies. Aucune connexion ou demande n’est supposée.",
+    "kh.requestsFailed":
+      "Impossible de lire les demandes de connexion. Des demandes existantes peuvent manquer ; réessayez avant d’en ajouter une.",
     "kh.connect": "Configurer ci-dessous",
     "kh.tryTest": "Essayer en mode test",
     "kh.request": "Demander cette connexion",

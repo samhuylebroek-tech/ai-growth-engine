@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { confirmedDiscoveryFacts } from "@/lib/onboarding/discovery-draft";
+import { confirmedDiscoveryFacts, discoverySource } from "@/lib/onboarding/discovery-draft";
 
 const fact = (key: string, value: string, verified = true, created_at = "2026-12-01") => ({
+  id: "a0000000-0000-4000-8000-000000000001",
   key,
   value,
   verified,
@@ -33,6 +34,26 @@ describe("confirmed basics draft restoration", () => {
     expect(
       confirmedDiscoveryFacts(null, [fact("Brand positioning", "Uncertain claim", false)]),
     ).toEqual([]);
+  });
+
+  it("preserves a non-URL source for unchanged saves and creates a user correction for changes", () => {
+    const original = {
+      ...fact("Brand positioning", "Original sourced wording"),
+      source_type: "document",
+      source_ref: "document:strategy-deck",
+    };
+    const row = confirmedDiscoveryFacts(null, [original]).find((f) => f.key === "positioning");
+    if (!row) throw new Error("Missing restored positioning fact");
+    expect(discoverySource(row)).toEqual({
+      source_type: "document",
+      source_ref: "document:strategy-deck",
+    });
+    expect(discoverySource({ ...row, value: "Corrected wording" })).toEqual({
+      source_type: "user",
+      source_ref: "Customer correction of fact a0000000-0000-4000-8000-000000000001",
+    });
+    expect(original.value).toBe("Original sourced wording");
+    expect(original.source_ref).toBe("document:strategy-deck");
   });
 
   it("uses profile columns for stored profile fields and the newest confirmed auxiliary fact", () => {

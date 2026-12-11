@@ -146,18 +146,25 @@ function Profile() {
       setPending(null);
     }
   }
-  async function saveFact(id: string) {
-    if (!value.trim() || pending) return;
-    setPending(`save:${id}`);
+  async function saveFact(fact: { id: string; key: string }) {
+    if (!o.org || !ws || !value.trim() || pending) return;
+    setPending(`save:${fact.id}`);
     try {
-      const { error } = await supabase
-        .from("business_facts")
-        .update({ value: value.trim(), verified: false })
-        .eq("id", id);
+      // A correction is a new reviewable user fact. The original value and source stay intact;
+      // the existing conflict decision flow records the eventual keep/reject decision.
+      const { error } = await supabase.from("business_facts").insert({
+        org_id: o.org.id,
+        workspace_id: ws,
+        key: fact.key,
+        value: value.trim(),
+        source_type: "user",
+        source_ref: `Customer correction of fact ${fact.id}`,
+        verified: false,
+      });
       if (error) toast.error(t("account.profile.saveFailed"));
       else {
         setEditing(null);
-        toast.success(t("account.saved"));
+        toast.success(t("account.profile.correctionSaved"));
         await refresh();
       }
     } finally {
@@ -377,12 +384,17 @@ function Profile() {
               </div>
               <div className="min-w-0">
                 {editing === f.id ? (
-                  <Textarea
-                    aria-label={t("account.profile.editValue")}
-                    maxLength={3000}
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                  />
+                  <div>
+                    <Textarea
+                      aria-label={t("account.profile.editValue")}
+                      maxLength={3000}
+                      value={value}
+                      onChange={(e) => setValue(e.target.value)}
+                    />
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      {t("account.profile.correctionNote")}
+                    </p>
+                  </div>
                 ) : (
                   <p className="break-words text-sm leading-relaxed">{f.value}</p>
                 )}
@@ -400,8 +412,13 @@ function Profile() {
                 <div className="flex items-start gap-1">
                   {editing === f.id ? (
                     <>
-                      <Button size="sm" variant="outline" onClick={() => saveFact(f.id)}>
-                        {t("account.save")}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={!!pending}
+                        onClick={() => saveFact(f)}
+                      >
+                        {t("account.profile.saveCorrection")}
                       </Button>
                       <Button
                         size="icon"

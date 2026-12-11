@@ -1,8 +1,18 @@
-import { parsePublicResearch, publicResearchQuery, type PublicResearch } from "./public-research";
+import {
+  parsePublicResearch,
+  publicResearchCountry,
+  publicResearchQuery,
+  type PublicResearch,
+  type PublicResearchCountry,
+} from "./public-research";
 
 /** Fixed provider endpoint: never forwards company context, files, credentials or a caller URL. */
-export async function searchPublicWeb(query: string): Promise<PublicResearch> {
+export async function searchPublicWeb(
+  query: string,
+  country?: PublicResearchCountry,
+): Promise<PublicResearch> {
   const safeQuery = publicResearchQuery.parse(query);
+  const safeCountry = country ? publicResearchCountry.parse(country) : undefined;
   const key = process.env["FIRECRAWL_API_KEY"];
   const gatewayKey = process.env["LOVABLE_API_KEY"];
   if (!key || !gatewayKey) throw new Error("Public research is not configured.");
@@ -13,7 +23,11 @@ export async function searchPublicWeb(query: string): Promise<PublicResearch> {
       Authorization: `Bearer ${gatewayKey}`,
       "X-Connection-Api-Key": key,
     },
-    body: JSON.stringify({ query: safeQuery, limit: 5 }),
+    body: JSON.stringify({
+      query: safeQuery,
+      limit: 5,
+      ...(safeCountry ? { country: safeCountry } : {}),
+    }),
   });
   // Read bounded native data, not scraped instructions or unlimited page bodies.
   const reader = response.body?.getReader();
@@ -48,5 +62,5 @@ export async function searchPublicWeb(query: string): Promise<PublicResearch> {
       `Public research failed (${response.status}). No AI analysis was started. Check the Firecrawl connection before a new request.`,
     );
   }
-  return parsePublicResearch(JSON.parse(body), safeQuery, new Date().toISOString());
+  return parsePublicResearch(JSON.parse(body), safeQuery, new Date().toISOString(), safeCountry);
 }

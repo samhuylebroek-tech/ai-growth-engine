@@ -38,7 +38,11 @@ import { DraftNotice } from "@/components/onboarding/draft-status";
 import { DocumentsWorkspace } from "@/components/documents/workspace";
 import { NovaGuide } from "@/components/app/nova";
 import { readFactPages } from "@/lib/facts-read";
-import { confirmedDiscoveryFacts } from "@/lib/onboarding/discovery-draft";
+import {
+  confirmedDiscoveryFacts,
+  discoverySource,
+  type OriginalFactSource,
+} from "@/lib/onboarding/discovery-draft";
 
 type Step = "basics" | "documents" | SectionId | "summary" | "plan";
 const STEPS: readonly string[] = ["basics", "documents", ...SECTIONS, "summary", "plan"];
@@ -197,7 +201,10 @@ function OnboardingContent() {
     </>
   );
 }
-type ReviewFact = DiscoveryFact & { accepted: boolean };
+type ReviewFact = DiscoveryFact & {
+  accepted: boolean;
+  original: OriginalFactSource | null;
+};
 const basicsDraft = z.object({
   step: z.enum(["website", "review", "goals"]),
   website: z.string().max(4000),
@@ -206,6 +213,16 @@ const basicsDraft = z.object({
       DiscoverySchema.shape.facts.element.extend({
         accepted: z.boolean(),
         value: z.string().max(20000),
+        original: z
+          .object({
+            id: z.guid(),
+            value: z.string().max(20000),
+            source_type: z.string().max(40),
+            source_ref: z.string().max(4000).nullable(),
+          })
+          .nullable()
+          .optional()
+          .default(null),
       }),
     )
     .max(30),
@@ -355,7 +372,7 @@ function BasicsFlow() {
         return;
       }
       setWebsite(url);
-      setFacts(result.data.facts.map((f) => ({ ...f, accepted: false })));
+      setFacts(result.data.facts.map((f) => ({ ...f, accepted: false, original: null })));
       setSuggestions(result.data.suggestions);
       setSources(result.data.sources);
       setChoices({});
@@ -377,6 +394,7 @@ function BasicsFlow() {
           source: "",
           provenance: "assumption",
           accepted: false,
+          original: null,
         })),
       );
     setStep("review");
@@ -440,12 +458,7 @@ function BasicsFlow() {
         key: DISCOVERY_FIELDS.find((x) => x.key === f.key)?.label ?? f.key,
         value: f.value,
         verified: true,
-        source_type: f.source
-          ? f.provenance === "assumption"
-            ? ("ai_assumption" as const)
-            : ("website" as const)
-          : ("user" as const),
-        source_ref: f.source || "Customer confirmation",
+        ...discoverySource(f),
         confidence: f.confidence,
       }));
       const acceptedSuggestions = suggestions
@@ -732,6 +745,7 @@ function BasicsFlow() {
                               source: "",
                               confidence: 1,
                               provenance: "assumption",
+                              original: null,
                             },
                           ]);
                       }}

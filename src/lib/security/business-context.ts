@@ -1231,7 +1231,7 @@ export function renderBusinessContext(
       .filter((f) => f.source_ref !== ANSWER_SOURCE)
       .map(
         (f) =>
-          `- ${recordRef("fact", f.id)}${clip(f.key, 60)}: ${clip(f.value, 220)} (source: ${f.source_type}${factDate(f.created_at)})`,
+          `- ${recordRef("fact", f.id)}${clip(f.key, 60)}: ${clip(f.value, 220)} (source: ${f.source_type}${f.source_ref ? `; reference: ${clip(f.source_ref.replace(/\s+/g, " "), 160)}` : ""}${factDate(f.created_at)})`,
       ),
   });
 

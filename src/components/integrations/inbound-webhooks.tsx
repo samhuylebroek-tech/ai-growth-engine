@@ -110,7 +110,7 @@ export function InboundWebhooks() {
   const url = (id: string) =>
     `${typeof window === "undefined" ? "" : window.location.origin}/api/public/integrations/webhook/${id}`;
   const onCreate = async () => {
-    if (!metric || !label.trim()) return;
+    if (!metric || !label.trim() || busy) return;
     setBusy(true);
     try {
       const r = await create({ data: { metricId: metric, tool, label } });
@@ -120,16 +120,28 @@ export function InboundWebhooks() {
         setLabel("");
         await qc.invalidateQueries({ queryKey: key });
       }
+    } catch {
+      toast.error(t("wh.failed"));
     } finally {
       setBusy(false);
     }
   };
   const onRevoke = async (id: string) => {
-    if (!window.confirm(t("wh.revokeConfirm"))) return;
-    const r = await revoke({ data: { id } });
-    if (!r.ok) toast.error(r.error);
-    if (fresh?.id === id) setFresh(null);
-    await qc.invalidateQueries({ queryKey: key });
+    if (busy || !window.confirm(t("wh.revokeConfirm"))) return;
+    setBusy(true);
+    try {
+      const r = await revoke({ data: { id } });
+      if (!r.ok) {
+        toast.error(r.error);
+        return;
+      }
+      if (fresh?.id === id) setFresh(null);
+      await qc.invalidateQueries({ queryKey: key });
+    } catch {
+      toast.error(t("wh.failed"));
+    } finally {
+      setBusy(false);
+    }
   };
   return (
     <section
@@ -241,7 +253,7 @@ export function InboundWebhooks() {
                 {h.revoked_at ? t("wh.revoked") : t("wh.active")}
               </StatusChip>
               {admin && !h.revoked_at && (
-                <Button size="sm" variant="outline" onClick={() => onRevoke(h.id)}>
+                <Button size="sm" variant="outline" disabled={busy} onClick={() => onRevoke(h.id)}>
                   {t("wh.revoke")}
                 </Button>
               )}
@@ -252,9 +264,12 @@ export function InboundWebhooks() {
           <li className="py-3 text-xs text-muted-foreground">{t("wh.none")}</li>
         )}
       </ul>
-      {!!q.data?.deliveries.length && (
+      {q.data && !q.data.deliveriesFailed && (
         <>
           <h3 className="mt-4 text-xs font-semibold">{t("wh.recent")}</h3>
+          {!q.data.deliveries.length && (
+            <p className="mt-2 text-xs text-muted-foreground">{t("wh.noDeliveries")}</p>
+          )}
           <ul className="mt-2 grid gap-1 text-xs">
             {q.data.deliveries.map((d) => (
               <li key={d.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">

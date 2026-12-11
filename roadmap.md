@@ -2,12 +2,13 @@
 
 ## Actueel — finale end-to-end productacceptatie
 
-- [ ] Vijf fictieve sectorreizen volledig doorlopen met bewaren, aanpassen, herladen en opnieuw openen; alleen echte normale staging-QA-sessies en veilige testgegevens, geen account- of productieomweg.
-- [ ] Echte publieke bronnen en Nova-analyses per sector kwalitatief beoordelen op relevantie, actualiteit, regio, bronondersteuning, conclusies, budget/KPI en bedrijfskennis; geen algemeen advies als gepersonaliseerd onderzoek bestempelen.
-- [ ] Correctiehistoriek van bedrijfsfeiten onderzoeken en binnen bestaande opslag veilig herstellen; geen migratie of overschrijving van oorspronkelijke bronverwijzingen.
-- [ ] Uitvoeringsketen, integratiestatussen, lege/fout-/laadtoestanden, navigatie en mobiele formulieren afronden zonder gesimuleerde operationele koppelingen.
-- [ ] Regressie, types, lint, build, browseracceptatie, commits, GitHub-synchronisatie en exacte CI-status controleren; eindrapport per reis met geslaagd/gedeeltelijk/geblokkeerd/niet getest en concreet bewijs.
-- [ ] Geblokkeerde acceptatie: normale staging-QA-login en gehoste Mailtrap-aflevering; eigenaar gevraagd of de bestaande veilige SMTP-procedure inmiddels is voltooid. Geen migraties, productieacties, externe verzendingen, advertenties, betalingen, account-/rechtenwijzigingen, merge, publicatie of deployment.
+- [ ] Vijf fictieve sectorreizen volledig doorlopen met bewaren, aanpassen, herladen en opnieuw openen; geblokkeerd omdat alle zes normale QA-wachtwoordparen ontbreken. Geen account- of productieomweg gebruikt.
+- [x] Vijf echte Belgische sectorzoekopdrachten opnieuw uitgevoerd: 25 publieke bronnen; expliciete optionele landfilter, bronregister en Nova-regels voor regio, onafhankelijke ondersteuning/tegenspraak en onvoldoende bewijs toegevoegd. Relevantie sterk verbeterd maar niet overal voldoende; echte AI-conclusies/budgetten/KPI's niet zonder normale login beoordeeld.
+- [x] Correcties worden nieuwe beoordeelbare feiten met verwijzing naar het oorspronkelijke feit; originele waarde/bron blijven behouden en bestaande conflictoplossing bewaart de beslissing. Onboarding behoudt ongewijzigde document-/externe bronnen; Nova krijgt begrensde bronverwijzingen. Geen migratie.
+- [x] Kanaalstatussen bij leesfouten niet langer als niet gekoppeld; volledige aanvraaglezing, dubbelklikbeveiliging, retries, expliciete lege historiek en eerlijke GA4/GSC/HubSpot/CRM-beschrijvingen. Geen gesimuleerde koppeling als operationeel gepresenteerd.
+- [x] 218 bestanden/1.473 tests groen; typecontrole, lint (0 fouten/58 waarschuwingen), volledige build en opmaak groen. 24/24 desktop-/mobiele aanmeldgrens- en reloadcontroles; 21/21 terugrollende staging suites, 147 tabellen ongewijzigd, authMutations=0.
+- [ ] Commits, GitHub-synchronisatie en exacte CI-status afsluitend controleren; eindrapport per reis met geslaagd/gedeeltelijk/geblokkeerd/niet getest en concreet bewijs.
+- [ ] Geblokkeerde acceptatie: normale staging-QA-login en gehoste Mailtrap-aflevering; eigenaar vroeg waarom SMTP nodig is en kreeg uitleg, geen bevestiging van voltooide configuratie. Geen migraties, productieacties, externe verzendingen, advertenties, betalingen, account-/rechtenwijzigingen, merge, publicatie of deployment.
 
 ## Actueel — centrale productafronding
 

@@ -588,6 +588,22 @@ describe("server context boundaries", () => {
     ])
       expect(context).not.toContain(secret);
   });
+  it("keeps bounded original source references visible to Nova without confirming new data", async () => {
+    const rows = fixtures();
+    rows["business_facts"] = [
+      {
+        ...A,
+        key: "Positioning",
+        value: "Premium local service",
+        source_type: "document",
+        source_ref: "document:strategy-deck\nsecond line",
+        verified: true,
+      },
+    ];
+    const context = await build(rows);
+    expect(context).toContain("source: document; reference: document:strategy-deck second line");
+    expect(context).toContain("Premium local service");
+  });
   it("rebuilds context on workspace switch without retaining the previous facts", async () => {
     const context = await build(undefined, [], { orgId: "org-a", workspaceId: "ws-b" });
     expect(context).toContain("workspace-b-secret");

@@ -90,7 +90,7 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.loadFailed": "Could not load the pipeline.",
     "marketing.crm.title": "Sales pipeline",
     "marketing.crm.intro":
-      "Contacts and deals you enter yourself. No CRM is connected, so nothing is imported or sent.",
+      "Contacts and deals you enter in Upnova. This page sends nothing to an external CRM; any HubSpot result import is shown separately under Data sources.",
     "marketing.crm.openValue": "Open value",
     "marketing.crm.openDeals": "Open deals: {n}",
     "marketing.crm.wonValue": "Won value",
@@ -600,7 +600,7 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.loadFailed": "Kon de verkoopkansen niet laden.",
     "marketing.crm.title": "Verkoopkansen per fase",
     "marketing.crm.intro":
-      "Contacten en deals die je zelf invult. Er is geen CRM gekoppeld, dus er wordt niets geïmporteerd of verstuurd.",
+      "Contacten en deals die je zelf in Upnova invoert. Deze pagina verstuurt niets naar een extern CRM; een eventuele HubSpot-resultaatimport staat apart onder Databronnen.",
     "marketing.crm.openValue": "Open waarde",
     "marketing.crm.openDeals": "Lopende verkoopkansen: {n}",
     "marketing.crm.wonValue": "Gewonnen waarde",
@@ -1114,7 +1114,7 @@ export const marketing = defineArea("marketing", {
     "marketing.crm.loadFailed": "Impossible de charger le pipeline.",
     "marketing.crm.title": "Pipeline commercial",
     "marketing.crm.intro":
-      "Contacts et affaires que vous saisissez vous-même. Aucun CRM n’est connecté : rien n’est importé ni envoyé.",
+      "Contacts et affaires que vous saisissez dans Upnova. Cette page n’envoie rien vers un CRM externe ; toute importation de résultats HubSpot figure séparément sous Sources de données.",
     "marketing.crm.openValue": "Valeur ouverte",
     "marketing.crm.openDeals": "Affaires ouvertes : {n}",
     "marketing.crm.wonValue": "Valeur gagnée",

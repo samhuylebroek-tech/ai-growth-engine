@@ -132,7 +132,7 @@ describe("Nova public search through existing accounting — mocked services, no
   it("authorizes and claims once, quotes returned sources and saves the source register with the answer", async () => {
     const result = await askGrowthOfficer({ data: input });
     expect(result.ok).toBe(true);
-    expect(state.search).toHaveBeenCalledExactlyOnceWith(input.publicResearchQuery);
+    expect(state.search).toHaveBeenCalledExactlyOnceWith(input.publicResearchQuery, undefined);
     expect(state.limit).toHaveBeenCalledWith(expect.anything(), "seo", id);
     expect(state.generate.mock.calls[0]?.[0].input[0].content).toContain("public_search_excerpts");
     expect(state.generate.mock.calls[0]?.[0].input[0].content).toContain(

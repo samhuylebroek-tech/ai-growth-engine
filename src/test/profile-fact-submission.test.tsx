@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 const db = vi.hoisted(() => ({
   insert: vi.fn(),
+  update: vi.fn(),
+  facts: [] as Record<string, unknown>[],
   invalidate: vi.fn(),
   success: vi.fn(),
   error: vi.fn(),
@@ -17,7 +19,7 @@ vi.mock("@tanstack/react-router", async (original) => ({
 vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: db.invalidate }),
   useQuery: () => ({
-    data: { bp: null, facts: [], complete: true },
+    data: { bp: null, facts: db.facts, complete: true },
     isLoading: false,
     isError: false,
     refetch: vi.fn(),
@@ -39,7 +41,7 @@ vi.mock("@/components/app/business-understanding", () => ({ BusinessUnderstandin
 vi.mock("@/components/app/fact-conflicts", () => ({ FactConflicts: () => null }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
-    from: () => ({ insert: db.insert }),
+    from: () => ({ insert: db.insert, update: db.update }),
   },
 }));
 vi.mock("@/lib/pending-schema", () => ({ growthDb: { rpc: vi.fn() } }));
@@ -48,7 +50,11 @@ vi.mock("sonner", () => ({ toast: { success: db.success, error: db.error } }));
 import { Route } from "@/routes/_authenticated/app.profile";
 
 describe("business fact submission", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    db.facts = [];
+    db.insert.mockResolvedValue({ error: null });
+  });
   afterEach(cleanup);
 
   it("writes only once when the form is submitted twice before completion", async () => {
@@ -96,5 +102,44 @@ describe("business fact submission", () => {
     expect(screen.getByLabelText("account.profile.topicLabel")).toHaveValue("Average order value");
     expect(screen.getByLabelText("account.profile.fact")).toHaveValue("EUR 75");
     expect(screen.getByRole("button", { name: "account.profile.add" })).toBeEnabled();
+  });
+
+  it("adds a reviewable correction without overwriting the original fact or source", async () => {
+    db.facts = [
+      {
+        id: "a0000000-0000-4000-8000-000000000001",
+        key: "Brand positioning",
+        value: "Original sourced wording",
+        source_type: "document",
+        source_ref: "document:strategy-deck",
+        confidence: 0.8,
+        verified: true,
+        created_at: "2026-12-01",
+      },
+    ];
+    const Component = Route.options.component!;
+    render(<Component />);
+    fireEvent.click(screen.getByLabelText("account.profile.editFact"));
+    fireEvent.change(screen.getByLabelText("account.profile.editValue"), {
+      target: { value: "Corrected wording" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "account.profile.saveCorrection" }));
+    await waitFor(() =>
+      expect(db.insert).toHaveBeenCalledWith({
+        org_id: "org-a",
+        workspace_id: "ws-a",
+        key: "Brand positioning",
+        value: "Corrected wording",
+        source_type: "user",
+        source_ref: "Customer correction of fact a0000000-0000-4000-8000-000000000001",
+        verified: false,
+      }),
+    );
+    expect(db.update).not.toHaveBeenCalled();
+    expect(db.facts[0]).toMatchObject({
+      value: "Original sourced wording",
+      source_ref: "document:strategy-deck",
+    });
+    await waitFor(() => expect(db.success).toHaveBeenCalledWith("account.profile.correctionSaved"));
   });
 });

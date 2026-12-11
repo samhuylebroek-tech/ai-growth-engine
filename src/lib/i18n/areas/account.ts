@@ -59,7 +59,12 @@ export const account = defineArea("account", {
     "account.billing.perMonth": " /mo",
     "account.profile.addFailed": "Could not add fact",
     "account.notAllowed": "Not allowed",
-    "account.profile.saveFailed": "Could not save fact",
+    "account.profile.saveFailed": "Could not save correction",
+    "account.profile.saveCorrection": "Submit correction",
+    "account.profile.correctionSaved":
+      "Correction saved for review; the original fact and source are unchanged.",
+    "account.profile.correctionNote":
+      "Saving adds a new correction for review. It does not overwrite the original fact or its source.",
     "account.profile.deleted": "Fact deleted",
     "account.profile.title": "Business knowledge",
     "account.workspace": "Workspace",
@@ -271,7 +276,12 @@ export const account = defineArea("account", {
     "account.billing.perMonth": " /maand",
     "account.profile.addFailed": "Feit toevoegen mislukt",
     "account.notAllowed": "Niet toegestaan",
-    "account.profile.saveFailed": "Feit opslaan mislukt",
+    "account.profile.saveFailed": "Correctie opslaan mislukt",
+    "account.profile.saveCorrection": "Correctie indienen",
+    "account.profile.correctionSaved":
+      "Correctie bewaard voor beoordeling; het oorspronkelijke feit en de bron zijn ongewijzigd.",
+    "account.profile.correctionNote":
+      "Bewaren voegt een nieuwe correctie toe voor beoordeling. Het oorspronkelijke feit en de bron worden niet overschreven.",
     "account.profile.deleted": "Feit verwijderd",
     "account.profile.title": "Bedrijfskennis",
     "account.workspace": "Werkruimte",
@@ -487,7 +497,12 @@ export const account = defineArea("account", {
     "account.billing.perMonth": " /mois",
     "account.profile.addFailed": "Impossible d’ajouter le fait",
     "account.notAllowed": "Action non autorisée",
-    "account.profile.saveFailed": "Impossible d’enregistrer le fait",
+    "account.profile.saveFailed": "Impossible d’enregistrer la correction",
+    "account.profile.saveCorrection": "Soumettre la correction",
+    "account.profile.correctionSaved":
+      "Correction enregistrée pour révision ; le fait et la source d’origine sont inchangés.",
+    "account.profile.correctionNote":
+      "L’enregistrement ajoute une correction à réviser. Le fait d’origine et sa source ne sont pas écrasés.",
     "account.profile.deleted": "Fait supprimé",
     "account.profile.title": "Connaissances sur l’entreprise",
     "account.workspace": "Espace de travail",
