@@ -44,4 +44,6 @@
 - Company brain overview is pure `src/lib/brain/overview.ts` over the same profile, facts and workspace records Nova reads; provenance (confirmed/external/AI) is never upgraded and unreadable counts are unknown, never zero.
 
 - Research foundation uses `brain/research-foundation.ts` over verified business facts only, never profile mirrors; its scoped Nova handoff is a draft, not an inference or market-evidence claim.
+- Explicit public research uses the fixed Firecrawl gateway in `public-research.server.ts`, after caller workspace checks and a single-request claim; only the public query leaves the app, bounded HTTPS excerpts remain untrusted and the server source register is saved with the answer, so recovery never repeats search or promotes it to verified facts.
+- Planning and execution refresh `growth-refresh.ts` after mutations, so an open goal chain and Nova context do not keep outdated work states.
 - Home and intelligence summary reads use bounded ID-keyset fact paging and fail closed when incomplete, so partial knowledge never appears complete.

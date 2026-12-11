@@ -74,11 +74,13 @@ export function ResearchFoundation({ facts }: { facts: readonly FactRow[] }) {
               <h3 className="text-sm font-semibold">{t(LABEL[row.key])}</h3>
               <span className="text-xs text-muted-foreground">
                 {t(
-                  row.state === "known"
-                    ? "ux.brain.state.known"
-                    : row.state === "review"
-                      ? "ux.brain.state.review"
-                      : "ux.brain.state.missing",
+                  row.state === "unknown"
+                    ? "ux.brain.state.unknown"
+                    : row.state === "known"
+                      ? "ux.brain.state.known"
+                      : row.state === "review"
+                        ? "ux.brain.state.review"
+                        : "ux.brain.state.missing",
                 )}
               </span>
             </div>
@@ -105,6 +107,9 @@ export function ResearchFoundation({ facts }: { facts: readonly FactRow[] }) {
               <p className="mt-3 text-xs text-muted-foreground">
                 {t("ux.research.pending", { n: row.pending.length })}
               </p>
+            )}
+            {row.conflicting && (
+              <p className="mt-3 text-xs text-warning">{t("ux.research.conflict")}</p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
               <Button variant="outline" className="min-h-11" asChild>

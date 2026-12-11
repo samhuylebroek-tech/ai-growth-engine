@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { translate, type MessageKey } from "@/lib/i18n/messages";
 
 const state = vi.hoisted(() => ({
@@ -9,6 +9,10 @@ const state = vi.hoisted(() => ({
   refetch: vi.fn(),
   success: vi.fn(),
   error: vi.fn(),
+  navigate: vi.fn(),
+  conversation: undefined as string | undefined,
+  queryKeys: [] as unknown[][],
+  workspaceId: "ws-a",
   convs: {
     data: [] as { id: string; title: string; created_at: string }[] | undefined,
     isLoading: false,
@@ -17,6 +21,10 @@ const state = vi.hoisted(() => ({
 }));
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (options: unknown) => options,
+  getRouteApi: () => ({
+    useSearch: () => ({ conversation: state.conversation }),
+    useNavigate: () => state.navigate,
+  }),
   Link: ({ children, to, ...props }: React.PropsWithChildren<{ to: string }>) => (
     <a href={to} {...props}>
       {children}
@@ -26,6 +34,7 @@ vi.mock("@tanstack/react-router", () => ({
 vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: state.invalidate }),
   useQuery: (options: { queryKey: unknown[] }) => {
+    state.queryKeys.push(options.queryKey);
     if (options.queryKey[0] === "convs") return { ...state.convs, refetch: state.refetch };
     return { data: [], isLoading: false, isError: false, refetch: state.refetch };
   },
@@ -37,7 +46,7 @@ vi.mock("@/lib/ai.functions", () => ({ askGrowthOfficer: "ask", runCoordinatedAn
 vi.mock("@/lib/org-context", () => ({
   useOrg: () => ({
     org: { id: "org-a" },
-    workspace: { id: "ws-a", name: "Test business" },
+    workspace: { id: state.workspaceId, name: "Test business" },
     userId: "user-a",
     workspaceRole: "member",
   }),
@@ -92,6 +101,9 @@ describe("Nova conversation screen (mocked data and server, not authenticated E2
     vi.clearAllMocks();
     sessionStorage.clear();
     state.convs = { data: [], isLoading: false, isError: false };
+    state.conversation = undefined;
+    state.queryKeys = [];
+    state.workspaceId = "ws-a";
     state.invalidate.mockResolvedValue(undefined);
     state.ask.mockResolvedValue({ ok: true, data: { conversationId: "conversation-a" } });
     Object.defineProperty(window.crypto, "randomUUID", {
@@ -111,6 +123,70 @@ describe("Nova conversation screen (mocked data and server, not authenticated E2
     expect(state.ask).not.toHaveBeenCalled();
     fireEvent.keyDown(input, { key: "Enter" });
     await waitFor(() => expect(state.ask).toHaveBeenCalledOnce());
+  });
+  it("restores a valid conversation URL under the active organization, workspace and user without inference", () => {
+    const id = "a0000000-0000-4000-8000-000000000001";
+    state.conversation = id;
+    render(<GrowthOfficer />);
+    expect(state.queryKeys).toContainEqual(["msgs", id, "ws-a", "org-a", "user-a"]);
+    expect(state.ask).not.toHaveBeenCalled();
+    expect(state.navigate).not.toHaveBeenCalled();
+  });
+  it("ignores invalid conversation IDs rather than broadening a read", () => {
+    state.conversation = "not-an-id";
+    render(<GrowthOfficer />);
+    expect(state.queryKeys).toContainEqual(["msgs", null, "ws-a", "org-a", "user-a"]);
+    expect(state.ask).not.toHaveBeenCalled();
+  });
+  it("does not open an old in-flight answer in a different business", async () => {
+    let finish: ((value: unknown) => void) | undefined;
+    state.ask.mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+    );
+    const view = render(<GrowthOfficer />);
+    fireEvent.change(screen.getByLabelText("Question for Nova"), {
+      target: { value: "Question in the first business" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Send$/ }));
+    await waitFor(() => expect(state.ask).toHaveBeenCalledOnce());
+    state.workspaceId = "ws-b";
+    view.rerender(<GrowthOfficer />);
+    await act(async () =>
+      finish?.({ ok: true, data: { conversationId: "a0000000-0000-4000-8000-000000000001" } }),
+    );
+    expect(state.navigate).not.toHaveBeenCalledWith(
+      expect.objectContaining({ search: { conversation: "a0000000-0000-4000-8000-000000000001" } }),
+    );
+  });
+  it("requires explicit public research consent and sends only its separate public query", async () => {
+    render(<GrowthOfficer />);
+    expect(screen.queryByLabelText("Public search query")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Include public web research"));
+    fireEvent.change(screen.getByLabelText("Public search query"), {
+      target: { value: "Belgian fitness market" },
+    });
+    fireEvent.change(screen.getByLabelText("Question for Nova"), {
+      target: { value: "Compare opportunities with my confirmed business knowledge" },
+    });
+    expect(state.ask).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /^Send$/ }));
+    await waitFor(() => expect(state.ask).toHaveBeenCalledOnce());
+    expect(state.ask.mock.calls[0]?.[0].data.publicResearchQuery).toBe("Belgian fitness market");
+    expect(state.deep).not.toHaveBeenCalled();
+  });
+  it("does not submit an empty public query and clears consent for a new conversation", () => {
+    render(<GrowthOfficer />);
+    fireEvent.click(screen.getByLabelText("Include public web research"));
+    fireEvent.change(screen.getByLabelText("Question for Nova"), {
+      target: { value: "Research my market" },
+    });
+    fireEvent.keyDown(screen.getByLabelText("Question for Nova"), { key: "Enter" });
+    expect(state.ask).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "New conversation" }));
+    expect(screen.getByLabelText("Include public web research")).not.toBeChecked();
+    expect(screen.queryByLabelText("Public search query")).not.toBeInTheDocument();
   });
   it("starts a genuinely fresh conversation without inherited references or paid deep mode", async () => {
     render(<GrowthOfficer />);

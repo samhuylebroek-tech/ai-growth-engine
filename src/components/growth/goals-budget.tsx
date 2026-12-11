@@ -24,6 +24,7 @@ import { InitiativeOperations } from "@/components/growth/initiative-operations"
 import { PlanDetails } from "@/components/growth/plan-details";
 import { VersionCompare } from "@/components/growth/version-compare";
 import { GrowthChain } from "@/components/growth/growth-chain";
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { strategySchema } from "@/lib/growth-strategy";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -211,6 +212,7 @@ function Planner({
       .eq("workspace_id", wsId);
     if (r.error) toast.error(tr("goals.linkFailed"));
     await qc.invalidateQueries({ queryKey: ["goal-links", wsId] });
+    await refreshGrowthJourney(qc, orgId, wsId);
   };
   const refresh = () =>
     qc
@@ -1118,6 +1120,7 @@ function GrowthPlanPanel({
       if (r.error) throw r.error;
       toast.success(tr("goals.workAdded"));
       await qc.invalidateQueries({ queryKey: ["growth-initiatives", orgId, wsId] });
+      await refreshGrowthJourney(qc, orgId, wsId);
       await qc.invalidateQueries({ queryKey: ["growth-initiatives", wsId] });
       await qc.invalidateQueries({ queryKey: ["goal-links", wsId] });
       await qc.invalidateQueries({ queryKey: ["execution"] });
@@ -1145,6 +1148,7 @@ function GrowthPlanPanel({
     }
     if (failed) toast.error(tr("goals.someWorkFailed", { n: added, f: failed }));
     else toast.success(tr("goals.allWorkAdded", { n: added }));
+    await refreshGrowthJourney(qc, orgId, wsId);
     for (const key of [
       ["growth-initiatives", orgId, wsId],
       ["growth-initiatives", wsId],
@@ -1175,6 +1179,7 @@ function GrowthPlanPanel({
       setAsking(null);
       setReason("");
       await qc.invalidateQueries({ queryKey: ["growth-plan-versions", orgId, wsId, goalId] });
+      await refreshGrowthJourney(qc, orgId, wsId);
       await qc.invalidateQueries({ queryKey: ["growth-plan-decisions", orgId, wsId, goalId] });
     } catch (error) {
       toast.error(
@@ -1201,6 +1206,7 @@ function GrowthPlanPanel({
       await qc.invalidateQueries({ queryKey: ["growth-plan-decisions", orgId, wsId, goalId] });
       await qc.invalidateQueries({ queryKey: ["growth-plan-versions", orgId, wsId, goalId] });
       await qc.invalidateQueries({ queryKey: ["command-center-approved-plans"] });
+      await refreshGrowthJourney(qc, orgId, wsId);
       await qc.invalidateQueries({ queryKey: ["command-center-approved-initiatives"] });
       await qc.invalidateQueries({ queryKey: ["command-center-initiative-ops"] });
       await qc.invalidateQueries({ queryKey: ["overview"] });

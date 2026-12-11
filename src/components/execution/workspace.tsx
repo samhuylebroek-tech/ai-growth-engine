@@ -1,4 +1,5 @@
 import { campaignHealth } from "@/lib/campaign-health";
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { CampaignContent } from "@/components/execution/campaign-content";
 import { CampaignTimeline } from "@/components/execution/campaign-timeline";
 import { useEffect, useRef, useState } from "react";
@@ -326,6 +327,7 @@ export function ExecutionWorkspace({
       }));
   async function refresh() {
     await qc.invalidateQueries({ queryKey: ["execution"] });
+    await refreshGrowthJourney(qc, o.org?.id, o.workspace?.id);
   }
   async function updateStatus(x: WorkItem, value: string) {
     try {
@@ -1198,6 +1200,7 @@ export function WorkForm({
       }
       if (r.error) throw r.error;
       await qc.invalidateQueries({ queryKey: ["execution"] });
+      await refreshGrowthJourney(qc, o.org.id, o.workspace.id);
       toast.success(item ? tx("work.updated") : tx("work.created"));
       onSaved();
     } catch (e) {
@@ -1420,7 +1423,10 @@ function WorkDetails({
           ? t.project_id === item.id
           : t.campaign_id === item.id,
     ) ?? [];
-  const refresh = () => qc.invalidateQueries({ queryKey: ["execution"] });
+  const refresh = async () => {
+    await qc.invalidateQueries({ queryKey: ["execution"] });
+    await refreshGrowthJourney(qc, o.org?.id, o.workspace?.id);
+  };
   async function note(noteKind: Note["kind"], extra: Partial<Note> = {}) {
     if (!o.org || !o.workspace || busy) return;
     setBusy(true);

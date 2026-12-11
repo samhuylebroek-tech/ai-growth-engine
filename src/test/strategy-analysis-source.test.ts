@@ -97,4 +97,38 @@ describe("explicit private Nova analysis source — no inference", () => {
     expect(result.text).toHaveLength(6000);
     expect(result.truncated).toBe(true);
   });
+  it("retains the source register in a long selected research analysis", async () => {
+    const content =
+      "x".repeat(7000) +
+      "\n\n### Public web sources / Publieke webbronnen / Sources web publiques\nR1: https://example.com/report";
+    const result = await readStrategyAnalysis(
+      client({ ...baseMessage, content }).db,
+      scope,
+      "answer-a",
+      "user-a",
+    );
+    expect(result.text.length).toBeLessThanOrEqual(6000);
+    expect(result.text).toContain("https://example.com/report");
+    expect(result.truncated).toBe(true);
+  });
+  it("keeps all bounded server sources when shortening a long analysis", async () => {
+    const { researchReceipt } = await import("@/lib/public-research");
+    const sources = Array.from({ length: 5 }, (_, n) => ({
+      ref: `R${n + 1}`,
+      title: "x".repeat(200),
+      url: `https://example.com/${n}/` + "x".repeat(470),
+      excerpt: "excerpt",
+    }));
+    const content =
+      "a".repeat(12000) +
+      researchReceipt({ query: "x".repeat(300), searchedAt: "2026-12-11T00:00:00Z", sources });
+    const result = await readStrategyAnalysis(
+      client({ ...baseMessage, content }).db,
+      scope,
+      "answer-a",
+      "user-a",
+    );
+    expect(result.text.length).toBeLessThanOrEqual(6000);
+    for (const source of sources) expect(result.text).toContain(source.url);
+  });
 });

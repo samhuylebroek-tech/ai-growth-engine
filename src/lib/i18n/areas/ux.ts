@@ -2,6 +2,18 @@ import { defineArea } from "../define";
 /** Plain-language texts for the A–Z redesign: shell tools, identity card, recovery screens. */
 export const ux = defineArea("ux", {
   en: {
+    "ux.research.receipt.title": "Public sources for this analysis",
+    "ux.research.receipt.empty": "No public sources found. Market conclusions remain hypotheses.",
+    "ux.research.receipt.limitation":
+      "Search excerpts only, not full pages or independently verified facts. The time shown is the search time, not the publication date. Relevance and regional coverage still need review.",
+    "ux.research.conflict":
+      "Confirmed answers disagree. Resolve this in Company brain before relying on this topic.",
+    "ux.research.live": "Include public web research",
+    "ux.research.publicQuery": "Public search query",
+    "ux.research.publicPlaceholder": "Example: Belgian fitness market trends",
+    "ux.research.publicNotice":
+      "Only this query is sent to Firecrawl. Use public terms, not private company information. Up to five search excerpts are retrieved; full pages are not read. Sources are saved with the answer, not confirmed as business facts. Search uses Lovable credits (4 per 1,000 Firecrawl credits; 2 on Business), in addition to Nova’s AI credits.",
+
     "ux.research.sector": "Research perspective",
     "ux.research.generic": "General / mixed business",
     "ux.research.hospitality": "Restaurant & hospitality",
@@ -33,7 +45,7 @@ export const ux = defineArea("ux", {
     "ux.research.sources": "Review facts & sources",
     "ux.research.ask": "Discuss your market with Nova",
     "ux.research.note":
-      "Your question opens as a draft. Nothing is generated or charged until you send it in the conversation. Nova analyses your confirmed knowledge and supplied sources; live web research is not connected to this conversation. Market conclusions remain hypotheses without sources.",
+      "Your question opens as a draft. Nothing is generated or charged until you send it in the conversation. Nova analyses your confirmed knowledge and supplied sources; You can explicitly enable public web research in Nova with a public search query. Market conclusions remain hypotheses without sources.",
     "ux.research.question":
       "Use my confirmed offering, audience, region and positioning to assess my target market and growth opportunities. Name missing information, keep facts and hypotheses separate, and suggest the next step toward a growth strategy. For each important insight, state the finding, source, reliability, commercial meaning and next action. If external research data is unavailable, say so explicitly. Do not invent market figures or competitor claims.",
     "ux.research.strategy": "Turn understanding into a growth plan",
@@ -250,6 +262,19 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Post / article",
   },
   nl: {
+    "ux.research.receipt.title": "Publieke bronnen bij deze analyse",
+    "ux.research.receipt.empty":
+      "Geen publieke bronnen gevonden. Marktconclusies blijven hypotheses.",
+    "ux.research.receipt.limitation":
+      "Alleen zoekfragmenten, geen volledige pagina’s of onafhankelijk geverifieerde feiten. Het tijdstip is het zoekmoment, niet de publicatiedatum. Relevantie en regionale dekking moeten nog worden gecontroleerd.",
+    "ux.research.conflict":
+      "Bevestigde antwoorden spreken elkaar tegen. Los dit op in Bedrijfsbrein voordat je op dit onderwerp vertrouwt.",
+    "ux.research.live": "Publiek webonderzoek toevoegen",
+    "ux.research.publicQuery": "Publieke zoekopdracht",
+    "ux.research.publicPlaceholder": "Bijvoorbeeld: Belgische fitnessmarkt trends",
+    "ux.research.publicNotice":
+      "Alleen deze zoekopdracht gaat naar Firecrawl. Gebruik publieke termen, geen vertrouwelijke bedrijfsinformatie. Maximaal vijf zoekfragmenten worden opgehaald; volledige pagina’s worden niet gelezen. Bronnen worden bij het antwoord bewaard, niet als bedrijfsfeiten bevestigd. Onderzoek gebruikt Lovable-credits (4 per 1.000 Firecrawl-credits; 2 op Business), naast Nova’s AI-credits.",
+
     "ux.research.sector": "Onderzoeksperspectief",
     "ux.research.generic": "Algemeen / gemengd bedrijf",
     "ux.research.hospitality": "Horeca",
@@ -281,7 +306,7 @@ export const ux = defineArea("ux", {
     "ux.research.sources": "Feiten en bronnen controleren",
     "ux.research.ask": "Bespreek je markt met Nova",
     "ux.research.note":
-      "Je vraag opent als concept. Er wordt niets gegenereerd of aangerekend tot je die in het gesprek verstuurt. Nova analyseert je bevestigde kennis en aangeleverde bronnen; live webonderzoek is niet verbonden met dit gesprek. Marktconclusies blijven hypotheses zonder bronnen.",
+      "Je vraag opent als concept. Er wordt niets gegenereerd of aangerekend tot je die in het gesprek verstuurt. Nova analyseert je bevestigde kennis en aangeleverde bronnen; Je kunt in Nova expliciet publiek webonderzoek aanzetten met een publieke zoekopdracht. Marktconclusies blijven hypotheses zonder bronnen.",
     "ux.research.question":
       "Gebruik mijn bevestigde aanbod, doelgroep, regio en positionering om mijn doelmarkt en groeikansen te beoordelen. Benoem ontbrekende informatie, houd feiten en hypotheses apart en stel de volgende stap naar een groeistrategie voor. Vermeld bij ieder belangrijk inzicht de vaststelling, bron, betrouwbaarheid, commerciële betekenis en volgende actie. Zeg expliciet wanneer externe onderzoeksgegevens ontbreken. Verzin geen marktcijfers of concurrentieclaims.",
     "ux.research.strategy": "Maak van inzicht een groeiplan",
@@ -503,6 +528,19 @@ export const ux = defineArea("ux", {
     "ux.pv.ch.post": "Bericht / artikel",
   },
   fr: {
+    "ux.research.receipt.title": "Sources publiques de cette analyse",
+    "ux.research.receipt.empty":
+      "Aucune source publique trouvée. Les conclusions de marché restent des hypothèses.",
+    "ux.research.receipt.limitation":
+      "Extraits de recherche uniquement, ni pages complètes ni faits vérifiés indépendamment. L’heure indiquée est celle de la recherche, pas la date de publication. La pertinence et la couverture régionale restent à vérifier.",
+    "ux.research.conflict":
+      "Des réponses confirmées se contredisent. Résolvez cela dans les connaissances de l’entreprise avant de vous appuyer sur ce sujet.",
+    "ux.research.live": "Ajouter une recherche web publique",
+    "ux.research.publicQuery": "Requête de recherche publique",
+    "ux.research.publicPlaceholder": "Exemple : tendances du marché belge du fitness",
+    "ux.research.publicNotice":
+      "Seule cette requête est envoyée à Firecrawl. Utilisez des termes publics, pas des informations confidentielles. Cinq extraits au maximum sont récupérés ; les pages complètes ne sont pas lues. Les sources sont conservées avec la réponse, jamais confirmées comme faits. La recherche utilise des crédits Lovable (4 pour 1 000 crédits Firecrawl ; 2 sur Business), en plus des crédits IA de Nova.",
+
     "ux.research.sector": "Perspective de recherche",
     "ux.research.generic": "Entreprise générale / mixte",
     "ux.research.hospitality": "Restauration et hôtellerie",
@@ -534,7 +572,7 @@ export const ux = defineArea("ux", {
     "ux.research.sources": "Vérifier les faits et sources",
     "ux.research.ask": "Discutez du marché avec Nova",
     "ux.research.note":
-      "Votre question s’ouvre en brouillon. Rien n’est généré ni facturé avant votre envoi dans la conversation. Nova analyse vos connaissances confirmées et les sources fournies ; la recherche web en direct n’est pas connectée à cette conversation. Sans sources, les conclusions restent des hypothèses.",
+      "Votre question s’ouvre en brouillon. Rien n’est généré ni facturé avant votre envoi dans la conversation. Nova analyse vos connaissances confirmées et les sources fournies ; vous pouvez activer explicitement la recherche web publique dans Nova avec une requête publique. Sans sources, les conclusions restent des hypothèses.",
     "ux.research.question":
       "Utilise mon offre, mon public, ma région et mon positionnement confirmés pour évaluer mon marché cible et les opportunités de croissance. Identifie les informations manquantes, sépare faits et hypothèses et propose la prochaine étape vers une stratégie de croissance. Pour chaque insight important, indique le constat, la source, la fiabilité, le sens commercial et la prochaine action. Signale explicitement les données externes indisponibles. N’invente ni chiffres de marché ni affirmations sur les concurrents.",
     "ux.research.strategy": "Transformer les connaissances en plan",

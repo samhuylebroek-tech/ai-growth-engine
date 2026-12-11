@@ -1,4 +1,4 @@
-import { factTopic, type FactRow } from "@/lib/fact-conflicts";
+import { detectFactConflicts, factTopic, type FactRow } from "@/lib/fact-conflicts";
 
 /** Uses only the verified facts Nova reads, never descriptive profile mirrors or research guesses. */
 export const RESEARCH_TOPICS = {
@@ -23,17 +23,21 @@ export function researchFoundation(facts: readonly FactRow[], complete: boolean)
     const matching = facts.filter((f) => topics.includes(factTopic(f.key)) && f.value.trim());
     const confirmed = matching.filter((f) => f.verified);
     const pending = matching.filter((f) => !f.verified);
+    const conflicting = detectFactConflicts(matching).some((c) => c.confirmedConflict);
     return {
       key,
       confirmed,
       pending,
-      state: confirmed.length
-        ? "known"
-        : pending.length
-          ? "review"
-          : complete
-            ? "missing"
-            : "unknown",
+      conflicting,
+      state: conflicting
+        ? "review"
+        : confirmed.length
+          ? "known"
+          : pending.length
+            ? "review"
+            : complete
+              ? "missing"
+              : "unknown",
     } as const;
   });
 }

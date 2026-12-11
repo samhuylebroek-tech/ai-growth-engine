@@ -24,6 +24,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PlanDetails } from "@/components/growth/plan-details";
 import { normalizeSteps } from "@/lib/growth-strategy";
 import { preferredStrategySource, recoverPaidStrategy } from "@/lib/strategy-recovery";
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 
 const sel = "h-9 rounded-md border border-input bg-background px-2 text-sm";
 
@@ -260,6 +261,7 @@ export function StrategyPanel({
         );
       await qc.invalidateQueries({ queryKey: ["growth-plan-versions", orgId, wsId, goalId] });
       await qc.invalidateQueries({ queryKey: ["growth-initiatives", orgId, wsId] });
+      await refreshGrowthJourney(qc, orgId, wsId);
     } catch (error) {
       toast.error(isNotInstalled(error) ? GROWTH_PLANS_NOT_INSTALLED : tr("goals.s.draftFailed"));
     } finally {

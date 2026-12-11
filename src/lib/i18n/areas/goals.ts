@@ -359,7 +359,8 @@ export const goals = defineArea("goals", {
     "goals.chain.st.missing": "Not yet",
     "goals.chain.st.off": "Not switched on",
     "goals.chain.of": "{n} of {total} done",
-    "goals.chain.measured": "{n} of {total} metrics have a recorded result",
+    "goals.chain.measured":
+      "{n} of {total} metrics have a historical recorded result; not necessarily for the current period",
     "goals.chain.next": "Next step:",
     "goals.chain.n.strategy": "Plan a strategy for this goal below.",
     "goals.chain.n.plan":
@@ -734,7 +735,8 @@ export const goals = defineArea("goals", {
     "goals.chain.st.missing": "Nog niet",
     "goals.chain.st.off": "Niet ingeschakeld",
     "goals.chain.of": "{n} van {total} klaar",
-    "goals.chain.measured": "{n} van {total} meetwaarden hebben een vastgelegd resultaat",
+    "goals.chain.measured":
+      "{n} van {total} meetwaarden hebben een historisch vastgelegd resultaat; niet noodzakelijk voor de huidige periode",
     "goals.chain.next": "Volgende stap:",
     "goals.chain.n.strategy": "Plan hieronder een strategie voor dit doel.",
     "goals.chain.n.plan":
@@ -1112,7 +1114,8 @@ export const goals = defineArea("goals", {
     "goals.chain.st.missing": "Pas encore",
     "goals.chain.st.off": "Non activé",
     "goals.chain.of": "{n} sur {total} terminé(s)",
-    "goals.chain.measured": "{n} indicateur(s) sur {total} avec un résultat enregistré",
+    "goals.chain.measured":
+      "{n} indicateur(s) sur {total} avec un résultat historique enregistré ; pas nécessairement pour la période actuelle",
     "goals.chain.next": "Étape suivante :",
     "goals.chain.n.strategy": "Planifiez une stratégie pour cet objectif ci-dessous.",
     "goals.chain.n.plan":

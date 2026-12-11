@@ -6,10 +6,11 @@ import { useI18n } from "@/lib/i18n";
 import { SingleAIRecovery } from "@/components/app/single-ai-recovery";
 import { DeepAnalysisRecovery } from "@/components/app/deep-analysis-recovery";
 import { localHead } from "@/lib/page-head";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { z } from "zod";
 import { toast } from "sonner";
 import {
   Sparkles,
@@ -39,8 +40,12 @@ import { NovaAvatar } from "@/components/app/nova-avatar";
 import { NOVA_NAME } from "@/lib/nova";
 import { GrowthJourney } from "@/components/growth/growth-journey";
 import { ConversationHistoryStatus } from "@/components/app/conversation-history-status";
+import { Input } from "@/components/ui/input";
+import { Field } from "@/components/app/field";
+import { newestFirst, readFactPages } from "@/lib/facts-read";
 
 export const Route = createFileRoute("/_authenticated/app/growth-officer")({
+  validateSearch: z.object({ conversation: z.string().optional() }),
   head: () => localHead("officer"),
   component: GrowthOfficer,
 });
@@ -61,32 +66,49 @@ export function GrowthOfficer() {
   const ask = useServerFn(askGrowthOfficer);
   const deepRun = useServerFn(runCoordinatedAnalysis);
   const { t } = useI18n();
-  const [conv, setConv] = useState<string | null>(null);
+  const route = getRouteApi("/_authenticated/app/growth-officer");
+  const search = route.useSearch();
+  const navigate = route.useNavigate();
+  const selectedConversation = z.guid().safeParse(search.conversation);
+  const conv = selectedConversation.success ? selectedConversation.data : null;
+  const setConv = useCallback(
+    (id: string | null) => {
+      void navigate({ to: "/app/growth-officer", search: id ? { conversation: id } : {} });
+    },
+    [navigate],
+  );
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const [deepAnalysis, setDeepAnalysis] = useState(false);
+  const [publicResearch, setPublicResearch] = useState(false);
+  const [publicQuery, setPublicQuery] = useState("");
   const end = useRef<HTMLDivElement>(null);
   const restoredDraft = useRef<string | null>(null);
   const [executionContext, setExecutionContext] = useState<ExecutionRef[]>([]);
   const [contextOpen, setContextOpen] = useState(false);
+  const orgId = o.org?.id;
+  const workspaceId = o.workspace?.id;
   useEffect(() => {
-    setConv(null);
-    setPending(null);
-    setExecutionContext([]);
-    if (!o.org || !o.workspace) {
+    if (!orgId || !workspaceId) {
       setText("");
       return;
     }
-    const key = growthDraftKey(o.org.id, o.workspace.id);
+    const key = growthDraftKey(orgId, workspaceId);
     if (restoredDraft.current === key) return;
+    // A URL restores a private conversation on reload, never carries it to a different business.
+    if (restoredDraft.current !== null) setConv(null);
     restoredDraft.current = key;
-    const question = consumeGrowthDraft(sessionStorage, o.org.id, o.workspace.id);
+    setPending(null);
+    setExecutionContext([]);
+    setPublicResearch(false);
+    setPublicQuery("");
+    const question = consumeGrowthDraft(sessionStorage, orgId, workspaceId);
     setText(question);
-    setExecutionContext(consumeGrowthContext(sessionStorage, o.org.id, o.workspace.id, question));
-  }, [o.org?.id, o.workspace?.id]);
+    setExecutionContext(consumeGrowthContext(sessionStorage, orgId, workspaceId, question));
+  }, [orgId, workspaceId, setConv]);
   const convs = useQuery({
-    queryKey: ["convs", o.org?.id, o.workspace?.id],
+    queryKey: ["convs", o.org?.id, o.workspace?.id, o.userId],
     enabled: !!o.org && !!o.workspace,
     queryFn: async () => {
       if (!o.org || !o.workspace) return [];
@@ -103,7 +125,7 @@ export function GrowthOfficer() {
     },
   });
   const msgs = useQuery({
-    queryKey: ["msgs", conv, o.workspace?.id],
+    queryKey: ["msgs", conv, o.workspace?.id, o.org?.id, o.userId],
     enabled: !!conv && !!o.org && !!o.workspace,
     queryFn: async () => {
       if (!conv || !o.org || !o.workspace) return [];
@@ -132,14 +154,19 @@ export function GrowthOfficer() {
     enabled: !!o.org && !!o.workspace,
     queryFn: async () => {
       if (!o.org || !o.workspace) return [];
-      const r = await supabase
-        .from("business_facts")
-        .select("id,key,value,verified")
-        .eq("org_id", o.org.id)
-        .eq("workspace_id", o.workspace.id)
-        .order("created_at", { ascending: false });
-      if (r.error) throw r.error;
-      return r.data ?? [];
+      const r = await readFactPages((cursor, size) => {
+        let query = supabase
+          .from("business_facts")
+          .select("id,key,value,verified,created_at")
+          .eq("org_id", o.org!.id)
+          .eq("workspace_id", o.workspace!.id)
+          .order("id")
+          .limit(size);
+        if (cursor) query = query.gt("id", cursor);
+        return query;
+      });
+      if (!r.complete) throw new Error("Business knowledge read is incomplete.");
+      return newestFirst(r.rows);
     },
   });
   useEffect(() => {
@@ -153,6 +180,8 @@ export function GrowthOfficer() {
   async function send(message: string) {
     if (!o.org || !o.workspace || !message.trim() || busy || !can(o.workspaceRole, "ai.use"))
       return;
+    if (publicResearch && (publicQuery.trim().length < 3 || deepAnalysis)) return;
+    const requestScope = growthDraftKey(o.org.id, o.workspace.id);
     setBusy(true);
     setPending(message);
     setText("");
@@ -175,6 +204,7 @@ export function GrowthOfficer() {
             executionContext,
           },
         });
+        if (restoredDraft.current !== requestScope) return;
         if (!result.ok) {
           toast.error(serverErrorText(result.error));
           setText(message);
@@ -198,14 +228,21 @@ export function GrowthOfficer() {
             requestKey: requestAttemptKey(
               sessionStorage,
               `${o.userId}/${o.org.id}/${o.workspace.id}/officer`,
-              JSON.stringify({ conv, message, executionContext }),
+              JSON.stringify({
+                conv,
+                message,
+                executionContext,
+                ...(publicResearch ? { publicResearchQuery: publicQuery.trim() } : {}),
+              }),
               () => crypto.randomUUID(),
             ),
             conversationId: conv,
             message,
             executionContext,
+            ...(publicResearch ? { publicResearchQuery: publicQuery.trim() } : {}),
           },
         });
+        if (restoredDraft.current !== requestScope) return;
         if (!r.ok) {
           toast.error(serverErrorText(r.error));
           setText(message);
@@ -235,6 +272,8 @@ export function GrowthOfficer() {
     setText("");
     setExecutionContext([]);
     setDeepAnalysis(false);
+    setPublicResearch(false);
+    setPublicQuery("");
     setPending(null);
   }
   const allowed = can(o.workspaceRole, "ai.use");
@@ -372,12 +411,16 @@ export function GrowthOfficer() {
                   {t("officer.heroB")}
                 </h2>
                 <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
-                  {verified.length
-                    ? t("officer.factsAvailable", {
-                        n: verified.length,
-                        name: o.workspace?.name ?? "",
-                      })
-                    : t("officer.noFacts")}
+                  {context.isLoading
+                    ? t("officer.opening")
+                    : context.isError
+                      ? t("officer.contextFailed")
+                      : verified.length
+                        ? t("officer.factsAvailable", {
+                            n: verified.length,
+                            name: o.workspace?.name ?? "",
+                          })
+                        : t("officer.noFacts")}
                 </p>
                 <div className="mt-5 grid gap-2 sm:mt-7 sm:grid-cols-2">
                   {STARTERS.map((starter) => (
@@ -476,7 +519,10 @@ export function GrowthOfficer() {
                     <Checkbox
                       id="growth-officer-deep-analysis"
                       checked={deepAnalysis}
-                      onCheckedChange={(v) => setDeepAnalysis(v === true)}
+                      onCheckedChange={(v) => {
+                        setDeepAnalysis(v === true);
+                        if (v === true) setPublicResearch(false);
+                      }}
                       disabled={busy}
                       aria-describedby="growth-officer-deep-analysis-cost"
                     />
@@ -497,6 +543,38 @@ export function GrowthOfficer() {
                     <Send />
                   </Button>
                 </div>
+                <label
+                  className="mt-3 flex min-h-11 items-center gap-2 text-xs"
+                  htmlFor="nova-public-research"
+                >
+                  <Checkbox
+                    id="nova-public-research"
+                    checked={publicResearch}
+                    disabled={busy}
+                    onCheckedChange={(v) => {
+                      setPublicResearch(v === true);
+                      if (v === true) setDeepAnalysis(false);
+                    }}
+                  />
+                  {t("ux.research.live")}
+                </label>
+                {publicResearch && (
+                  <div className="space-y-2 pb-2">
+                    <Field label={t("ux.research.publicQuery")}>
+                      <Input
+                        aria-label={t("ux.research.publicQuery")}
+                        value={publicQuery}
+                        disabled={busy}
+                        maxLength={300}
+                        minLength={3}
+                        required
+                        onChange={(e) => setPublicQuery(e.target.value)}
+                        placeholder={t("ux.research.publicPlaceholder")}
+                      />
+                    </Field>
+                    <p className="text-xs text-muted-foreground">{t("ux.research.publicNotice")}</p>
+                  </div>
+                )}
                 <p
                   id="growth-officer-deep-analysis-cost"
                   className={cn(
@@ -527,7 +605,11 @@ export function GrowthOfficer() {
         >
           <p className="section-label mb-4">{t("officer.contextTitle")}</p>
           <p className="text-sm font-semibold">{o.workspace?.name}</p>
-          {context.isError ? (
+          {context.isLoading ? (
+            <p role="status" className="mt-3 text-xs text-muted-foreground">
+              {t("officer.opening")}
+            </p>
+          ) : context.isError ? (
             <p role="alert" className="mt-3 text-xs text-destructive">
               {t("officer.contextFailed")}
             </p>

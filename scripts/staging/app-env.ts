@@ -23,6 +23,8 @@ const PASS_THROUGH = [
   "NIX_LD_LIBRARY_PATH",
   "LD_LIBRARY_PATH",
   "LOVABLE_API_KEY",
+  // Read-only public-query research; never a production account or database credential.
+  "FIRECRAWL_API_KEY",
 ];
 const SECRET_SHAPED =
   /(SERVICE_ROLE|DB_URL|DATABASE_URL|MIGRATION_URL|^PG[A-Z]+$|^SUPABASE_|^VITE_|^EXPO_PUBLIC_|^LOVABLE_SANDBOX$|^DEV_SERVER)/;

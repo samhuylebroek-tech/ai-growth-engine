@@ -9,6 +9,14 @@ const fact = (key: string, verified: boolean, value = "Business answer") => ({
   source_type: verified ? "user" : "ai_assumption",
 });
 describe("research foundation shared with Nova's verified facts", () => {
+  it("keeps contradictory confirmed facts in review rather than choosing one", () => {
+    const row = researchFoundation(
+      [fact("Markets", true, "Belgium"), { ...fact("Markets", true, "France"), id: "other" }],
+      true,
+    ).find((r) => r.key === "region");
+    expect(row?.state).toBe("review");
+    expect(row?.confirmed).toHaveLength(2);
+  });
   it("restores confirmed offering, audience, region and positioning from business facts", () => {
     const rows = researchFoundation(
       [

@@ -84,6 +84,8 @@ describe("security boundaries in app code", () => {
       "lib/security/dns-guard.ts",
       // Reviewed payment transport: only to the connector gateway.
       "lib/stripe.server.ts",
+      // Reviewed fixed Firecrawl gateway: explicit public query only, bounded excerpts; behavioral tests guard transport.
+      "lib/public-research.server.ts",
       "server.ts",
     ];
     expect(

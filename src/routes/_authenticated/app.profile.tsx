@@ -1,4 +1,5 @@
 import { newestFirst, readFactPages } from "@/lib/facts-read";
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
 import { pageHead } from "@/lib/page-head";
@@ -78,6 +79,7 @@ function Profile() {
     Promise.all([
       qc.invalidateQueries({ queryKey: ["profile", ws] }),
       qc.invalidateQueries({ queryKey: ["overview"] }),
+      refreshGrowthJourney(qc, o.org?.id, ws),
     ]);
 
   async function addFact(e: React.FormEvent) {

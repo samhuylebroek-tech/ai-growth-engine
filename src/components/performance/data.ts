@@ -131,4 +131,8 @@ export const invalidatePerformance = (
     qc.invalidateQueries({ queryKey: ["performance-measurements", wsId] }),
     qc.invalidateQueries({ queryKey: ["home-performance", wsId] }),
     qc.invalidateQueries({ queryKey: ["metric-baselines-targets", wsId] }),
+    qc.invalidateQueries({ queryKey: ["growth-chain"] }),
+    qc.invalidateQueries({ queryKey: ["overview"] }),
+    qc.invalidateQueries({ queryKey: ["command-center"] }),
+    qc.invalidateQueries({ queryKey: ["officer-context"] }),
   ]);

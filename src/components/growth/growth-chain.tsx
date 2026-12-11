@@ -150,11 +150,14 @@ export function GrowthChain({
         <ChevronRight className={cn("h-4 w-4 transition-transform", open && "rotate-90")} />
       </Button>
       {open &&
-        (q.isLoading ? (
+        (q.isLoading || metrics.isLoading || (metrics.isSuccess && values.isLoading) ? (
           <p role="status" className="mt-2 text-xs text-muted-foreground">
             {t("goals.chain.loading")}
           </p>
-        ) : q.isError || !chain ? (
+        ) : q.isError ||
+          (metrics.isError && !isNotInstalled(metrics.error)) ||
+          values.isError ||
+          !chain ? (
           <p role="alert" className="mt-2 text-xs text-destructive">
             {t("goals.chain.failed")}
           </p>

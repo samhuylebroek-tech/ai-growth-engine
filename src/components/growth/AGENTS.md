@@ -6,3 +6,4 @@
 
 - Duplicate strategy recovery must compare parsed stored content with the requested body; mismatches remain unsaved, and paid recovery scopes the goal before applying its row limit.
 - Research sector selection is an explicit, unsaved question lens using the existing industry manifest; it resets the editable question only, never classifies a business, confirms facts or dispatches AI.
+- Growth-chain result counts describe historical recorded actuals, not current performance; pending or failed measurement reads never render a missing-results state.

@@ -1,5 +1,6 @@
 - Staging database work runs only through these scripts (target guard + in-database marker, inherited PG* stripped), never the platform migration tool or bare psql; this keeps the live database untouched.
 - The staging app runs only via `app.ts` with the allowlisted environment from `app-env.ts`; the platform preview is never pointed at staging, so live users and secrets stay separate.
+- The Firecrawl connection may pass to the staging server for explicit public-query research only; it never becomes a browser variable or grants access to production data.
 - Schema changes awaiting live approval live in `docs/proposals/` (idempotent): verify with `try-proposal.ts` (always rolled back), then apply to staging only with `apply-proposal.ts`, which records them in `ops_staging.applied_proposals`; new migration files can only come from the platform migration tool, which also applies them live.
 - The Platform Owner is never inserted by a script; `owner-init.ts` runs the one-time session-request plus controlled-administration completion, so the audit trail matches the live procedure.
 - Proposal files must begin with `-- PROPOSED migration NNNN`; apply-proposal.ts refuses others (this alone blocked 0093 for several rounds).

@@ -2,12 +2,18 @@ import { createServerFn } from "@tanstack/react-start";
 import { decideWebsiteScope, hostOf, isSameSite, WEBSITE_SCOPE_MESSAGES } from "./website-scope";
 import { CLAIM_RULE } from "@/lib/claims";
 import { RESEARCH_ANALYSIS_RULE, STRATEGY_ANALYSIS_RULE } from "@/lib/research-analysis";
+import {
+  publicResearchQuery,
+  researchContext,
+  researchReceipt,
+  type PublicResearch,
+} from "@/lib/public-research";
 import { COMPETITOR_CLAIMS_LABEL, competitorClaimText } from "@/lib/competitor-claims";
 import { planningWeeks } from "@/lib/onboarding/entry";
 import { questionFocus } from "@/lib/ai/question-focus";
 import { recentConversationHistory } from "@/lib/ai/conversation-history";
 import { prerequisiteContext } from "@/lib/ai/prerequisite-context";
-import { dbText, takeLimit } from "@/lib/rate-limit-server";
+import { dbText, takeLimit, serverT } from "@/lib/rate-limit-server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { CREDIT_RULES, creditsForTokens, estimateCostEur } from "@/lib/credits";
@@ -170,6 +176,7 @@ async function meteredGenerate(
   runId: string,
   reserve: number,
   opts: Parameters<Awaited<ReturnType<typeof loadProvider>>["generate"]>[0],
+  sourceRegister = "",
 ) {
   const reservation = await sb.rpc("reserve_ai_credits", { _run: runId, _amount: reserve });
   if (reservation.error) {
@@ -191,8 +198,10 @@ async function meteredGenerate(
       );
     if (claim.error || !claim.data) throw new AIOutcomeUnknownError();
     dispatchKey = claim.data;
-    const r = await provider.generate(opts);
+    const generated = await provider.generate(opts);
     inferenceCompleted = true;
+    // Preserve server-owned provenance in the private paid receipt, not just the later conversation.
+    const r = sourceRegister ? { ...generated, text: generated.text + sourceRegister } : generated;
     const actual = creditsForTokens(r.inputTokens, r.outputTokens);
     const delivered = await sb.rpc("record_ai_delivery_verified", {
       _proof: accountingProof(),
@@ -317,6 +326,7 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
         conversationId: z.guid().nullable(),
         executionContext: executionSelectionSchema,
         message: z.string().trim().min(1).max(4000),
+        publicResearchQuery: publicResearchQuery.optional(),
       })
       .parse(d),
   )
@@ -354,6 +364,7 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
             request: data.message,
             conversationId: data.conversationId,
             executionContext: data.executionContext,
+            ...(data.publicResearchQuery ? { publicResearchQuery: data.publicResearchQuery } : {}),
           },
           _proof: accountingProof(),
         });
@@ -376,6 +387,15 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
         }
         runId = attempt.run_id;
 
+        // Search only on the first claimed, explicit request; recovery never repeats external work.
+        let research: PublicResearch | null = null;
+        if (data.publicResearchQuery) {
+          const limited = await takeLimit(sb, "seo", data.workspaceId);
+          if (limited) throw new Error(limited);
+          const { searchPublicWeb } = await import("@/lib/public-research.server");
+          research = await searchPublicWeb(data.publicResearchQuery);
+        }
+
         // Fixed keyword rules (no AI) pick the sections the question is about; a follow-up borrows the asker's previous message.
         const focus = questionFocus(
           data.message,
@@ -391,7 +411,7 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
         const input = [
           {
             role: "user" as const,
-            content: `${ctx}\n\n${selected.text}\n\n${prior ? `${quoteUntrusted("conversation_history", prior, 12000)}\n\n` : ""}${quoteUntrusted("question", data.message, 4000)}`,
+            content: `${ctx}\n\n${selected.text}\n\n${research ? `${quoteUntrusted("public_search_excerpts", researchContext(research), 14000)}\n\n` : ""}${prior ? `${quoteUntrusted("conversation_history", prior, 12000)}\n\n` : ""}${quoteUntrusted("question", data.message, 4000)}`,
           },
         ];
         const r = await meteredGenerate(
@@ -401,6 +421,13 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
           runId,
           CREDIT_RULES.reserveGrowthOfficer,
           { instructions: GROWTH_OFFICER_INSTRUCTIONS, input, maxOutputTokens: 2500 },
+          research
+            ? researchReceipt(research, {
+                title: serverT("ux.research.receipt.title"),
+                empty: serverT("ux.research.receipt.empty"),
+                limitation: serverT("ux.research.receipt.limitation"),
+              })
+            : "",
         );
         const { clean, proposals } = parseProposals(r.text);
         const reply = clean || "I couldn't produce an answer this time.";

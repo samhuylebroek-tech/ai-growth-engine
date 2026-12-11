@@ -40,6 +40,12 @@ describe("staging app environment", () => {
       expect(e[k]).toBeUndefined();
     expect(Object.values(e).join(" ")).not.toContain("tbngginnzutpprzvovvc");
   });
+  it("allows only the server-side public research connector, never exposes it to the browser", () => {
+    const e = stagingAppEnv({ ...base, FIRECRAWL_API_KEY: "fixture-public-search" });
+    expect(e["FIRECRAWL_API_KEY"]).toBe("fixture-public-search");
+    expect(e["VITE_FIRECRAWL_API_KEY"]).toBeUndefined();
+    expect(e["SUPABASE_SERVICE_ROLE_KEY"]).toBeUndefined();
+  });
   it("refuses a staging key or accounting secret that equals the live one", () => {
     expect(() =>
       stagingAppEnv({ ...base, STAGING_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_live" }),

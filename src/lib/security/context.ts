@@ -95,9 +95,22 @@ export async function readStrategyAnalysis(
     throw new Error("Selected analysis is unavailable.");
   return {
     id: answer.data.id,
-    text: answer.data.content.slice(0, 6000),
+    text: analysisExcerpt(answer.data.content),
     truncated: answer.data.content.length > 6000,
   };
+}
+
+/** Keep the recorded public source register when a long analysis must be shortened. */
+function analysisExcerpt(content: string) {
+  if (content.length <= 6000) return content;
+  const marker = Math.max(
+    content.lastIndexOf("\n\n<!-- upnova-public-research -->"),
+    content.lastIndexOf("\n\n### Public web sources / Publieke webbronnen / Sources web publiques"),
+  );
+  if (marker < 0) return content.slice(0, 6000);
+  const register = content.slice(marker, marker + 4500);
+  const note = "\n\n[Analysis shortened; source register excerpt retained]\n";
+  return content.slice(0, 6000 - register.length - note.length) + note + register;
 }
 
 /**

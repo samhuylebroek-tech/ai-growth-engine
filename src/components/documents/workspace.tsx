@@ -1,4 +1,5 @@
 import { serverErrorText } from "@/lib/server-error";
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { limitAware, parseRateLimit } from "@/lib/rate-limit";
 import { useI18n } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
@@ -49,6 +50,7 @@ export function DocumentsWorkspace() {
     void qc.invalidateQueries({ queryKey: ["brain-counts", orgId, ws] });
     void qc.invalidateQueries({ queryKey: ["profile", ws] });
     void qc.invalidateQueries({ queryKey: ["onboarding-answers", orgId, ws] });
+    void refreshGrowthJourney(qc, orgId, ws);
   };
 
   async function upload(files: FileList | null) {
