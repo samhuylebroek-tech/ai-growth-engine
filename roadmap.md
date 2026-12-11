@@ -5,7 +5,7 @@
 - [x] Expliciete Firecrawl-bronzoekopdracht met Nova en bestaande bewaarde analyse/strategie verbonden; echte bronophaling voor vijf sectoren geslaagd (25 zoekfragmenten), geen volledige AI-/gebruikersreis geclaimd.
 - [x] Tegenstrijdige basis in review; gedeelde verversing na kennis/document/plan/uitvoering/resultaat; leesfouten en laden niet als ontbrekend. Nova-gesprek via URL heropenbaar met private scoped reads; oude in-flight antwoorden niet naar ander bedrijf openen.
 - [x] 217 bestanden/1.464 regressietests groen; platformtypes en volledige build groen; lint 0 fouten/58 waarschuwingen. 20 desktop-/mobiele aanmeldgrens- en reloadchecks groen, geen ingelogde reis. Acht gemarkeerde QA-accounts lezend bevestigd; normale credentials/beheertoegang ontbreken.
-- [ ] Samenhangende commit en exact GitHub/CI-bewijsrapport.
+- [x] Implementatiecommit 903912d; volledig rapport docs/product-completion/CORE_COMPLETION_2026-12-11.md. GitHub op a350e65 met vijf groene jobs; 903912d nog niet gesynchroniseerd en geen eigen CI-run. Documentatiecommit apart afsluitend controleren.
 - [ ] Geblokkeerde acceptatie: normale staging-QA-login + gehoste veilige herstelmail en volledige vijfsector-AI/schrijfreis; geen account-, migratie- of productieomweg. Search Console heeft een beschikbare maar niet gekoppelde verbinding; veilige testproperty gevraagd, gegevens nog niet opgehaald.
 
 ## Actueel — echte groeianalyse naar doelstrategie
