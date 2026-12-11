@@ -1,5 +1,14 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — finale end-to-end productacceptatie
+
+- [ ] Vijf fictieve sectorreizen volledig doorlopen met bewaren, aanpassen, herladen en opnieuw openen; alleen echte normale staging-QA-sessies en veilige testgegevens, geen account- of productieomweg.
+- [ ] Echte publieke bronnen en Nova-analyses per sector kwalitatief beoordelen op relevantie, actualiteit, regio, bronondersteuning, conclusies, budget/KPI en bedrijfskennis; geen algemeen advies als gepersonaliseerd onderzoek bestempelen.
+- [ ] Correctiehistoriek van bedrijfsfeiten onderzoeken en binnen bestaande opslag veilig herstellen; geen migratie of overschrijving van oorspronkelijke bronverwijzingen.
+- [ ] Uitvoeringsketen, integratiestatussen, lege/fout-/laadtoestanden, navigatie en mobiele formulieren afronden zonder gesimuleerde operationele koppelingen.
+- [ ] Regressie, types, lint, build, browseracceptatie, commits, GitHub-synchronisatie en exacte CI-status controleren; eindrapport per reis met geslaagd/gedeeltelijk/geblokkeerd/niet getest en concreet bewijs.
+- [ ] Geblokkeerde acceptatie: normale staging-QA-login en gehoste Mailtrap-aflevering; eigenaar gevraagd of de bestaande veilige SMTP-procedure inmiddels is voltooid. Geen migraties, productieacties, externe verzendingen, advertenties, betalingen, account-/rechtenwijzigingen, merge, publicatie of deployment.
+
 ## Actueel — centrale productafronding
 
 - [x] Expliciete Firecrawl-bronzoekopdracht met Nova en bestaande bewaarde analyse/strategie verbonden; echte bronophaling voor vijf sectoren geslaagd (25 zoekfragmenten), geen volledige AI-/gebruikersreis geclaimd.
