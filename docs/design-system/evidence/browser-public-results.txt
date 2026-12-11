@@ -1,0 +1,11 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+OK 1280 /privacy visible heading; no horizontal page overflow
+OK 1280 /cookies visible heading; no horizontal page overflow
+OK 1280 /terms visible heading; no horizontal page overflow
+OK 1280 /reset-password visible heading; no horizontal page overflow
+OK 1280 /about visible heading; no horizontal page overflow
+OK 390 /privacy visible heading; no horizontal page overflow
+OK 390 /cookies visible heading; no horizontal page overflow
+OK 390 /terms visible heading; no horizontal page overflow
+OK 390 /reset-password visible heading; no horizontal page overflow
+OK 390 /about visible heading; no horizontal page overflow

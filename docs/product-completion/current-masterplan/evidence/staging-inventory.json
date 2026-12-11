@@ -1,0 +1,15 @@
+{
+  "environment": "isolated staging",
+  "readOnly": true,
+  "public_tables": 120,
+  "rls_tables": 120,
+  "policies": 216,
+  "indexes": 321,
+  "triggers": 120,
+  "marked_qa_accounts": 8,
+  "confirmed_marked_qa_accounts": 8,
+  "buckets": 2,
+  "public_buckets": 0,
+  "migration_count": 57,
+  "proposalLedgerPresent": true
+}

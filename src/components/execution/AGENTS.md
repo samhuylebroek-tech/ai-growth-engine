@@ -1,0 +1,2 @@
+- Execution-cycle success requires readable items and a matching completed finish receipt; failed or open receipts never imply execution, zero charges or automatic replay.
+- Replanning proposals and decisions traverse independent scoped ID keysets under one creation watermark; consumers wait for the read, preventing truncated or pending data from becoming complete counts.
