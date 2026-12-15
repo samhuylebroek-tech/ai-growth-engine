@@ -1,0 +1,69 @@
+PASS      sql/active_ai_dispatch.sql     ACTIVE_AI_DISPATCH_RESULT pass=11 fail=0
+PASS      sql/active_plan_required.sql   PLAN_RESULT pass=14 fail=0
+PASS      sql/ai_receipt_security.sql    AI_RECEIPT_SECURITY_RESULT pass=12 fail=0
+PASS      sql/approval_policies.sql      APPROVAL_POLICY_RESULT pass=5 fail=0
+PASS      sql/business_access_matrix.sql ACCESS_MATRIX_RESULT pass=21 fail=0 failures=[]
+PASS      sql/campaign_work_preparation.sql CAMPAIGN_WORK_RESULT pass=8 fail=0
+PASS      sql/competitors.sql            CI_RESULT pass=13 fail=0 
+PASS      sql/content_studio.sql         CONTENT_STUDIO_OK 14
+PASS      sql/context_isolation.sql      CONTEXT_RESULT pass=13 fail=0
+PASS      sql/coordinated_analyses.sql   COORDINATION_RESULT pass=18 fail=0
+PASS      sql/credit_reservations.sql    CREDIT_RESERVATION_RESULT pass=14 fail=0
+PASS      sql/execution_layer.sql        EXECUTION_RESULT pass=30 fail=0
+PASS      sql/growth_goals.sql           GROWTH_RESULT pass=13 fail=0 failures=[]
+PASS      sql/growth_plans.sql           GROWTH_PLAN_RESULT pass=43 fail=0 failures=[]
+PASS      sql/invitation_lifecycle.sql   INVITATION_RESULT pass=12 fail=0
+PASS      sql/monthly_credits.sql        MONTHLY_RESULT pass=6 fail=0
+PASS      sql/performance_measurements.sql PERFORMANCE_RESULT pass=39 fail=0 failures=[]
+PASS      sql/privilege_hardening.sql    PRIVILEGE_RESULT pass=7 fail=0 failures=[]
+PASS      sql/rls_isolation.sql          RLS_RESULT pass=39 fail=0 failures=[]
+PASS      sql/single_ai_recovery.sql     SINGLE_AI_RECOVERY_RESULT pass=19 fail=0
+PASS      sql/single_ai_revocation.sql   SINGLE_AI_REVOCATION_RESULT pass=16 fail=0
+PASS      sql/storage_isolation.sql      STORAGE_RESULT pass=11 fail=0 failures=[]
+PASS      sql/workspace_authorization.sql WORKSPACE_RESULT pass=30 fail=0
+PASS      proposals/0057_read_only_integration_imports.test.sql IMPORTS_RESULT pass=17 fail=0 failures=[]
+PASS      proposals/0058_platform_owner_initialization.test.sql OWNER_INIT_RESULT pass=20 fail=0 failures=[]
+PASS      proposals/0059_connector_credentials_and_imports.test.sql CONNECTORS_RESULT pass=28 fail=0 failures=[]
+PASS      proposals/0060_revenue_opportunities.test.sql OPPORTUNITIES_RESULT pass=22 fail=0 failures=[]
+PASS      proposals/0061_accept_uncertain_ai_outcome.test.sql UNCERTAIN_RESULT pass=14 fail=0 failures=[]
+PASS      proposals/0062_growth_plan_decisions.test.sql PLAN_DECISIONS_RESULT pass=22 fail=0 failures=[]
+PASS      proposals/0063_task_execution_engine.test.sql TASK_EXECUTION_RESULT pass=47 fail=0 failures=[]
+PASS      proposals/0064_execution_scheduler_and_governance.test.sql SCHEDULER_RESULT pass=49 fail=0 failures=[]
+PASS      proposals/0065_integration_hub_and_external_actions.test.sql INTEGRATION_RESULT pass=66 fail=0 failures=[]
+PASS      proposals/0066_business_performance_intelligence.test.sql BI_RESULT pass=88 fail=0 failures=[]
+PASS      proposals/0068_multi_business_organization.test.sql MULTI_BUSINESS_RESULT pass=45 fail=0 failures=[]
+PASS      proposals/0069_official_exchange_rates.test.sql OFFICIAL_RATES_RESULT pass=15 fail=0 failures=[]
+PASS      proposals/0070_organization_growth_intelligence.test.sql ORG_INTELLIGENCE_RESULT pass=78 fail=0 failures=[]
+PASS      proposals/0071_organization_credit_overview.test.sql CREDIT_OVERVIEW_RESULT pass=20 fail=0 failures=[]
+PASS      proposals/0072_atomic_budget_move.test.sql BUDGET_MOVE_RESULT pass=14 fail=0 failures=[]
+PASS      proposals/0073_evidence_governance.test.sql EVIDENCE_RESULT pass=53 fail=0 failures=[]
+PASS      proposals/0074_fact_conflict_resolution.test.sql FACT_CONFLICT_RESULT pass=19 fail=0 failures=[]
+PASS      proposals/0075_decision_memory.test.sql DECISION_MEMORY_RESULT pass=26 fail=0 failures=[]
+PASS      proposals/0076_business_checks.test.sql BUSINESS_CHECKS_RESULT pass=22 fail=0 failures=[]
+PASS      proposals/0077_task_replanning_and_campaign_spend.test.sql REPLAN_SPEND_RESULT pass=43 fail=0 failures=[]
+PASS      proposals/0078_replan_chain_order.test.sql REPLAN_CHAIN_RESULT pass=6 fail=0 failures=[]
+PASS      proposals/0079_experiment_management.test.sql EXPERIMENT_RESULT pass=39 fail=0 failures=[]
+PASS      proposals/0080_simulated_experiment_evidence.test.sql SIMULATED_EVIDENCE_RESULT pass=4 fail=0 failures=[]
+PASS      proposals/0081_specialist_quality_control.test.sql SPECIALIST_QC_RESULT pass=26 fail=0 failures=[]
+PASS      proposals/0082_replan_analysis_and_review_costs.test.sql REPLAN_ANALYSIS_RESULT pass=21 fail=0 failures=[]
+PASS      proposals/0083_campaign_operating_system.test.sql CAMPAIGN_OS_RESULT pass=41 fail=0 failures=[]
+PASS      proposals/0084_unified_budget_allocation.test.sql BUDGET_ALLOCATION_RESULT pass=40 fail=0 failures=[]
+PASS      proposals/0085_growth_economics_foundation.test.sql GROWTH_ECONOMICS_RESULT pass=40 fail=0 failures=[]
+PASS      proposals/0086_credit_price_visibility.test.sql CREDIT_PRICE_VISIBILITY_RESULT pass=16 fail=0 failures=[]
+PASS      proposals/0087_official_rate_history.test.sql RATE_HISTORY_RESULT pass=10 fail=0 failures=[]
+PASS      proposals/0088_security_hardening.test.sql SECURITY_HARDENING_RESULT pass=40 fail=0 failures=[]
+PASS      proposals/0089_metric_baselines_targets.test.sql METRIC_BASELINES_TARGETS_RESULT pass=21 fail=0 failures=[]
+PASS      proposals/0090_rate_limits.test.sql RATE_LIMITS_RESULT pass=25 fail=0 failures=[]
+PASS      proposals/0091_business_answers.test.sql BUSINESS_ANSWERS_RESULT pass=20 fail=0 failures=[]
+PASS      proposals/0092_campaign_proposal_decisions.test.sql CAMPAIGN_PROPOSAL_RESULT pass=13 fail=0 failures=[]
+PASS      proposals/0093_public_lead_intake.test.sql PUBLIC_LEAD_INTAKE_RESULT pass=24 fail=0
+PASS      proposals/0095_stripe_test_subscriptions.test.sql STRIPE_SUBSCRIPTIONS_RESULT pass=8 fail=0
+PASS      proposals/0096_initiative_campaign_work.test.sql _RESULT pass=4 fail=0
+PASS      proposals/0097_inbound_webhooks.test.sql _RESULT pass=13 fail=0
+PASS      proposals/0098_webhook_value_hardening.test.sql _RESULT pass=18 fail=0
+PASS      proposals/0099_lead_contact_phone_protection.test.sql _RESULT pass=13 fail=0 failures=
+PASS      proposals/0100_rate_limit_policies_least_privilege.test.sql _RESULT pass=7 fail=0 failures=
+PASS      proposals/0101_execution_files_manager_delete.test.sql _RESULT pass=6 fail=0 failures=
+PASS      proposals/0102_privacy_rights_requests.test.sql _RESULT pass=16 fail=0 failures=
+PASS      proposals/0103_competitor_observation_integrity.test.sql _RESULT pass=6 fail=0
+{"suites":68,"passed":68,"rowsBefore":{"u":8,"o":5,"w":6},"rowsAfter":{"u":8,"o":5,"w":6},"rolledBack":true}

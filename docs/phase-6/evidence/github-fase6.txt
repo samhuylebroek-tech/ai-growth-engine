@@ -1,0 +1,6 @@
+Branch        product/operating-system-experience-blueprint
+Local HEAD    4160f3be65ea225e82e7241c19111a13e8a77c6e
+GitHub HEAD   dd12617f3a538b032c11eef7116b7b75f84509e1
+Sync          Not synchronized (local commit not on GitHub yet)
+Pull request  #1 open → main (head dd12617)
+CI            no run for the local HEAD yet

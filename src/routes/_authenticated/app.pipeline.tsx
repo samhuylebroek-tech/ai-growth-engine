@@ -1,7 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/lib/page-head";
+import { localHead } from "@/lib/page-head";
 import { Pipeline } from "@/components/crm/pipeline";
+import { pipelineEntry } from "@/lib/pipeline-entry";
 export const Route = createFileRoute("/_authenticated/app/pipeline")({
-  head: () => pageHead("Sales pipeline", "Contacts and deals by stage, with open and won value from the deals you enter."),
-  component: Pipeline,
+  validateSearch: pipelineEntry,
+  head: () => localHead("pipeline"),
+  component: PipelinePage,
 });
+function PipelinePage() {
+  const { contact, sale } = Route.useSearch();
+  return (
+    <Pipeline
+      key={`${contact ?? "all"}/${sale ? "sale" : "contact"}`}
+      initialContact={contact}
+      initialSale={sale}
+    />
+  );
+}

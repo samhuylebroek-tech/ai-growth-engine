@@ -1,0 +1,2 @@
+- Library filtering is pure and conjunctive across campaign, normalized search, channel and editorial lifecycle, so library and calendar never disagree.
+- Draft copying whitelists source fields into a new draft with no planned date or review records, so duplication never inherits publishing approval.

@@ -1,0 +1,407 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+OK 1280 light /auth no overflow; 3 control token pairs >=3
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+Console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <CatchBoundary getResetKey={function getResetKey} errorComponent={function RouteError} onCatch={function onCatch}>
+      <MatchInnerImpl match={{id:"/auth/...", ...}}>
+        <Lazy>
+          <AuthPage>
+            <AccessLayout data-tsd-source="/src/route...">
+              <div className="min-h-dvh ..." data-tsd-source="/src/compo...">
+                <aside>
+                <main id="main-content" tabIndex={-1} className="flex min-h..." data-tsd-source="/src/compo...">
+                  <a>
+                  <div>
+                  <div className="flex flex-..." data-tsd-source="/src/compo...">
+                    <div className="w-full max..." data-tsd-source="/src/compo...">
+                      <div className="rounded-2x..." data-tsd-source="/src/route...">
+                        <h1>
+                        <div>
+                        <div>
+                        <form onSubmit={function submit} className="space-y-4" data-tsd-source="/src/route...">
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="email" type="email" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="email"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="email"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                autoComplete="email"
+                                data-tsd-source="/src/routes/auth.tsx:188:17"
+-                               style={{}}
+                              >
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="password" type="password" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="password"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="password"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                minLength={8}
+                                autoComplete="current-password"
+                                data-tsd-source="/src/routes/auth.tsx:200:19"
+-                               style={{}}
+                              >
+                          ...
+                        ...
+                      ...
+                  ...
+
+Console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <CatchBoundary getResetKey={function getResetKey} errorComponent={function RouteError} onCatch={function onCatch}>
+      <MatchInnerImpl match={{id:"/auth/...", ...}}>
+        <Lazy>
+          <AuthPage>
+            <AccessLayout data-tsd-source="/src/route...">
+              <div className="min-h-dvh ..." data-tsd-source="/src/compo...">
+                <aside>
+                <main id="main-content" tabIndex={-1} className="flex min-h..." data-tsd-source="/src/compo...">
+                  <a>
+                  <div>
+                  <div className="flex flex-..." data-tsd-source="/src/compo...">
+                    <div className="w-full max..." data-tsd-source="/src/compo...">
+                      <div className="rounded-2x..." data-tsd-source="/src/route...">
+                        <h1>
+                        <div>
+                        <div>
+                        <form onSubmit={function submit} className="space-y-4" data-tsd-source="/src/route...">
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="email" type="email" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="email"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="email"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                autoComplete="email"
+                                data-tsd-source="/src/routes/auth.tsx:188:17"
+-                               style={{}}
+                              >
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="password" type="password" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="password"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="password"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                minLength={8}
+                                autoComplete="current-password"
+                                data-tsd-source="/src/routes/auth.tsx:200:19"
+-                               style={{}}
+                              >
+                          ...
+                        ...
+                      ...
+                  ...
+
+OK 1280 dark /auth no overflow; 3 control token pairs >=3
+Console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  <StartClient>
+    <Await promise={Promise}>
+      <AwaitInner promise={Promise}>
+        <RouterProvider router={{...}}>
+          <RouterContextProvider router={{...}}>
+            <Matches>
+              <Transitioner>
+              <MatchesInner>
+                <CatchBoundary getResetKey={function getResetKey} onCatch={function onCatch}>
+                  <MatchImpl routeId="__root__">
+                    <MatchView router={{...}} match={{id:"__root__/", ...}}>
+                      <RootShell>
+                        <html
+                          lang="nl"
+                          data-tsd-source="/src/routes/__root.tsx:88:5"
+-                         className="dark"
+                        >
+
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+Console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <CatchBoundary getResetKey={function getResetKey} errorComponent={function RouteError} onCatch={function onCatch}>
+      <MatchInnerImpl match={{id:"/auth/...", ...}}>
+        <Lazy>
+          <AuthPage>
+            <AccessLayout data-tsd-source="/src/route...">
+              <div className="min-h-dvh ..." data-tsd-source="/src/compo...">
+                <aside>
+                <main id="main-content" tabIndex={-1} className="flex min-h..." data-tsd-source="/src/compo...">
+                  <a>
+                  <div>
+                  <div className="flex flex-..." data-tsd-source="/src/compo...">
+                    <div className="w-full max..." data-tsd-source="/src/compo...">
+                      <div className="rounded-2x..." data-tsd-source="/src/route...">
+                        <h1>
+                        <div>
+                        <div>
+                        <form onSubmit={function submit} className="space-y-4" data-tsd-source="/src/route...">
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="email" type="email" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="email"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="email"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                autoComplete="email"
+                                data-tsd-source="/src/routes/auth.tsx:188:17"
+-                               style={{}}
+                              >
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="password" type="password" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="password"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="password"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                minLength={8}
+                                autoComplete="current-password"
+                                data-tsd-source="/src/routes/auth.tsx:200:19"
+-                               style={{}}
+                              >
+                          ...
+                        ...
+                      ...
+                  ...
+
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+OK existing authenticated boundary 1280
+Failed HTTP requests: ['http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace']
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+OK 390 light /auth no overflow; 3 control token pairs >=3
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+Console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <CatchBoundary getResetKey={function getResetKey} errorComponent={function RouteError} onCatch={function onCatch}>
+      <MatchInnerImpl match={{id:"/auth/...", ...}}>
+        <Lazy>
+          <AuthPage>
+            <AccessLayout data-tsd-source="/src/route...">
+              <div className="min-h-dvh ..." data-tsd-source="/src/compo...">
+                <aside>
+                <main id="main-content" tabIndex={-1} className="flex min-h..." data-tsd-source="/src/compo...">
+                  <a>
+                  <div>
+                  <div className="flex flex-..." data-tsd-source="/src/compo...">
+                    <div className="w-full max..." data-tsd-source="/src/compo...">
+                      <div className="rounded-2x..." data-tsd-source="/src/route...">
+                        <h1>
+                        <div>
+                        <div>
+                        <form onSubmit={function submit} className="space-y-4" data-tsd-source="/src/route...">
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="email" type="email" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="email"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="email"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                autoComplete="email"
+                                data-tsd-source="/src/routes/auth.tsx:188:17"
+-                               style={{}}
+                              >
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="password" type="password" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="password"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="password"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                minLength={8}
+                                autoComplete="current-password"
+                                data-tsd-source="/src/routes/auth.tsx:200:19"
+-                               style={{}}
+                              >
+                          ...
+                        ...
+                      ...
+                  ...
+
+OK 390 dark /auth no overflow; 3 control token pairs >=3
+Console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  <StartClient>
+    <Await promise={Promise}>
+      <AwaitInner promise={Promise}>
+        <RouterProvider router={{...}}>
+          <RouterContextProvider router={{...}}>
+            <Matches>
+              <Transitioner>
+              <MatchesInner>
+                <CatchBoundary getResetKey={function getResetKey} onCatch={function onCatch}>
+                  <MatchImpl routeId="__root__">
+                    <MatchView router={{...}} match={{id:"__root__/", ...}}>
+                      <RootShell>
+                        <html
+                          lang="nl"
+                          data-tsd-source="/src/routes/__root.tsx:88:5"
+-                         className="dark"
+                        >
+
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+Console: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <CatchBoundary getResetKey={function getResetKey} errorComponent={function RouteError} onCatch={function onCatch}>
+      <MatchInnerImpl match={{id:"/auth/...", ...}}>
+        <Lazy>
+          <AuthPage>
+            <AccessLayout data-tsd-source="/src/route...">
+              <div className="min-h-dvh ..." data-tsd-source="/src/compo...">
+                <aside>
+                <main id="main-content" tabIndex={-1} className="flex min-h..." data-tsd-source="/src/compo...">
+                  <a>
+                  <div>
+                  <div className="flex flex-..." data-tsd-source="/src/compo...">
+                    <div className="w-full max..." data-tsd-source="/src/compo...">
+                      <div className="rounded-2x..." data-tsd-source="/src/route...">
+                        <h1>
+                        <div>
+                        <div>
+                        <form onSubmit={function submit} className="space-y-4" data-tsd-source="/src/route...">
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="email" type="email" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="email"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="email"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                autoComplete="email"
+                                data-tsd-source="/src/routes/auth.tsx:188:17"
+-                               style={{}}
+                              >
+                          <div className="space-y-1.5" data-tsd-source="/src/route...">
+                            <_c$49>
+                            <_c id="password" type="password" value="" onChange={function onChange} required={true} ...>
+                              <input
+                                type="password"
+                                className="flex h-11 w-full rounded-lg border border-input bg-card px-3 py-2 text-base..."
+                                ref={null}
+                                id="password"
+                                value=""
+                                onChange={function onChange}
+                                required={true}
+                                minLength={8}
+                                autoComplete="current-password"
+                                data-tsd-source="/src/routes/auth.tsx:200:19"
+-                               style={{}}
+                              >
+                          ...
+                        ...
+                      ...
+                  ...
+
+Console: Failed to load resource: the server responded with a status of 404 (Not Found)
+OK existing authenticated boundary 390
+Failed HTTP requests: ['http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace', 'http://localhost:8080/cdn-cgi/trace']

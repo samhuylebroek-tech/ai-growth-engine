@@ -1,0 +1,818 @@
+[
+  {
+    "route": "/",
+    "width": 1280,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/pricing",
+    "width": 1280,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/auth",
+    "width": 1280,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/sectors",
+    "width": 1280,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "width": 1280,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  },
+  {
+    "route": "/pricing",
+    "width": 1280,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  },
+  {
+    "route": "/auth",
+    "width": 1280,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  },
+  {
+    "route": "/sectors",
+    "width": 1280,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/pricing",
+    "width": 390,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/auth",
+    "width": 390,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/sectors",
+    "width": 390,
+    "mode": "light",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 15.390915795758865
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 6.317358697217126
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 6.6549980052480056
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 8.229429374314181
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 9.091230871045864
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 6.98771802774617
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 15.63462737867638
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 8.234837785961334
+      },
+      {
+        "pair": "success/card",
+        "ratio": 7.567919538387655
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 7.143206503741204
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 6.0522602763078535
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  },
+  {
+    "route": "/pricing",
+    "width": 390,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  },
+  {
+    "route": "/auth",
+    "width": 390,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  },
+  {
+    "route": "/sectors",
+    "width": 390,
+    "mode": "dark",
+    "textContrast": [
+      {
+        "pair": "foreground/background",
+        "ratio": 16.673481471316254
+      },
+      {
+        "pair": "muted-foreground/background",
+        "ratio": 8.972339052716771
+      },
+      {
+        "pair": "muted-foreground/card",
+        "ratio": 8.10996476287491
+      },
+      {
+        "pair": "primary-foreground/primary",
+        "ratio": 9.057209068784992
+      },
+      {
+        "pair": "accent-foreground/accent",
+        "ratio": 8.994855853181923
+      },
+      {
+        "pair": "nova-foreground/nova",
+        "ratio": 8.8966080691842
+      },
+      {
+        "pair": "sidebar-foreground/sidebar",
+        "ratio": 17.416373999292034
+      },
+      {
+        "pair": "sidebar-muted/sidebar",
+        "ratio": 9.372104611709075
+      },
+      {
+        "pair": "success/card",
+        "ratio": 9.258437518369764
+      },
+      {
+        "pair": "warning/card",
+        "ratio": 10.366238860573352
+      },
+      {
+        "pair": "destructive/card",
+        "ratio": 7.862815301956732
+      }
+    ]
+  }
+]

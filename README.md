@@ -1,6 +1,6 @@
-# AI Growth Engine
+# Upnova
 
-Let's create a new AI Growth platform
+Upnova is the commercial product name. The internal project and GitHub repository names remain unchanged.
 
 This project was built with [Lovable](https://lovable.dev).
 
