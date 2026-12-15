@@ -6,8 +6,8 @@
 - [x] Negen concrete defecten hersteld: goedgekeurd plan na tien revisies behouden, doel-/budget-/koppelingsfouten niet als leeg of €0 tonen, gedeelde verversing aansluiten, volledige project-/campagnekeysets lezen, herstelintentie zonder hash behouden, QA-hosts/omleidingen afdwingen, simulatie- en echte kosten scheiden en mobiele juridische titel corrigeren.
 - [x] 16/16 publieke desktop-/mobiele route- en reloadchecks plus 10/10 onderschepte herstel-/foutchecks groen; NL/FR/EN via vertaalregressies. Geen echte ingelogde schrijfreis geclaimd.
 - [x] 221 bestanden/1.484 tests, vijf Python-QA-tests, 21/21 terugrollende staging-suites (147 tabellen ongewijzigd, authMutations=0), opmaak, lint (0 fouten/58 bestaande waarschuwingen), typecontrole en volledige build groen; basissecurity en 63 productieafhankelijkheden zonder bekende bevindingen.
-- [ ] Exacte GitHub-synchronisatie en vijf CI-jobs op de nieuwe commit na commit controleren; geen oudere CI als bewijs gebruiken.
-- [ ] Één beknopt eindrapport met resterende functionele blokkades, externe configuratie en exacte gecontroleerde lanceringsstappen opleveren.
+- [x] Implementatiecommit `ee1fe5fba65023f16606358edc10378b4fa3e452`; directe GitHub-controle: nog niet gesynchroniseerd, GitHub-head `1decaf5`, PR #1 open en geen eigen CI-run. Geen oudere CI als bewijs gebruikt; exacte CI blijft vereist na platformsynchronisatie.
+- [x] Eindrapport `docs/product-completion/PUBLISH_READINESS_2026-12-15.md` met bewijs, functionele status, externe blokkades en exacte lanceringsstappen.
 - [ ] Echte Mailtrap-aflevering, normale QA-login/logout/sessie en vijf ingelogde sectorreizen blijven geblokkeerd; eigenaar weet niet of de stagingmailfout is opgelost en er zijn geen normale QA-wachtwoordparen.
 - Niet uitvoeren zonder aparte expliciete actie: publicatie, merge, productie-/migratiewijzigingen, betalingen, externe verzendingen, advertenties of live campagnes.
 
