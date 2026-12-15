@@ -55,6 +55,12 @@ export const goals = defineArea("goals", {
       "Set what you want to achieve and what you plan to spend. Spend here is entered by you; no ad accounts are connected, and nothing is charged.",
     "goals.businessGoals": "Business goals",
     "goals.noGoals": "No goals yet. Start with your most important objective.",
+    "goals.readFailed": "Goals could not be loaded. Existing goals are not shown as absent.",
+    "goals.budgetReadFailed": "Budget could not be loaded. Existing amounts are not shown as zero.",
+    "goals.linksFailed": "Linked projects and campaigns could not be loaded.",
+    "goals.snapshotLoading": "Loading the plan snapshot and linked work…",
+    "goals.dataRequired":
+      "Wait until the current goals and budget are loaded before saving changes.",
     "goals.primary": "Primary",
     "goals.noMetric": "No metric",
     "goals.goalLine": "{metric} · baseline {baseline} → target {target}",
@@ -427,6 +433,14 @@ export const goals = defineArea("goals", {
       "Leg vast wat je wilt bereiken en wat je wilt uitgeven. Uitgaven vul je hier zelf in; er zijn geen advertentieaccounts gekoppeld en er wordt niets aangerekend.",
     "goals.businessGoals": "Bedrijfsdoelen",
     "goals.noGoals": "Nog geen doelen. Begin met je belangrijkste doelstelling.",
+    "goals.readFailed":
+      "De doelen konden niet worden geladen. Bestaande doelen lijken niet afwezig.",
+    "goals.budgetReadFailed":
+      "Het budget kon niet worden geladen. Bestaande bedragen worden niet als nul getoond.",
+    "goals.linksFailed": "Gekoppelde projecten en campagnes konden niet worden geladen.",
+    "goals.snapshotLoading": "De planmomentopname en het gekoppelde werk worden geladen…",
+    "goals.dataRequired":
+      "Wacht tot de huidige doelen en budgetten geladen zijn voor je wijzigingen bewaart.",
     "goals.primary": "Hoofddoel",
     "goals.noMetric": "Geen maatstaf",
     "goals.goalLine": "{metric} · vertrekpunt {baseline} → doel {target}",
@@ -804,6 +818,14 @@ export const goals = defineArea("goals", {
       "Définissez ce que vous voulez atteindre et ce que vous prévoyez de dépenser. Vous saisissez vous-même les dépenses ; aucun compte publicitaire n’est connecté et rien n’est facturé.",
     "goals.businessGoals": "Objectifs de l’entreprise",
     "goals.noGoals": "Aucun objectif pour l’instant. Commencez par le plus important.",
+    "goals.readFailed":
+      "Impossible de charger les objectifs. Les objectifs existants ne sont pas présentés comme absents.",
+    "goals.budgetReadFailed":
+      "Impossible de charger le budget. Les montants existants ne sont pas affichés comme nuls.",
+    "goals.linksFailed": "Impossible de charger les projets et campagnes liés.",
+    "goals.snapshotLoading": "Chargement de l’instantané du plan et du travail lié…",
+    "goals.dataRequired":
+      "Attendez que les objectifs et budgets actuels soient chargés avant d’enregistrer des modifications.",
     "goals.primary": "Principal",
     "goals.noMetric": "Aucun indicateur",
     "goals.goalLine": "{metric} · point de départ {baseline} → cible {target}",

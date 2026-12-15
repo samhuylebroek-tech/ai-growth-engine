@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 
 const mocks = vi.hoisted(() => ({
@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   session: vi.fn(),
   navigate: vi.fn(),
   search: {} as Record<string, unknown>,
+  listener: undefined as ((event: string) => void) | undefined,
 }));
 vi.mock("@tanstack/react-router", async (original) => ({
   ...(await original<typeof import("@tanstack/react-router")>()),
@@ -25,7 +26,10 @@ vi.mock("@/integrations/supabase/client", () => ({
       updateUser: mocks.update,
       getSession: mocks.session,
       getUser: async () => ({ data: { user: null } }),
-      onAuthStateChange: () => ({ data: { subscription: { unsubscribe: vi.fn() } } }),
+      onAuthStateChange: (listener: (event: string) => void) => {
+        mocks.listener = listener;
+        return { data: { subscription: { unsubscribe: vi.fn() } } };
+      },
     },
   },
 }));
@@ -36,13 +40,16 @@ vi.mock("@/components/public/access-layout", () => ({
 vi.mock("@/lib/i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 import { Route as ResetRoute } from "@/routes/reset-password";
 import { Route as AuthRoute } from "@/routes/auth";
+import { captureRecoveryIntent, takeRecoveryIntent } from "@/lib/auth";
 
 // Mocked session and provider responses only; no real account, mail or recovery token.
 describe("password recovery screen (internal mocked workflow)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.search = {};
+    mocks.listener = undefined;
     window.history.replaceState({}, "", "/reset-password#type=recovery");
+    captureRecoveryIntent();
     mocks.session.mockResolvedValue({ data: { session: { mocked: true } } });
     mocks.update.mockResolvedValue({ error: null });
   });
@@ -57,6 +64,7 @@ describe("password recovery screen (internal mocked workflow)", () => {
     fireEvent.change(screen.getByLabelText("ux.reset.new"), { target: { value: "test-password" } });
   }
   it("opens forgotten-password entry directly from an invalid recovery link", () => {
+    takeRecoveryIntent();
     window.history.replaceState({}, "", "/reset-password");
     const Component = ResetRoute.options.component!;
     render(<Component />);
@@ -110,5 +118,25 @@ describe("password recovery screen (internal mocked workflow)", () => {
     expect(screen.getByRole("button", { name: "ux.reset.save" })).toBeEnabled();
     expect(mocks.update).toHaveBeenCalledTimes(1);
     expect(mocks.navigate).not.toHaveBeenCalled();
+  });
+  it("saves once after the provider has removed the processed recovery hash", async () => {
+    window.history.replaceState({}, "", "/reset-password");
+    await openReady();
+    fireEvent.click(screen.getByRole("button", { name: "ux.reset.save" }));
+    await waitFor(() => expect(mocks.update).toHaveBeenCalledTimes(1));
+    expect(mocks.update).toHaveBeenCalledWith({ password: "test-password" });
+  });
+  it("accepts the recovery event without accepting an ordinary session by itself", async () => {
+    window.history.replaceState({}, "", "/reset-password");
+    mocks.session.mockResolvedValue({ data: { session: null } });
+    const Component = ResetRoute.options.component!;
+    render(<Component />);
+    expect(mocks.update).not.toHaveBeenCalled();
+    act(() => mocks.listener?.("PASSWORD_RECOVERY"));
+    fireEvent.change(await screen.findByLabelText("ux.reset.new"), {
+      target: { value: "test-password" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "ux.reset.save" }));
+    await waitFor(() => expect(mocks.update).toHaveBeenCalledTimes(1));
   });
 });

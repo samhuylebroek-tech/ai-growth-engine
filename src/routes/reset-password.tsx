@@ -4,7 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { isRecoveryHash } from "@/lib/auth";
+import { takeRecoveryIntent } from "@/lib/auth";
 import { withAuthTimeout } from "@/lib/auth-request";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,11 +21,12 @@ function ResetPassword() {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [state, setState] = useState<"checking" | "ready" | "invalid">("checking");
+  const [recoveryIntent] = useState(() => takeRecoveryIntent());
   const navigate = useNavigate();
   const { t } = useI18n();
 
   useEffect(() => {
-    if (!isRecoveryHash(window.location.hash)) {
+    if (!recoveryIntent) {
       setState("invalid");
       return;
     }
@@ -36,7 +37,7 @@ function ResetPassword() {
       if (active && event === "PASSWORD_RECOVERY") setState("ready");
     });
     void supabase.auth.getSession().then(({ data }) => {
-      if (active && data.session && isRecoveryHash(window.location.hash)) setState("ready");
+      if (active && data.session) setState("ready");
     });
     const timeout = window.setTimeout(() => {
       if (active) setState((current) => (current === "ready" ? "ready" : "invalid"));
@@ -46,11 +47,11 @@ function ResetPassword() {
       window.clearTimeout(timeout);
       subscription.unsubscribe();
     };
-  }, []);
+  }, [recoveryIntent]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (state !== "ready" || !isRecoveryHash(window.location.hash)) {
+    if (state !== "ready") {
       setState("invalid");
       return;
     }

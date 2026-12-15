@@ -25,6 +25,11 @@ import { PlanDetails } from "@/components/growth/plan-details";
 import { VersionCompare } from "@/components/growth/version-compare";
 import { GrowthChain } from "@/components/growth/growth-chain";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
+import {
+  readGoalLinkRows,
+  readGrowthPlanVersions,
+  type GoalLinkRow,
+} from "@/lib/growth-planning-read";
 import { strategySchema } from "@/lib/growth-strategy";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -183,26 +188,7 @@ function Planner({
   });
   const links = useQuery({
     queryKey: ["goal-links", wsId],
-    queryFn: async () => {
-      const [p, c] = await Promise.all([
-        supabase
-          .from("projects")
-          .select("id,title,goal_id,status")
-          .eq("workspace_id", wsId)
-          .neq("status", "archived")
-          .order("created_at", { ascending: false })
-          .limit(200),
-        supabase
-          .from("campaigns")
-          .select("id,title,goal_id,status")
-          .eq("workspace_id", wsId)
-          .neq("status", "archived")
-          .order("created_at", { ascending: false })
-          .limit(200),
-      ]);
-      if (p.error || c.error) throw p.error ?? c.error;
-      return { projects: p.data, campaigns: c.data };
-    },
+    queryFn: () => readGoalLinkRows(orgId, wsId),
   });
   const link = async (table: "projects" | "campaigns", id: string, goalId: string | null) => {
     const r = await supabase
@@ -214,10 +200,13 @@ function Planner({
     await qc.invalidateQueries({ queryKey: ["goal-links", wsId] });
     await refreshGrowthJourney(qc, orgId, wsId);
   };
-  const refresh = () =>
-    qc
-      .invalidateQueries({ queryKey: ["growth-goals", wsId] })
-      .then(() => qc.invalidateQueries({ queryKey: ["budget-lines", wsId] }));
+  const refresh = async () => {
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["growth-goals", wsId] }),
+      qc.invalidateQueries({ queryKey: ["budget-lines", wsId] }),
+      refreshGrowthJourney(qc, orgId, wsId),
+    ]);
+  };
 
   const [g, setG] = useState({
     title: "",
@@ -229,6 +218,7 @@ function Planner({
     unit: "",
   });
   const addGoal = async () => {
+    if (!goals.data) return void toast.error(tr("goals.dataRequired"));
     if (!g.title.trim()) return void toast.error(tr("goals.nameGoal"));
     const r = await supabase.from("growth_goals").insert({
       org_id: orgId,
@@ -289,6 +279,7 @@ function Planner({
     unit_id: b.unit || null,
   });
   const addLine = async () => {
+    if (!lines.data || !goals.data) return void toast.error(tr("goals.dataRequired"));
     const planned = num(b.planned) ?? 0,
       cap = num(b.cap);
     if (!b.channel.trim()) return void toast.error(tr("goals.nameChannel"));
@@ -404,12 +395,19 @@ function Planner({
           <Target className="h-5 w-5" /> {tr("goals.businessGoals")}
         </h2>
         {goals.isLoading ? (
-          <p className="text-sm text-muted-foreground">{tr("goals.loading")}</p>
-        ) : (
-          (goals.data ?? []).length === 0 && (
-            <p className="text-sm text-muted-foreground">{tr("goals.noGoals")}</p>
-          )
-        )}
+          <p role="status" className="text-sm text-muted-foreground">
+            {tr("goals.loading")}
+          </p>
+        ) : goals.isError ? (
+          <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">
+            <span>{tr("goals.readFailed")}</span>
+            <Button size="sm" variant="outline" onClick={() => void goals.refetch()}>
+              {tr("goals.retry")}
+            </Button>
+          </div>
+        ) : goals.data?.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{tr("goals.noGoals")}</p>
+        ) : null}
         <div className="grid gap-3 md:grid-cols-2 md:items-start">
           {(goals.data ?? []).map((x) => {
             const p = goalProgress(x.baseline, x.target, x.current_value);
@@ -483,24 +481,59 @@ function Planner({
                             canEdit={canEdit}
                             canApprove={canApprove}
                           />
-                          <GoalPlanSnapshot
-                            budgetLines={(lines.data ?? []).filter((line) => line.goal_id === x.id)}
-                            linkedWorkCount={
-                              [
-                                ...(links.data?.projects ?? []),
-                                ...(links.data?.campaigns ?? []),
-                              ].filter((work) => work.goal_id === x.id).length
-                            }
-                            month={month}
-                            formatAmount={(amount, currency) =>
-                              new Intl.NumberFormat(tag, { style: "currency", currency }).format(
-                                amount,
-                              )
-                            }
-                          />
+                          {lines.isLoading || links.isLoading ? (
+                            <p role="status" className="text-xs text-muted-foreground">
+                              {tr("goals.snapshotLoading")}
+                            </p>
+                          ) : lines.isError || links.isError ? (
+                            <div
+                              role="alert"
+                              className="flex flex-wrap items-center gap-2 text-xs text-destructive"
+                            >
+                              <span>
+                                {tr(lines.isError ? "goals.budgetReadFailed" : "goals.linksFailed")}
+                              </span>
+                              {lines.isError && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => void lines.refetch()}
+                                >
+                                  {tr("goals.retry")}
+                                </Button>
+                              )}
+                              {links.isError && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => void links.refetch()}
+                                >
+                                  {tr("goals.retry")}
+                                </Button>
+                              )}
+                            </div>
+                          ) : (
+                            <GoalPlanSnapshot
+                              budgetLines={(lines.data ?? []).filter(
+                                (line) => line.goal_id === x.id,
+                              )}
+                              linkedWorkCount={
+                                [
+                                  ...(links.data?.projects ?? []),
+                                  ...(links.data?.campaigns ?? []),
+                                ].filter((work) => work.goal_id === x.id).length
+                              }
+                              month={month}
+                              formatAmount={(amount, currency) =>
+                                new Intl.NumberFormat(tag, { style: "currency", currency }).format(
+                                  amount,
+                                )
+                              }
+                            />
+                          )}
                           <LinkedWork
                             goalId={x.id}
-                            data={links.data}
+                            data={links.isSuccess ? links.data : undefined}
                             canEdit={canEdit}
                             onLink={link}
                           />
@@ -696,7 +729,7 @@ function Planner({
               </Field>
             )}
             <div className="flex items-end sm:col-span-3 lg:col-span-1">
-              <Button onClick={addGoal} className="w-full">
+              <Button onClick={addGoal} className="w-full" disabled={!goals.isSuccess}>
                 <Plus className="mr-1 h-4 w-4" />
                 {tr("goals.addGoal")}
               </Button>
@@ -718,7 +751,20 @@ function Planner({
             onChange={(e) => e.target.value && setMonth(`${e.target.value}-01`)}
           />
         </div>
-        {lineCurrencies.length <= 1 && (
+        {lines.isLoading && (
+          <p role="status" className="text-sm text-muted-foreground">
+            {tr("goals.loading")}
+          </p>
+        )}
+        {lines.isError && (
+          <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">
+            <span>{tr("goals.budgetReadFailed")}</span>
+            <Button size="sm" variant="outline" onClick={() => void lines.refetch()}>
+              {tr("goals.retry")}
+            </Button>
+          </div>
+        )}
+        {lines.isSuccess && lineCurrencies.length <= 1 && (
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {[
               [tr("goals.planned"), t.planned],
@@ -748,7 +794,7 @@ function Planner({
               </tr>
             </thead>
             <tbody>
-              {(lines.data ?? []).length === 0 && (
+              {lines.isSuccess && (lines.data ?? []).length === 0 && (
                 <tr>
                   <td colSpan={6} className="p-3 text-muted-foreground">
                     {tr("goals.noBudget")}
@@ -814,17 +860,19 @@ function Planner({
             </tbody>
           </table>
         </div>
-        <BudgetAllocations
-          orgId={orgId}
-          wsId={wsId}
-          month={month}
-          lines={lines.data ?? []}
-          goals={goals.data ?? []}
-          canRequest={canEdit}
-          canBudget={canBudget}
-          elapsed={elapsed}
-        />
-        {proposals.length > 0 && (
+        {lines.isSuccess && goals.isSuccess && (
+          <BudgetAllocations
+            orgId={orgId}
+            wsId={wsId}
+            month={month}
+            lines={lines.data ?? []}
+            goals={goals.data ?? []}
+            canRequest={canEdit}
+            canBudget={canBudget}
+            elapsed={elapsed}
+          />
+        )}
+        {lines.isSuccess && proposals.length > 0 && (
           <div className="space-y-2 rounded-lg border bg-card p-4">
             <p className="text-sm font-medium">{tr("goals.moves")}</p>
             <p className="text-xs text-muted-foreground">{tr("goals.movesNote")}</p>
@@ -931,7 +979,7 @@ function Planner({
               </select>
             </div>
             <div className="flex items-end sm:col-span-5">
-              <Button onClick={addLine}>
+              <Button onClick={addLine} disabled={!lines.isSuccess || !goals.isSuccess}>
                 <Plus className="mr-1 h-4 w-4" />
                 {tr("goals.addLine")}
               </Button>
@@ -1036,20 +1084,7 @@ function GrowthPlanPanel({
   const plans = useQuery({
     queryKey: ["growth-plan-versions", orgId, wsId, goalId],
     retry: retryUnlessNotInstalled,
-    queryFn: async () => {
-      const r = await supabase
-        .from("growth_plan_versions")
-        .select(
-          "id,strategy_id,version,status,title,summary,strategic_thesis,approved_at,created_at,plan_snapshot",
-        )
-        .eq("org_id", orgId)
-        .eq("workspace_id", wsId)
-        .eq("goal_id", goalId)
-        .order("version", { ascending: false })
-        .limit(10);
-      if (r.error) throw r.error;
-      return r.data;
-    },
+    queryFn: () => readGrowthPlanVersions(orgId, wsId, goalId),
   });
   // Keep the currently approved version operational while a replacement draft is reviewed.
   const approvedPlan = plans.data?.find((plan) => plan.status === "approved");
@@ -1568,7 +1603,6 @@ function GrowthPlanPanel({
     </div>
   );
 }
-type LinkRow = { id: string; title: string; goal_id: string | null };
 function LinkedWork({
   goalId,
   data,
@@ -1576,7 +1610,7 @@ function LinkedWork({
   onLink,
 }: {
   goalId: string;
-  data: { projects: LinkRow[]; campaigns: LinkRow[] } | undefined;
+  data: { projects: GoalLinkRow[]; campaigns: GoalLinkRow[] } | undefined;
   canEdit: boolean;
   onLink: (t: "projects" | "campaigns", id: string, g: string | null) => void;
 }) {

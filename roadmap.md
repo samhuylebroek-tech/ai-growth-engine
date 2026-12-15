@@ -1,5 +1,16 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — autonome bouw- en publicatiegereedheid (15 dec 2026)
+
+- [x] Actuele werkende, gedeeltelijke en geblokkeerde productfuncties geconsolideerd met twee read-only productreviews en nieuwe controles; implementatie niet als gebruikersacceptatie gepresenteerd.
+- [x] Negen concrete defecten hersteld: goedgekeurd plan na tien revisies behouden, doel-/budget-/koppelingsfouten niet als leeg of €0 tonen, gedeelde verversing aansluiten, volledige project-/campagnekeysets lezen, herstelintentie zonder hash behouden, QA-hosts/omleidingen afdwingen, simulatie- en echte kosten scheiden en mobiele juridische titel corrigeren.
+- [x] 16/16 publieke desktop-/mobiele route- en reloadchecks plus 10/10 onderschepte herstel-/foutchecks groen; NL/FR/EN via vertaalregressies. Geen echte ingelogde schrijfreis geclaimd.
+- [x] 221 bestanden/1.484 tests, vijf Python-QA-tests, 21/21 terugrollende staging-suites (147 tabellen ongewijzigd, authMutations=0), opmaak, lint (0 fouten/58 bestaande waarschuwingen), typecontrole en volledige build groen; basissecurity en 63 productieafhankelijkheden zonder bekende bevindingen.
+- [ ] Exacte GitHub-synchronisatie en vijf CI-jobs op de nieuwe commit na commit controleren; geen oudere CI als bewijs gebruiken.
+- [ ] Één beknopt eindrapport met resterende functionele blokkades, externe configuratie en exacte gecontroleerde lanceringsstappen opleveren.
+- [ ] Echte Mailtrap-aflevering, normale QA-login/logout/sessie en vijf ingelogde sectorreizen blijven geblokkeerd; eigenaar weet niet of de stagingmailfout is opgelost en er zijn geen normale QA-wachtwoordparen.
+- Niet uitvoeren zonder aparte expliciete actie: publicatie, merge, productie-/migratiewijzigingen, betalingen, externe verzendingen, advertenties of live campagnes.
+
 ## Actueel — finale end-to-end productacceptatie
 
 - [ ] Vijf fictieve sectorreizen volledig doorlopen met bewaren, aanpassen, herladen en opnieuw openen; geblokkeerd omdat alle zes normale QA-wachtwoordparen ontbreken. Geen account- of productieomweg gebruikt.

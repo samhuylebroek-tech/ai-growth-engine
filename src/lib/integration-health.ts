@@ -188,6 +188,16 @@ export function integrationOverview(
   return o;
 }
 
+/** Keep real and simulated estimated platform costs separate, including within one currency. */
+export function estimatedCostAmounts(estimated: Overview["estimated"]) {
+  return Object.entries(estimated).flatMap(([currency, value]) => {
+    const entries: { currency: string; amount: number; simulated: boolean }[] = [];
+    if (value.real > 0) entries.push({ currency, amount: value.real, simulated: false });
+    if (value.simulated > 0) entries.push({ currency, amount: value.simulated, simulated: true });
+    return entries;
+  });
+}
+
 /** The lifecycle position of an action, for the step indicator. */
 export const STEPS = [
   "recommendation",

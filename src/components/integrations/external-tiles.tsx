@@ -4,7 +4,7 @@ import { useOrg } from "@/lib/org-context";
 import { useI18n } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { isNotInstalled } from "@/lib/pending-schema";
-import { integrationOverview } from "@/lib/integration-health";
+import { estimatedCostAmounts, integrationOverview } from "@/lib/integration-health";
 import { SectionHeading } from "@/components/app/section-heading";
 import { hubOptions } from "./hub-data";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ export function ExternalTiles() {
         ["verified", ov.actions.verified, "/app/actions", false],
       ]
     : [];
-  const costs = ov ? Object.entries(ov.estimated) : [];
+  const costs = ov ? estimatedCostAmounts(ov.estimated) : [];
   return (
     <section aria-label={t("xa.home.title")} className="mb-8">
       <SectionHeading
@@ -80,8 +80,8 @@ export function ExternalTiles() {
           ? t("xa.home.costs", {
               list: costs
                 .map(
-                  ([c, v]) =>
-                    `${(v.simulated + v.real).toLocaleString(tag, { style: "currency", currency: c })}${v.real ? "" : ` (${t("xa.simulated")})`}`,
+                  ({ currency, amount, simulated }) =>
+                    `${amount.toLocaleString(tag, { style: "currency", currency })}${simulated ? ` (${t("xa.simulated")})` : ""}`,
                 )
                 .join(" · "),
             })

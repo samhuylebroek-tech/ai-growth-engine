@@ -95,7 +95,9 @@ export function LegalDocument({ kind }: { kind: LegalKind }) {
         className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:px-8 md:pt-14"
       >
         <p className="section-label">{LEGAL_PROVIDER} · Upnova</p>
-        <h1 className="mt-4 text-4xl font-medium sm:text-5xl">{t(TITLE[kind])}</h1>
+        <h1 className="mt-4 hyphens-auto break-words text-3xl font-medium sm:text-5xl">
+          {t(TITLE[kind])}
+        </h1>
         <p className="mt-4 text-sm text-muted-foreground">{t("legal.version")}</p>
         <p className="mt-7 text-base leading-8 text-muted-foreground">{t(INTRO[kind])}</p>
         <div className="mt-10 space-y-10">
