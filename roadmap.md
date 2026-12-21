@@ -7,7 +7,8 @@
 - [x] 37 gerichte tests, volledige regressie 239 bestanden/1.551 tests, 12 desktop-/mobiele browserchecks; onafhankelijke codereview clean, lint 0 fouten/58 bestaande waarschuwingen, platformcodecontrole build OK. Rapport: `docs/product-completion/GOOGLE_DATA_SOURCE_2026-12-21.md`.
 - [x] Exacte preview-/domeinterugkeeradressen en Google-accountinstellingen vastgelegd in `.lovable/reviews/google-setup.md`; sleutels en bestaande allowlist gecontroleerd zonder waarden te tonen.
 - [ ] Echte Google-toestemming en koppeling met toegestane testproperty: wacht op eigenaarsinstellingen en accounttoestemming bij Google; niets geïmporteerd.
-- [ ] Exacte GitHub-CI voor de nieuwe Google-commit: controleren na commit; geen oudere groene run als bewijs. Geen publicatie of migratie.
+- [x] Google-oplossingen gecommit als `2fa7289`; exacte GitHub-status gecontroleerd: remote nog `9fdb8d7`, niet gesynchroniseerd, geen eigen CI-run.
+- [ ] CI voor de Google-commit en documentatiecommit wacht op platform-synchronisatie na afsluiting; geen oudere groene run als bewijs. Geen publicatie of migratie.
 
 ## Actueel — lanceringsronde: afwerking en beveiliging (21 dec 2026)
 

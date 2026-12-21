@@ -43,6 +43,6 @@ De preview kan na deze Google-instellingen getest worden. De eigen domeinen krij
 
 ## GitHub en grenzen
 
-Werkbranch: `product/operating-system-experience-blueprint`; open PR #1 naar main. Voor deze wijzigingen was HEAD `9fdb8d7` gesynchroniseerd, met Dependency audit, Unit tests, ESLint, Secret scan en Production build alle vijf groen. Dit is nadrukkelijk geen CI-bewijs voor de nieuwe wijzigingen. Na commit wordt de exacte synchronisatie hieronder vastgelegd.
+Werkbranch: `product/operating-system-experience-blueprint`; open PR #1 naar main. Voor deze wijzigingen was HEAD `9fdb8d7` gesynchroniseerd, met Dependency audit, Unit tests, ESLint, Secret scan en Production build alle vijf groen. Dit is nadrukkelijk geen CI-bewijs voor de nieuwe wijzigingen. Implementatiecommit **2fa72898dd3ef54ded77d2992fe75834f07b7805** is lokaal bewaard. De directe controle na commit geeft GitHub-head **9fdb8d7**, **niet gesynchroniseerd** en **geen CI-run voor 2fa7289**. De platform-synchronisatie volgt na afsluiting; CI voor deze wijziging blijft daarom onbewezen. Deze rapportbijwerking krijgt een aparte documentatiecommit, waarvoor evenmin al een CI-run geclaimd wordt.
 
 Geen migraties, rechtenwijzigingen, publicatie, merge, betaling, outbound e-mail of klantgegevensimport uitgevoerd. Andere integraties zijn niet uitgebreid.
