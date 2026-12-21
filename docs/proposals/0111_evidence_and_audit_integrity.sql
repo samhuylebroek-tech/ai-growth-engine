@@ -61,23 +61,6 @@ DROP TRIGGER IF EXISTS growth_goal_priority_guard ON public.growth_goals;
 CREATE TRIGGER growth_goal_priority_guard BEFORE INSERT OR UPDATE OF priority ON public.growth_goals
   FOR EACH ROW EXECUTE FUNCTION public.guard_goal_priority();
 
-CREATE OR REPLACE FUNCTION public.log_audit(_org uuid, _action text, _target_type text, _target_id text, _metadata jsonb DEFAULT '{}'::jsonb)
-RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
-  if _org is null or not exists (select 1 from public.organizations where id = _org) then
-    raise exception 'forbidden' using errcode = '42501';
-  end if;
-  if not (public.has_org_role(_org, 'admin'::public.org_role)
-          or (public.has_platform_role('platform_owner'::public.platform_role) and public.session_mfa_verified())) then
-    raise exception 'forbidden' using errcode = '42501';
-  end if;
-  -- Only the changes the app itself reports; credits, billing and security lines come from the database alone.
-  if _action not in ('organization.renamed','member.role_changed','member.removed','policy.changed','subscription.plan_changed') then
-    raise exception 'forbidden' using errcode = '42501';
-  end if;
-  insert into public.audit_logs(org_id, actor_id, action, target_type, target_id, metadata)
-  values (_org, auth.uid(), _action, left(_target_type,50), left(_target_id,100),
-          case when jsonb_typeof(coalesce(_metadata,'{}'::jsonb)) = 'object' and pg_column_size(_metadata) <= 4000
-               then _metadata else '{}'::jsonb end || jsonb_build_object('reported_by_app', true));
-end $$;
+-- log_audit is NOT changed here. A first version restricted it to administrators and five actions, which
+-- broke the ~50 database functions that log through it; repaired on 21 Dec 2026 by drizzle 0112. The function
+-- has been unreachable from the browser since 0092, so only database functions write change-log lines.

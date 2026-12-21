@@ -21,17 +21,14 @@ begin
   exception when others then fail := fail+1; failures := failures||' owner-evidence:'||sqlerrm; end;
   begin insert into public.growth_goals(org_id,workspace_id,title,priority) values (o,w,'Owner goal','primary'); pass := pass+1;
   exception when others then fail := fail+1; failures := failures||' owner-goal:'||sqlerrm; end;
-  begin perform public.log_audit(o,'policy.changed','policy','x','{"a":1}'::jsonb); pass := pass+1;
-  exception when others then fail := fail+1; failures := failures||' owner-log:'||sqlerrm; end;
-  select count(*) into n from public.audit_logs where org_id=o and action='policy.changed' and metadata->>'reported_by_app'='true';
-  if n = 1 then pass := pass+1; else fail := fail+1; failures := failures||' log-mark'; end if;
-  -- Even an owner cannot write a credit or billing line through the app.
-  begin perform public.log_audit(o,'credits.adjusted','organization',o::text,'{"amount":100000}'::jsonb);
-    fail := fail+1; failures := failures||' owner-forged-credits';
-  exception when insufficient_privilege then pass := pass+1; end;
-  begin perform public.log_audit(null,'policy.changed','x','x','{}'::jsonb);
-    fail := fail+1; failures := failures||' null-org';
-  exception when insufficient_privilege then pass := pass+1; end;
+  -- The change log is written by database functions only: the app cannot call it (repair 0112),
+  -- and a database function that logs its own change still succeeds for a signed-in member.
+  begin perform public.log_audit(o,'business_answer.added','fact','x','{}'::jsonb); pass := pass+1;
+  exception when others then fail := fail+1; failures := failures||' definer-log:'||sqlerrm; end;
+  begin perform public.log_audit(null,'platform.credit_price_set','credit_price','x','{}'::jsonb); pass := pass+1;
+  exception when others then fail := fail+1; failures := failures||' definer-null-org:'||sqlerrm; end;
+  if not has_function_privilege('authenticated','public.log_audit(uuid,text,text,text,jsonb)','execute')
+    then pass := pass+1; else fail := fail+1; failures := failures||' authenticated-log'; end if;
 
   -- A plain member is refused everywhere.
   update public.growth_goals set priority='secondary' where workspace_id=w;
@@ -40,8 +37,6 @@ begin
   exception when insufficient_privilege then pass := pass+1; end;
   begin insert into public.growth_goals(org_id,workspace_id,title,priority) values (o,w,'Member goal','primary');
     fail := fail+1; failures := failures||' member-first-primary';
-  exception when insufficient_privilege then pass := pass+1; end;
-  begin perform public.log_audit(o,'policy.changed','policy','x','{}'::jsonb); fail := fail+1; failures := failures||' member-log';
   exception when insufficient_privilege then pass := pass+1; end;
 
   if (select count(*) from pg_trigger where tgname in ('experiment_observations_editor','growth_experiments_result_editor') and not tgisinternal) = 2

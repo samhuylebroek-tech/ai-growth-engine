@@ -23,7 +23,7 @@ Target: the connected live database and the app's public entry points. Method: d
 | Known vulnerable packages | One moderate (semver, build tooling) updated |
 | Staging: 70 rollback suites on isolation, roles, credits, payments, webhooks | 69 passed; the one failure was a counting error in the test itself (fixed) |
 
-Deep code scan: 5 warnings, all about what a member may do inside its own organization. Four closed by database change 0111 (approved and applied): only editors and higher record or finalize experiment results and set the main goal, and the change log only accepts administrators and a fixed list of actions. One marked as intended design (an editor confirming a business fact is the product's confirmation step). No findings remain open.
+Deep code scan: 5 warnings, all about what a member may do inside its own organization. Four closed by database change 0111 (approved and applied): only editors and higher record or finalize experiment results and set the main goal. The change log was already unreachable from the browser; a stricter rule added in 0111 broke the database functions that write their own log line and was reverted the same evening (0112) after the independent code review caught it. One marked as intended design (an editor confirming a business fact is the product's confirmation step). No findings remain open.
 
 Not attacked: the published site behind its real host (browser protection headers are covered by unit tests, the local server refuses a foreign host name), denial-of-service, and Stripe live mode.
 

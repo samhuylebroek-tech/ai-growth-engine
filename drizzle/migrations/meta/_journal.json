@@ -785,6 +785,13 @@
       "when": 1797892558868,
       "tag": "0111_evidence_and_audit_integrity",
       "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1797893478394,
+      "tag": "0112_restore_log_audit_for_database_functions",
+      "breakpoints": true
     }
   ]
 }

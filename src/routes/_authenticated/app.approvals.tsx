@@ -73,13 +73,6 @@ function Approvals() {
       );
     if (result.error) toast.error(t("apv.policyError"));
     else {
-      await supabase.rpc("log_audit", {
-        _org: o.org.id,
-        _action: "policy.changed",
-        _target_type: "capability",
-        _target_id: capabilityKey,
-        _metadata: { mode },
-      });
       toast.success(t(mode === "blocked" ? "apv.policySaved.blocked" : "apv.policySaved.approval"));
       await policies.refetch();
     }

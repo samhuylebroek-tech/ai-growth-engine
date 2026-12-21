@@ -108,12 +108,6 @@ function SettingsPage() {
     if (error || !renamed?.length) toast.error(t("settings.notAllowed"));
     else {
       toast.success(t("settings.saved"));
-      await supabase.rpc("log_audit", {
-        _org: orgId,
-        _action: "organization.renamed",
-        _target_type: "organization",
-        _target_id: orgId,
-      });
       o.refresh();
     }
   }
@@ -144,15 +138,7 @@ function SettingsPage() {
       .eq("user_id", userId)
       .select("user_id");
     if (error || !changed?.length) toast.error(t("ux.notAllowed"));
-    else
-      await supabase.rpc("log_audit", {
-        _org: orgId!,
-        _action: "member.role_changed",
-        _target_type: "user",
-        _target_id: userId,
-        _metadata: { role: r },
-      });
-    qc.invalidateQueries({ queryKey: ["members"] });
+    else qc.invalidateQueries({ queryKey: ["members"] });
   }
   async function removeMember(userId: string) {
     const { error, data: removed } = await supabase
@@ -162,14 +148,7 @@ function SettingsPage() {
       .eq("user_id", userId)
       .select("user_id");
     if (error || !removed?.length) toast.error(t("ux.notAllowed"));
-    else
-      await supabase.rpc("log_audit", {
-        _org: orgId!,
-        _action: "member.removed",
-        _target_type: "user",
-        _target_id: userId,
-      });
-    qc.invalidateQueries({ queryKey: ["members"] });
+    else qc.invalidateQueries({ queryKey: ["members"] });
   }
   async function addWs(e: React.FormEvent) {
     e.preventDefault();
