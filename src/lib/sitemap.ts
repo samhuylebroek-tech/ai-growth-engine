@@ -3,7 +3,11 @@ import { canonicalUrl } from "@/lib/page-head";
 // Public pages only; signed-in screens, sign-in and password recovery are never listed.
 export const SITEMAP_PATHS = [
   "/",
+  "/features",
+  "/how-it-works",
+  "/cases",
   "/pricing",
+  "/security",
   "/sectors",
   "/privacy",
   "/terms",

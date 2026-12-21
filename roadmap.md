@@ -1,5 +1,14 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — nieuwe publieke website (21 dec 2026)
+
+- [x] Lichte website met gedeeld menu en voettekst in NL/FR/EN: Home, Functionaliteiten, Hoe het werkt, Cases & ROI, Prijzen, Veiligheid, Sectoren; sitemap bijgewerkt.
+- [x] Interactieve rondleiding van 1:48 (zes hoofdstukken, afspelen/pauzeren/springen), gelabeld als voorbeeld.
+- [x] Prijzen en limieten uit de database, maand/jaar, uitleg credits en opzegregels; ROI-rekenmodule op eigen cijfers van de bezoeker (start op nul) met tests.
+- [ ] Echte klantverhalen: wachten op door klanten vrijgegeven cijfers; tot dan alleen gelabelde voorbeelden.
+- [ ] Ingesproken uitlegvideo (MP4): storyboard wacht op akkoord van de eigenaar.
+- [ ] Prijzen staan als richtprijzen tot de eigenaar ze definitief bevestigt.
+
 ## Actueel — Google-gegevensbron afronden (21 dec 2026)
 
 - [x] Google Client ID en Client secret via veilige invoer ontvangen; geen waarden getoond.
