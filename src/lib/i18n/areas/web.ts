@@ -4,6 +4,11 @@ import { defineArea } from "../define";
 // Rules: no invented customers, results or numbers; every example is labelled as an example.
 export const web = defineArea("web", {
   en: {
+    "web.video.label": "Upnova explained, with narration",
+    "web.video.title": "Watch Upnova from start to finish",
+    "web.video.note": "A narrated walkthrough. The screens are examples, not customer results.",
+    "web.video.error": "The video could not load. You can still use the interactive tour below.",
+    "web.video.interactive": "Explore the interactive tour",
     "web.nav.features": "Features",
     "web.nav.how": "How it works",
     "web.nav.cases": "Cases & ROI",
@@ -441,6 +446,13 @@ export const web = defineArea("web", {
     "web.foot.signin": "Sign in",
   },
   nl: {
+    "web.video.label": "Upnova uitgelegd, met voice-over",
+    "web.video.title": "Bekijk Upnova van begin tot eind",
+    "web.video.note":
+      "Een ingesproken rondleiding. De schermen zijn voorbeelden, geen klantresultaten.",
+    "web.video.error":
+      "De video kon niet laden. Je kunt hieronder wel de interactieve rondleiding volgen.",
+    "web.video.interactive": "Verken de interactieve rondleiding",
     "web.nav.features": "Functionaliteiten",
     "web.nav.how": "Hoe het werkt",
     "web.nav.cases": "Cases & ROI",
@@ -881,6 +893,13 @@ export const web = defineArea("web", {
     "web.foot.signin": "Aanmelden",
   },
   fr: {
+    "web.video.label": "Upnova expliqué, avec narration",
+    "web.video.title": "Découvrez Upnova de A à Z",
+    "web.video.note":
+      "Une visite commentée. Les écrans sont des exemples, pas des résultats clients.",
+    "web.video.error":
+      "La vidéo ne peut pas être chargée. La visite interactive reste disponible ci-dessous.",
+    "web.video.interactive": "Explorez la visite interactive",
     "web.nav.features": "Fonctionnalités",
     "web.nav.how": "Comment ça marche",
     "web.nav.cases": "Cas & ROI",

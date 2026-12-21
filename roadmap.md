@@ -5,9 +5,9 @@
 - [x] Lichte website met gedeeld menu en voettekst in NL/FR/EN: Home, Functionaliteiten, Hoe het werkt, Cases & ROI, Prijzen, Veiligheid, Sectoren; sitemap bijgewerkt.
 - [x] Interactieve rondleiding van 1:48 (zes hoofdstukken, afspelen/pauzeren/springen), gelabeld als voorbeeld.
 - [x] Prijzen en limieten uit de database, maand/jaar, uitleg credits en opzegregels; ROI-rekenmodule op eigen cijfers van de bezoeker (start op nul) met tests.
-- [ ] Echte klantverhalen: wachten op door klanten vrijgegeven cijfers; tot dan alleen gelabelde voorbeelden.
-- [ ] Ingesproken uitlegvideo (MP4): storyboard wacht op akkoord van de eigenaar.
-- [ ] Prijzen staan als richtprijzen tot de eigenaar ze definitief bevestigt.
+- [ ] Echte klantverhalen: eigenaar bevestigt dat er nog geen zijn; tot dan uitsluitend gelabelde voorbeelden.
+- [ ] Ingesproken uitlegvideo (MP4): eigenaar keurde NL/FR/EN goed; drie geanimeerde versies met gekozen stem Sulafat in productie, daarna op de site plaatsen en playback controleren.
+- [ ] Prijzen blijven richtprijzen: eigenaar wil ze aanpassen; wacht op de nieuwe bedragen, geen wijziging aan abonnementen.
 
 ## Actueel — Google-gegevensbron afronden (21 dec 2026)
 
