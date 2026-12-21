@@ -1,4 +1,5 @@
 import { readAllRows } from "@/lib/pagination";
+import { normalWebsite } from "@/lib/competitor-website";
 import { useState } from "react";
 import { serverErrorText } from "@/lib/server-error";
 import { PageHeader } from "@/components/app/status";
@@ -88,10 +89,12 @@ function Competitors({
 
   const save = async () => {
     if (!form || !form.name.trim() || busy) return;
+    const website = normalWebsite(form.website);
+    if (website === null) return void toast.error(tx("marketing.comp.badWebsite"));
     setBusy(true);
     const values = {
       name: form.name.trim(),
-      website: form.website.trim(),
+      website,
       market: form.market.trim(),
       location: form.location.trim(),
       category: form.category.trim(),

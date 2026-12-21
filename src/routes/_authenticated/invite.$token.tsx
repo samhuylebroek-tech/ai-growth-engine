@@ -24,8 +24,20 @@ function AcceptInvite() {
     const { data, error } = await supabase.rpc("accept_invitation", { _token: token });
     setBusy(false);
     if (error) {
+      const m = error.message.toLowerCase();
+      console.error(`[invitation] ${error.message}`);
       toast.error(
-        error.message.includes("different email") ? t("ux.inv.other") : t("ux.inv.invalid"),
+        m.includes("different email")
+          ? t("ux.inv.other")
+          : m.includes("confirm your email")
+            ? t("ux.inv.confirm")
+            : m.includes("entitlement") || m.includes("plan")
+              ? t("ux.inv.plan")
+              : m.includes("seat")
+                ? t("ux.inv.seats")
+                : m.includes("invalid") || m.includes("expired") || m.includes("not found")
+                  ? t("ux.inv.invalid")
+                  : t("ux.inv.failed"),
       );
       return;
     }

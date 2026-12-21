@@ -12,6 +12,10 @@ import { AGENTS } from "@/lib/registry/agents";
 import { mergeActivity } from "@/lib/command-center";
 import { PageHeader, StatusChip, EmptyState } from "@/components/app/status";
 import { useI18n } from "@/lib/i18n";
+import type { MessageKey } from "@/lib/i18n/messages";
+import { serverErrorText } from "@/lib/server-error";
+import { auditActionText } from "@/lib/i18n/audit-actions";
+import { plainPreview } from "@/lib/text-preview";
 import { agentKeyName } from "@/lib/i18n/registry-text";
 
 export const Route = createFileRoute("/_authenticated/app/activity")({
@@ -23,7 +27,7 @@ export const Route = createFileRoute("/_authenticated/app/activity")({
 const PAGE_SIZE = 50;
 function ActivityPage() {
   const o = useOrg();
-  const { t: tx, tag } = useI18n();
+  const { t: tx, tag, locale } = useI18n();
   const t = tx as (k: string, v?: Record<string, string | number>) => string;
   const orgId = o.org?.id;
   const workspaceId = o.workspace?.id;
@@ -105,6 +109,17 @@ function ActivityPage() {
       return result.data ?? [];
     },
   });
+  const FB: Record<string, MessageKey> = {
+    "AI assignment": "home.fb.ai",
+    "Business document": "home.fb.document",
+    "Recommendation for review": "home.fb.recommendation",
+  };
+  const detailText = (a: { kind: string; status: string; detail: string }) => {
+    const key = FB[a.detail];
+    if (key) return t(key);
+    if (a.kind === "ai" && a.status === "failed") return serverErrorText(a.detail);
+    return a.kind === "approvals" ? plainPreview(a.detail, 4000) : a.detail;
+  };
   const all = [
     ...new Map(
       [...(selectedRun.data ?? []), ...(activity.data?.pages.flatMap((p) => p.events) ?? [])].map(
@@ -116,7 +131,7 @@ function ActivityPage() {
     (a) =>
       (filter === "all" || a.status === filter) &&
       (source === "all" || a.kind === source) &&
-      `${a.title} ${a.detail}`.toLowerCase().includes(search.toLowerCase()),
+      `${a.title} ${detailText(a)}`.toLowerCase().includes(search.toLowerCase()),
   );
   return (
     <>
@@ -222,7 +237,7 @@ function ActivityPage() {
                 {open && (
                   <div className="mt-4 border-l-2 border-border pl-4">
                     <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground">
-                      {a.detail}
+                      {detailText(a)}
                     </p>
                     <Button variant="link" size="sm" className="mt-3 px-0" asChild>
                       <Link to={a.kind === "ai" ? "/app/growth-officer" : a.to}>
@@ -264,7 +279,7 @@ function ActivityPage() {
             <div className="divide-y divide-border text-sm">
               {audit.data.map((a) => (
                 <div key={a.id} className="flex flex-wrap justify-between gap-2 py-2.5">
-                  <span className="break-words font-mono text-xs">{a.action}</span>
+                  <span className="break-words text-xs">{auditActionText(a.action, locale)}</span>
                   <span className="text-xs text-muted-foreground">
                     {new Date(a.created_at).toLocaleString(tag)}
                   </span>

@@ -1414,6 +1414,13 @@ function WorkDetails({
   const [deadline, setDeadline] = useState("");
   const [busy, setBusy] = useState(false);
   const [addTask, setAddTask] = useState(false);
+  // Every tab has its own small form over these fields; a half-filled one must not leak into the next tab.
+  useEffect(() => {
+    setText("");
+    setRelated("");
+    setDeadline("");
+  }, [tab]);
+  const [repeating, setRepeating] = useState(false);
   const editable = can(o.workspaceRole, "profile.edit");
   const notes = q.data?.notes.filter((n) => n.entity_id === item.id) ?? [];
   const tasks =
@@ -1500,9 +1507,7 @@ function WorkDetails({
       toast.error(
         parseRateLimit(m)
           ? limitAware(m, tx as never)
-          : e instanceof Error
-            ? e.message
-            : tx("work.uploadFailed"),
+          : caughtErrorText(e, tx("work.uploadFailed")),
       );
     } finally {
       setBusy(false);
@@ -1527,7 +1532,7 @@ function WorkDetails({
     if (!o.org || !o.workspace) return;
     sessionStorage.setItem(
       growthDraftKey(o.org.id, o.workspace.id),
-      `Research this task. Do not publish or perform external actions.\n\n${item.title}\n${item.description}`,
+      `${tx("work.agentPrompt")}\n\n${item.title}\n${item.description}`,
     );
     navigate({ to: "/app/growth-officer" });
   }
@@ -1676,11 +1681,16 @@ function WorkDetails({
             "recurrence" in item &&
             item.recurrence !== "none" &&
             item.status === "done" &&
+            !!item.due_date &&
             editable && (
               <Button
                 variant="outline"
+                disabled={repeating}
                 onClick={async () => {
+                  if (repeating) return;
+                  setRepeating(true);
                   const r = await supabase.rpc("repeat_execution_task", { _task: item.id });
+                  setRepeating(false);
                   if (r.error) toast.error(userErrorText(r.error.message));
                   else {
                     await refresh();
@@ -2151,10 +2161,16 @@ function WorkDetails({
           .map((e) => (
             <div key={e.id} className="border-b border-border py-3 text-xs">
               <p>
-                {e.action} ·{" "}
-                {e.metadata && typeof e.metadata === "object" && !Array.isArray(e.metadata)
-                  ? String(e.metadata["kind"] ?? e.metadata["status"] ?? "")
-                  : ""}
+                {`work.hist.${e.action}` in MESSAGES.en
+                  ? tx(`work.hist.${e.action}` as MessageKey)
+                  : e.action}
+                {(() => {
+                  const what =
+                    e.metadata && typeof e.metadata === "object" && !Array.isArray(e.metadata)
+                      ? String(e.metadata["kind"] ?? e.metadata["status"] ?? "")
+                      : "";
+                  return what ? ` · ${lbl(what)}` : "";
+                })()}
               </p>
               <p className="mt-1 text-muted-foreground">
                 {q.data?.members.find((m) => m.user_id === e.actor_id)?.display_name ??

@@ -1,3 +1,4 @@
+import { localDay } from "@/lib/execution";
 // "Why is this task waiting?" — plain-language block diagnosis (pure diagnoseBlock) at the top of a task. It only
 // points to existing permission-checked actions (open the prerequisite, re-plan, approvals); it changes nothing.
 import { useQuery } from "@tanstack/react-query";
@@ -42,7 +43,7 @@ export function BlockedExplanation({
     ),
   });
   const runs = runsByTask(exec.data?.runs ?? []);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDay();
   const d = diagnoseBlock(taskId, {
     tasks,
     deps: notes

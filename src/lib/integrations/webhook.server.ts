@@ -10,7 +10,19 @@ export async function receiveWebhook(
   const url = process.env["SUPABASE_URL"],
     key = process.env["SUPABASE_PUBLISHABLE_KEY"];
   if (!url || !key) return null;
-  const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  // New-format publishable keys are not bearer tokens; send them as the API key only.
+  const sb = createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`)
+          headers.delete("Authorization");
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      },
+    },
+  });
   const r = await sb.rpc(
     "receive_integration_webhook" as never,
     {

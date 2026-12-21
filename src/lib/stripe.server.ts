@@ -107,7 +107,9 @@ export async function verifySignature(
     key,
     new TextEncoder().encode(`${timestamp}.${body}`),
   );
-  const expected = Buffer.from(new Uint8Array(signed)).toString("hex");
+  const expected = Array.from(new Uint8Array(signed), (b) => b.toString(16).padStart(2, "0")).join(
+    "",
+  );
   if (!v1.some((candidate) => safeEqual(candidate, expected)))
     throw new Error("Invalid webhook signature");
 }

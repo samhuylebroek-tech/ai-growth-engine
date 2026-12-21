@@ -77,6 +77,8 @@ describe("security boundaries in app code", () => {
       "lib/integrations.functions.ts",
       // Reviewed publishable-key RPC transport, guarded to the authorized staging runtime; no provider calls.
       "lib/lead.functions.ts",
+      // Reviewed publishable-key RPC transport for the signed inbound webhook; only to the project's own API.
+      "lib/integrations/webhook.server.ts",
       "lib/seo.functions.ts",
       // Reviewed same-origin region lookup for consent; no credentials, user data or third-party URL.
       "lib/consent.ts",

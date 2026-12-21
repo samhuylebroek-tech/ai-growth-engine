@@ -77,7 +77,7 @@ export function securityHeaders(
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy":
-      "camera=(), microphone=(), geolocation=(), usb=(), serial=(), bluetooth=(), browsing-topics=()",
+      "camera=(), microphone=(), geolocation=(), usb=(), serial=(), payment=(self)",
     "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
     "X-Permitted-Cross-Domain-Policies": "none",
   };

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { factKeyLabel } from "@/lib/fact-label";
 import { stripClaimTags } from "@/lib/claims";
 import { factSourceKey } from "@/lib/fact-source";
 import { useI18n } from "@/lib/i18n";
@@ -68,7 +69,7 @@ function Intelligence() {
                 <dl className="divide-y divide-border">
                   {verified.slice(0, 5).map((f) => (
                     <div key={f.id} className="py-4">
-                      <dt className="text-xs font-semibold">{f.key}</dt>
+                      <dt className="text-xs font-semibold">{factKeyLabel(f.key, t)}</dt>
                       <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {f.value}
                       </dd>

@@ -1,4 +1,5 @@
 import { serverErrorText } from "@/lib/server-error";
+import { planNotice } from "@/lib/plan-status";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { limitAware, parseRateLimit } from "@/lib/rate-limit";
 import { useI18n } from "@/lib/i18n";
@@ -56,6 +57,17 @@ export function DocumentsWorkspace() {
   async function upload(files: FileList | null) {
     if (!files || !orgId || !ws) return;
     const selectedFiles = Array.from(files);
+    // Explain an inactive plan before anything is sent; the database and storage rules stay the authority.
+    const plan = await supabase
+      .from("subscriptions")
+      .select("status,trial_ends_at")
+      .eq("org_id", orgId)
+      .maybeSingle();
+    const state = plan.error ? null : planNotice(plan.data);
+    if (state && state.kind !== "trial_ending") {
+      toast.error(t("pg.doc.planInactive"));
+      return;
+    }
     // The database enforces the plan (proposal 0088); this pre-check only explains a refusal before uploading.
     const cap = await growthDb.rpc("document_capacity", { _org: orgId });
     const capacity = cap.error ? null : (cap.data as unknown as DocumentCapacity);
@@ -100,15 +112,21 @@ export function DocumentsWorkspace() {
       if (error) {
         await supabase.storage.from("documents").remove([path]);
         toast.error(
-          error.message === "document_limit_reached"
-            ? t("pg.doc.planLimit", { n: ent ?? 0 })
-            : error.message === "documents_not_included"
-              ? t("sec.doc.notIncluded")
-              : parseRateLimit(error.message)
-                ? limitAware(error.message, t as never)
-                : t("pg.doc.saveFailed"),
+          error.message === "plan_inactive"
+            ? t("pg.doc.planInactive")
+            : error.message === "document_limit_reached"
+              ? t("pg.doc.planLimit", { n: ent ?? 0 })
+              : error.message === "documents_not_included"
+                ? t("sec.doc.notIncluded")
+                : parseRateLimit(error.message)
+                  ? limitAware(error.message, t as never)
+                  : t("pg.doc.saveFailed"),
         );
-        if (/document_limit_reached|documents_not_included|rate_limited:/.test(error.message))
+        if (
+          /plan_inactive|document_limit_reached|documents_not_included|rate_limited:/.test(
+            error.message,
+          )
+        )
           break;
       } else uploadedCount++;
     }

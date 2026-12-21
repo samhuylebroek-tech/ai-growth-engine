@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { platformOwnerGate } from "@/lib/security/owner";
+import { readAllRows } from "@/lib/pagination";
 
 // Owner control center data. Authorization: platform owner only; all reads go through RLS
 // policies that grant platform staff read access (no service-role client used).
@@ -18,13 +19,26 @@ export const getOwnerOverview = createServerFn({ method: "GET" })
         .select("id,name,type,status,created_at")
         .order("created_at", { ascending: false })
         .limit(1000),
-      sb.from("subscriptions").select("org_id,plan_key,status,trial_ends_at,billing_cycle"),
+      readAllRows(
+        (from, to) =>
+          sb
+            .from("subscriptions")
+            .select("org_id,plan_key,status,trial_ends_at,billing_cycle")
+            .order("org_id")
+            .range(from, to),
+        20000,
+      ),
       sb.from("plans").select("*").order("tier"),
-      sb
-        .from("ai_usage_events")
-        .select("org_id,cost_estimate_eur,credits_charged,input_tokens,output_tokens,model")
-        .gte("created_at", since)
-        .limit(10000),
+      readAllRows(
+        (from, to) =>
+          sb
+            .from("ai_usage_events")
+            .select("org_id,cost_estimate_eur,credits_charged,input_tokens,output_tokens,model")
+            .gte("created_at", since)
+            .order("id")
+            .range(from, to),
+        50000,
+      ),
     ]);
     for (const result of [orgs, subs, plans, usage])
       if (result.error) return { ok: false as const, error: "load_failed" as const };

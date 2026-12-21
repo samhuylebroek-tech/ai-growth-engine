@@ -4,6 +4,7 @@ import { localHead } from "@/lib/page-head";
 import { PageHeader, StatusChip } from "@/components/app/status";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { navigationPageKey } from "@/lib/navigation";
 import type { MessageKey } from "@/lib/i18n/messages";
 
 export const Route = createFileRoute("/_authenticated/app/test-guide")({
@@ -74,9 +75,7 @@ function TestGuide() {
                       to={to}
                       className="rounded-md text-sm text-primary underline-offset-4 hover:underline"
                     >
-                      {to === "/app/onboarding"
-                        ? t("tg.onboardingStep")
-                        : t(`nav.${to}` as MessageKey)}
+                      {to === "/app/onboarding" ? t("tg.onboardingStep") : t(navigationPageKey(to))}
                     </Link>
                   </li>
                 ))}

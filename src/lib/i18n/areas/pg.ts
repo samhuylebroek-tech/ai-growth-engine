@@ -87,6 +87,8 @@ export const pg = defineArea("pg", {
       "Business plans, pricing and brand guides become source-backed claims for you to review.",
     "pg.doc.first": "Upload your first document",
     "pg.doc.planLimit": "Your plan allows {n} documents. Upgrade for more.",
+    "pg.doc.planInactive":
+      "Uploading needs an active plan. Your existing documents stay available.",
     "pg.doc.uploadFailed": "Upload failed: {n}",
     "pg.doc.saveFailed": "Could not save document",
     "pg.doc.extracted": "Extracted {f} facts ({c} credits). Review them in Business profile.",
@@ -216,6 +218,8 @@ export const pg = defineArea("pg", {
       "Ondernemingsplannen, prijzen en merkrichtlijnen worden onderbouwde uitspraken die jij beoordeelt.",
     "pg.doc.first": "Upload je eerste document",
     "pg.doc.planLimit": "Je abonnement laat {n} documenten toe. Upgrade voor meer.",
+    "pg.doc.planInactive":
+      "Uploaden kan pas weer met een actief abonnement. Je bestaande documenten blijven beschikbaar.",
     "pg.doc.uploadFailed": "Upload mislukt: {n}",
     "pg.doc.saveFailed": "Het document kon niet worden opgeslagen",
     "pg.doc.extracted": "{f} feiten gevonden ({c} credits). Beoordeel ze in het bedrijfsprofiel.",
@@ -348,6 +352,8 @@ export const pg = defineArea("pg", {
     "pg.doc.first": "Importez votre premier document",
     "pg.doc.planLimit":
       "Votre offre permet {n} documents. Passez à l'offre supérieure pour en ajouter.",
+    "pg.doc.planInactive":
+      "L’envoi de documents nécessite un abonnement actif. Vos documents existants restent disponibles.",
     "pg.doc.uploadFailed": "Échec de l'import : {n}",
     "pg.doc.saveFailed": "Le document n'a pas pu être enregistré",
     "pg.doc.extracted":

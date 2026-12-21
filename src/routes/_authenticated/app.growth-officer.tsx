@@ -1,4 +1,5 @@
 import { requestAttemptKey } from "@/lib/single-ai-request";
+import { factKeyLabel } from "@/lib/fact-label";
 import { serverErrorText } from "@/lib/server-error";
 import { PageHeader } from "@/components/app/status";
 import { AiMarkdown } from "@/components/ai/ai-markdown";
@@ -110,6 +111,15 @@ export function GrowthOfficer() {
     setText(question);
     setExecutionContext(consumeGrowthContext(sessionStorage, orgId, workspaceId, question));
   }, [orgId, workspaceId, setConv]);
+  useEffect(() => {
+    if (!orgId || !workspaceId) return;
+    const onDraft = () => {
+      const question = consumeGrowthDraft(sessionStorage, orgId, workspaceId);
+      if (question) setText(question);
+    };
+    window.addEventListener("upnova:growth-draft", onDraft);
+    return () => window.removeEventListener("upnova:growth-draft", onDraft);
+  }, [orgId, workspaceId]);
   const convs = useQuery({
     queryKey: ["convs", o.org?.id, o.workspace?.id, o.userId],
     enabled: !!o.org && !!o.workspace,
@@ -183,7 +193,10 @@ export function GrowthOfficer() {
   async function send(message: string) {
     if (!o.org || !o.workspace || !message.trim() || busy || !can(o.workspaceRole, "ai.use"))
       return;
-    if (publicResearch && (publicQuery.trim().length < 3 || deepAnalysis)) return;
+    if (publicResearch && (publicQuery.trim().length < 3 || deepAnalysis)) {
+      toast.error(t("ux.research.publicQueryNeeded"));
+      return;
+    }
     const requestScope = growthDraftKey(o.org.id, o.workspace.id);
     setBusy(true);
     setPending(message);
@@ -629,7 +642,7 @@ export function GrowthOfficer() {
         </div>
         <aside
           className={cn(
-            "min-w-0 border-t border-border pt-5 xl:block xl:border-l xl:border-t-0 xl:pl-5 xl:pt-0",
+            "min-w-0 border-t border-border pt-5 lg:col-span-2 xl:col-span-1 xl:block xl:border-l xl:border-t-0 xl:pl-5 xl:pt-0",
             !contextOpen && "hidden",
           )}
         >
@@ -654,7 +667,7 @@ export function GrowthOfficer() {
               <div className="mt-4 space-y-4">
                 {verified.slice(0, 4).map((f) => (
                   <div key={f.id}>
-                    <h3 className="text-2xs font-semibold">{f.key}</h3>
+                    <h3 className="text-2xs font-semibold">{factKeyLabel(f.key, t)}</h3>
                     <p className="mt-1 line-clamp-3 text-2xs leading-relaxed text-muted-foreground">
                       {f.value}
                     </p>

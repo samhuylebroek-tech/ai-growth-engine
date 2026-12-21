@@ -99,11 +99,13 @@ function SettingsPage() {
   async function rename(e: React.FormEvent) {
     e.preventDefault();
     if (!orgId || !o.org) return;
-    const { error } = await supabase
+    const { error, data: renamed } = await supabase
       .from("organizations")
       .update({ name: orgName.trim() || o.org.name })
-      .eq("id", orgId);
-    if (error) toast.error(t("settings.notAllowed"));
+      .eq("id", orgId)
+      .select("id");
+    // A refused change returns no row and no error; never report or log it as done.
+    if (error || !renamed?.length) toast.error(t("settings.notAllowed"));
     else {
       toast.success(t("settings.saved"));
       await supabase.rpc("log_audit", {
@@ -123,7 +125,11 @@ function SettingsPage() {
       _role: role,
     });
     if (error) {
-      toast.error(userErrorText(error.message));
+      toast.error(
+        /plan_inactive|entitlement/i.test(error.message)
+          ? t("account.plan.inactive")
+          : userErrorText(error.message),
+      );
       return;
     }
     setEmail("");
@@ -131,12 +137,13 @@ function SettingsPage() {
     toast.success(t("settings.inviteCreated"));
   }
   async function changeRole(userId: string, r: OrgRole) {
-    const { error } = await growthDb
+    const { error, data: changed } = await growthDb
       .from("organization_members")
       .update({ role: r })
       .eq("org_id", orgId!)
-      .eq("user_id", userId);
-    if (error) toast.error(t("ux.notAllowed"));
+      .eq("user_id", userId)
+      .select("user_id");
+    if (error || !changed?.length) toast.error(t("ux.notAllowed"));
     else
       await supabase.rpc("log_audit", {
         _org: orgId!,
@@ -148,12 +155,13 @@ function SettingsPage() {
     qc.invalidateQueries({ queryKey: ["members"] });
   }
   async function removeMember(userId: string) {
-    const { error } = await supabase
+    const { error, data: removed } = await supabase
       .from("organization_members")
       .delete()
       .eq("org_id", orgId!)
-      .eq("user_id", userId);
-    if (error) toast.error(t("ux.notAllowed"));
+      .eq("user_id", userId)
+      .select("user_id");
+    if (error || !removed?.length) toast.error(t("ux.notAllowed"));
     else
       await supabase.rpc("log_audit", {
         _org: orgId!,
@@ -412,7 +420,12 @@ function SettingsPage() {
                         size="sm"
                         variant="ghost"
                         onClick={async () => {
-                          await supabase.from("invitations").delete().eq("id", i.id);
+                          const r = await supabase
+                            .from("invitations")
+                            .delete()
+                            .eq("id", i.id)
+                            .select("id");
+                          if (r.error || !r.data?.length) toast.error(t("ux.notAllowed"));
                           qc.invalidateQueries({ queryKey: ["invites"] });
                         }}
                         aria-label={t("settings.revoke")}

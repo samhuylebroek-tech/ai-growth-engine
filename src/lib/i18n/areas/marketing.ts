@@ -204,6 +204,8 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.rv.relevant": "Relevant",
     "marketing.comp.rv.irrelevant": "Irrelevant",
     "marketing.comp.saveFailed": "Could not save the competitor.",
+    "marketing.comp.badWebsite":
+      "Enter a valid web address, such as https://example.com, or leave the field empty.",
     "marketing.comp.saved": "Competitor saved",
     "marketing.comp.updateFailed": "Could not update.",
     "marketing.comp.title": "Competitors",
@@ -729,6 +731,8 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.rv.relevant": "Relevant",
     "marketing.comp.rv.irrelevant": "Niet relevant",
     "marketing.comp.saveFailed": "Kon de concurrent niet bewaren.",
+    "marketing.comp.badWebsite":
+      "Vul een geldig webadres in, zoals https://voorbeeld.be, of laat het veld leeg.",
     "marketing.comp.saved": "Concurrent bewaard",
     "marketing.comp.updateFailed": "Kon niet bijwerken.",
     "marketing.comp.title": "Concurrenten",
@@ -1258,6 +1262,8 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.rv.relevant": "Pertinent",
     "marketing.comp.rv.irrelevant": "Non pertinent",
     "marketing.comp.saveFailed": "Impossible d’enregistrer le concurrent.",
+    "marketing.comp.badWebsite":
+      "Saisissez une adresse web valide, comme https://exemple.be, ou laissez le champ vide.",
     "marketing.comp.saved": "Concurrent enregistré",
     "marketing.comp.updateFailed": "Mise à jour impossible.",
     "marketing.comp.title": "Concurrents",

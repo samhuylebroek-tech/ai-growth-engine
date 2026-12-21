@@ -1,3 +1,4 @@
+import { localDay } from "@/lib/execution";
 // The first growth journey (src/lib/growth-journey.ts) as one connected list of twelve steps. Read-only: every step
 // opens an existing page; the journey creates nothing. Counts come from scoped reads under the viewer's permissions.
 import { useState } from "react";
@@ -118,7 +119,7 @@ export function useJourneyInput(): { input: JourneyInput | null; loading: boolea
           .eq("org_id", org)
           .eq("workspace_id", ws),
       ]);
-      const today = new Date().toISOString().slice(0, 10);
+      const today = localDay();
       const goalRows = goals.error ? null : (goals.data ?? []);
       let planInfo: JourneyInput["plans"] = "unknown";
       if (!plans.error) {
@@ -265,6 +266,8 @@ function StepAction({ item, input }: { item: JourneyItem; input: JourneyInput })
         }
       }
       navigate({ to: "/app/growth-officer" });
+      // Already on the Nova page: no remount happens, so tell it to pick the prepared question up now.
+      window.dispatchEvent(new Event("upnova:growth-draft"));
     };
     return (
       <Button size="sm" variant={variant} onClick={ask}>

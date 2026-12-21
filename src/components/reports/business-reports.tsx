@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useOrg } from "@/lib/org-context";
 import { useI18n } from "@/lib/i18n";
-import type { MessageKey } from "@/lib/i18n/messages";
+import { MESSAGES, type MessageKey } from "@/lib/i18n/messages";
 import { biOptions } from "@/components/bi/bi-data";
 import { executionOptions, localDay } from "@/lib/execution";
 import { campaignSpendOptions, replanOptions } from "@/components/execution/replan-data";
@@ -106,7 +106,22 @@ export function BusinessReports() {
     optionalFailed(spend.error) ||
     optionalFailed(rp.error)
   )
-    return <p className="text-sm text-destructive">{t("rep.failed")}</p>;
+    return (
+      <div role="alert" className="text-sm text-destructive">
+        <p>{t("rep.failed")}</p>
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-3"
+          onClick={() => {
+            for (const query of [bi, work, spend, rp, quality])
+              if (query.error) void query.refetch();
+          }}
+        >
+          {t("account.retry")}
+        </Button>
+      </div>
+    );
   if (
     !bi.data ||
     !work.data ||
@@ -121,8 +136,8 @@ export function BusinessReports() {
   const approvedInPeriod = decisions.filter(
     (d) =>
       d.decision === "approved" &&
-      d.created_at.slice(0, 10) >= cur.from &&
-      d.created_at.slice(0, 10) <= cur.to,
+      localDay(new Date(d.created_at)) >= cur.from &&
+      localDay(new Date(d.created_at)) <= cur.to,
   ).length;
   const r = buildReport(
     type,
@@ -542,7 +557,13 @@ export function BusinessReports() {
                 <tbody>
                   {Object.entries(r.runs.perSpecialist).map(([k, v]) => (
                     <tr key={k} className="border-t border-border tabular-nums">
-                      <td className="py-1 pr-3">{k.replace(/_/g, " ")}</td>
+                      <td className="py-1 pr-3">
+                        {k === "growth_officer"
+                          ? "Nova"
+                          : `run.sp.${k}` in MESSAGES.en
+                            ? t(tk(`run.sp.${k}`))
+                            : k.replace(/_/g, " ")}
+                      </td>
                       <td className="py-1 pr-3">{v.runs}</td>
                       <td className="py-1 pr-3">{v.succeeded}</td>
                       <td className="py-1 pr-3">{v.failed}</td>

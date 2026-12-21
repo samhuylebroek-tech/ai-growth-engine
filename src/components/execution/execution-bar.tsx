@@ -226,6 +226,8 @@ export function ExecutionBar() {
     setBusy(false);
     if (a.error || b?.error) {
       toast.error(t("run.failedAction"));
+      // The first half may have been saved; show what is really stored.
+      await refresh();
       return;
     }
     toast.success(t("run.settingsSaved"));

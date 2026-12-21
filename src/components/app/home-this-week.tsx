@@ -1,3 +1,4 @@
+import { localDay } from "@/lib/execution";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ArrowUpRight } from "lucide-react";
@@ -15,8 +16,8 @@ export function HomeThisWeek() {
   const { t, tag } = useI18n();
   const orgId = o.org?.id ?? "";
   const wsId = o.workspace?.id ?? "";
-  const today = new Date().toISOString().slice(0, 10);
-  const week = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
+  const today = localDay();
+  const week = localDay(new Date(Date.now() + 7 * 86_400_000));
   const q = useQuery({
     queryKey: ["content-preview", orgId, wsId, "home-week", today],
     enabled: !!orgId && !!wsId,

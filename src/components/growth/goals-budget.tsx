@@ -1,3 +1,4 @@
+import { localDay } from "@/lib/execution";
 import { StrategyOverlap } from "@/components/growth/strategy-overlap";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -1710,7 +1711,7 @@ function LinkedWork({
 /** Whether a goal can be measured, what is missing, the remaining gap, time left and pace (entered values only). */
 function GoalMeasurementLine({ goal }: { goal: GoalLike }) {
   const { t: tr } = useI18n();
-  const m = goalMeasurement(goal, new Date().toISOString().slice(0, 10));
+  const m = goalMeasurement(goal, localDay());
   if (!m.measurable) {
     const list = m.missing
       .filter((k) => k !== "current" && k !== "deadline")

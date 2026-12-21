@@ -1,4 +1,6 @@
 import { caughtErrorText, serverErrorText } from "@/lib/server-error";
+import { SERVER_MESSAGES } from "@/lib/i18n/server-messages";
+import { parseRateLimit } from "@/lib/rate-limit";
 import { Link } from "@tanstack/react-router";
 import { AiMarkdown } from "@/components/ai/ai-markdown";
 import { SPECIALIST_INTEGRATIONS } from "@/lib/integrations/catalog";
@@ -143,7 +145,11 @@ export function TaskAIWork({
   const explain = (err: { message: string; details?: string | null } | string) => {
     const e = typeof err === "string" ? { message: err, details: err } : err;
     const c = gateCode(e);
-    return c ? t(`orch.reason.${c}` as MessageKey) : e.message;
+    if (c) return t(`orch.reason.${c}` as MessageKey);
+    if (e.message in SERVER_MESSAGES || parseRateLimit(e.message))
+      return serverErrorText(e.message);
+    console.error(`[task run] ${e.message}`);
+    return t("run.failedAction");
   };
   const act = async (
     fn: () => PromiseLike<{ error: { message: string; details?: string | null } | null }>,
@@ -536,7 +542,7 @@ export function TaskAIWork({
                   </span>
                 )}
                 {r.error && r.status !== "succeeded" && (
-                  <span className="w-full text-muted-foreground">{r.error}</span>
+                  <span className="w-full text-muted-foreground">{serverErrorText(r.error)}</span>
                 )}
               </li>
             ))}
@@ -572,7 +578,7 @@ function RunResult({ run }: { run: TaskRunRow }) {
               link.href = url;
               link.download = `task-result-${run.id}.md`;
               link.click();
-              URL.revokeObjectURL(url);
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
             }}
           >
             <Download />

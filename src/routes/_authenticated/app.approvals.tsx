@@ -167,6 +167,9 @@ function Approvals() {
           </Button>
         </p>
       )}
+      {q.data && q.data.length >= 100 && (
+        <p className="mb-3 text-xs text-muted-foreground">{t("apv.latest100")}</p>
+      )}
       {q.data ? (
         q.data.length ? (
           <div className="space-y-3">

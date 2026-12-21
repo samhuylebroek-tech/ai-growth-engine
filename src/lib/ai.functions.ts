@@ -186,6 +186,8 @@ async function meteredGenerate(
   if (reservation.error) {
     if (reservation.error.message.includes("insufficient"))
       throw new Error("Not enough AI credits left this period.");
+    if (/trial expired|no active subscription/i.test(reservation.error.message))
+      throw new Error("Your plan could not be checked. Nothing was used; try again.");
     throw new Error("Could not reserve AI credits.");
   }
   let inferenceCompleted = false;
@@ -762,7 +764,18 @@ export const extractDocumentFacts = createServerFn({ method: "POST" })
         input: [content],
         maxOutputTokens: 2000,
       });
-      const facts = parseFacts(r.text);
+      const sourceRef = `document:${doc.id}:${doc.name}`;
+      // Reading the same document again must not pile up identical facts in the review list.
+      const known = await sb
+        .from("business_facts")
+        .select("key,value")
+        .eq("org_id", doc.org_id)
+        .eq("workspace_id", doc.workspace_id)
+        .eq("source_ref", sourceRef)
+        .limit(1000);
+      if (known.error) throw new Error("Could not save extracted facts.");
+      const seen = new Set((known.data ?? []).map((f) => `${f.key}\u0000${f.value}`));
+      const facts = parseFacts(r.text).filter((f) => !seen.has(`${f.key}\u0000${f.value}`));
       if (facts.length) {
         const saved = await sb.from("business_facts").insert(
           facts.map((f) => ({
@@ -772,7 +785,7 @@ export const extractDocumentFacts = createServerFn({ method: "POST" })
             value: f.value,
             confidence: f.confidence,
             source_type: "document" as const,
-            source_ref: `document:${doc.id}:${doc.name}`,
+            source_ref: sourceRef,
             verified: false,
           })),
         );
@@ -896,8 +909,8 @@ export const analyzeWebsite = createServerFn({ method: "POST" })
         maxOutputTokens: 2000,
       });
       const facts = parseFacts(r.text);
-      if (facts.length)
-        await sb.from("business_facts").insert(
+      if (facts.length) {
+        const saved = await sb.from("business_facts").insert(
           facts.map((f) => ({
             org_id: orgId,
             workspace_id: ws.id,
@@ -909,6 +922,8 @@ export const analyzeWebsite = createServerFn({ method: "POST" })
             verified: false,
           })),
         );
+        if (saved.error) throw new Error("Could not save extracted facts.");
+      }
       await sb
         .from("agent_runs")
         .update({

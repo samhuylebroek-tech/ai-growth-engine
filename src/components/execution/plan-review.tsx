@@ -65,7 +65,7 @@ export function PlanReview({ sourceId, content }: { sourceId: string; content: s
     if (!o.workspace || busy) return;
     const valid = planSchema.safeParse(plan);
     if (!valid.success) {
-      toast.error(valid.error.issues[0]?.message ?? tr("officer.plan.checkPlan"));
+      toast.error(tr("officer.plan.checkPlan"));
       return;
     }
     setBusy(true);

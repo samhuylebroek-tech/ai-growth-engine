@@ -757,6 +757,13 @@
       "when": 1797859457764,
       "tag": "0107_index_new_foreign_keys",
       "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1797863744552,
+      "tag": "0108_plan_consistency_0107",
+      "breakpoints": true
     }
   ]
 }

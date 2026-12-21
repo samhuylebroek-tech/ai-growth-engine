@@ -1,3 +1,4 @@
+import { localDay } from "@/lib/execution";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -143,7 +144,7 @@ export function CampaignTimeline({ campaign }: { campaign: Campaign }) {
     campaign.start_date,
     campaign.end_date,
   );
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = localDay();
   const todayDay =
     tl.firstDay !== null
       ? Math.floor(Date.parse(`${todayIso}T00:00:00Z`) / 86_400_000) - tl.firstDay + 1

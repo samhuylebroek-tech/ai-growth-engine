@@ -1,0 +1,3 @@
+-- Rollback of 0107: re-apply the previous bodies of ensure_monthly_credit_grant (drizzle 0008),
+-- document_upload_allowed / enforce_document_limit (drizzle 0093) and create_invitation (drizzle 0072).
+-- No data was changed by 0107, so nothing else needs restoring.

@@ -1,4 +1,5 @@
 import { newestFirst, readFactPages } from "@/lib/facts-read";
+import { factKeyLabel } from "@/lib/fact-label";
 import { userErrorText } from "@/lib/server-error";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { readLocale, useI18n } from "@/lib/i18n";
@@ -184,7 +185,9 @@ function Profile() {
     q.data?.facts.filter(
       (f) =>
         (filter === "all" || (filter === "confirmed" ? f.verified : !f.verified)) &&
-        `${f.key} ${f.value}`.toLowerCase().includes(search.toLowerCase()),
+        `${f.key} ${factKeyLabel(f.key, t)} ${f.value}`
+          .toLowerCase()
+          .includes(search.toLowerCase()),
     ) ?? [];
   const bp = q.data?.bp;
   const list = (x: unknown) => (Array.isArray(x) ? (x as string[]) : []);
@@ -377,7 +380,7 @@ function Profile() {
               className="grid gap-3 py-4 md:grid-cols-[180px_minmax(0,1fr)_auto] md:py-5"
             >
               <div>
-                <h3 className="text-sm font-semibold">{f.key}</h3>
+                <h3 className="text-sm font-semibold">{factKeyLabel(f.key, t)}</h3>
                 <div className="mt-2">
                   <StatusChip status={f.verified ? "approved" : "pending"}>
                     {f.verified

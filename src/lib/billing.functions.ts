@@ -47,6 +47,7 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
       .select("*")
       .eq("org_id", data.orgId)
       .maybeSingle();
+    if (res.error) return { error: "Your plan could not be checked. Nothing was used; try again." };
     const sub = { data: res.data as StripeSubFields | null };
     if (
       sub.data?.provider === "stripe" &&
@@ -62,7 +63,11 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
       const price = prices.data[0];
       if (!price) return { error: "Price not found" };
       const { data: u } = await supabase.auth.getUser();
-      let customer = sub.data?.stripe_customer_id ?? undefined;
+      // A customer made in test mode does not exist in live mode (and the reverse).
+      let customer =
+        (sub.data?.payment_environment === data.environment
+          ? sub.data.stripe_customer_id
+          : undefined) ?? undefined;
       if (!customer) {
         const found = await stripe.customers.search({
           query: `metadata['orgId']:'${data.orgId}'`,

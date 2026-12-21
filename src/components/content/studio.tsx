@@ -102,7 +102,7 @@ function Studio({
   const [selected, setSelected] = useState<string | null>(initialAsset ?? null);
   const [dirty, setDirty] = useState(false);
   const blocker = useBlocker({
-    shouldBlockFn: () => dirty,
+    shouldBlockFn: ({ current, next }) => dirty && current.pathname !== next.pathname,
     enableBeforeUnload: () => dirty,
     withResolver: true,
   });
@@ -152,8 +152,13 @@ function Studio({
         .select("id")
         .single();
       if (r.error) return void toast.error(tx("marketing.cs.createFailed"));
-      await qc.invalidateQueries({ queryKey: ["content-assets", wsId] });
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["content-assets", wsId] }),
+        qc.invalidateQueries({ queryKey: ["content-preview", orgId, wsId] }),
+      ]);
       setSelected(r.data.id);
+      // The editor lives in the library; without this a new piece appeared only as one more preview card.
+      setTab("library");
     } catch {
       toast.error(tx("marketing.cs.createFailed"));
     } finally {

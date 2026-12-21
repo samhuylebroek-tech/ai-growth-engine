@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
       POST: async ({ request }) => {
         const rawEnv = new URL(request.url).searchParams.get("env");
         if (rawEnv !== "sandbox" && rawEnv !== "live")
-          return Response.json({ received: true, ignored: "invalid env" });
+          return new Response("Invalid environment", { status: 400 });
         let event;
         try {
           event = await verifyWebhook(request, rawEnv);

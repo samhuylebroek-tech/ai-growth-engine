@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { readAllRows } from "@/lib/pagination";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -28,12 +29,21 @@ export const getCreditPriceAdmin = createServerFn({ method: "GET" })
         .order("effective_from", { ascending: false })
         .limit(1000),
       sb.from("plans").select("key,name").order("tier"),
-      sb
-        .from("ai_usage_events")
-        .select("org_id,credits_charged")
-        .gte("created_at", since)
-        .limit(20000),
-      sb.from("subscriptions").select("org_id,plan_key"),
+      readAllRows(
+        (from, to) =>
+          sb
+            .from("ai_usage_events")
+            .select("org_id,credits_charged")
+            .gte("created_at", since)
+            .order("id")
+            .range(from, to),
+        20000,
+      ),
+      readAllRows(
+        (from, to) =>
+          sb.from("subscriptions").select("org_id,plan_key").order("org_id").range(from, to),
+        20000,
+      ),
     ]);
     if (history.error && ["PGRST205", "42P01"].includes(history.error.code))
       return { ok: false as const, error: "not_installed" as const };
@@ -53,7 +63,7 @@ export const getCreditPriceAdmin = createServerFn({ method: "GET" })
       plans: plans.data ?? [],
       credits30d,
       creditsByPlan,
-      usageTruncated: (usage.data ?? []).length >= 20000,
+      usageTruncated: (usage.count ?? 0) > 20000,
     };
   });
 

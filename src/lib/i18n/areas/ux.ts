@@ -10,6 +10,7 @@ export const ux = defineArea("ux", {
       "Confirmed answers disagree. Resolve this in Company brain before relying on this topic.",
     "ux.research.live": "Include public web research",
     "ux.research.publicQuery": "Public search query",
+    "ux.research.publicQueryNeeded": "Enter a public search query of at least 3 characters first.",
     "ux.research.publicCountry": "Public search region",
     "ux.research.publicCountryAny": "No country filter",
     "ux.research.publicCountryNote":
@@ -211,6 +212,12 @@ export const ux = defineArea("ux", {
     "ux.inv.done": "Welcome! You have joined the business.",
     "ux.inv.other": "This invitation was sent to another email address.",
     "ux.inv.invalid": "This invitation is no longer valid.",
+    "ux.inv.confirm": "Confirm your email address first, then accept this invitation.",
+    "ux.inv.plan":
+      "This organization has no active plan right now. Ask the person who invited you to activate it.",
+    "ux.inv.seats":
+      "All team seats of this organization are taken. Ask the person who invited you to free a seat.",
+    "ux.inv.failed": "The invitation could not be accepted. Try again.",
     "ux.notAllowed": "You are not allowed to do this.",
     "ux.404.title": "Page not found",
     "ux.404.text": "This page does not exist or has moved.",
@@ -275,6 +282,8 @@ export const ux = defineArea("ux", {
       "Bevestigde antwoorden spreken elkaar tegen. Los dit op in Bedrijfsbrein voordat je op dit onderwerp vertrouwt.",
     "ux.research.live": "Publiek webonderzoek toevoegen",
     "ux.research.publicQuery": "Publieke zoekopdracht",
+    "ux.research.publicQueryNeeded":
+      "Vul eerst een publieke zoekopdracht van minstens 3 tekens in.",
     "ux.research.publicCountry": "Publieke zoekregio",
     "ux.research.publicCountryAny": "Geen landfilter",
     "ux.research.publicCountryNote":
@@ -480,6 +489,12 @@ export const ux = defineArea("ux", {
     "ux.inv.done": "Welkom! Je werkt nu mee in deze zaak.",
     "ux.inv.other": "Deze uitnodiging is naar een ander e-mailadres gestuurd.",
     "ux.inv.invalid": "Deze uitnodiging is niet meer geldig.",
+    "ux.inv.confirm": "Bevestig eerst je e-mailadres en aanvaard daarna deze uitnodiging.",
+    "ux.inv.plan":
+      "Deze organisatie heeft nu geen actief abonnement. Vraag de persoon die je uitnodigde om het te activeren.",
+    "ux.inv.seats":
+      "Alle teamplaatsen van deze organisatie zijn bezet. Vraag de persoon die je uitnodigde om een plaats vrij te maken.",
+    "ux.inv.failed": "De uitnodiging kon niet worden aanvaard. Probeer opnieuw.",
     "ux.notAllowed": "Je mag dit niet doen.",
     "ux.404.title": "Pagina niet gevonden",
     "ux.404.text": "Deze pagina bestaat niet of is verplaatst.",
@@ -545,6 +560,8 @@ export const ux = defineArea("ux", {
       "Des réponses confirmées se contredisent. Résolvez cela dans les connaissances de l’entreprise avant de vous appuyer sur ce sujet.",
     "ux.research.live": "Ajouter une recherche web publique",
     "ux.research.publicQuery": "Requête de recherche publique",
+    "ux.research.publicQueryNeeded":
+      "Saisissez d’abord une requête publique d’au moins 3 caractères.",
     "ux.research.publicCountry": "Région de recherche publique",
     "ux.research.publicCountryAny": "Aucun filtre de pays",
     "ux.research.publicCountryNote":
@@ -750,6 +767,12 @@ export const ux = defineArea("ux", {
     "ux.inv.done": "Bienvenue ! Vous avez rejoint l’entreprise.",
     "ux.inv.other": "Cette invitation a été envoyée à une autre adresse e-mail.",
     "ux.inv.invalid": "Cette invitation n’est plus valable.",
+    "ux.inv.confirm": "Confirmez d’abord votre adresse e-mail, puis acceptez cette invitation.",
+    "ux.inv.plan":
+      "Cette organisation n’a pas d’abonnement actif pour le moment. Demandez à la personne qui vous a invité de l’activer.",
+    "ux.inv.seats":
+      "Toutes les places de l’équipe sont occupées. Demandez à la personne qui vous a invité de libérer une place.",
+    "ux.inv.failed": "L’invitation n’a pas pu être acceptée. Réessayez.",
     "ux.notAllowed": "Vous n’êtes pas autorisé à faire ceci.",
     "ux.404.title": "Page introuvable",
     "ux.404.text": "Cette page n’existe pas ou a été déplacée.",

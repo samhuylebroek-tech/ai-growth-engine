@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { factKeyLabel } from "@/lib/fact-label";
 import { useState } from "react";
 import { researchFoundation, type ResearchTopic } from "@/lib/brain/research-foundation";
 import type { FactRow } from "@/lib/fact-conflicts";
@@ -88,7 +89,7 @@ export function ResearchFoundation({ facts }: { facts: readonly FactRow[] }) {
               <ul className="mt-3 space-y-2 text-sm">
                 {row.confirmed.slice(0, 3).map((f) => (
                   <li key={f.id} className="break-words">
-                    <span className="font-medium">{f.key}: </span>
+                    <span className="font-medium">{factKeyLabel(f.key, t)}: </span>
                     {f.value}
                     <p className="mt-1 text-xs text-muted-foreground">
                       {t("ux.research.source")}:{" "}
