@@ -87,6 +87,13 @@ export const goals = defineArea("goals", {
     "goals.currentValue": "Current value",
     "goals.makePrimary": "Make primary",
     "goals.onlyPrimary": "Keep as the only main goal",
+    "goals.overlap.title": "Approved plans use the same channel",
+    "goals.overlap.body":
+      "Plans for different goals rely on the same channel. Check that budget, audience and time are not planned twice.",
+    "goals.overlap.channel": "{channel}: used for {n} goals",
+    "goals.overlap.note":
+      "Based on the initiatives in approved plans of active goals. Nothing is changed automatically.",
+    "goals.overlap.failed": "The comparison of approved plans could not be loaded.",
     "goals.markAchieved": "Mark achieved",
     "goals.reactivate": "Reactivate",
     "goals.archive": "Archive",
@@ -469,6 +476,13 @@ export const goals = defineArea("goals", {
     "goals.currentValue": "Huidige waarde",
     "goals.makePrimary": "Hoofddoel maken",
     "goals.onlyPrimary": "Als enig hoofddoel behouden",
+    "goals.overlap.title": "Goedgekeurde plannen gebruiken hetzelfde kanaal",
+    "goals.overlap.body":
+      "Plannen voor verschillende doelen steunen op hetzelfde kanaal. Controleer of budget, doelgroep en tijd niet dubbel zijn ingepland.",
+    "goals.overlap.channel": "{channel}: gebruikt voor {n} doelen",
+    "goals.overlap.note":
+      "Op basis van de initiatieven in goedgekeurde plannen van actieve doelen. Er wordt niets automatisch aangepast.",
+    "goals.overlap.failed": "De vergelijking van goedgekeurde plannen kon niet worden geladen.",
     "goals.markAchieved": "Als behaald markeren",
     "goals.reactivate": "Opnieuw activeren",
     "goals.archive": "Archiveren",
@@ -855,6 +869,13 @@ export const goals = defineArea("goals", {
     "goals.currentValue": "Valeur actuelle",
     "goals.makePrimary": "Définir comme principal",
     "goals.onlyPrimary": "Garder comme seul objectif principal",
+    "goals.overlap.title": "Des plans approuvés utilisent le même canal",
+    "goals.overlap.body":
+      "Des plans pour des objectifs différents s’appuient sur le même canal. Vérifiez que le budget, le public et le temps ne sont pas planifiés deux fois.",
+    "goals.overlap.channel": "{channel} : utilisé pour {n} objectifs",
+    "goals.overlap.note":
+      "D’après les initiatives des plans approuvés des objectifs actifs. Rien n’est modifié automatiquement.",
+    "goals.overlap.failed": "La comparaison des plans approuvés n’a pas pu être chargée.",
     "goals.markAchieved": "Marquer comme atteint",
     "goals.reactivate": "Réactiver",
     "goals.archive": "Archiver",

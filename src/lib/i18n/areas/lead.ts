@@ -32,8 +32,7 @@ export const lead = defineArea("lead", {
     "lead.inbox": "Incoming enquiries",
     "lead.empty": "No enquiries recorded yet",
     "lead.emptyText": "Share an active enquiry form to collect requests in this business.",
-    "lead.unavailable":
-      "Enquiry forms are not available in this environment yet. Nothing has been submitted.",
+    "lead.unavailable": "Enquiry forms are not switched on yet. Nothing has been submitted.",
     "lead.retry": "Try again",
     "lead.loading": "Loading enquiries…",
     "lead.name": "Name",
@@ -138,8 +137,7 @@ export const lead = defineArea("lead", {
     "lead.empty": "Nog geen aanvragen vastgelegd",
     "lead.emptyText":
       "Deel een actief aanvraagformulier om aanvragen voor dit bedrijf te ontvangen.",
-    "lead.unavailable":
-      "Aanvraagformulieren zijn hier nog niet beschikbaar. Er is niets verzonden.",
+    "lead.unavailable": "Aanvraagformulieren zijn nog niet ingeschakeld. Er is niets verzonden.",
     "lead.retry": "Opnieuw proberen",
     "lead.loading": "Aanvragen laden…",
     "lead.name": "Naam",
@@ -245,7 +243,7 @@ export const lead = defineArea("lead", {
     "lead.emptyText":
       "Partagez un formulaire actif pour recueillir les demandes de cette entreprise.",
     "lead.unavailable":
-      "Les formulaires ne sont pas encore disponibles dans cet environnement. Rien n'a été envoyé.",
+      "Les formulaires de demande ne sont pas encore activés. Rien n'a été envoyé.",
     "lead.retry": "Réessayer",
     "lead.loading": "Chargement des demandes…",
     "lead.name": "Nom",

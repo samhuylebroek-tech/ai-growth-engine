@@ -1,3 +1,4 @@
+import { StrategyOverlap } from "@/components/growth/strategy-overlap";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/app/status";
@@ -402,6 +403,7 @@ function Planner({
   return (
     <div className="max-w-6xl space-y-8">
       <PageHeader title={tr("goals.title")} description={tr("goals.intro")} />
+      <StrategyOverlap orgId={orgId} wsId={wsId} goals={goals.isSuccess ? goals.data : undefined} />
       {analysisMessageId && (
         <div className="rounded-xl border border-border bg-card p-4 text-sm" role="status">
           <p>{tr("goals.analysis.selected")}</p>

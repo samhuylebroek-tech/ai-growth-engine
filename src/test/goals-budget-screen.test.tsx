@@ -87,6 +87,7 @@ vi.mock("@/components/growth/growth-chain", () => ({ GrowthChain: () => null }))
 vi.mock("@/components/growth/initiative-operations", () => ({ InitiativeOperations: () => null }));
 vi.mock("@/components/growth/plan-details", () => ({ PlanDetails: () => null }));
 vi.mock("@/components/growth/version-compare", () => ({ VersionCompare: () => null }));
+vi.mock("@/components/growth/strategy-overlap", () => ({ StrategyOverlap: () => null }));
 
 import { GoalsAndBudget } from "@/components/growth/goals-budget";
 
