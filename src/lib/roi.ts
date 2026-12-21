@@ -21,6 +21,12 @@ export type RoiResult = {
   breakEvenCustomers: number | null;
 };
 
+/** Reads an amount as typed, with a comma or a point as decimal sign; anything unreadable counts as 0. */
+export function parseAmount(text: string): number {
+  const n = Number(text.trim().replace(",", "."));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
 const amount = (n: number) => (Number.isFinite(n) && n > 0 ? n : 0);
 
 /** Pure arithmetic over the visitor's own numbers. It assumes nothing and promises nothing. */

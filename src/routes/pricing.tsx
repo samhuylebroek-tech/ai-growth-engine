@@ -21,7 +21,16 @@ export const Route = createFileRoute("/pricing")({
 const FEATURES = ["workspaces", "seats", "documents", "integrations", "client_orgs"] as const;
 const isFeature = (k: string): k is (typeof FEATURES)[number] =>
   (FEATURES as readonly string[]).includes(k);
-const DESCRIBED = ["starter", "professional", "business", "agency", "enterprise"] as const;
+const DESCRIBED = [
+  "essential",
+  "growth",
+  "pro",
+  "starter",
+  "professional",
+  "business",
+  "agency",
+  "enterprise",
+] as const;
 const isDescribed = (k: string): k is (typeof DESCRIBED)[number] =>
   (DESCRIBED as readonly string[]).includes(k);
 
@@ -98,7 +107,7 @@ function Pricing() {
             const perYear = p.price_yearly_eur === null ? null : Number(p.price_yearly_eur);
             const showYear = yearly && perYear !== null;
             const saving = monthly !== null && perYear !== null ? monthly * 12 - perYear : 0;
-            const popular = p.key === "professional";
+            const popular = p.key === "growth" || p.key === "professional";
             return (
               <article
                 key={p.key}

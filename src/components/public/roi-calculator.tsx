@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useI18n } from "@/lib/i18n";
-import { computeRoi } from "@/lib/roi";
+import { computeRoi, parseAmount } from "@/lib/roi";
 import { publicPlansQuery } from "@/lib/public-plans";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +41,7 @@ function Range({
   );
 }
 
+/** Amount field that keeps what the visitor typed: an empty field stays empty instead of snapping back to 0. */
 function Money({
   label,
   value,
@@ -51,6 +52,11 @@ function Money({
   onChange: (n: number) => void;
 }) {
   const id = useId();
+  const [text, setText] = useState(value > 0 ? String(value) : "");
+  // Follow changes made elsewhere (choosing a plan) without overwriting what is being typed.
+  useEffect(() => {
+    setText((cur) => (parseAmount(cur) === value ? cur : value > 0 ? String(value) : ""));
+  }, [value]);
   return (
     <div>
       <label htmlFor={id} className="text-sm font-medium">
@@ -58,13 +64,18 @@ function Money({
       </label>
       <input
         id={id}
-        type="number"
+        type="text"
         inputMode="decimal"
-        min={0}
-        step={1}
-        value={Number.isFinite(value) ? value : 0}
-        onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
-        className="mt-2 h-11 w-full rounded-lg border border-input bg-card px-3 text-base tabular-nums"
+        autoComplete="off"
+        placeholder="0"
+        value={text}
+        onFocus={(e) => e.currentTarget.select()}
+        onChange={(e) => {
+          const next = e.target.value.replace(/[^0-9.,]/g, "").slice(0, 9);
+          setText(next);
+          onChange(parseAmount(next));
+        }}
+        className="mt-2 h-12 w-full rounded-lg border border-input bg-card px-3 text-base tabular-nums"
       />
     </div>
   );
@@ -111,7 +122,23 @@ export function RoiCalculator() {
     <div className="grid overflow-hidden rounded-3xl border border-border bg-card shadow-floating lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div className="grid gap-8 p-6 sm:p-9">
         <fieldset className="grid gap-5">
+          <legend className="section-label mb-4 text-primary">{t("web.roi.sales")}</legend>
+          <p className="-mt-2 text-sm leading-relaxed text-muted-foreground">
+            {t("web.roi.sales.d")}
+          </p>
+          <Range
+            label={t("web.roi.customers")}
+            value={customers}
+            max={50}
+            onChange={setCustomers}
+          />
+          <Money label={t("web.roi.profit")} value={profit} onChange={setProfit} />
+        </fieldset>
+        <fieldset className="grid gap-5">
           <legend className="section-label mb-4 text-primary">{t("web.roi.time")}</legend>
+          <p className="-mt-2 text-sm leading-relaxed text-muted-foreground">
+            {t("web.roi.time.d")}
+          </p>
           <Range
             label={t("web.roi.hours")}
             value={hours}
@@ -128,16 +155,6 @@ export function RoiCalculator() {
             onChange={setSaved}
           />
           <Money label={t("web.roi.rate")} value={rate} onChange={setRate} />
-        </fieldset>
-        <fieldset className="grid gap-5">
-          <legend className="section-label mb-4 text-primary">{t("web.roi.sales")}</legend>
-          <Range
-            label={t("web.roi.customers")}
-            value={customers}
-            max={50}
-            onChange={setCustomers}
-          />
-          <Money label={t("web.roi.profit")} value={profit} onChange={setProfit} />
         </fieldset>
         <fieldset className="grid gap-4">
           <legend className="section-label mb-4 text-primary">{t("web.roi.plan")}</legend>
@@ -188,12 +205,21 @@ export function RoiCalculator() {
           </div>
           <div className="grid gap-5 border-t border-sidebar-border pt-6 sm:grid-cols-2">
             <div>
+              <dt className="text-sm text-sidebar-muted">{t("web.roi.r.sales")}</dt>
+              <dd className="mt-1 font-display text-2xl font-semibold tabular-nums">
+                {eur(r.salesValue)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-sidebar-muted">{t("web.roi.r.timeValue")}</dt>
+              <dd className="mt-1 font-display text-2xl font-semibold tabular-nums">
+                {eur(r.timeValue)}
+              </dd>
+            </div>
+            <div>
               <dt className="text-sm text-sidebar-muted">{t("web.roi.r.value")}</dt>
               <dd className="mt-1 font-display text-2xl font-semibold tabular-nums">
                 {eur(r.value)}
-              </dd>
-              <dd className="text-xs text-sidebar-muted">
-                {t("web.roi.r.timeValue")}: {eur(r.timeValue)}
               </dd>
             </div>
             <div>

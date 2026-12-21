@@ -17,6 +17,9 @@ describe("billing rules", () => {
       plan: "professional",
       cycle: "yearly",
     });
+    // The four fixed plans from the pricing document.
+    for (const plan of ["essential", "growth", "pro", "business"] as const)
+      expect(parsePriceId(priceIdFor(plan, "monthly"))).toEqual({ plan, cycle: "monthly" });
     expect(parsePriceId("enterprise_monthly")).toBeNull();
     expect(parsePriceId(undefined)).toBeNull();
   });

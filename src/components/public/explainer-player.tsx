@@ -4,11 +4,10 @@ import { cn } from "@/lib/utils";
 
 export type ExplainerMedia = {
   video: string;
-  captions: string;
   poster: string;
 };
 
-/** Locale changes remount the media element, stopping the previous narration. */
+/** The silent explainer film; a locale change remounts it so the matching language version loads. */
 export function ExplainerPlayer({
   media,
   className,
@@ -16,18 +15,19 @@ export function ExplainerPlayer({
   media: ExplainerMedia;
   className?: string;
 }) {
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
   const [failed, setFailed] = useState(false);
   return (
     <figure
       className={cn(
-        "overflow-hidden rounded-3xl border border-border bg-card shadow-panel",
+        "overflow-hidden rounded-2xl border border-border bg-card text-left shadow-floating",
         className,
       )}
     >
       <video
         aria-label={t("web.video.label")}
         controls
+        muted
         playsInline
         preload="none"
         poster={media.poster}
@@ -37,13 +37,6 @@ export function ExplainerPlayer({
         onError={() => setFailed(true)}
       >
         <source src={media.video} type="video/mp4" />
-        <track
-          kind="captions"
-          src={media.captions}
-          srcLang={locale}
-          label={locale.toUpperCase()}
-          default
-        />
       </video>
       <figcaption className="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
         {t("web.video.note")}

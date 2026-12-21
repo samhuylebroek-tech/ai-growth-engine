@@ -1,5 +1,14 @@
 // Client-safe billing rules shared by checkout, webhook and tests.
-export const PAID_PLANS = ["starter", "professional", "business", "agency"] as const;
+// The four fixed plans, followed by the earlier names that existing records may still carry.
+export const PAID_PLANS = [
+  "essential",
+  "growth",
+  "pro",
+  "business",
+  "starter",
+  "professional",
+  "agency",
+] as const;
 export type PaidPlan = (typeof PAID_PLANS)[number];
 export type BillingCycle = "monthly" | "yearly";
 export type AppSubStatus = "trialing" | "active" | "past_due" | "canceled";
@@ -11,7 +20,9 @@ export function priceIdFor(plan: PaidPlan, cycle: BillingCycle): string {
 export function parsePriceId(
   id: string | null | undefined,
 ): { plan: PaidPlan; cycle: BillingCycle } | null {
-  const m = /^(starter|professional|business|agency)_(monthly|yearly)$/.exec(id ?? "");
+  const m = /^(essential|growth|pro|business|starter|professional|agency)_(monthly|yearly)$/.exec(
+    id ?? "",
+  );
   return m ? { plan: m[1] as PaidPlan, cycle: m[2] as BillingCycle } : null;
 }
 

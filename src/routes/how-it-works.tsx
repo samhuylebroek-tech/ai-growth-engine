@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { User } from "lucide-react";
 import { NovaAvatar } from "@/components/app/nova-avatar";
+import { ExplainerPlayer } from "@/components/public/explainer-player";
+import { explainerMedia } from "@/components/public/explainer-media";
 import { ProductTour } from "@/components/public/product-tour";
 import { ClosingCta, Faq, PageIntro, SiteLayout } from "@/components/public/site-layout";
 import { STEPS } from "@/components/public/site-data";
@@ -21,12 +23,18 @@ export const Route = createFileRoute("/how-it-works")({
 });
 
 function HowItWorks() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <SiteLayout>
       <PageIntro label={t("web.nav.how")} title={t("web.how.title")} lead={t("web.how.intro")} />
       <section className="page-container section-space">
-        <ProductTour />
+        <ExplainerPlayer
+          media={explainerMedia(locale)}
+          key={locale}
+          className="mx-auto max-w-5xl"
+        />
+        <h2 className="mt-16 text-center text-3xl sm:text-4xl">{t("web.video.interactive")}</h2>
+        <ProductTour className="mt-8" />
       </section>
       <section className="bg-surface">
         <div className="page-container section-space">

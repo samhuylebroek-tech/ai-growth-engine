@@ -92,3 +92,4 @@ use the editor.
 - Onboarding draft rules: see src/lib/onboarding/AGENTS.md.
 - Google data-source consent uses a signed public popup relay and a short-lived encrypted, user/workspace/connector-bound selection cookie; durable credentials are saved only after explicit property selection and fresh provider-access verification, so consent alone never implies a connected source.
 - Public website pages share `SiteLayout` (`src/components/public/site-layout.tsx`) and take their copy from i18n area `web`; prices come only from `publicPlansQuery`, the ROI calculator is pure `src/lib/roi.ts` over visitor-entered numbers starting at zero, and every product screen or scenario is a labelled example, so the site never states an invented price, customer or result.
+- The public website's look is the `.site` scope in `src/styles.css` (own tokens and typeface, always light), set by `SiteLayout`, so restyling the website never changes the signed-in app.

@@ -1,12 +1,22 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — website-opmaak opnieuw + commercieel beheer (21 dec 2026, avond)
+
+- [x] Publieke website opnieuw opgemaakt in de door de eigenaar gekozen stijl "Strak en zakelijk" (wit, zwart, één blauw accent, Nunito Sans, links uitgelijnde koppen, zwarte ronde knoppen, naar het voorbeeld cockpit.sandbox.uman.ai); startpagina volledig nieuw opgebouwd met de film bovenaan; 7 pagina's op computer en telefoon zonder overloop.
+- [x] Eerste uitlegfilm (±1 min, NL/FR/EN) staat op Home en Hoe het werkt, zonder geluid en zonder ondertitels (wens eigenaar).
+- [ ] Nieuwe productfilm in productie (stil, zonder ondertitels, volledig scherm met echte productinterface en cursor, v2-bestanden in Files); na oplevering nakijken en de eerste film vervangen.
+- [x] Getalvelden: bedragen in de ROI-module blijven leeg in plaats van 0 en nemen over wat je typt; elk getalveld in de app selecteert zijn inhoud bij aanklikken.
+- [x] ROI toont effectiviteit (extra klanten) en efficiëntie (teruggewonnen tijd) apart, effectiviteit eerst.
+- [ ] Prijsdocument: vier vaste formules Essential 39/390, Growth 89/890, Pro 179/1.790, Business 349/3.490 (100/350/900/2.000 credits). Voorstel 0110 + terugdraaistap geschreven; eigenaar antwoordde "Nog niet": niets toegepast, website toont nog de richtprijzen. Code herkent de nieuwe namen al.
+- [ ] Rest van het prijsdocument (vaste credits per actie, creditbundels, Commercial Control Center, kortingen, Founding Customer, rapportage) nog niet gebouwd; vraagt databasevoorstellen met aparte goedkeuring.
+
 ## Actueel — nieuwe publieke website (21 dec 2026)
 
 - [x] Lichte website met gedeeld menu en voettekst in NL/FR/EN: Home, Functionaliteiten, Hoe het werkt, Cases & ROI, Prijzen, Veiligheid, Sectoren; sitemap bijgewerkt.
 - [x] Interactieve rondleiding van 1:48 (zes hoofdstukken, afspelen/pauzeren/springen), gelabeld als voorbeeld.
 - [x] Prijzen en limieten uit de database, maand/jaar, uitleg credits en opzegregels; ROI-rekenmodule op eigen cijfers van de bezoeker (start op nul) met tests.
 - [ ] Echte klantverhalen: eigenaar bevestigt dat er nog geen zijn; tot dan uitsluitend gelabelde voorbeelden.
-- [ ] Ingesproken uitlegvideo (MP4): eigenaar keurde NL/FR/EN goed; drie geanimeerde versies met gekozen stem Sulafat in productie, daarna op de site plaatsen en playback controleren.
+- [x] Uitlegvideo: eerste versie geplaatst; zie avondronde voor de nieuwe productfilm.
 - [ ] Prijzen blijven richtprijzen: eigenaar wil ze aanpassen; wacht op de nieuwe bedragen, geen wijziging aan abonnementen.
 
 ## Actueel — Google-gegevensbron afronden (21 dec 2026)
@@ -182,37 +192,37 @@ Geen wijzigingen aan beschermde database, DNS/mailbox/SMTP/OAuth, externe rechte
 
 Startpunt `aabf7ae` is lokaal en op GitHub gesynchroniseerd; PR #1 blijft open en niet gemerged. Alle vijf CI-controles op die exacte commit zijn groen: dependency audit, unittests, ESLint, production build en secret scan.
 
-| Gewenst resultaat | Status | Werkwijze / acceptatie |
-| --- | --- | --- |
-| Content Studio afbouwen | Code-ronde intern getest; praktijkacceptatie geblokkeerd | Gedeelde URL-filters, veilige duplicatie, lifecycle ≠ versiebeoordeling, previewrevisiecontrole, bewaarde tekst vergelijken en mobiele kalender; geen publicatie. Atomair versieherstel wacht op afzonderlijk SQL-besluit |
-| CRM verder afbouwen | Conflict-/zoekronde intern getest; historiekronde intern getest | Revisiecontrole, specifieke duplicaatmelding, historische contactnamen en uitgebreid verkoopzoeken klaar. Read-only bronhistoriek, contact-/bronfilters en gekoppelde taakstatus toegevoegd; 28/28 gerichte tests groen; eindcode a96a0c6: volledige reeks 196 bestanden/1.348 tests groen. Telefoon-RPC-fix en harde gelijktijdigheid wachten op afzonderlijk SQL-besluit |
-| Overige applicatie-UX | Zeven gerichte codebevindingen intern getest | Eerlijke cyclusreceipt, identiek strategieherstel, complete herplanningslezing, MFA-challenge, doelspecifiek betaald herstel, webhookfoutstatus en IME-veilige Nova; geen volledige WCAG-/masterplanacceptatie |
-| Regressie, E2E en oplevering | Intern groen; CI/praktijk geblokkeerd | a96a0c6: 196 bestanden/1.348 tests groen; daaropvolgende declaratiecorrectie 4/4 historiektests, lint 0 fouten/59 waarschuwingen. 6 echte browsercontroles toetsen alleen aanmelden. Nieuwe GitHub-CI wacht op synchronisatie; ingelogde acceptatie op QA-toegang |
-| Veiligheidsgrenzen | Actief | Geen uitvoering 0099–0103 op gedeelde/preview/productiedatabase, geen externe publicaties/mails/uitgaven/betalingen, geen DNS/mailbox/SMTP/OAuth/rechtenwijzigingen en geen merge |
+| Gewenst resultaat            | Status                                                          | Werkwijze / acceptatie                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Content Studio afbouwen      | Code-ronde intern getest; praktijkacceptatie geblokkeerd        | Gedeelde URL-filters, veilige duplicatie, lifecycle ≠ versiebeoordeling, previewrevisiecontrole, bewaarde tekst vergelijken en mobiele kalender; geen publicatie. Atomair versieherstel wacht op afzonderlijk SQL-besluit                                                                                                                                                  |
+| CRM verder afbouwen          | Conflict-/zoekronde intern getest; historiekronde intern getest | Revisiecontrole, specifieke duplicaatmelding, historische contactnamen en uitgebreid verkoopzoeken klaar. Read-only bronhistoriek, contact-/bronfilters en gekoppelde taakstatus toegevoegd; 28/28 gerichte tests groen; eindcode a96a0c6: volledige reeks 196 bestanden/1.348 tests groen. Telefoon-RPC-fix en harde gelijktijdigheid wachten op afzonderlijk SQL-besluit |
+| Overige applicatie-UX        | Zeven gerichte codebevindingen intern getest                    | Eerlijke cyclusreceipt, identiek strategieherstel, complete herplanningslezing, MFA-challenge, doelspecifiek betaald herstel, webhookfoutstatus en IME-veilige Nova; geen volledige WCAG-/masterplanacceptatie                                                                                                                                                             |
+| Regressie, E2E en oplevering | Intern groen; CI/praktijk geblokkeerd                           | a96a0c6: 196 bestanden/1.348 tests groen; daaropvolgende declaratiecorrectie 4/4 historiektests, lint 0 fouten/59 waarschuwingen. 6 echte browsercontroles toetsen alleen aanmelden. Nieuwe GitHub-CI wacht op synchronisatie; ingelogde acceptatie op QA-toegang                                                                                                          |
+| Veiligheidsgrenzen           | Actief                                                          | Geen uitvoering 0099–0103 op gedeelde/preview/productiedatabase, geen externe publicaties/mails/uitgaven/betalingen, geen DNS/mailbox/SMTP/OAuth/rechtenwijzigingen en geen merge                                                                                                                                                                                          |
 
 ## Actuele opdracht — volledige masterplanafronding met UX en integraties (9 dec 2026, 21:42 UTC)
 
 De eigenaar geeft nu expliciet aan om **alle masterplanfasen**, integraties en UX verder te bouwen. Dit vervangt de eerdere instructie om na het fase-4-rapport te stoppen voor code-side werk; hij geeft géén toestemming voor productie, merge, publicatie, echte betalingen/mails/campagnes of externe accountwijzigingen.
 
-| Gewenst resultaat | Status | Implementatie en testmethode | Acceptatie / bewijs / blokkade |
-| --- | --- | --- | --- |
-| Lopende Upnova/fase-4-wijzigingen afronden | Getest | Volledige suite op ongewijzigde eindcode, exacte commit en vijf CI-controles | 180 bestanden/1.299 tests groen; commit `cfec457` gesynchroniseerd; vijf CI-controles groen; eindrapport bijgewerkt |
-| Resterende code-side masterplan- en UX-hiaten herstellen | In uitvoering | Bestaande schermen en workflows verbeteren, geen tweede applicatie of nieuw designproject | Gerichte regressies plus echte publieke browsercontroles; ingelogde praktijktests alleen met veilige QA-toegang |
-| Integraties en levenscyclus maximaal afwerken | In uitvoering | Bestaande providers/statussen/foutafhandeling verbeteren zonder schijnverbindingen | Interne/mocked tests eerlijk benoemen; echte provideracceptatie blijft geblokkeerd zonder geautoriseerde testaccounts |
-| Search Console alleen-lezen test | Getest (accounttoegang) | Property opnieuw gelijst, exacte eigenaarskeuze gevalideerd en 1–7 december 2026 uitgelezen | HTTP 200 met zeven dagregels voor `sc-domain:foodloapp.com`; geen schrijfacties, sitemaps of URL-inspecties; nog geen volledige in-app klantkoppeling |
-| Geblokkeerde praktijkvrijgave behouden | Geblokkeerd | Geen omweg via directe accountmutaties of gesimuleerde live data | Stagingmail, QA-aanmelding, vijf sectorreizen, interactieve Nova en externe integraties wachten op benodigde toegang |
+| Gewenst resultaat                                        | Status                  | Implementatie en testmethode                                                                | Acceptatie / bewijs / blokkade                                                                                                                        |
+| -------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lopende Upnova/fase-4-wijzigingen afronden               | Getest                  | Volledige suite op ongewijzigde eindcode, exacte commit en vijf CI-controles                | 180 bestanden/1.299 tests groen; commit `cfec457` gesynchroniseerd; vijf CI-controles groen; eindrapport bijgewerkt                                   |
+| Resterende code-side masterplan- en UX-hiaten herstellen | In uitvoering           | Bestaande schermen en workflows verbeteren, geen tweede applicatie of nieuw designproject   | Gerichte regressies plus echte publieke browsercontroles; ingelogde praktijktests alleen met veilige QA-toegang                                       |
+| Integraties en levenscyclus maximaal afwerken            | In uitvoering           | Bestaande providers/statussen/foutafhandeling verbeteren zonder schijnverbindingen          | Interne/mocked tests eerlijk benoemen; echte provideracceptatie blijft geblokkeerd zonder geautoriseerde testaccounts                                 |
+| Search Console alleen-lezen test                         | Getest (accounttoegang) | Property opnieuw gelijst, exacte eigenaarskeuze gevalideerd en 1–7 december 2026 uitgelezen | HTTP 200 met zeven dagregels voor `sc-domain:foodloapp.com`; geen schrijfacties, sitemaps of URL-inspecties; nog geen volledige in-app klantkoppeling |
+| Geblokkeerde praktijkvrijgave behouden                   | Geblokkeerd             | Geen omweg via directe accountmutaties of gesimuleerde live data                            | Stagingmail, QA-aanmelding, vijf sectorreizen, interactieve Nova en externe integraties wachten op benodigde toegang                                  |
 
 ## Afgeronde uitvoeringsronde — Upnova en fase 4 (9 dec 2026)
 
-| Gewenst resultaat | Status | Implementatie en testmethode | Acceptatie / bewijs / blokkade |
-| --- | --- | --- | --- |
-| Upnova zichtbaar en consistent in website, app, toegang, Nova, metadata en juridische teksten | Getest | Gedeelde merkwaarden, nieuw U/pijl-beeldmerk, vertalingen en AI-instructies; technische identifiers, repository en databasewaarden bevroren | 28 gerichte merk-/privacytests en 18/18 browserroutes groen; geen oude zichtbare namen; bewijs docs/phase-4/evidence/upnova-brand |
-| Fase 4 maximaal afronden zonder eerder bewezen werk te herhalen | Getest (intern) | Drie hiaten hersteld: zichtbare weglatingsmelding bij oudere gesprekken, nieuwer betaald strategieherstel krijgt voorrang, handmatige metingen zonder integratie blijven bruikbaar met bronlabel | 60 gerichte tests groen; geen nieuwe AI-oproep of synthetische test als echte AI-kwaliteit bestempeld |
-| Publieke merkervaring op desktop en mobiel verifiëren | Getest | NL/FR desktop en EN mobiel; home, prijzen, toegang, privacy, cookies en voorwaarden; PWA/offline en contactlink | 18 routes plus 3 metadata/controle-resultaten; geen consolefouten of horizontale overloop; screenshots bewaard |
-| Volledige regressiereeks en fase-4-rapport met exacte commit/CI | Getest | Volledige suite op eindcode, daarna commit en GitHub-controle | 180 bestanden/1.299 tests groen; exacte commit `cfec457` en vijf groene CI-controles in `docs/phase-4/UPNOVA_FINAL.md` |
-| Fase-4-rapport opleveren | Getest | Bewijs, commits, GitHub-status en resterende blokkades geconsolideerd | `docs/phase-4/UPNOVA_FINAL.md`; latere opdracht laat code-side fase 5 en alle overige masterplanfasen toe; externe acties blijven geblokkeerd |
-| Stagingmail, herstel, QA-toegang, vijf volledige sectorreizen en interactieve Nova | Geblokkeerd | Geen omweg of directe accountmutatie | Externe stagingmail/QA-toegang ontbreekt; geen echte mails |
-| Externe integraties live verifiëren | Geblokkeerd | Alleen niet-afhankelijke code en tests verbeteren | Geautoriseerde testaccounts en expliciete externe toestemming ontbreken |
+| Gewenst resultaat                                                                             | Status          | Implementatie en testmethode                                                                                                                                                                     | Acceptatie / bewijs / blokkade                                                                                                                |
+| --------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Upnova zichtbaar en consistent in website, app, toegang, Nova, metadata en juridische teksten | Getest          | Gedeelde merkwaarden, nieuw U/pijl-beeldmerk, vertalingen en AI-instructies; technische identifiers, repository en databasewaarden bevroren                                                      | 28 gerichte merk-/privacytests en 18/18 browserroutes groen; geen oude zichtbare namen; bewijs docs/phase-4/evidence/upnova-brand             |
+| Fase 4 maximaal afronden zonder eerder bewezen werk te herhalen                               | Getest (intern) | Drie hiaten hersteld: zichtbare weglatingsmelding bij oudere gesprekken, nieuwer betaald strategieherstel krijgt voorrang, handmatige metingen zonder integratie blijven bruikbaar met bronlabel | 60 gerichte tests groen; geen nieuwe AI-oproep of synthetische test als echte AI-kwaliteit bestempeld                                         |
+| Publieke merkervaring op desktop en mobiel verifiëren                                         | Getest          | NL/FR desktop en EN mobiel; home, prijzen, toegang, privacy, cookies en voorwaarden; PWA/offline en contactlink                                                                                  | 18 routes plus 3 metadata/controle-resultaten; geen consolefouten of horizontale overloop; screenshots bewaard                                |
+| Volledige regressiereeks en fase-4-rapport met exacte commit/CI                               | Getest          | Volledige suite op eindcode, daarna commit en GitHub-controle                                                                                                                                    | 180 bestanden/1.299 tests groen; exacte commit `cfec457` en vijf groene CI-controles in `docs/phase-4/UPNOVA_FINAL.md`                        |
+| Fase-4-rapport opleveren                                                                      | Getest          | Bewijs, commits, GitHub-status en resterende blokkades geconsolideerd                                                                                                                            | `docs/phase-4/UPNOVA_FINAL.md`; latere opdracht laat code-side fase 5 en alle overige masterplanfasen toe; externe acties blijven geblokkeerd |
+| Stagingmail, herstel, QA-toegang, vijf volledige sectorreizen en interactieve Nova            | Geblokkeerd     | Geen omweg of directe accountmutatie                                                                                                                                                             | Externe stagingmail/QA-toegang ontbreekt; geen echte mails                                                                                    |
+| Externe integraties live verifiëren                                                           | Geblokkeerd     | Alleen niet-afhankelijke code en tests verbeteren                                                                                                                                                | Geautoriseerde testaccounts en expliciete externe toestemming ontbreken                                                                       |
 
 ## Actuele werklijst — afronding tot een testbaar SaaS-product
 
@@ -248,39 +258,39 @@ De eigenaar geeft nu expliciet aan om **alle masterplanfasen**, integraties en U
 
 ## Actuele fase-6-checklist
 
-| Taak | Status | Bewijs / afhankelijkheid |
-| --- | --- | --- |
-| Bestaande fase-6 GitHub/CI | Bevestigd | 4160f3b zit in 840e03b; 840e03b gesynchroniseerd, alle vijf jobs groen; geen aparte 4160-run |
-| QA-toegang veilig onderzoeken | Onderzocht; herstel geblokkeerd | Acht bevestigde QA-accounts; wachtwoordbestand ontbreekt; eigenaar bevestigd: géén afgeschermde testmailbox; geen accountwijzigingen |
-| Vijf afzonderlijke interne bedrijfsketens | Opnieuw getest | 95 synthetische ketencontroles; geen nieuwe AI-antwoorden |
-| Extra fout-/securityregressies | Getest op staging | 21/21 suites; 145 tabeltellingen gelijk; nul auth-mutaties |
-| Herstel-/netwerkfouten desktop en mobiel | Getest | Vijf proeven per formaat; 1280×1800 en 390×844; auth-POST’s onderschept, nul mails |
-| Vijf volledige ingelogde klantreizen | Geblokkeerd | Normaal beheerde staging-QA-toegang nodig; webshop/lokale dienst eigen identiteit nodig |
-| Vijf nieuwe interactieve Nova-tests | Geblokkeerd | Zelfde QA-toegang; synthetische tests tellen niet als AI-kwaliteit |
-| Publiek leesbare limieten | Risicoanalyse gereed; bevinding actief | Alleen aangemeld, vier globale velden; geen tenantlek aangetoond; least-privilege-aanpassing wacht op apart gedeeld-databasemandaat |
-| Diepgaande securityscan | Afgerond op 840e03b | 1 kritiek + 7 waarschuwingen; kritiek gerepareerd als voorstel 0099 (staging 6/6, teruggedraaid), niet toegepast op gedeelde database |
-| Stripe-terugkeeradres | Gerepareerd in code | `src/lib/billing-return-url.ts` + 5/5 unit-tests; echte betalingsstroom niet ingelogd getest |
-| Volledige testsuite en eindcontroles | Getest | 167 bestanden/1.229 tests groen; lint 0 fouten/59 waarschuwingen; platform build groen |
-| Echte externe klantkoppelingen | Geblokkeerd | Geautoriseerde klanttestaccounts/OAuth/leessleutels ontbreken; interne tests wel uitgevoerd |
-| Commerciële beoordeling | Niet gevalideerd | Geen volledige nieuwe ingelogde reis, AI-kwaliteit, betalingsbereidheid of marktresultaten |
-| Bijgewerkt rapport + nieuwe commit/CI | Rapport bijgewerkt; exacte nieuwe CI afhankelijk van platformsync | docs/phase-6/README.md sectie 12; nieuwe commit vereist eigen CI, niet oude groene jobs |
-| Fase 7 | Niet gestart | Alleen na expliciete goedkeuring |
+| Taak                                      | Status                                                            | Bewijs / afhankelijkheid                                                                                                              |
+| ----------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Bestaande fase-6 GitHub/CI                | Bevestigd                                                         | 4160f3b zit in 840e03b; 840e03b gesynchroniseerd, alle vijf jobs groen; geen aparte 4160-run                                          |
+| QA-toegang veilig onderzoeken             | Onderzocht; herstel geblokkeerd                                   | Acht bevestigde QA-accounts; wachtwoordbestand ontbreekt; eigenaar bevestigd: géén afgeschermde testmailbox; geen accountwijzigingen  |
+| Vijf afzonderlijke interne bedrijfsketens | Opnieuw getest                                                    | 95 synthetische ketencontroles; geen nieuwe AI-antwoorden                                                                             |
+| Extra fout-/securityregressies            | Getest op staging                                                 | 21/21 suites; 145 tabeltellingen gelijk; nul auth-mutaties                                                                            |
+| Herstel-/netwerkfouten desktop en mobiel  | Getest                                                            | Vijf proeven per formaat; 1280×1800 en 390×844; auth-POST’s onderschept, nul mails                                                    |
+| Vijf volledige ingelogde klantreizen      | Geblokkeerd                                                       | Normaal beheerde staging-QA-toegang nodig; webshop/lokale dienst eigen identiteit nodig                                               |
+| Vijf nieuwe interactieve Nova-tests       | Geblokkeerd                                                       | Zelfde QA-toegang; synthetische tests tellen niet als AI-kwaliteit                                                                    |
+| Publiek leesbare limieten                 | Risicoanalyse gereed; bevinding actief                            | Alleen aangemeld, vier globale velden; geen tenantlek aangetoond; least-privilege-aanpassing wacht op apart gedeeld-databasemandaat   |
+| Diepgaande securityscan                   | Afgerond op 840e03b                                               | 1 kritiek + 7 waarschuwingen; kritiek gerepareerd als voorstel 0099 (staging 6/6, teruggedraaid), niet toegepast op gedeelde database |
+| Stripe-terugkeeradres                     | Gerepareerd in code                                               | `src/lib/billing-return-url.ts` + 5/5 unit-tests; echte betalingsstroom niet ingelogd getest                                          |
+| Volledige testsuite en eindcontroles      | Getest                                                            | 167 bestanden/1.229 tests groen; lint 0 fouten/59 waarschuwingen; platform build groen                                                |
+| Echte externe klantkoppelingen            | Geblokkeerd                                                       | Geautoriseerde klanttestaccounts/OAuth/leessleutels ontbreken; interne tests wel uitgevoerd                                           |
+| Commerciële beoordeling                   | Niet gevalideerd                                                  | Geen volledige nieuwe ingelogde reis, AI-kwaliteit, betalingsbereidheid of marktresultaten                                            |
+| Bijgewerkt rapport + nieuwe commit/CI     | Rapport bijgewerkt; exacte nieuwe CI afhankelijk van platformsync | docs/phase-6/README.md sectie 12; nieuwe commit vereist eigen CI, niet oude groene jobs                                               |
+| Fase 7                                    | Niet gestart                                                      | Alleen na expliciete goedkeuring                                                                                                      |
 
 Onderstaande fasestatussen zijn historische bewijsstukken, niet de actuele werkqueue.
 
-| Taak | Status | Bewijs |
-| --- | --- | --- |
-| Omgevingen aantonen | Getest | docs/phase-0/01 (preflight staging, .env, cloud-status) |
-| Routekaart + redesignbeslissing (43 routes) | Geïmplementeerd | docs/phase-0/02 + 18 screenshots |
-| Flowkaart | Geïmplementeerd | docs/phase-0/03 |
-| Nova-functiekaart | Geïmplementeerd | docs/phase-0/04 |
-| Integratiematrix | Geïmplementeerd | docs/phase-0/05 |
-| Afhankelijkhedenkaart | Geïmplementeerd | docs/phase-0/06 |
-| UX-problemen | Geïmplementeerd | docs/phase-0/07 |
-| Beveiliging nulmeting | Getest | docs/phase-0/08 (60/60 staging) |
-| GitHub/CI-nulmeting + CI-fouten (lint, audit) | Getest lokaal | docs/phase-0/09; CI na sync te bevestigen |
-| Ingelogde screenshots desktop/mobiel | Geblokkeerd | Database gepauzeerd; staging-wachtwoorden ontbreken |
-| Commerciële toets per fase | Niet gestart | Vanaf fase 1 in elk rapport |
+| Taak                                          | Status          | Bewijs                                                  |
+| --------------------------------------------- | --------------- | ------------------------------------------------------- |
+| Omgevingen aantonen                           | Getest          | docs/phase-0/01 (preflight staging, .env, cloud-status) |
+| Routekaart + redesignbeslissing (43 routes)   | Geïmplementeerd | docs/phase-0/02 + 18 screenshots                        |
+| Flowkaart                                     | Geïmplementeerd | docs/phase-0/03                                         |
+| Nova-functiekaart                             | Geïmplementeerd | docs/phase-0/04                                         |
+| Integratiematrix                              | Geïmplementeerd | docs/phase-0/05                                         |
+| Afhankelijkhedenkaart                         | Geïmplementeerd | docs/phase-0/06                                         |
+| UX-problemen                                  | Geïmplementeerd | docs/phase-0/07                                         |
+| Beveiliging nulmeting                         | Getest          | docs/phase-0/08 (60/60 staging)                         |
+| GitHub/CI-nulmeting + CI-fouten (lint, audit) | Getest lokaal   | docs/phase-0/09; CI na sync te bevestigen               |
+| Ingelogde screenshots desktop/mobiel          | Geblokkeerd     | Database gepauzeerd; staging-wachtwoorden ontbreken     |
+| Commerciële toets per fase                    | Niet gestart    | Vanaf fase 1 in elk rapport                             |
 
 ## Fase 1 — databasevoorstellen: pakket 1–6 live; 0067–0092 (incl. 0087, 0088, 0088a, 0091) toegepast en inhoudelijk vergeleken
 
@@ -288,49 +298,53 @@ Onderstaande fasestatussen zijn historische bewijsstukken, niet de actuele werkq
 
 ## Fase 3 — afgerond (8 dec 2026): volledige publieke/toegangs- en gedeelde applicatieredesign; 32 appschermen als eigenaar desktop + kijker mobiel, 5 publieke mobiele routes, handmatige onboarding E2E met read-back, NL/FR-interacties en donkere modus gecontroleerd; 1.194 tests groen. Rapport + 10 screenshots: docs/phase-3/
 
-## Fase 4 — afgerond (8 dec 2026), integrale cyclustest: drie bedrijfstypes (fitness, SaaS, restaurant) echt doorlopen op staging van begrijpen tot verbeteren; hersteld: campagnestappen uit een plan worden nu conceptcampagnes (voorstel 0096, staging; live wacht op goedkeuring), labels in goedkeuringsvoorstellen, laatste oude assistentnamen. Rapport: docs/phase-4/README.md. 
+## Fase 4 — afgerond (8 dec 2026), integrale cyclustest: drie bedrijfstypes (fitness, SaaS, restaurant) echt doorlopen op staging van begrijpen tot verbeteren; hersteld: campagnestappen uit een plan worden nu conceptcampagnes (voorstel 0096, staging; live wacht op goedkeuring), labels in goedkeuringsvoorstellen, laatste oude assistentnamen. Rapport: docs/phase-4/README.md.
 
 ## Fase 5 — goedgekeurd binnen scope (8 dec 2026): webhooks (0097) + hardening (0098) op staging, Nova toont herkomst/correcties; externe klantkoppelingen wachten op toegang. 0096–0098 blijven uitsluitend staging. Fase 6 is goedgekeurd en gedeeltelijk getest; commerciële vrijgave blijft geblokkeerd. Rapport: docs/phase-5/README.md.
 
 ## Rebuild master prompt (Dec 2026) — status
+
 - Done: new visual identity (ivory/ink palette, Fraunces + Inter, dark sidebar with plain-language questions per destination, pill tabs, mobile bottom bar with "Vraag het"). Public site checked in browser (NL).
 - Done (8 Dec): coherent public/access/pricing design, shared application components, 3-minute onboarding progress and full desktop/mobile audit. Expert/test tooling stays outside beginner navigation; staging remains explicitly labelled.
 - Phase 6: five sector journeys; internal persistence tested, full commercial end-to-end validation blocked by staging sign-in and external test-account dependencies.
 
 # UX A–Z redesign (1 December 2026)
-| Phase | Status |
-| --- | --- |
-| 1 Shell & navigation: 4 daily destinations, one tab row each; settings + expert tools apart | Done, tests pass |
-| 2 Overview: business identity card (name, sector, description, active goal, budget, control promise); extra figures folded | Done; signed-in browser check not run |
-| 3–5 Marketing / Customers / Results grouped into single tab rows per destination | Done (navigation level) |
-| 6 Public site promise rewritten in plain language (EN/NL/FR) | Done, browser-checked NL |
-| 7 Language: shell tools, notifications, password reset, invitation, 404 and errors translated; "Growth Officer" jargon replaced in all languages | Done; full suite run |
+
+| Phase                                                                                                                                            | Status                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| 1 Shell & navigation: 4 daily destinations, one tab row each; settings + expert tools apart                                                      | Done, tests pass                      |
+| 2 Overview: business identity card (name, sector, description, active goal, budget, control promise); extra figures folded                       | Done; signed-in browser check not run |
+| 3–5 Marketing / Customers / Results grouped into single tab rows per destination                                                                 | Done (navigation level)               |
+| 6 Public site promise rewritten in plain language (EN/NL/FR)                                                                                     | Done, browser-checked NL              |
+| 7 Language: shell tools, notifications, password reset, invitation, 404 and errors translated; "Growth Officer" jargon replaced in all languages | Done; full suite run                  |
 
 # Master execution mandate — 1 December 2026
 
 This section is the active checklist. Historical sections below are evidence, not current completion claims.
 
-| Phase / work | Status | Implementation / verification | Dependencies and acceptance |
-| --- | --- | --- | --- |
-| Branch, staging identity, baseline, exact GitHub CI | Verified | Authorized branch; starting def5ed7 synchronized with five CI checks passed; staging marker, 109 tables, 1,130-test baseline verified | New commit CI remains a separate post-save check |
-| Security / active-plan 0094 / lead intake 0093 | Tested (staging) | 1 Dec 13:15: root cause of the 0093 blocker was a missing `-- PROPOSED migration` header, not platform access; applied to staging via apply-proposal.ts (21/21), 59/59 staging SQL suites pass; privilege suite allowlists the three narrow public lead RPCs | Shared bounded website reader hardened; 58 staging rollback suites pass, active-plan suite expanded to 14/14 | 0093 requires a supported staging migration action; production 0094 awaits explicit authorization; outbound warnings remain open |
-| First-time routing and essential onboarding → growth plan | Implemented | Website/manual details → ambition → duplicate-safe scoped goal → explicit 90/180-day plan preparation; no automatic paid AI | Authenticated staging session required for real persistence/industry E2E |
-| Four simple primary destinations, advanced pages preserved | Tested | Today / My Growth Plan / Customers / Results; all URLs retained; navigation/i18n tests pass | Signed-in keyboard/mobile review requires staging session |
-| Industry/channel intelligence and modeled budgets | Implemented | Existing metered strategy extended with sector/channel references; interactive scenarios and explicit user assumptions tested | Real restaurant, fitness and B2B SaaS strategy quality remains unverified |
-| Strategy → campaign → content → tasks → approval | In progress | Existing conversion and Studio handoffs retained; review gaps | Atomic scoped creation, no external execution implied |
-| Analytics, Search Console, email, WordPress, ad integrations | Blocked by external dependency | Review existing read-only providers and honest statuses; no simulated live claims | Authorized provider credentials/accounts and real retrieval tests |
-| Stripe subscription lifecycle / commercial activation | Blocked by external dependency | Review existing billing/accounting before introducing any payment code | Test-mode credentials and role-checked accounting design; live activation requires authorization |
-| Legal rights, operations, recovery and help | In progress | Real help translation-registration bug fixed; no invented legal entity, support address or backup evidence | Rights/export/deletion and operations infrastructure remain unfinished; professional legal review required |
-| Actual performance fallback | Tested | Bounded CSV → explicit row review → existing RPC → exact scoped read-back; partial-failure retries and manual provenance tested | Authenticated staging persistence requires existing QA session |
-| Regression, UX/accessibility, security and complete journeys | Tested | Final 1,163 tests / 154 files pass; formatting passes; lint 0 errors / 58 existing warnings; platform build OK; 58 rollback SQL suites, 15 signed-out route gates and three viewport layouts pass | Signed-in E2E still not run; no security certification claimed |
-| Commit, exact-commit GitHub/CI and completion report | Tested | Implementation saved as 5f93b19; post-save GitHub check: Not synchronized, no CI run for that commit yet; final evidence recorded | Documentation checkpoint also requires post-save sync; never infer latest CI from the green starting commit |
+| Phase / work                                                 | Status                         | Implementation / verification                                                                                                                                                                                                                                | Dependencies and acceptance                                                                                  |
+| ------------------------------------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Branch, staging identity, baseline, exact GitHub CI          | Verified                       | Authorized branch; starting def5ed7 synchronized with five CI checks passed; staging marker, 109 tables, 1,130-test baseline verified                                                                                                                        | New commit CI remains a separate post-save check                                                             |
+| Security / active-plan 0094 / lead intake 0093               | Tested (staging)               | 1 Dec 13:15: root cause of the 0093 blocker was a missing `-- PROPOSED migration` header, not platform access; applied to staging via apply-proposal.ts (21/21), 59/59 staging SQL suites pass; privilege suite allowlists the three narrow public lead RPCs | Shared bounded website reader hardened; 58 staging rollback suites pass, active-plan suite expanded to 14/14 | 0093 requires a supported staging migration action; production 0094 awaits explicit authorization; outbound warnings remain open |
+| First-time routing and essential onboarding → growth plan    | Implemented                    | Website/manual details → ambition → duplicate-safe scoped goal → explicit 90/180-day plan preparation; no automatic paid AI                                                                                                                                  | Authenticated staging session required for real persistence/industry E2E                                     |
+| Four simple primary destinations, advanced pages preserved   | Tested                         | Today / My Growth Plan / Customers / Results; all URLs retained; navigation/i18n tests pass                                                                                                                                                                  | Signed-in keyboard/mobile review requires staging session                                                    |
+| Industry/channel intelligence and modeled budgets            | Implemented                    | Existing metered strategy extended with sector/channel references; interactive scenarios and explicit user assumptions tested                                                                                                                                | Real restaurant, fitness and B2B SaaS strategy quality remains unverified                                    |
+| Strategy → campaign → content → tasks → approval             | In progress                    | Existing conversion and Studio handoffs retained; review gaps                                                                                                                                                                                                | Atomic scoped creation, no external execution implied                                                        |
+| Analytics, Search Console, email, WordPress, ad integrations | Blocked by external dependency | Review existing read-only providers and honest statuses; no simulated live claims                                                                                                                                                                            | Authorized provider credentials/accounts and real retrieval tests                                            |
+| Stripe subscription lifecycle / commercial activation        | Blocked by external dependency | Review existing billing/accounting before introducing any payment code                                                                                                                                                                                       | Test-mode credentials and role-checked accounting design; live activation requires authorization             |
+| Legal rights, operations, recovery and help                  | In progress                    | Real help translation-registration bug fixed; no invented legal entity, support address or backup evidence                                                                                                                                                   | Rights/export/deletion and operations infrastructure remain unfinished; professional legal review required   |
+| Actual performance fallback                                  | Tested                         | Bounded CSV → explicit row review → existing RPC → exact scoped read-back; partial-failure retries and manual provenance tested                                                                                                                              | Authenticated staging persistence requires existing QA session                                               |
+| Regression, UX/accessibility, security and complete journeys | Tested                         | Final 1,163 tests / 154 files pass; formatting passes; lint 0 errors / 58 existing warnings; platform build OK; 58 rollback SQL suites, 15 signed-out route gates and three viewport layouts pass                                                            | Signed-in E2E still not run; no security certification claimed                                               |
+| Commit, exact-commit GitHub/CI and completion report         | Tested                         | Implementation saved as 5f93b19; post-save GitHub check: Not synchronized, no CI run for that commit yet; final evidence recorded                                                                                                                            | Documentation checkpoint also requires post-save sync; never infer latest CI from the green starting commit  |
 
 Signed-in staging check (1 Dec): QA accounts re-seeded (staging only), staging app on :8091; owner desktop 1280 and viewer phone 390 opened 20 product pages each — no page errors, crashes or horizontal overflow; owner first visit routes to onboarding, viewer does not. Full enquiry submit → CRM → sale and three industry journeys still NOT RUN; production 0093/0094 await authorization.
 
 Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is not complete; resume at staging lead/session access, transactional campaign packages, provider/payment test-mode work and rights/operations, without repeating the baseline audit.
 
 # AI Growth OS — Task Queue
+
 ## Complete product execution mandate (30 November 2026)
+
 - [x] Campaign briefing → editable Content Studio draft: scoped source reads, explicit creation, stable retry identity, exact read-back, no inherited approval; unit and mocked interaction tests pass, authenticated persistence NOT VERIFIED.
 - [x] Growth Officer recommendations now open campaign/task review directly through the existing atomic conversion; no copy/paste or new inference call. Mocked conversion tests pass; authenticated writes NOT VERIFIED.
 - [x] Qualified enquiry → exact-contact sale preparation shortcut; no automatic save and no fallback for unavailable contacts. Existing CRM persistence retained; public intake remains unavailable pending staging schema.
@@ -339,7 +353,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Fresh baseline 1,102 tests; final 1,120 tests / 146 files; lint zero errors / 58 existing warnings; platform typecheck/build OK; staging-only signed-out gates checked across 36 route/language/device cases with no overflow/runtime errors. Authenticated workflows NOT VERIFIED.
 - [ ] Latest commit sync/CI must be checked after saving; no earlier commit's CI is evidence for this round.
 - [ ] Operational lead persistence and authenticated E2E require safe staging-targeted migration/session access; do not bypass safeguards.
+
 ## Break the implementation bottleneck (26 November 2026)
+
 - [x] Authorized branch and staging identity verified; fresh 1,068-test baseline passes; saved HEAD 86009ec synchronized with all five CI checks passing.
 - [x] Migration/access investigation complete: staging connection and marker work, but the mandatory migration tool and auth-session CLI have no staging target. Existing scripts cannot override platform restrictions; no schema/auth changes attempted. Concrete requirements in docs/ux/IMPLEMENTATION_BOTTLENECK.md.
 - [x] Customer-care implementation: explicit internal retention/reactivation/follow-up tasks from caller-refetched sales, stable retry request/input fingerprints, owner assignment, scoped read-back and task history. Mocked boundary/interaction tests pass; authenticated staging writes NOT RUN.
@@ -347,14 +363,18 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Integration history now traverses complete scoped keysets, including all referenced finished tasks; failed actions recover controls. Final 1,101 tests / 141 files pass; 57 staging SQL suites pass and roll back; lint zero errors / 58 existing warnings; platform build OK.
 - [x] Credit evidence recorded: 58.01 completed-request credits since the 26 November 15:05 mandate, current request 15.60 so far, workspace balance snapshot 27.21; in-flight/final costs distinguished. Latest-commit sync/CI checked after saving, not inferred from earlier CI.
 - [ ] Operational lead intake and authenticated product-wide E2E remain blocked on staging-scoped migration and test-session facilities. Wider page-by-page UX and complete orchestration/optimization are still unfinished; external providers/actions and production require separate authorization.
+
 ## Integration verification (26 November 2026)
+
 - [x] Verify authorized branch and 7f992e8: synchronized; all five GitHub CI checks pass. Fresh baseline: 1,056 tests pass; ESLint zero errors, 58 existing warnings.
 - [x] Improve connected enquiry recovery, inbox triage and enquiry → exact CRM contact → sale continuity; confirmed/cancelled loss decisions; preserve unsaved contact/sale inputs after transport failures. 1,068 tests pass; zero lint errors / 58 existing warnings; platform build OK. Mocked interaction tests are not authenticated E2E.
 - [x] Public browser verification: nine EN/NL/FR × desktop/tablet/phone staging checks; unavailable form/retry, metadata and exact-contact sign-in gate; no overflow/runtime errors. No successful submission claimed.
 - [ ] Staging lead persistence remains blocked: migration tool schema inspected, no staging target; shell schema writes prohibited. Verified staging marker; 57 existing migration hashes match repository prefix (58 files), proposal 0093 absent, no lead tables. 57 existing SQL suites pass and roll back; new lead suite NOT RUN.
 - [ ] Authenticated staging journeys require an authorized existing session; staging QA credentials absent and auth-session help has no staging-target option. Do not mint a production session or weaken authentication. Onboarding, campaign approval/execution/review, lead delivery/CRM/follow-up, retention and performance E2E remain NOT RUN.
 - [ ] Remaining integrated product programme and actual provider activation remain incomplete; production and external writes stay out of scope.
+
 ## Execution correction 2 (26 November 2026)
+
 - [x] Connected lead intake source: public multilingual form, configuration, atomic persistence/CRM proposal, qualification and internal follow-up. NOT operational: proposal 0093 is not applied because the available migration tool targets the unauthorized production backend. New SQL suite is pending, not passed.
 - [x] Four primary domains with all prior contextual destinations retained; CRM search/open-sales filters, disclosed labeled creation forms, enquiry handoffs; mobile drawer keyboard isolation/focus and accessible tab arrows.
 - [ ] Apply and validate proposal 0093 through an authorized staging-targeted migration tool, then real public submission → CRM → qualification → follow-up read-back. No lead intake completion claim.
@@ -362,24 +382,32 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] Remaining full product programme (broader page-by-page UX, retention, orchestration, optimization) is not finished; live integrations/email/publishing/spend remain unauthorized.
 - [x] Current verification: 1,056 tests / 134 files pass; lint 0 errors / 58 existing warnings; platform build OK; 57 existing staging SQL suites pass with rollback; 9 public language/device checks pass. Proposal 0093 and authenticated E2E are NOT RUN. Evidence: docs/ux/EXECUTION_CORRECTION_2_VALIDATION.md.
 - [x] Verify 3acf535: clean authorized feature branch, GitHub synchronized; CI unit/build/audit/secret checks pass, ESLint fails on six formatting errors. Fresh baseline 1,032 tests passes.
+
 ## Continuation mandate (26 November 2026)
+
 - [x] Lead intake step 1: pure validation (consent, honeypot, 3 s fill time, normalised email, per-day idempotency key) in src/lib/lead-intake.ts, 6 tests.
 - [ ] Lead intake step 2: staging schema (form keys → workspace, insert-only intake, rate limit) + public /api/public/lead route + CRM contact creation.
 - [ ] Product-wide UX transformation on four domains; authenticated E2E (blocked: no safe staging test account).
+
 ## Execution correction (26 November 2026)
+
 - [x] Implement campaign proposal → contextual specialist tasks → recorded results → human review → next-step preparation: stable per-version task IDs, atomic insert batches, resumable assignment, separate run approval, recorded result stages, explicit capped rework with human feedback and actual result downloads. Not an E2E completion claim.
 - [ ] Validate campaign UX on mobile and desktop; authenticated staging flows require existing safe test access, never security changes.
 - [x] Continue independent work: scoped CRM sales/retention/reactivation handoffs, currency-separated pipeline values and complete scoped task/CRM reads; Growth Officer receives bounded selected-campaign result/decision evidence. External actions and production remain unauthorized.
 - [ ] Remaining A–H programme is not complete: broader UX, lead intake, operational retention/referrals, real integrations and authenticated end-to-end workflows still remain; real providers require credentials/authorization, browser verification requires safe staging test access.
 - [x] Re-verify authorized featurebranch, staging identity and baseline: 1,005 tests passed in 127 files; no schema changes.
 - [x] Validation so far: 1,026 unit/component tests in 129 files; all 57 staging SQL suites pass and roll back (including campaign batch, assignment, RLS and specialist QC). Browser: signed-out staging login only on desktop/tablet/phone; no overflow/runtime errors. Authenticated central flow NOT RUN. GitHub remains a separate post-commit check.
+
 ## Integrated product gap discovery (26 November 2026)
+
 - [x] Review all 26 requested capability areas against existing implementation and tests; source review and live validation separated in docs/ux/PRODUCT_COMPLETENESS_GAPS.md.
 - [x] Reliable campaign measurement windows, provenance, dated cost comparisons, scoped experiment evidence and prioritized contextual Growth Officer handoffs; no duplicate model, paid AI or external action.
 - [x] Full regression: 1,001 tests / 126 files; signed-out staging EN/NL/FR desktop/tablet/phone checks pass with no overflow/page errors. Synthetic component tests are not authenticated E2E evidence.
 - [ ] Authenticated campaign results → Growth Officer → persisted output: blocked by missing temporary staging test credentials; no reset/MFA change/paid call authorized.
 - [x] Evidence saved; code committed as 879b562. Formatting, changed-source ESLint and platform compilation passed. GitHub checked after commit: Not synchronized; no CI run for this code commit yet (the platform sends commits after the turn).
+
 ## Master product transformation (25 November 2026)
+
 - [x] Public website implemented: concrete positioning, four channel areas, interactive illustrative five-step campaign journey, specialist work, approvals, use cases, pricing/credits and five FAQs; EN/NL/FR. Existing image reused; no production publication, fabricated metrics or guaranteed sales.
 - [x] Campaign presentation implemented: audience/channels on cards, scoped question-bound Growth Officer references, overview/plan/content/budget/work/results/approvals with team/files/history behind advanced disclosure. Existing finance/lifecycle and operational capabilities retained. Component/reference tests passed; authenticated browser validation NOT RUN.
 - [x] Registration entry: public campaign CTA opens the existing signup form directly (one navigation, three inputs); no account created, email sent, provider changed or auth rule changed. Pricing uses shared buttons and explicit loading/failure/empty states, no fabricated price fallback.
@@ -387,7 +415,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Public browser validation: 9 locale/device combinations (EN/NL/FR × 1280×1800, 822×698, 390×844), all five demo steps and five FAQs; signup and pricing navigation; no overflow/runtime errors. Dark tablet screenshot and controlled pricing failure/retry verified. Not a formal WCAG/human usability certification. 980/980 tests in 124 files; ESLint zero errors/58 existing warnings; platform build OK.
 - [ ] Authenticated scenarios A–G and six-persona usability validation remain blocked on missing temporary staging credentials; signup submission/confirmation, campaign save/read-back and paid AI generation NOT RUN (no secrets/auth resets this round).
 - [x] Previous campaign round saved and GitHub synchronized at 73db78ea5eeb0788abf7097af8716d4111839f0d; all five CI checks passed before new edits.
+
 ## Campaign-first A–Z product correction (24 November 2026)
+
 - [x] 1–3 Entry-page/navigation implementation: campaigns first, 33 menu destinations retained (including the old command center at /app/overview), shared campaign cards with status/objective/budget/recorded KPI and task progress; unknown ledger stays unknown and currencies/test spending stay separate. Route/locale/helper tests passed; authenticated browser validation remains below.
 - [x] 4a Guided start: choose an objective (including custom text), enter a manual draft or hand off a scoped editable question to the Growth Officer; no automatic inference, approval, spending or credit use. Creation/edit fields and campaign measurement/spending/specialist details progressively disclose. Interaction tests passed; authenticated save/read-back and AI proposal review NOT RUN.
 - [ ] 4b Complete structured campaign proposal/review flow, existing-campaign overlap checks and contextual AI follow-ups. Existing Growth Officer handoff only; no new AI calls made.
@@ -397,9 +427,13 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] 9–10 Authenticated desktop/tablet/phone and five-persona end-to-end verification: isolated staging app passed identity/key guards and started; /app redirects correctly to sign-in without runtime errors/overflow at 1280/820/390. Existing QA credentials under /tmp were lost on sandbox restart; sign-in/save/read-back NOT RUN. No passwords/MFA rotated or auth records changed. NL/EN/FR key completeness + route/helper/component tests passed; no paid AI calls.
 - [x] Existing CI lint error in the staging credit-grant utility fixed by replacing an explicit any with the ledger-row type; utility NOT EXECUTED and grants/authentication untouched.
 - [x] Entry-round verification: 975/975 tests across 123 files, focused checks 53/53; full ESLint zero errors (58 existing warnings); current platform build OK. Details and NOT RUN journeys in docs/ux/CAMPAIGN_FIRST_ROUND.md.
+
 ## Reported module-load failure (2026-11-24)
+
 - [x] Shared eager route fallback and document-reload retry for failed page chunks; all route declarations and other loading paths inspected (`docs/ux/MODULE_LOAD_RECOVERY.md`), EN tablet/FR desktop browser recovery passed, 966 tests passed; original remote asset availability and signed-in Growth Officer not independently verified. No database, authentication or production changes.
+
 ## Round 6 — complete UX/UI workstream, phase A–B (2026-11-23, staging only)
+
 - [x] Phase A audit: automated sweep of all 34 signed-in pages × desktop/tablet/phone + screenshots; inventory, findings and backlog in `docs/ux/UX_AUDIT.md`.
 - [x] Phase B navigation: 7 destinations in journey order (Home, AI team, Your business, Growth plan, Execution, Results, Organization), max 7 tabs, AI specialists added, URLs unchanged; EN/NL/FR; rules tested.
 - [x] Active tab visible again; current tab scrolls into view on phones; 44 px tab targets.
@@ -411,13 +445,17 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] P2 Growth Officer: conclusion + actions first, evidence/reasoning folds (label-based, tested); question box pinned on all sizes; clean conversation titles. Browser: admin desktop/tablet, member phone.
 - [x] P2 Tasks filters: one scrolling row on phones (36 px), chosen filter kept in view. Results tabs fit at 820 px; overflow arrows elsewhere.
 - [x] P3 One smallest type step `text-2xs` (11 px) replaces 268 ad-hoc 10/11 px sizes (tested with tailwind-merge).
+
 ## Round 7 — maximum autonomous mission (2026-11-24, staging only)
+
 - [x] Home: one "Next best actions" list — signals to act on first, then the top 3 growth actions; business summary is figures only ("Revenue and spend"). Browser: admin desktop, member phone.
 - [x] Sweep 2 (33 pages × desktop admin / tablet viewer FR / phone member): no horizontal overflow, one h1 everywhere, no console errors; standalone links ≥ 24 px (Home, Situation, Business, Revenue, Improvements, task titles).
 - [x] AI specialists: capability table folds (phone 6.6k → 4.4k px). Notifications: translated titles/details per kind (were English-only), AI summaries as 2-line previews (6.0k → 3.8k px). Knowledge base: first 8 facts + show all (7.6k → 5.3k). Business performance: top 4 growth actions, comparison and growth levers fold (8.9k → 6.0k).
 - [x] Experiments: lifecycle as one line + quiet progress bar (chips looked like buttons); hypothesis first, full design on request (phone 5.0k → 2.9k px). Growth intelligence: fact source shown in words ("Confirmed · Entered by your team"), not the raw value "user"; valid description-list markup.
 - [ ] Remaining page redesign sweep: Business profile/knowledge, Situation, Opportunities, Strategies, Campaigns, KPIs, Economics, Reports, Experiments, Organization, Integrations, Approvals, Settings, Owner center, Billing.
+
 ## Round 5 (complete UX finish)
+
 - [x] Server refusals (no credits, another request open, request still active) read in EN/NL/FR on every AI screen, kept under the 200-character display cap.
 - [x] Strategy panel offers recovery of an open/refused request; closed requests leave the "unfinished" list.
 - [x] One-time +200 staging testcredits (2026-11-24) via MFA-checked admin_grant_credits after restoring staging owner TOTP (`scripts/staging/owner-mfa-grant.ts`); French strategy test completed (9 credits), balance 183
@@ -426,7 +464,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] Persona re-sweep (5 roles × EN/NL/FR × desktop/tablet/phone) after the redesign.
 - [x] Full lifecycle run on staging through the interface (admin, EN): goal → AI strategy (saved) → Growth Plan draft → approved → initiative turned into a project → campaign linked to goal/strategy/initiative with KPI → awaiting approval → approved → active → task → done → €120 hand-entered spending → Growth economics shows €120 → metric + October result → growth chain shows the result. Found and fixed on the way: strategies came back in the business-facts language instead of the interface language; new campaigns could not pick a goal; campaign progress always said spending was "not recorded"; a search inside "My tasks" gave no way to search all work; long strategies were one wall of text; goal cards had no heading and their fields repeated the same names; the results step said "done" instead of "measured".
 - [x] GitHub sync + CI: round-4 commits synchronized at 4e5655a, all five CI checks passed (checked at start of round 5).
+
 ## Round 5 — ultimate master build: CI stabilization + lifecycle validation (2026-11-23, staging only)
+
 - [x] GitHub audit: branch product/operating-system-experience-blueprint, local HEAD a280a0c = GitHub branch HEAD (Synchronized), PR #1 open → main; CI 4/5 green, ESLint red.
 - [x] ESLint root cause (reproduced on a clean install of the PR merge commit): 16,266 Prettier findings in 470 files + one `any`; formatted with the project's own settings, generated backend client excluded from formatting, local build cache excluded from lint. Lint: 0 errors, 58 warnings left visible (react-refresh structure, 2 intentional id-keyed effects).
 - [x] CI reproducibility: Bun pinned 1.4.4 (= local), checkout v5 (Node 24 warning). Routines: `scripts/ci/format-changed.sh`, read-only `scripts/ci/github-status.ts`.
@@ -437,7 +477,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] CI result for the new commit: visible only after the platform pushes; check with `bun scripts/ci/github-status.ts` next round.
 - [ ] Full lifecycle run that creates new records (goal → strategy → initiative → campaign → tasks → KPI → report) end to end on staging.
 - [ ] Old QA records with broken titles ("{", answer headings as campaign names) remain on staging; deletion not authorized.
+
 ## Round 4 — product excellence, intelligence, consistency, validation (2026-11-23, staging only)
+
 - [x] Verify branch, HEAD, GitHub, staging (HEAD c84969a = GitHub branch, compare identical; staging ledger 57, 58 files: 0057 is the live-only 0088a subset, already in staging via proposal 0088).
 - [x] P2 Growth Officer: question focus (relevant context first, background shortened before dropping), answer structure (happening / evidence / why / cause / uncertain / next / measure), trade-offs, no needless questions. Real staging runs: NL owner campaigns 7 credits, FR member mobile blocked work 6 credits (= usage events = ledger).
 - [x] P1 One page header pattern on every module (title, purpose, actions), localized titles; menu labels match titles; 32 pages aligned (NL admin desktop, FR viewer mobile).
@@ -446,7 +488,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Forms show their field names (goal, budget, competitor forms); plain words for 'starting point', 'target' and 'spending limit'; persona A goal journey checked EN tablet + NL mobile.
 - [ ] P6 Lifecycle handover review (business → … → optimization).
 - [x] GitHub sync check routine (script + rule) — round 5.
+
 ## Round 3 — continuous master development (2026-11-23, staging only)
+
 - [x] E Connected growth journey: 12 steps from onboarding to "what happens next", per role, unknown when a read fails, contradictions counted; compact on Home, full under the business summary (EN/NL/FR, tested, browser-checked).
 - [x] A Evidence per AI statement: each label opens the cited records (looked up under the viewer's access), what the answer itself says about source/formula/period, and a plain support verdict; no invented confidence. Real staging conversation: 5 credits = usage event = ledger.
 - [x] B Same labels on every report figure (business, economics, initiative, strategy, learning) with source, formula and period; estimated gross profit labelled estimate.
@@ -456,7 +500,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] G Five persona journeys re-run on the new screens.
 - [ ] H Security revalidation after this round (no schema changes this round).
 - [ ] J GitHub sync: commits are pushed by the platform after the turn; verify next round.
+
 ## Round 2 — onboarding, trustworthy answers, journeys (2026-11-22, staging only)
+
 - [x] Verify branch, HEAD, clean tree, staging project and ledger before work (HEAD 0f9fc65, ledger 57, proposals to 0090).
 - [x] A Onboarding: customers, sales process, challenges, resources, ambitions, time horizon, constraints; short skippable steps, saved progress, editable, EN/NL/FR, mobile; reuse existing facts/knowledge (no second store).
 - [x] A Business understanding summary after onboarding (confirmed vs assumption, missing), editable; connect to Growth Officer, knowledge, goals, next step.
@@ -471,7 +517,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] H Revalidation: 55/55 staging SQL suites incl. 0091 (stale edits, repeats, unauthorized edits), production packages clean.
 - [ ] H Two moderate advisories in developer tools only (esbuild via drizzle-kit, minimatch via eslint/gateway tooling): upstream packages, not in the app.
 - [ ] GitHub sync status checked honestly.
+
 ## Grand master mission, round 1 (UX, guidance, Zod 4) — 2026-11-22
+
 - [x] Environment verified (branch, HEAD 48f1206, clean, staging ledger 57, proposals to 0090; no migrations this round).
 - [x] Home: one clear next step for the person's role (pure `next-step.ts`, no AI/credits), with up to two alternatives.
 - [x] Home: short "How it works" guide that teaches through the real pages; dismiss per person, reopen from the header.
@@ -485,7 +533,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Growth Officer: answers labelled per statement (round 2).
 - [x] Persona journeys A–E page walkthroughs (round 2; simulated, not human usability studies).
 - [B] Rate-limit values and proposals 0063–0090 into the live database: owner approval.
+
 ## Phase 8.8 final completion & financial integrity — 2026-11-21
+
 - [x] Environment verified (branch, HEAD 4586721, clean, staging marker, ledger 57/57, proposals to 0086).
 - [x] A AI cost per campaign/initiative/strategy/goal at the historical credit price; per specialist, task, run, retries, second reviews; pending/unknown apart.
 - [x] B Organization economics in a reporting currency: month-by-month closing rates (ECB, weekends/holidays, max 7 days old, ECB cross rate), withheld with reasons; ECB 90-day history import (proposal 0087, staging).
@@ -497,7 +547,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] Converted figures on Home and in the Growth Officer context: still per currency (by design so far).
 - [B] Real profit, CAC, ROAS: need real cost of goods, customer references and sales (staging has QA data only).
 - [B] Proposals 0063–0087 into the live database: owner approval.
+
 ## Phase 8.8 third stage — unified growth intelligence — 2026-11-21
+
 - [x] Environment verified (branch, HEAD 5d2de9e, clean, staging marker, ledger 57/57, 0084/0085 hashes match, RLS on all 103 tables).
 - [x] A Platform Owner credit pricing screen (history, future prices, currencies, reasons; credits only until a price exists). Proposal 0086 (staging) limits history to the Platform Owner.
 - [x] B Economics: formulas and exact missing-input explanations; channel spending; shared summary.
@@ -508,7 +560,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] G Measurement follow-up for recommendations (Home alert when the app is opened; no background monitoring).
 - [x] H Campaign/initiative AI cost: money value per campaign and level (final completion round).
 - [x] Tests (727), browser checks owner/admin/member/viewer, EN/NL/FR, phone width.
+
 ## Phase 8.8 — unified campaign economics — 2026-11-22
+
 - [x] Environment verified (branch, HEAD 9567347, staging marker, ledger 57/57, RLS on all tables).
 - [x] Proposal 0084 (staging only): shared budget-line allocations, insert-only allocation events, member requests with editor decisions, spend linked to a line and refused above the allocation; rollback 40/40, SQL suites 48/48, real two-session concurrency check.
 - [x] Budget allocation screens (business budget per currency, per-line split, requests, history, goal drill-down) and spend line selection, EN/NL/FR.
@@ -524,7 +578,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Organization-level economics across businesses.
 - [B] Campaign profit, ROAS, CAC with real figures: need recorded cost of goods, customer references and a credit price (inputs now exist; staging has only QA data).
 - [B] Proposals 0063–0085 into the live database: owner approval.
+
 ## Phase 8.2 extended sprint — 2026-11-20
+
 - [x] Environment verified (branch, HEAD a53b2d6, staging marker, ledger 57, proposals to 0073).
 - [x] Evidence freshness (type-aware; historical records never expire; source unavailable / verification required).
 - [x] Fact conflicts: detection with sources/authority, atomic resolution (staging proposal 0074), Growth Officer context + alert.
@@ -533,7 +589,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Localization sweep of every route in NL/FR; fix English leftovers.
 - [x] Staging test-data inventory from live staging queries.
 - [x] Final regression, report, commit.
+
 ## Phase 8.2 — product completion, evidence governance & quality — 2026-11-20
+
 - [x] B1 Audit: 20 systems, findings + checklist in docs/PHASE_8_2_REPORT.md.
 - [x] B2 Evidence governance (proposal 0073): six evidence types, lifecycle with history and versions, proposal levels (observation/formal/execution), admin inspects evidence before approval, AI text never counts as independent evidence.
 - [x] B3 Evidence quality labels on opportunities, proposals, org opportunities, strategy/Growth Officer recommendations, experiments, next best actions; transparent ranking factors; duplicate explanations; standard recommendation stages.
@@ -546,7 +604,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] B10 Test-data inventory refresh, final report, commit.
 - [x] Owner center and remaining deeper module texts in NL/FR.
 - [B] Proposal 0073 into the live database: owner approval.
+
 ## Phase 8.1 — finalization & operational readiness — 2026-11-20
+
 - [x] Org Growth Officer: real business names in stored drafts (display-only, original kept), refs stored for new drafts, similar names distinguishable.
 - [x] Organization AI credit overview (proposal 0071): pool balance, reserved/consumed/released, month, per business/specialist/Org Growth Officer, drill-down.
 - [x] Financial consolidation audit + tests (rate dates, weekends/holidays, missing rates, ECB outage, credits ≠ money, ad vs AI costs, unattributed revenue).
@@ -556,7 +616,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Security matrix test across businesses/brands/roles.
 - [x] Localization gaps (onboarding, profile, billing).
 - [x] Full regression: Vitest, SQL suites, browser EN/NL/FR desktop/tablet/phone; report.
+
 ## Phase 8 — organization growth intelligence — 2026-11-20
+
 - [x] Audit: branch, staging identity, hierarchy, Growth Officer, org reporting, specialists, budgets/credits/goals/strategies/performance.
 - [x] Proposal 0070 (staging only): org strategies, cross-business opportunities, shared initiatives with per-business commitments, allocation proposals, org AI request accounting; SQL assertions.
 - [x] Pure org intelligence: opportunity rules, resource allocation, specialist orchestration, monitoring, ranked next best actions.
@@ -565,7 +627,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Context switcher: organization / business / brand-unit; single-business stays simple.
 - [x] EN/NL/FR; Vitest + SQL suites + staging browser checks (desktop/tablet/phone).
 - [x] Organization-level AI credit total on the Resources tab; stored drafts show business names (8.1).
+
 ## Phase 6 — business intelligence, revenue & attribution — 2026-11-20
+
 - [x] Proposal 0066 on staging only (88 SQL checks): brands/units, metric links, permanent revenue ledger, verified imports needing read permission, touchpoints, experiments, improvement proposals.
 - [x] Business performance overview: per-currency figures with source/period/class, standard KPIs per business model, strategy/campaign/channel comparisons, six attribution models, next best actions, business knowledge map.
 - [x] Revenue & attribution page, Improvements (admin approval → task), Experiments (significance-checked evidence), Home summary; EN/NL/FR.
@@ -574,6 +638,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Real revenue/attribution imports need real connector credentials and your approval; production migration needs separate approval.
 
 ## Phase 5 — autonomous growth orchestration — 2026-11-20
+
 - [x] Scheduler: bounded, traceable execution cycles ranked by priority/deadline/goal/plan; dependency-, credit-, cap-, window-, approval- and parallel-aware; idempotent; one open cycle; history with a reason per task (staging proposal 0064, 49 SQL checks).
 - [x] Governance: emergency pause, daily cap, parallel limit, retry limit, allowed specialists, execution hours, schedule; audit-logged.
 - [x] Scheduled cycles become due and an admin starts them (user decision: no unattended system account).
@@ -587,7 +652,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] Multi-business / brand units within an organisation.
 - [ ] Command Center: add budget deviations, spend and opportunities to Home tiles.
 - [B] Proposals 0063–0064 into the live database: owner approval.
+
 ## Master build directive Phase 4 (execution engine) — 2026-11-20
+
 - [x] B1 Task data model: specialist assignment, task type, per-run records with stable keys, one open run per task, max 3 attempts (staging proposal 0063, 47 SQL checks).
 - [x] B2 15 AI specialists with structured results through the existing metered single-request accounting; verified with 4 real staging runs.
 - [~] B3 Runtime: queue, start, pause/resume/cancel before start, lease expiry + settlement from recorded AI state, uncertain never retried. No background scheduler: runs start from the user's action or the mode-4 batch (needs a deployed URL + cron, blocked on staging URL).
@@ -599,7 +666,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] B9 Connector execution interfaces with mocks (no real activation).
 - [ ] Approval "edit parameters" for a run; strategy-level mode setting.
 - [B] Proposal 0063 into the live database: owner approval.
+
 ## Master continuation directive (Phase 3: opportunities → execution) — 2026-11-20
+
 - [x] P1 NL/FR: tasks, projects, campaigns, pipeline, SEO, competitors, Content Studio (incl. AI draft/review/repurpose/calendar), data sources, app frame, home/pricing/sign-in with language choice.
 - [x] P2 Command Center number tiles: 15 tiles from real records with kind/source/period/definition; revenue only from an imported source; verified against staging data.
 - [x] P3 Opportunity → strategy → approved plan → initiatives/campaigns/tasks, with visible chain and duplicate prevention.
@@ -609,12 +678,16 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] P7 Multiple strategies side by side with conflict/duplicate-spend checks.
 - [ ] P8 Credit visibility: available/reserved/consumed/failed, traceable to strategy/initiative/specialist.
 - [ ] P9 End-to-end test of the full chain on staging, all languages, desktop/mobile, light/dark.
+
 ## Master build directive (revenue opportunities) — 2026-11-20
+
 - [x] Revenue Opportunity Engine: user-started AI discovery across 9 growth areas, scores/budget/evidence/KPIs/risks, shortlist/dismiss/convert-to-goal, Home card, Growth Officer context; staging proposal 0060 (22 SQL checks).
 - [x] Uncertain AI outcomes: in-app close step (requester or org admin) counting reserved credits as used — no refund, no replay; staging proposal 0061 (14 SQL checks). Verified on staging.
 - [ ] Root cause of the one cancelled 61 s AI call on staging is unknown (later 87 s call succeeded); output cap lowered to keep calls short.
 - [B] Proposals 0060/0061 into the live database: owner approval.
+
 ## Master development directive — 2026-11-20
+
 - [x] A: branch/commits/staging verified; runtime environment guard (staging refuses mixed/production config, noindex, staging label); Cloudflare plan with minimal token rights.
 - [x] B: security review — OAuth redirect allowlist, PKCE, constant-time state check; regression tests; open risks in docs/SECURITY.md.
 - [x] C/D: rule-based signals shared by Growth Officer context and Command Center next best actions; verified on staging in NL/FR/EN.
@@ -624,7 +697,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] Next: DB-backed rate limit for token connects (proposal); Command Center health/budget/plan tiles from signals.
 - [B] Backup branch on GitHub: cannot be created from here (no push); platform snapshots exist.
 - [B] Staging URL: Cloudflare token. Live migrations/proposals: owner approval. Real integrations: owner credentials + permission.
+
 ## Afronding staging en verdere ontwikkeling — 2026-11-19
+
 - [x] Staging reference confirmed by owner; branch and commits 045b82a/9facd9f verified on GitHub.
 - [x] Platform Owner: direct staging insert investigated, retired with audit, re-initialized via the one-time procedure (proposal 0058, append-only audit).
 - [x] Proposals 0057–0059 applied to staging only with a recorded ledger; SQL suites 23/23. (0059 split applied live without vault; key storage off)
@@ -636,7 +711,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Reachable staging URL: Cloudflare API token for a protected staging Worker.
 - [B] Live migrations and proposals 0057–0059: owner approval. (0059 split applied live without vault; key storage off)
 - [B] Real integration reads: owner's read-only credentials and Google OAuth client, plus permission.
+
 ## Continue master build (phase B/C) — 2026-11-19
+
 - [x] Separate sandbox-local staging app with allowlisted environment; staging test accounts, Platform Owner and growth seed.
 - [x] Performance: filters, status overview, charts, initiative links, detail page with monthly table and correction history; staging E2E incl. roles and phone.
 - [x] Growth Officer reads metrics with source labels, trends and forecast deviations; verified on staging in Dutch.
@@ -646,7 +723,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Public staging hosting: not available from the sandbox.
 - [B] Proposal 0057 and pending migrations on live: owner approval.
 - [B] Real integration reads: owner's accounts and read-only credentials.
+
 ## Master build & execution — 2026-11-18
+
 - [x] Phase A: staging initialized (56 migrations, buckets, separate AI accounting secret), 19/19 SQL suites incl. growth plan end-to-end, storage and privilege checks.
 - [x] Privilege hardening migrations 0054/0055 (tested on staging only).
 - [B] Staging app + staging test sign-ins/Platform Owner: needs separate hosting and the staging project URL + publishable key.
@@ -654,7 +733,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Performance measurement layer (0056): metric definitions, insert-only planned/forecast/entered values, corrections, idempotency; Performance page; Growth Officer context reads it with evidence labels. Tested on staging (39 SQL checks) + unit tests.
 - [B] Performance page live use: waits on applying 0056 to the live database (owner approval); shows "not switched on" until then.
 - [ ] Next: Command Center tiles from measurements, Growth Officer orchestration/action proposals, EN/NL/FR interface, read-only integrations (GA4, Search Console, Stripe) — each needs its own work package.
+
 ## Goal directive: stability + unified business context — 2026-11-17
+
 - [x] M0: five failing tests fixed (coordination conversation selection, context query mock); 8 type errors and an undefined prompt variable in specialist analyses fixed.
 - [x] M0: migration journal checked read-only (54 entries, contiguous, ordered; 8 committed but unapplied); forward-only policy in docs/MIGRATION_POLICY.md.
 - [x] M1: one evidence-labelled, workspace-scoped business context (facts, goals, plans, pipeline per currency, budget, sourced competitors, SEO, Content Studio, campaigns, integrations) capped at 12,000 characters, used by every AI surface.
@@ -663,7 +744,9 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [ ] Formatting: ~5,700 pre-existing Prettier formatting warnings across the code base; cosmetic, not reformatted to keep the history readable.
 - [B] Growth Plans/initiatives in the AI context and screens: waits on owner approval to apply the 8 pending database changes.
 - [B] Measured performance (traffic, ads, revenue): waits on real integrations being connected.
+
 ## Growth planning & content expansion — 2026-11-16
+
 - [x] Link projects/campaigns to goals; linked work shown and editable on each goal (0040).
 - [x] AI growth strategy per goal (metered, saved insert-only, convert chosen actions into a goal-linked project with tasks).
 - [x] Rule-based budget reallocation suggestions within hard caps.
@@ -674,14 +757,18 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] SEO website check: robots, sitemap, up to 15 pages, on-page findings saved as permanent history, findings become tasks (0042).
 - [ ] Next: competitor workspace; SEO keyword data waits on Search Console connection. (done: website snapshots, change tracking, review, tasks, briefs, goals, strategy input)
 - [B] Social/ads/email operations and measured performance need real integrations the user must connect.
+
 ## Accelerated product delivery — 2026-11-16
+
 - [x] P1 Content Studio: library, autosaved drafts, immutable numbered versions, compare, restore-as-new-version, campaign/date/writing-profile links (0037, 0038).
 - [x] Writing Profiles with explicit authorization attestation for examples.
 - [x] Exact-version approval by workspace admins only; one permanent decision per version; 14 SQL checks (tests/sql/content_studio.sql), 139 Vitest, signed-in browser flow.
 - [x] AI drafting in Content Studio
 - [ ] Next: content quality review, repurposing, editorial calendar, SEO workspace, competitors, CRM (Acceleration directive Parts 4–8) (done: website snapshots, change tracking, review, tasks, briefs, goals, strategy input)
 - [B] External publication stays disabled until explicitly authorized.
+
 ## Resume autonomous master — 2026-11-16
+
 - [x] Fresh baseline inspection and regression run: 133 tests passed; existing architecture preserved.
 - [x] Release 0: close the cross-request active-dispatch race at the shared claim boundary, including document/website/team calls (0036).
 - [x] Preserve bounded provider diagnostic identifiers when outcome recording fails; explicit pre-dispatch denials are distinct from unknown outcomes; never replay inference.
@@ -689,6 +776,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Full Release 0 transport identity, server pagination/performance and security gates remain; later releases wait on those gates.
 
 ## Master blueprint — controlled releases, 2026-11-16
+
 - [x] Full architecture/dependency map and capability status register: docs/MASTER_RELEASE_MAP.md; existing modules and URLs preserved.
 - [x] Release 0 slice: Store server-attested delivery/outcome for an already claimed dispatch after revocation; keep all reads, settlement, recovery and new dispatch role-checked.
 - [x] Persistent revocation/identity/immutability tests (16), receipt security (12), tenant isolation (39), full regression suite (133); real signed-in request/reload and desktop/phone/tablet verified.
@@ -697,6 +785,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Release 0 progress report and exact next steps: docs/RELEASE_0_PROGRESS.md; prohibited external actions stay disabled.
 
 ## Work package 2 — 2026-11-16
+
 - [x] P0 slice: Shared Growth Officer/specialist request keys, atomic result/proposal persistence and explicit receipt recovery; persistent duplicate/fault/revocation/expiry tests.
 - [x] Signed-in real request/reload, two concurrent completed-request repeats and synthetic interrupted-answer recovery; 133 unit tests, 19 recovery SQL checks, 8 revocation SQL checks and 39 tenant isolation checks pass.
 - [~] Revoked-delivery preservation addressed in migration 0035, tested in the Master Blueprint Release 0 slice. Full active-dispatch concurrency matrix and provider-log investigation remain incomplete; no unattended worker is deployed.
@@ -705,6 +794,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [x] Delivery report with actual tests, limitations and next priorities: docs/WORK_PACKAGE_2.md.
 
 ## Master product expansion — 2026-11-16
+
 - [x] P0 work package: Once-only dispatch claims, immutable private delivery receipts, atomic settlement/checkpoint reconciliation, 15-minute leases and explicit interrupted-team recovery. Real team analysis/reload and injected delivery/unknown-outcome recovery exercised.
 - [~] P0 remaining: Full concurrent/revocation matrix, autonomous worker, remote-log investigation and single-call request-level deduplication/recovery UI. Do not describe reliability as complete.
 - [B] P1/P2 content profiles/editor/versioning/recurrence/approval wait on the remaining P0 reliability gate; not implemented in this work package.
@@ -713,6 +803,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Deployment, owner initialization, live payments, social publication, outbound actions and unconfigured SSO remain explicitly prohibited.
 
 ## Next development phase — 2026-11-16
+
 - [x] Audit existing product and classify gaps; 128 automated tests and signed-in navigation/search/team-result checks. Report: docs/NEXT_DEVELOPMENT_PHASE.md.
 - [x] Deliver bounded specialist coordination, private checkpoints, server-attested accounting and saved synthesis; direct accounting forgery blocked.
 - [x] Verify signed-in normal coordination, reload, download, SQL duplicate/refund guards and mobile/tablet layout.
@@ -720,6 +811,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Owner initialization, publishing, live payments, outbound marketing and unconfigured SSO remain prohibited without explicit permission.
 
 ## Overnight expansion — 2026-11-15
+
 - [x] P0: Baseline 96 tests, 39 tenant RLS checks and 30 execution SQL checks passed; working execution preserved.
 - [~] P1: Silent execution limits removed with scoped ID keysets, five indexes and 50-row list display; 3,507-row synthetic traversal tested. Server-filtered bounded queries and snapshot consistency remain next-stage performance work.
 - [x] P1: Explicit selection of at most 12 authorized operational records for AI; refetched as caller, quoted as untrusted, denied/revoked reads fail closed.
@@ -731,19 +823,23 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [~] Future expansion outside this bounded delivery: dedicated versioned content library, measured SEO audits, CRM, automation, BI, integrations, agency and retrieval; not started here.
 
 ## Phase 1 — Business execution layer
+
 - [x] Secure workspace-scoped projects, tasks, campaigns, assignments, dependencies, comments, files and immutable activity.
 - [x] Shared work views and details: list, Kanban, calendar, timeline, filters and personal deadlines.
 - [x] Editable, atomic and idempotent Growth Officer conversions with source relationships.
 - [x] Real Home priorities, attention, active work, upcoming deadlines and notifications.
 - [x] Vitest, rollback-only SQL/RLS checks, signed-in desktop/mobile journeys and factual delivery report.
 - [~] Large-workspace pagination and full concurrent/multi-account browser matrix remain unverified; unattended agents, scheduling and external execution are not part of this internal release. Report: docs/PHASE_1_EXECUTION.md.
+
 ## Ultimate homescreen — delivered available-data experience 2026-11-15
+
 - [x] Unified scoped activity stream/history, active AI work, attention, results and honest unavailable scheduling/performance states.
 - [x] Global context/actions/attention access and user-scoped section order, visibility and density preferences.
 - [x] Signed-in detail navigation, real AI question/result readback, org switching, preference reload and desktop/tablet/phone; 83 tests passed. Report: docs/HOMESCREEN.md.
 - [~] Projects/tasks/campaign planning and calendars delivered in Phase 1; connected analytics and full concurrent/multi-account browser matrix remain unavailable or unverified.
 
 ## Complete product remake — delivered frontend, 2026-11-15
+
 - [x] Replace tool-first navigation with six primary destinations, contextual tabs and shared search.
 - [x] Rebuild Home around verified intelligence, priorities, scoped Growth Officer question and display preferences.
 - [x] Redesign existing conversations/export, growth directories, knowledge, sources, activity, settings and onboarding presentation.
@@ -753,6 +849,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Owner setup, payments, publishing, external campaigns and unapproved SSO activation remain deferred.
 
 ## Foundation completion, workspace authorization and enterprise authentication — active 2026-11-15
+
 - [~] Re-audit workspace authorization and complete the remaining customer journey, including invitations, roles and account lifecycle.
 - [x] Add atomic AI credit reservation, settlement/refund and regression tests; rate/concurrency limits and hard cost pre-budgeting remain open.
 - [~] Microsoft sign-in enabled and OIDC path added; external-account sign-in, organization-specific mapping and SAML/SCIM remain unverified or unconfigured.
@@ -762,6 +859,7 @@ Continuation/evidence: `docs/ux/MASTER_EXECUTION_2026_12_01.md`. Full mandate is
 - [B] Controlled SAML configuration was declined; no SAML provider was configured or activated, and no SAML success is claimed.
 
 ## Ultimate product completion — active 2026-11-15
+
 - [x] Refine shell, collapsible navigation, global page search and evidence-based overview.
 - [x] Explicit workspace access assignments, database/storage authorization and adversarial tests.
 - [~] Atomic workspace creation and owner-managed access UI implemented; scoped approvals/activity improved. Multi-user assignment UI, invitations and full lifecycle verification remain.
@@ -787,11 +885,13 @@ Plan: .lovable/plan.md · Report: docs/HANDOVER.md · Status: [x] done+verified 
 14. [x] Docs + handover report
 
 ## Secure platform owner initialization
+
 - [ ] Confirm the requesting user's authenticated account through preview sign-in before changing privileges.
 - [ ] Add administration-only, one-time initialization with an immutable audit entry; enforce owner-only server access.
 - [ ] Run initialization/permission tests and verify the confirmed user's owner-center access.
 
 ## Autonomous customer release
+
 - [x] Shared design/navigation/themes/mobile verified; public homepage redesign remains in later polish.
 - [x] Website-first discovery, editable sourced suggestions and atomic confirmation verified; draft persistence remains.
 - [x] DOCX/XLSX processing and upload FileList fix verified.
@@ -802,14 +902,19 @@ Plan: .lovable/plan.md · Report: docs/HANDOVER.md · Status: [x] done+verified 
 - [B] Personal Platform Owner initialization explicitly deferred by the user.
 
 ## Blocked on you
+
 - [B] Platform owner initialization (explicitly deferred) · [B] Real prices (D3) · [B] Stripe account (payments)
+
 ## Next customer tasks
+
 Rate/concurrency limits and hard cost pre-budgeting; discovery draft persistence; full document-format/accessibility matrix; module toggles; connector OAuth; public homepage polish. Credit reservation/refund and approval policies are now implemented and verified.
 
 ## Later
+
 MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social, ads, CRM, email, revenue)
 
 ## Critical context isolation and customer completion
+
 - [x] Harden scoped AI readers, verified-only evidence, message/run/document/profile identity and local workspace remounts.
 - [x] Adversarial tests: Vitest 50/50; SQL isolation 39/39, context 13/13, monthly 6/6.
 - [~] Real website → confirmation → reload → real chat; TXT/CSV/PDF extraction and byte-identical downloads; existing DOCX/XLSX download/readback, Word re-extraction. Fresh Excel extraction and post-save inline edit still need verification.
@@ -826,6 +931,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Campaign content intelligence, relationship view, measurement foundation
 
 ## Growth OS directive (Nov 16)
+
 - [x] Business goals + monthly marketing budget (manual spend, caps, alerts)
 - [ ] Goal links on projects/campaigns
 - [ ] Guided onboarding: products, audiences, existing marketing, resources
@@ -833,6 +939,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Budget reallocation proposals; social/SEO/ads/email operations (need integrations)
 
 ## Phase 7 — multi-business organization (Nov 20)
+
 - [x] Editor role, reporting currency, brand links, specialist allocation (proposals 0067/0068, staging)
 - [x] Organization overview: consolidated per-currency figures, comparison, coordination findings, next actions, specialist network
 - [x] Official daily ECB exchange rates fetched automatically (user choice, replaces admin-typed rates)
@@ -841,6 +948,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [B] Proposals 0067–0069 on the live database: needs separate approval
 
 ## Phase 8.3 sprint (2026-11-20)
+
 - [x] Evidence freshness by source kind; outdated evidence downgraded and shown.
 - [x] Fact conflicts: status, insert-only history, affected proposals, review/reopen/resolve (staging proposal 0075).
 - [x] Remembered recommendation decisions (postpone/dismiss/restore), blockers and rank explanation.
@@ -849,6 +957,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [x] Facts are read completely in pages (ceiling 5,000, reported when reached).
 
 ## Phase 8.4 sprint (2026-11-20)
+
 - [x] Complete paged fact reads on profile and business overview (old 200 cap removed).
 - [x] Recorded business checks with change tracking, frequency and due state (staging proposal 0076); no AI credits.
 - [x] Signals and checks see overdue tasks outside growth initiatives.
@@ -867,6 +976,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Production rollout of proposals 0063–0078 — needs the owner's separate approval.
 
 ## Phase 8.5 (overnight mission)
+
 - [x] Experiment management 2.0 (0079–0080)
 - [x] Specialist quality control with independent second review (0081): free checks, 10-dimension review by a different specialist, explainable score, editor decision
 - [x] AI-written re-planning analysis on top of the planning rules (0082)
@@ -876,6 +986,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Command Center and end-to-end journeys across roles, languages and screens
 
 ## Phase 8.6 (unified growth department, 2026-11-21)
+
 - [x] A Re-planning 2.0: Growth Officer analysis (cause, consequences, affected tasks, option assessment, recommendation, further ideas, risks, cost, approval, verification), stale detection, editor still decides (0082)
 - [x] E/J Second-review credits in the specialist report; all reviews/decisions read page by page (no 500 cap); reviews bound to their own paid request (0082)
 - [x] B Campaign Intelligence 2.0: figures with source (spend ledger, linked metrics, linear attribution), CPL/CPA/conversion/ROAS/ROI only when computable, 14 rule-based problems, advice → internal task (no credits)
@@ -892,6 +1003,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] O Scalability review (task_runs read capped at 3000 in BI data); Q end-to-end scenarios 1–9; R regression/security sweep
 
 ## Phase 8.6 completion / 8.7 (master directive)
+
 - [x] P1 One classification of campaign money (actual vs simulated, reservations, releases, missing ≠ zero) used by campaign page, diagnosis, situation, reports, signals and Growth Officer context; cross-component regression test
 - [x] P1 Situation: conflicts, freshness, conflicting/outdated statuses, reasons, confidence, next step
 - [x] P1 AI-written situation explanation (metered, cites findings, fact downgrade, stale marker)
@@ -900,6 +1012,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [x] P2 Campaign ↔ strategy/initiative links, lifecycle and structure (staging proposal 0083)
 
 ## Four-hour deep development (campaign OS, budgets, goals)
+
 - [x] A Walkthrough of all 31 app pages: admin NL phone + viewer FR desktop, no errors/overflow
 - [x] B Campaign links to goal/strategy/initiative (must match goal), KPI and hypothesis; 14-status lifecycle with role checks, reasons and insert-only history; completion needs result + outcome; filters and phase board
 - [x] C Hard daily/weekly/monthly/lifetime limits, reserve, emergency stop, audited refusals, forecast from actual spend only, limit signals and AI context
@@ -914,6 +1027,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [x] Refunds count in the period of their sale everywhere (user decision 21 Nov): reports and situation analysis use the same rule as economics/Home.
 
 ## Security hardening (proposal 0088, staging)
+
 - [x] Server-side document plan limits; SEO checks limited to registered sites
 - [x] Platform Owner needs authenticator code (aal2); TOTP setup, challenge, removal, sign out other devices
 - [x] Hash-chained audit log + owner verification; trigger-based admin audit; refused-access signals
@@ -925,6 +1039,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Re-run deep scan after these changes are saved; live rollout of 0063–0088 needs approval
 
 ## Phase 9 — growth lifecycle, reports, canonical financials (staging)
+
 - [x] Initiative, strategy and recommendation-learning reports on the canonical economics rollup (counted once, classes and currencies apart)
 - [x] Strategy version comparison (previous vs current/draft), read-only for viewers
 - [x] Reports count approved task re-plans per period (was always 0)
@@ -939,6 +1054,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Live rollout of staging proposals 0063–0088 needs separate approval
 
 ## Additional master mission (staging only)
+
 - [x] Request body limit (1 MB) on server calls; static security boundary tests
 - [x] CI: full-history secret scan and production dependency audit
 - [x] Dependency fixes within allowed versions (19 advisories); Zod 3 advisory mitigated by the body limit, documented
@@ -947,6 +1063,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [x] Zod 4 upgrade (major) — done 2026-11-22 (4.6.6)
 
 ## Master development mission (staging only)
+
 - [x] KPI starting points, targets, progress, trend and missing months (0089), EN/NL/FR, browser-verified
 - [x] Real staging Growth Officer conversation using blocked work and KPI progress (6 credits)
 - [x] Blocked-task detail: cause, downstream tasks, campaign risk and suggested steps in the task panel (EN/NL/FR, browser-verified)
@@ -955,6 +1072,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [x] Zod 4 — upgraded 2026-11-22
 
 ## AI Growth Engine 2.0 execution (26 Nov 2026)
+
 - [x] Verified branch, staging identity and 1,001-test baseline (all green).
 - [x] Stream B: approved campaign proposal becomes internal campaign tasks, once per approved version.
 - [ ] Signed-in staging browser check of stream B (blocked: no staging QA credentials in this sandbox).
@@ -965,6 +1083,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - Environments (2026-12-01): development sandbox and the preview both use the Lovable Cloud database (treated as production; the published app would too). Staging is the separate isolated project, used only via scripts/staging. Missing on the Cloud database: proposals 0093 (lead storage), 0094 (active-plan gate) and 0095 (subscription storage). Payments are now verified without touching it: `scripts/staging/payment-e2e.ts` runs a real Stripe test subscription, upgrade and cancellation through the app's signature check and sync logic on staging, 8/8 PASS (rolled back). Still open: Stripe delivering to a preview URL needs 0095 on the Cloud database (owner approval).
 
 ## Delivery checklist — round 2026-12-01 (afternoon)
+
 - [x] GitHub sync verified: b06537d, e195348, 589935f on branch; CI Secret scan failed on the publishable payments test token in `.env.development` (public by design) → allowlisted that file only; full-history gitleaks clean locally.
 - [x] Environment separation investigated → `docs/ops/ENVIRONMENTS.md` (recommendation: separate production project before real customers).
 - [x] Lead → customer → sale: staging SQL suite now covers public enquiry → CRM contact → qualification → follow-up task → deal won, plus viewer/outsider isolation (24/24; 60/60 suites).
@@ -978,6 +1097,7 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Owner approval: 0093/0094/0095 on Lovable Cloud database; real prices; legal texts.
 
 ## Live database catch-up (approved 1 Dec 2026)
+
 - Applied live: 0057, 0058. STOPPED at 0059: the platform migration tool refuses SQL that touches the secrets vault ("Agent access to secrets is not allowed"). Later proposals depend on 0059, so the chain is paused. (0059 split applied live without vault; key storage off)
 
 - Referentiearchitectuur goedgekeurd: `docs/product-architecture/UPNOVA_ARCHITECTURE.md`; bouw per fase A–H.

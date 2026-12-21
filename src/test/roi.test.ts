@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeRoi, WEEKS_PER_MONTH } from "@/lib/roi";
+import { parseAmount, computeRoi, WEEKS_PER_MONTH } from "@/lib/roi";
 
 describe("website ROI calculator", () => {
   it("adds won-back time and extra sales, then subtracts the plan", () => {
@@ -44,5 +44,14 @@ describe("website ROI calculator", () => {
     });
     expect(r.value).toBe(0);
     expect(r.net).toBe(-49);
+  });
+});
+
+describe("parseAmount", () => {
+  it("reads what a visitor types, including an empty field and a decimal comma", () => {
+    expect(parseAmount("")).toBe(0);
+    expect(parseAmount("75")).toBe(75);
+    expect(parseAmount("12,5")).toBe(12.5);
+    expect(parseAmount("abc")).toBe(0);
   });
 });
