@@ -4,12 +4,12 @@
 
 - [x] Publieke website opnieuw opgemaakt in de door de eigenaar gekozen stijl "Strak en zakelijk" (wit, zwart, één blauw accent, Nunito Sans, links uitgelijnde koppen, zwarte ronde knoppen, naar het voorbeeld cockpit.sandbox.uman.ai); startpagina volledig nieuw opgebouwd met de film bovenaan; 7 pagina's op computer en telefoon zonder overloop.
 - [x] Eerste uitlegfilm (±1 min, NL/FR/EN) staat op Home en Hoe het werkt, zonder geluid en zonder ondertitels (wens eigenaar).
-- [ ] Nieuwe productfilm in productie (stil, zonder ondertitels, volledig scherm met echte productinterface en cursor, v2-bestanden in Files); na oplevering nakijken en de eerste film vervangen.
+- [x] Nieuwe productfilm v2 (58 seconden, NL/FR/EN) vervangt de eerste film op Home en Hoe het werkt; zonder audio of ondertitels, cursor en ingezoomde voorbeeldschermen. De schermen zijn nagebouwde illustraties, geen opname van een aangemelde klantreis.
 - [x] Getalvelden: bedragen in de ROI-module blijven leeg in plaats van 0 en nemen over wat je typt; elk getalveld in de app selecteert zijn inhoud bij aanklikken.
 - [x] ROI toont effectiviteit (extra klanten) en efficiëntie (teruggewonnen tijd) apart, effectiviteit eerst.
-- [ ] Definitieve commerciële strategie (vervangt het eerste prijsdocument): Essential 19/190 · 75 credits, Growth 39/390 · 250, Pro 79/790 · 750, Business 149/1.490 · 1.750; bundels 100/€9, 300/€24, 750/€49. Voorstel 0110 + terugdraaistap bijgewerkt en opnieuw ter goedkeuring voorgelegd; niets toegepast. Code herkent de nieuwe namen al.
-- [ ] Na goedkeuring: formules toepassen, Stripe-testprijzen aanmaken, prijspagina aanvullen (vergelijkingstabel, CTA per formule, "2 maanden gratis", Growth aanbevolen), alle schermen nalopen op dezelfde prijzen.
-- [ ] Vaste credits per AI-actie (1/3/5/10/15/20) in plaats van telling per antwoordlengte; creditbundels; meldingen bij 50/80/100%.
+- [x] Definitieve formules toegepast (vervangt het eerste prijsdocument): Essential 19/190 · 75 credits, Growth 39/390 · 250, Pro 79/790 · 750, Business 149/1.490 · 1.750 . Voorstel 0110 goedgekeurd (21 dec 2026, 22:05 UTC) en data-only toegepast op de verbonden Cloud-database; maand/jaar op de website gecontroleerd in NL/FR/EN, proefaccounts ongewijzigd. Growth aanbevolen; excl. btw en twee maanden gratis zichtbaar.
+- [ ] Stripe-testprijzen aanmaken, prijspagina verder aanvullen (vergelijkingstabel, CTA per formule, "2 maanden gratis", Growth aanbevolen), alle schermen nalopen op dezelfde prijzen.
+- [ ] Vaste credits per AI-actie (1/3/5/10/15/20) in plaats van telling per antwoordlengte; creditbundels (100/€9, 300/€24, 750/€49); meldingen bij 50/80/100%.
 - [ ] Commercial Control Center (overzicht, formules, prijzen, credits, klanten, correcties met reden en audit, promoties, facturen, rapporten met CSV).
 - [ ] Verplichte unit-economicsmodule: kosten per klant/functie/formule, marge met streefwaarde 80–85%, minimum 75%, kritiek 65%, waarschuwingen, simulaties; nooit automatisch wijzigen. Eerste meting: 51 aanvragen, ±€0,01 geraamde AI-kost per credit (lijstprijs, kleine steekproef).
 
@@ -20,7 +20,7 @@
 - [x] Prijzen en limieten uit de database, maand/jaar, uitleg credits en opzegregels; ROI-rekenmodule op eigen cijfers van de bezoeker (start op nul) met tests.
 - [ ] Echte klantverhalen: eigenaar bevestigt dat er nog geen zijn; tot dan uitsluitend gelabelde voorbeelden.
 - [x] Uitlegvideo: eerste versie geplaatst; zie avondronde voor de nieuwe productfilm.
-- [ ] Prijzen blijven richtprijzen: eigenaar wil ze aanpassen; wacht op de nieuwe bedragen, geen wijziging aan abonnementen.
+- [x] Definitieve prijzen en credits toegepast na afzonderlijke goedkeuring; zie avondronde. Echte online betalingen blijven uitgeschakeld.
 
 ## Actueel — Google-gegevensbron afronden (21 dec 2026)
 

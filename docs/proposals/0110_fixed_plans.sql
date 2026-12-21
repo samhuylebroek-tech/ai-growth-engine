@@ -1,4 +1,5 @@
--- PROPOSED migration 0110: the four fixed plans from the owner's definitive commercial strategy (21 Dec 2026, 19/39/79/149).
+-- APPROVED and applied as a data-only update on 21 Dec 2026 22:06 UTC (connected Lovable Cloud).
+-- Proposal 0110: the four fixed plans from the owner's definitive commercial strategy (21 Dec 2026, 19/39/79/149).
 -- Data only; no table, policy or function changes. Earlier plans are hidden, not deleted, so history stays readable.
 INSERT INTO public.plans (key, name, tier, active, is_public, description, monthly_credits, price_monthly_eur, price_yearly_eur) VALUES
   ('essential', 'Essential', 1, true, true, 'For the self-employed and small businesses getting started', 75, 19, 190),

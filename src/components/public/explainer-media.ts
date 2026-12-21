@@ -1,9 +1,9 @@
-import nl from "@/assets/upnova-explainer-nl.mp4.asset.json";
-import fr from "@/assets/upnova-explainer-fr.mp4.asset.json";
-import en from "@/assets/upnova-explainer-en.mp4.asset.json";
-import posterNl from "@/assets/upnova-explainer-poster-nl.jpg.asset.json";
-import posterFr from "@/assets/upnova-explainer-poster-fr.jpg.asset.json";
-import posterEn from "@/assets/upnova-explainer-poster-en.jpg.asset.json";
+import nl from "@/assets/upnova-film-v2-nl.mp4.asset.json";
+import fr from "@/assets/upnova-film-v2-fr.mp4.asset.json";
+import en from "@/assets/upnova-film-v2-en.mp4.asset.json";
+import posterNl from "@/assets/upnova-film-v2-poster-nl.jpg.asset.json";
+import posterFr from "@/assets/upnova-film-v2-poster-fr.jpg.asset.json";
+import posterEn from "@/assets/upnova-film-v2-poster-en.jpg.asset.json";
 import type { ExplainerMedia } from "./explainer-player";
 
 const MEDIA = {
