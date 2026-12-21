@@ -1,5 +1,7 @@
 # Google-gegevensbron: instellingen bij Google
 
+> **Actuele blokkade (21 december, 19:21 UTC):** de eerste echte Search Console-proef werd door Google geweigerd met **Error 400: redirect_uri_mismatch**. De app verstuurde het exacte previewadres hieronder. Controleer in Google Cloud dat dit adres exact, inclusief `/api/public/integrations/google/return` en zonder extra slash, bij **Authorized redirect URIs** van **dezelfde webapp als de opgeslagen Client ID** staat en dat de wijziging is bewaard. Als het adres er al staat, controleer dan vooral of de Client ID uit diezelfde webapp komt. Er is niets gekoppeld of opgeslagen.
+
 De Client ID en Client secret zijn veilig ontvangen. De app laat klanten hun eigen Google-account verbinden; de gedeelde Search Console-koppeling van de eigenaar wordt hiervoor niet gebruikt.
 
 ## Terugkeeradressen

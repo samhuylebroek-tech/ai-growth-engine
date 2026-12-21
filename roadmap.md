@@ -6,9 +6,9 @@
 - [x] Alleen-lezen Google-toestemming, ondertekende publieke popup-terugkeer en expliciete propertykeuze gebouwd; tijdelijke versleutelde HttpOnly-selectie, gebruiker/werkruimte/connector gebonden; geen gedeelde workspaceverbinding voor klantgegevens.
 - [x] 37 gerichte tests, volledige regressie 239 bestanden/1.551 tests, 12 desktop-/mobiele browserchecks; onafhankelijke codereview clean, lint 0 fouten/58 bestaande waarschuwingen, platformcodecontrole build OK. Rapport: `docs/product-completion/GOOGLE_DATA_SOURCE_2026-12-21.md`.
 - [x] Exacte preview-/domeinterugkeeradressen en Google-accountinstellingen vastgelegd in `.lovable/reviews/google-setup.md`; sleutels en bestaande allowlist gecontroleerd zonder waarden te tonen.
-- [ ] Echte Google-toestemming en koppeling met toegestane testproperty: wacht op eigenaarsinstellingen en accounttoestemming bij Google; niets geïmporteerd.
-- [x] Google-oplossingen gecommit als `2fa7289`; exacte GitHub-status gecontroleerd: remote nog `9fdb8d7`, niet gesynchroniseerd, geen eigen CI-run.
-- [ ] CI voor de Google-commit en documentatiecommit wacht op platform-synchronisatie na afsluiting; geen oudere groene run als bewijs. Geen publicatie of migratie.
+- [ ] Echte Google-toestemming en koppeling met toegestane testproperty: geblokkeerd door Google's `Error 400: redirect_uri_mismatch` bij de echte Search Console-start op 21 dec 19:21 UTC. Het exacte previewadres moet bij dezelfde OAuth-webclient als de opgeslagen Client ID staan; daarna opnieuw testen. Geen aanmelding, toestemming, opslag of import bereikt.
+- [x] Google-oplossingen gecommit als `2fa7289` en testbewijs als `31259c9`; GitHub is gesynchroniseerd op `31259c9` en alle vijf CI-jobs zijn groen (secret scan, unittests, production build, ESLint, dependency audit).
+- [ ] De nieuwe vastlegging van Google's `redirect_uri_mismatch` krijgt een aparte documentatiecommit; CI daarop kan pas na platformsynchronisatie worden bevestigd. Geen publicatie of migratie.
 
 ## Actueel — lanceringsronde: afwerking en beveiliging (21 dec 2026)
 

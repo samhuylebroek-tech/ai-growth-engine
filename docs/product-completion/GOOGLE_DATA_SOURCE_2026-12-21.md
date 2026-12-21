@@ -2,7 +2,7 @@
 
 ## Status
 
-**Geconfigureerd en technisch getest; echte Google-toestemming en een echte testproperty nog niet bewezen.** De eigenaar heeft de Client ID en Client secret via het beveiligde formulier opgeslagen. Geen credentialwaarden zijn getoond of gelogd. De Client ID heeft de verwachte vorm; de tijdelijke ondertekeningssleutel is lang genoeg. Preview, upnova.be en www.upnova.be staan in de bestaande origin-allowlist. Dit bewijst niet dat Google deze terugkeeradressen al kent of de benodigde diensten heeft ingeschakeld.
+**Geconfigureerd en technisch getest; de eerste echte Google-toestemmingsstart is door Google geweigerd met `Error 400: redirect_uri_mismatch`.** De eigenaar heeft de Client ID en Client secret via het beveiligde formulier opgeslagen. Geen credentialwaarden zijn getoond of gelogd. De Client ID heeft de verwachte vorm; de tijdelijke ondertekeningssleutel is lang genoeg. Preview, upnova.be en www.upnova.be staan in de bestaande origin-allowlist. De praktijkproef op 21 december om 19:21 UTC bereikte Google met het exacte preview-terugkeeradres uit dit rapport, maar Google toonde vóór accountaanmelding "Access blocked: This app's request is invalid" en `redirect_uri_mismatch`. Daardoor zijn toestemming, propertykeuze en een echte koppeling nog niet bewezen. Er is niets gekoppeld, bewaard of geïmporteerd.
 
 ## Afgerond
 
@@ -18,6 +18,7 @@
 
 ## Controles
 
+- **Echte Google-start, 21 december 19:21 UTC:** via de normale aangemelde Search Console-kaart werd één OAuth-verzoek gestart met het preview-terugkeeradres, `webmasters.readonly`, offline toegang en PKCE/S256. Google opende geen accountkeuze, maar een foutpagina met **Error 400: redirect_uri_mismatch**. De test stopte onmiddellijk; geen Google-aanmelding, toestemming, tokenuitwisseling, propertykeuze, databasewijziging of import. Bewijs: `/tmp/browser/google-live-start/screenshots/failure_google.png`. De oorzaak is een Google-instelling: het verzonden adres moet exact bij dezelfde OAuth-webclient als de opgeslagen Client ID staan.
 - **37/37 gerichte tests** over acht bestanden: ondertekening, PKCE, versleuteling, cross-user/workspace/connector-weigering, geen opslag na alleen toestemming, selectie, toegangsintrekking, paginering, herladen en foutmeldingen. Dit zijn fixtures en gemockte transports, geen echte Google-OAuth-acceptatie.
 - **12/12 browserchecks** als eigenaar op desktop (1280×1800) en telefoon (390×844): Analytics en Search Console geconfigureerd; uitleg en bronstart zichtbaar; geen vooraf getypte property; niet-toegestaan localhost-adres geweigerd en popup gesloten; geconfigureerde toestand na herladen; geannuleerde terugkeer zonder succesclaim; vervalste publieke callback geweigerd. Geen paginafouten of horizontale overloop. Geen echte Google-aanmelding of gegevensimport uitgevoerd.
 - **Onafhankelijke codereview:** clean, nul critical, nul high. De latere kleine correctie verplaatste de toegang tot serverinstellingen van de route naar de server-only helper; de beveiligingsregressietest werd niet versoepeld.
@@ -43,6 +44,6 @@ De preview kan na deze Google-instellingen getest worden. De eigen domeinen krij
 
 ## GitHub en grenzen
 
-Werkbranch: `product/operating-system-experience-blueprint`; open PR #1 naar main. Voor deze wijzigingen was HEAD `9fdb8d7` gesynchroniseerd, met Dependency audit, Unit tests, ESLint, Secret scan en Production build alle vijf groen. Dit is nadrukkelijk geen CI-bewijs voor de nieuwe wijzigingen. Implementatiecommit **2fa72898dd3ef54ded77d2992fe75834f07b7805** is lokaal bewaard. De directe controle na commit geeft GitHub-head **9fdb8d7**, **niet gesynchroniseerd** en **geen CI-run voor 2fa7289**. De platform-synchronisatie volgt na afsluiting; CI voor deze wijziging blijft daarom onbewezen. Deze rapportbijwerking krijgt een aparte documentatiecommit, waarvoor evenmin al een CI-run geclaimd wordt.
+Werkbranch: `product/operating-system-experience-blueprint`; open PR #1 naar main. De directe controle op 21 december om 19:22 UTC bevestigt dat GitHub-head **31259c919e031b0bb552a585601bb59ae7d80744** gelijk is aan de toenmalige lokale HEAD. De implementatiecommit **2fa72898dd3ef54ded77d2992fe75834f07b7805** en het eerste testbewijs zijn daarin gesynchroniseerd. De CI-run op `31259c9` is voltooid en succesvol: Dependency audit, Unit tests, Production build, ESLint en Secret scan zijn alle vijf groen. De nieuwe vastlegging van de echte mislukte Google-start krijgt een aparte documentatiecommit; daarvoor wordt pas CI geclaimd na een nieuwe synchronisatiecontrole.
 
 Geen migraties, rechtenwijzigingen, publicatie, merge, betaling, outbound e-mail of klantgegevensimport uitgevoerd. Andere integraties zijn niet uitgebreid.
