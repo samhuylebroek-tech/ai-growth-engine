@@ -160,6 +160,11 @@ export const pages = defineArea("pages", {
     "pages.au.confirm": "Check your inbox to confirm your email, then sign in.",
     "pages.au.resetSent": "If an account exists for that email, a reset link is on its way.",
     "pages.au.wrong": "Something went wrong",
+    "pages.au.err.credentials": "The email address or password is not correct.",
+    "pages.au.err.weakPassword":
+      "Choose a stronger password: at least 8 characters, and not one that appears in known data leaks.",
+    "pages.au.err.unconfirmed": "Confirm your email address first, using the link we sent you.",
+    "pages.au.err.tooMany": "Too many attempts. Wait a few minutes and try again.",
     "pages.au.socialFailed": "{p} sign-in failed",
     "pages.au.ssoMissing": "Organization sign-in is not configured yet.",
     "pages.au.google": "Continue with Google",
@@ -375,6 +380,11 @@ export const pages = defineArea("pages", {
     "pages.au.resetSent":
       "Als er een account bestaat voor dat e-mailadres, is er een link onderweg.",
     "pages.au.wrong": "Er ging iets mis",
+    "pages.au.err.credentials": "Het e-mailadres of wachtwoord klopt niet.",
+    "pages.au.err.weakPassword":
+      "Kies een sterker wachtwoord: minstens 8 tekens, en geen wachtwoord dat in bekende datalekken voorkomt.",
+    "pages.au.err.unconfirmed": "Bevestig eerst je e-mailadres via de link die we je stuurden.",
+    "pages.au.err.tooMany": "Te veel pogingen. Wacht enkele minuten en probeer opnieuw.",
     "pages.au.socialFailed": "Aanmelden met {p} mislukt",
     "pages.au.ssoMissing": "Aanmelden via je organisatie is nog niet ingesteld.",
     "pages.au.google": "Doorgaan met Google",
@@ -589,6 +599,12 @@ export const pages = defineArea("pages", {
     "pages.au.resetSent":
       "Si un compte existe pour cet e-mail, un lien de réinitialisation est en route.",
     "pages.au.wrong": "Une erreur s’est produite",
+    "pages.au.err.credentials": "L’adresse e-mail ou le mot de passe est incorrect.",
+    "pages.au.err.weakPassword":
+      "Choisissez un mot de passe plus fort : au moins 8 caractères, et absent des fuites de données connues.",
+    "pages.au.err.unconfirmed":
+      "Confirmez d’abord votre adresse e-mail via le lien que nous vous avons envoyé.",
+    "pages.au.err.tooMany": "Trop de tentatives. Patientez quelques minutes et réessayez.",
     "pages.au.socialFailed": "Échec de la connexion avec {p}",
     "pages.au.ssoMissing": "La connexion via l’organisation n’est pas encore configurée.",
     "pages.au.google": "Continuer avec Google",

@@ -293,16 +293,18 @@ function BillingProfile({
         className="grid gap-3 rounded-lg border border-border p-5 md:grid-cols-2"
       >
         <div className="space-y-1.5">
-          <Label>{t("account.billing.legal")}</Label>
+          <Label htmlFor="bill-legal">{t("account.billing.legal")}</Label>
           <Input
+            id="bill-legal"
             value={f.legal_name}
             onChange={(e) => setF({ ...f, legal_name: e.target.value })}
             maxLength={200}
           />
         </div>
         <div className="space-y-1.5">
-          <Label>{t("account.billing.country")}</Label>
+          <Label htmlFor="bill-country">{t("account.billing.country")}</Label>
           <Input
+            id="bill-country"
             value={f.country}
             onChange={(e) => setF({ ...f, country: e.target.value })}
             maxLength={2}
@@ -310,8 +312,9 @@ function BillingProfile({
           />
         </div>
         <div className="space-y-1.5">
-          <Label>{t("account.billing.vat")}</Label>
+          <Label htmlFor="bill-vat">{t("account.billing.vat")}</Label>
           <Input
+            id="bill-vat"
             value={f.vat_id}
             onChange={(e) => setF({ ...f, vat_id: e.target.value })}
             maxLength={30}
@@ -319,8 +322,9 @@ function BillingProfile({
           <p className="text-xs text-muted-foreground">{t("account.billing.vatHint")}</p>
         </div>
         <div className="space-y-1.5">
-          <Label>{t("account.billing.address")}</Label>
+          <Label htmlFor="bill-address">{t("account.billing.address")}</Label>
           <Input
+            id="bill-address"
             value={f.address}
             onChange={(e) => setF({ ...f, address: e.target.value })}
             maxLength={500}

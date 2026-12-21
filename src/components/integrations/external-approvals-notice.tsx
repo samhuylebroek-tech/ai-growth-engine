@@ -11,6 +11,15 @@ export function ExternalApprovalsNotice() {
   const { t } = useI18n();
   const q = useQuery(hubOptions(org?.id, workspace?.id));
   const n = q.data?.actions.filter((a) => a.stage === "in_review").length ?? 0;
+  if (q.isError)
+    return (
+      <p role="alert" className="mb-6 border-l-2 border-destructive pl-4 text-sm text-destructive">
+        {t("xa.loadFailed")}{" "}
+        <button type="button" className="underline" onClick={() => q.refetch()}>
+          {t("pg.retry")}
+        </button>
+      </p>
+    );
   if (!n) return null;
   return (
     <div

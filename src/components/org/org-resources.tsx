@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { serverErrorText } from "@/lib/server-error";
+import { serverErrorText, userErrorText } from "@/lib/server-error";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -198,7 +198,7 @@ function RecCard({ r, m }: { r: AllocationRec; m: OrgModel }) {
         _payload: payload,
       });
       if (res.error) {
-        toast.error(res.error.message);
+        toast.error(userErrorText(res.error.message));
         return;
       }
       toast.success(t("ogo.res.proposed"));
@@ -259,7 +259,7 @@ function ProposalCard({ p, m }: { p: OrgAllocationRow; m: OrgModel }) {
         _note: note,
       });
       if (res.error) {
-        toast.error(res.error.message);
+        toast.error(userErrorText(res.error.message));
         return;
       }
       toast.success(t(tk(`ogo.res.decided.${d}`)));
@@ -378,7 +378,7 @@ function Specialists({ data, m, orgId }: { data: OrgOverviewData; m: OrgModel; o
         _cap: cap,
       });
       if (error) {
-        toast.error(error.message);
+        toast.error(userErrorText(error.message));
         return;
       }
       toast.success(t("org.spec.saved"));

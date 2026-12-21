@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { userErrorText } from "@/lib/server-error";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -133,7 +134,7 @@ function NewInitiative({ m }: { m: OrgModel }) {
         },
       });
       if (r.error) {
-        toast.error(r.error.message);
+        toast.error(userErrorText(r.error.message));
         return;
       }
       toast.success(t("ogo.ini.proposed"));
@@ -333,7 +334,7 @@ function InitiativeCard({
         _note: note,
       });
       if (r.error) {
-        toast.error(r.error.message);
+        toast.error(userErrorText(r.error.message));
         return;
       }
       toast.success(
@@ -353,7 +354,7 @@ function InitiativeCard({
     try {
       const r = await growthDb.rpc("set_org_initiative_status", { _id: i.id, _status: s });
       if (r.error) {
-        toast.error(r.error.message);
+        toast.error(userErrorText(r.error.message));
         return;
       }
       await qc.invalidateQueries({ queryKey: ["org-intel"] });

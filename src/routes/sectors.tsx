@@ -19,7 +19,7 @@ import { translate } from "@/lib/i18n/messages";
 export const Route = createFileRoute("/sectors")({
   head: () => {
     const l = readLocale();
-    return pageHead(translate(l, "sectors.title"), translate(l, "sectors.head.d"));
+    return pageHead(translate(l, "sectors.title"), translate(l, "sectors.head.d"), "/sectors");
   },
   component: Sectors,
 });
@@ -37,6 +37,12 @@ function Sectors() {
   const { t } = useI18n();
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only z-50 focus:not-sr-only focus:fixed focus:bg-card focus:p-3"
+      >
+        {t("shell.skip")}
+      </a>
       <nav className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-2 px-5 md:px-10">
         <Link to="/" aria-label="Upnova">
           <Brand nameClassName="hidden min-[430px]:block" />
@@ -50,7 +56,7 @@ function Sectors() {
           </Button>
         </div>
       </nav>
-      <main id="main-content" className="border-t border-border">
+      <main id="main-content" tabIndex={-1} className="border-t border-border">
         <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
           <p className="section-label text-primary">{t("sectors.nav")}</p>
           <h1 className="mt-3 max-w-3xl text-4xl sm:text-5xl">{t("sectors.title")}</h1>

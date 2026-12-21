@@ -155,17 +155,35 @@ export function changeObservations(prev: CompetitorPage[], next: CompetitorPage[
   return o;
 }
 
+export type CompetitorBriefCopy = {
+  intro: string;
+  rule: string;
+  source: string;
+  ownNote: string;
+  angle: string;
+};
+
+const BRIEF_COPY_EN: CompetitorBriefCopy = {
+  intro: "Original content brief inspired by observations about {name}.",
+  rule: "Write original content for our own business. Do not copy competitor wording; use these observations only to find gaps and angles:",
+  source: "source",
+  ownNote: "own note",
+  angle: "Angle: explain what we do differently, based on our verified facts only.",
+};
+
+/** The brief is written in the interface language when the screen passes its own wording. */
 export function competitorBriefText(
   name: string,
   statements: { statement: string; source_url: string }[],
+  copy: CompetitorBriefCopy = BRIEF_COPY_EN,
 ): string {
   return [
-    `Original content brief inspired by observations about ${name}.`,
+    copy.intro.replace("{name}", name),
     "",
-    "Write original content for our own business. Do not copy competitor wording; use these observations only to find gaps and angles:",
-    ...statements.map((s) => `- ${s.statement} (source: ${s.source_url || "own note"})`),
+    copy.rule,
+    ...statements.map((s) => `- ${s.statement} (${copy.source}: ${s.source_url || copy.ownNote})`),
     "",
-    "Angle: explain what we do differently, based on our verified facts only.",
+    copy.angle,
   ]
     .join("\n")
     .slice(0, 8000);

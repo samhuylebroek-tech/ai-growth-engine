@@ -1,4 +1,5 @@
 import { localHead } from "@/lib/page-head";
+import { userErrorText } from "@/lib/server-error";
 import { useI18n } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -55,7 +56,7 @@ function SettingsPage() {
       ...(role === "none" ? {} : { _role: role as OrgRole }),
     });
     if (error) {
-      toast.error(error.message);
+      toast.error(userErrorText(error.message));
       return;
     }
     toast.success(t("settings.wsSaved"));
@@ -66,11 +67,13 @@ function SettingsPage() {
     queryKey: ["members", orgId],
     enabled: !!orgId,
     queryFn: async () => {
-      const { data: m } = await supabase
+      const { data: m, error: memberError } = await supabase
         .from("organization_members")
         .select("user_id,role,created_at")
         .eq("org_id", orgId!);
+      if (memberError) throw memberError;
       const ids = (m ?? []).map((x) => x.user_id);
+      // Names are optional: without them members still show, with the general fallback label.
       const { data: p } = ids.length
         ? await supabase.from("profiles").select("user_id,display_name").in("user_id", ids)
         : { data: [] };
@@ -81,15 +84,16 @@ function SettingsPage() {
   const invites = useQuery({
     queryKey: ["invites", orgId],
     enabled: !!orgId && admin,
-    queryFn: async () =>
-      (
-        await supabase
-          .from("invitations")
-          .select("*")
-          .eq("org_id", orgId!)
-          .is("accepted_at", null)
-          .order("created_at", { ascending: false })
-      ).data ?? [],
+    queryFn: async () => {
+      const r = await supabase
+        .from("invitations")
+        .select("*")
+        .eq("org_id", orgId!)
+        .is("accepted_at", null)
+        .order("created_at", { ascending: false });
+      if (r.error) throw r.error;
+      return r.data ?? [];
+    },
   });
 
   async function rename(e: React.FormEvent) {
@@ -119,7 +123,7 @@ function SettingsPage() {
       _role: role,
     });
     if (error) {
-      toast.error(error.message);
+      toast.error(userErrorText(error.message));
       return;
     }
     setEmail("");
@@ -169,7 +173,7 @@ function SettingsPage() {
         _name: wsName.trim(),
       });
       if (error) {
-        toast.error(error.message);
+        toast.error(userErrorText(error.message));
         return;
       }
       setWsName("");
@@ -186,7 +190,7 @@ function SettingsPage() {
       _name: newOrg,
       _workspace_name: newOrg,
     });
-    if (error) toast.error(error.message);
+    if (error) toast.error(userErrorText(error.message));
     else {
       setNewOrg("");
       o.setOrgId(data as string);
@@ -299,6 +303,14 @@ function SettingsPage() {
         </TabsContent>
         <TabsContent value="team">
           <h2 className="mb-3 text-base font-semibold">{t("settings.members")}</h2>
+          {members.isError && (
+            <p role="alert" className="mb-3 text-sm text-destructive">
+              {t("settings.teamFailed")}{" "}
+              <Button variant="link" onClick={() => members.refetch()}>
+                {t("pg.retry")}
+              </Button>
+            </p>
+          )}
           <div className="divide-y divide-border rounded-lg border border-border">
             {members.data?.map((m) => (
               <div key={m.user_id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
@@ -365,6 +377,14 @@ function SettingsPage() {
                 <Button type="submit">{t("settings.createInvite")}</Button>
               </form>
               <p className="mt-2 text-xs text-muted-foreground">{t("settings.inviteNote")}</p>
+              {invites.isError && (
+                <p role="alert" className="mt-3 text-sm text-destructive">
+                  {t("settings.invitesFailed")}{" "}
+                  <Button variant="link" onClick={() => invites.refetch()}>
+                    {t("pg.retry")}
+                  </Button>
+                </p>
+              )}
               {invites.data?.length ? (
                 <div className="mt-3 divide-y divide-border rounded-lg border border-border">
                   {invites.data.map((i) => (

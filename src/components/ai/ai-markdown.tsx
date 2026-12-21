@@ -79,7 +79,18 @@ export function AiMarkdown({
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       skipHtml
+      // AI text can repeat instructions hidden in websites or documents. An image would load on its own and could
+      // carry business details to another server in its address, so images are never rendered.
+      disallowedElements={["img"]}
+      unwrapDisallowed
       components={{
+        a({ children, href }) {
+          return (
+            <a href={href} target="_blank" rel="noopener noreferrer nofollow">
+              {children}
+            </a>
+          );
+        },
         code({ children, className, ...rest }) {
           const value = String(children ?? "");
           const m = !className ? readMarker(value) : null;

@@ -44,7 +44,7 @@ export function CampaignProposal({
   const qc = useQueryClient();
   const prepare = useServerFn(prepareCampaignWork);
   const inFlight = useRef(false);
-  const { t } = useI18n();
+  const { t, tag } = useI18n();
   const note = notes.find((n) => n.entity_id === campaignId && isProposalNote(n));
   const proposal = note ? parseProposal(note.body) : null;
   const [editing, setEditing] = useState(false);
@@ -217,7 +217,7 @@ export function CampaignProposal({
           <AiMarkdown content={proposal.text} summary />
           {proposal.decidedAt && (
             <p className="text-xs text-muted-foreground">
-              {t("ch.cp.decidedAt", { d: new Date(proposal.decidedAt).toLocaleString() })}
+              {t("ch.cp.decidedAt", { d: new Date(proposal.decidedAt).toLocaleString(tag) })}
             </p>
           )}
           <div className="flex flex-wrap gap-2">

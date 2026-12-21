@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/lib/i18n";
 import { AccessLayout } from "@/components/public/access-layout";
-import { withAuthTimeout } from "@/lib/auth-request";
+import { AuthTimeoutError, withAuthTimeout } from "@/lib/auth-request";
+import { authErrorKind } from "@/lib/auth";
 
 function safeRedirect(r: unknown): string {
   if (typeof r !== "string") return "/app";
@@ -21,6 +22,7 @@ function safeRedirect(r: unknown): string {
       u.origin !== window.location.origin
     )
       return "/app";
+    if (u.pathname.startsWith("//") || u.pathname.startsWith("/\\")) return "/app";
     return u.pathname + u.search;
   } catch {
     return "/app";
@@ -86,7 +88,15 @@ function AuthPage() {
         setSent(tx("pages.au.resetSent"));
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : tx("pages.au.wrong"));
+      const kind = authErrorKind(err);
+      // A timeout carries our own translated text; every provider failure gets a translated, general one.
+      toast.error(
+        kind === "general"
+          ? err instanceof AuthTimeoutError
+            ? err.message
+            : tx("pages.au.wrong")
+          : tx(`pages.au.err.${kind}`),
+      );
     } finally {
       setBusy(false);
     }

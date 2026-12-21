@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { userErrorText } from "@/lib/server-error";
 import { useI18n } from "@/lib/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, ArrowUpRight } from "lucide-react";
@@ -143,7 +144,7 @@ export function HomeWork({
       .eq("id", t.id)
       .eq("org_id", o.org.id)
       .eq("workspace_id", o.workspace.id);
-    if (r.error) toast.error(r.error.message);
+    if (r.error) toast.error(userErrorText(r.error.message));
     else await qc.invalidateQueries({ queryKey: ["execution"] });
   }
   return (

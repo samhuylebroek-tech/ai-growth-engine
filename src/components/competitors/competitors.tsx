@@ -367,8 +367,11 @@ function Observations({
     const r = await supabase.from("tasks").insert({
       org_id: orgId,
       workspace_id: wsId,
-      title: `Competitor ${competitor.name}: ${o.statement}`.slice(0, 200),
-      description: `${o.kind === "verified_fact" ? "Verified fact" : "Interpretation"} observed ${new Date(o.observed_at).toLocaleDateString()}${o.source_url ? `\nSource: ${o.source_url}` : ""}`,
+      title: tx("marketing.comp.task.title", {
+        name: competitor.name,
+        statement: o.statement,
+      }).slice(0, 200),
+      description: `${tx(o.kind === "verified_fact" ? "marketing.comp.task.fact" : "marketing.comp.task.interpretation", { date: new Date(o.observed_at).toLocaleDateString(tag) })}${o.source_url ? `\n${tx("marketing.comp.task.source")}: ${o.source_url}` : ""}`,
       priority: "medium",
       labels: ["competitor", `obs:${o.id}`],
       owner_id: userId,
@@ -403,9 +406,15 @@ function Observations({
     const r = await supabase.from("content_assets").insert({
       org_id: orgId,
       workspace_id: wsId,
-      title: `Brief: angle vs ${competitor.name}`.slice(0, 200),
+      title: tx("marketing.comp.brief.title", { name: competitor.name }).slice(0, 200),
       channel: "blog",
-      draft_body: competitorBriefText(competitor.name, chosen),
+      draft_body: competitorBriefText(competitor.name, chosen, {
+        intro: tx("marketing.comp.brief.intro", { name: "{name}" }),
+        rule: tx("marketing.comp.brief.rule"),
+        source: tx("marketing.comp.brief.source"),
+        ownNote: tx("marketing.comp.brief.ownNote"),
+        angle: tx("marketing.comp.brief.angle"),
+      }),
     });
     setBriefBusy(false);
     if (r.error) return void toast.error(tx("marketing.comp.briefFailed"));

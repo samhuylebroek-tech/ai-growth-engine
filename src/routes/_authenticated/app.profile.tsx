@@ -1,4 +1,5 @@
 import { newestFirst, readFactPages } from "@/lib/facts-read";
+import { userErrorText } from "@/lib/server-error";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
@@ -113,7 +114,7 @@ function Profile() {
       _workspace: ws,
       _currency: cur,
     });
-    if (error) toast.error(error.message);
+    if (error) toast.error(userErrorText(error.message));
     else {
       toast.success(t("account.profile.currencySet", { currency: cur }));
       refresh();

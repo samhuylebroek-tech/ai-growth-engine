@@ -19,7 +19,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { CREDIT_RULES, creditsForTokens, estimateCostEur } from "@/lib/credits";
 import { capabilityByKey } from "@/lib/registry/capabilities";
-import { quoteUntrusted } from "@/lib/security/upload";
+import { quoteUntrusted, contentMatchesExtension } from "@/lib/security/upload";
 import { validatePublicUrl } from "@/lib/security/url";
 import { fetchPublicPage } from "@/lib/security/fetch-public";
 import { parseDiscovery, type Discovery } from "@/lib/discovery";
@@ -697,6 +697,8 @@ export const extractDocumentFacts = createServerFn({ method: "POST" })
       const buf = new Uint8Array(await blob.arrayBuffer());
       if (buf.length !== doc.size_bytes)
         throw new Error("The stored file size does not match the document.");
+      if (!contentMatchesExtension(buf, ext ?? ""))
+        throw new Error("The file content does not match its type.");
       let content: {
         role: "user";
         content: (
@@ -1634,7 +1636,7 @@ export const reviewContent = createServerFn({ method: "POST" })
           input: [
             {
               role: "user",
-              content: `${business}\n\n${writingProfileContext(profile.data)}\n\nRequested dimensions: ${data.dimensions.join(", ")}\nChannel: ${asset.data.channel}\nCampaign: ${campaign.data?.title ?? "none"}\n\n${quoteUntrusted("content to review", `Title: ${title}\n\n${body}`, 20000)}`,
+              content: `${business}\n\n${writingProfileContext(profile.data)}\n\nRequested dimensions: ${data.dimensions.join(", ")}\n\n${quoteUntrusted("content to review", `Channel: ${asset.data.channel}\nCampaign: ${campaign.data?.title ?? "none"}\nTitle: ${title}\n\n${body}`, 20000)}`,
             },
           ],
           maxOutputTokens: 4000,

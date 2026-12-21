@@ -23,6 +23,18 @@ export function validateUpload(
   return { ok: true };
 }
 
+/**
+ * The stored file must really be what its name says: the name and type on the record were written by the uploader,
+ * so the first bytes are checked before anything is parsed or sent to the AI. Text files must not contain NUL bytes.
+ */
+export function contentMatchesExtension(bytes: Uint8Array, ext: string): boolean {
+  const starts = (...sig: number[]) => sig.every((b, i) => bytes[i] === b);
+  if (ext === "pdf") return starts(0x25, 0x50, 0x44, 0x46, 0x2d);
+  if (ext === "docx" || ext === "xlsx") return starts(0x50, 0x4b, 0x03, 0x04);
+  if (ext === "csv" || ext === "txt" || ext === "md") return !bytes.subarray(0, 4096).includes(0);
+  return false;
+}
+
 export function safeFileName(name: string): string {
   return name
     .normalize("NFKD")

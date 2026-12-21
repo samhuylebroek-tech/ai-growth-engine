@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { LegalLinks } from "@/components/public/legal-links";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => ({ meta: [...localHead("pricing").meta] }),
+  head: () => localHead("pricing", "/pricing"),
   component: Pricing,
 });
 

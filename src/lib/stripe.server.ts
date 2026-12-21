@@ -1,4 +1,6 @@
 import Stripe from "stripe";
+import { safeEqual } from "@/lib/integrations/oauth";
+import { readBoundedText } from "@/lib/request-limits";
 const getEnv = (key: string): string => {
   const value = process.env[key];
   if (!value) throw new Error(`${key} is not configured`);
@@ -65,11 +67,15 @@ export function getStripeErrorMessage(error: unknown): string {
         e.raw?.param ?? e.param,
         e.raw?.requestId ?? e.requestId,
       ].filter(Boolean);
-      return details.length ? `${message} (${details.join(", ")})` : message;
+      // Details stay in the server log; the browser only gets a general message.
+      console.error(`[payments] ${message}${details.length ? ` (${details.join(", ")})` : ""}`);
     }
   }
-  return "Stripe request failed";
+  return "The payment provider could not complete this request.";
 }
+
+/** Stripe events are small; a larger body can only be abuse. */
+export const MAX_STRIPE_WEBHOOK_BYTES = 1_000_000;
 
 export async function verifySignature(
   body: string,
@@ -86,7 +92,9 @@ export async function verifySignature(
     if (key === "v1" && value) v1.push(value);
   }
   if (!timestamp || v1.length === 0) throw new Error("Invalid signature format");
-  if (Math.abs(nowSec - Number(timestamp)) > 300) throw new Error("Webhook timestamp too old");
+  const sentAt = Number(timestamp);
+  if (!Number.isFinite(sentAt) || Math.abs(nowSec - sentAt) > 300)
+    throw new Error("Webhook timestamp too old");
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
@@ -100,14 +108,16 @@ export async function verifySignature(
     new TextEncoder().encode(`${timestamp}.${body}`),
   );
   const expected = Buffer.from(new Uint8Array(signed)).toString("hex");
-  if (!v1.includes(expected)) throw new Error("Invalid webhook signature");
+  if (!v1.some((candidate) => safeEqual(candidate, expected)))
+    throw new Error("Invalid webhook signature");
 }
 
 export async function verifyWebhook(
   req: Request,
   env: StripeEnv,
 ): Promise<{ id: string; type: string; created: number; data: { object: unknown } }> {
-  const body = await req.text();
+  const body = await readBoundedText(req, MAX_STRIPE_WEBHOOK_BYTES);
+  if (body === null) throw new Error("Webhook body too large");
   const secret =
     env === "sandbox"
       ? getEnv("PAYMENTS_SANDBOX_WEBHOOK_SECRET")

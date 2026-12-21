@@ -121,9 +121,9 @@ export function LegalDocument({ kind }: { kind: LegalKind }) {
                     className="text-primary underline underline-offset-4"
                     href="https://lovable.dev/privacy"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
-                    Lovable privacy policy
+                    {t("legal.p.analytics.link")}
                   </a>
                 </p>
               )}

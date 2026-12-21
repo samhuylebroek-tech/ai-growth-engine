@@ -4,7 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { takeRecoveryIntent } from "@/lib/auth";
+import { authErrorKind, takeRecoveryIntent } from "@/lib/auth";
 import { withAuthTimeout } from "@/lib/auth-request";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,7 @@ function ResetPassword() {
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [weak, setWeak] = useState(false);
   const [state, setState] = useState<"checking" | "ready" | "invalid">("checking");
   const [recoveryIntent] = useState(() => takeRecoveryIntent());
   const navigate = useNavigate();
@@ -57,6 +58,7 @@ function ResetPassword() {
     }
     setBusy(true);
     setFailed(false);
+    setWeak(false);
     try {
       const { error } = await withAuthTimeout(
         supabase.auth.updateUser({ password: pw }),
@@ -65,8 +67,9 @@ function ResetPassword() {
       if (error) throw error;
       toast.success(t("ux.reset.done"));
       navigate({ to: "/app" });
-    } catch {
-      setFailed(true);
+    } catch (err) {
+      if (authErrorKind(err) === "weakPassword") setWeak(true);
+      else setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -118,6 +121,11 @@ function ResetPassword() {
             <Button className="w-full" disabled={busy}>
               {busy ? t("ux.reset.busy") : t("ux.reset.save")}
             </Button>
+            {weak && (
+              <p role="alert" className="text-sm text-destructive">
+                {t("pages.au.err.weakPassword")}
+              </p>
+            )}
             {failed && (
               <div className="space-y-2">
                 <p role="alert" className="text-sm text-destructive">

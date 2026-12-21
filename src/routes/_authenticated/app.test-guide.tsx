@@ -25,7 +25,13 @@ const JOURNEYS = [
   {
     id: "campaign",
     status: "part" as const,
-    steps: ["/app", "/app/campaigns", "/app/tasks", "/app/approvals", "/app/activity"] as const,
+    steps: [
+      "/app/overview",
+      "/app/campaigns",
+      "/app/tasks",
+      "/app/approvals",
+      "/app/activity",
+    ] as const,
   },
   {
     id: "content",

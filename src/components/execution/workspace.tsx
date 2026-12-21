@@ -1,4 +1,5 @@
 import { campaignHealth } from "@/lib/campaign-health";
+import { userErrorText } from "@/lib/server-error";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { CampaignContent } from "@/components/execution/campaign-content";
 import { CampaignTimeline } from "@/components/execution/campaign-timeline";
@@ -1460,7 +1461,7 @@ function WorkDetails({
       .eq("id", n.id)
       .eq("org_id", o.org?.id ?? "")
       .eq("workspace_id", o.workspace?.id ?? "");
-    if (r.error) toast.error(r.error.message);
+    if (r.error) toast.error(userErrorText(r.error.message));
     else await refresh();
   }
   async function upload(file: File) {
@@ -1509,7 +1510,7 @@ function WorkDetails({
     if (!n.storage_path) return;
     const r = await supabase.storage.from("execution-files").download(n.storage_path);
     if (r.error) {
-      toast.error(r.error.message);
+      toast.error(userErrorText(r.error.message));
       return;
     }
     const url = URL.createObjectURL(r.data);
@@ -1678,7 +1679,7 @@ function WorkDetails({
                 variant="outline"
                 onClick={async () => {
                   const r = await supabase.rpc("repeat_execution_task", { _task: item.id });
-                  if (r.error) toast.error(r.error.message);
+                  if (r.error) toast.error(userErrorText(r.error.message));
                   else {
                     await refresh();
                     toast.success(tx("work.nextCreated"));
@@ -1819,7 +1820,7 @@ function WorkDetails({
                       .update({ completed: !n.completed })
                       .eq("id", n.id)
                       .eq("workspace_id", o.workspace?.id ?? "");
-                    if (r.error) toast.error(r.error.message);
+                    if (r.error) toast.error(userErrorText(r.error.message));
                     else refresh();
                   }}
                 >
@@ -1945,7 +1946,7 @@ function WorkDetails({
                             .from("execution-files")
                             .remove([n.storage_path]);
                           if (r.error) {
-                            toast.error(r.error.message);
+                            toast.error(userErrorText(r.error.message));
                             return;
                           }
                         }

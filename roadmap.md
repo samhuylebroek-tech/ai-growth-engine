@@ -1,5 +1,14 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — lanceringsronde: afwerking en beveiliging (21 dec 2026)
+
+- [x] Domein gecontroleerd: upnova.be en www gekoppeld, DNS in orde; canonical, sitemap en robots toegevoegd. Publiceren niet uitgevoerd.
+- [x] Controle van alle eerdere verzoeken: 18 codegaten verwerkt (leesfouten, vertalingen, ruwe foutmeldingen, toegankelijkheid, SEO).
+- [x] Beveiliging: browserheaders + inhoudsbeleid, testbetalingen dicht op publiek adres, geen externe afbeeldingen in AI-antwoorden, begrensde webhooks, inhoudscontrole uploads, gelekte-wachtwoordcontrole aan.
+- [x] 225 bestanden/1.498 tests, lint 0 fouten, build OK; 18/18 browsercontroles met afgedwongen inhoudsbeleid. Rapport `docs/product-completion/LAUNCH_HARDENING_2026-12-21.md`.
+- [ ] Databasevoorstel 0104 (rechten aanscherpen): wacht op goedkeuring eigenaar.
+- [ ] Eigenaarsacties: publiceren, live betalingen, verzendende e-mail, staging-QA-login; doelprioriteit beperken tot beheerders (rechtenwijziging) en limiet per bezoeker vóór publieke aanvraagformulieren.
+
 ## Actueel — autonome bouw- en publicatiegereedheid (15 dec 2026)
 
 - [x] Actuele werkende, gedeeltelijke en geblokkeerde productfuncties geconsolideerd met twee read-only productreviews en nieuwe controles; implementatie niet als gebruikersacceptatie gepresenteerd.

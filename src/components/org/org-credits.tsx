@@ -34,12 +34,12 @@ export function orgCreditsOptions(orgId: string | undefined) {
 }
 
 export function CreditsSection({ orgId }: { orgId: string }) {
-  const { t } = useI18n();
+  const { t, tag } = useI18n();
   const name = useNames();
   const known = useKnown();
   const q = useQuery(orgCreditsOptions(orgId));
   const [open, setOpen] = useState<string | null>(null);
-  const num = (v: number) => v.toLocaleString();
+  const num = (v: number) => v.toLocaleString(tag);
   const spec = (k: string) =>
     k === "growth_officer" ? t("ogo.cr.businessOfficer") : known(`run.sp.${k}`, k);
   if (q.isLoading)

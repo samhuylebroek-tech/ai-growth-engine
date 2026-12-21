@@ -9,6 +9,9 @@ import { PAID_PLANS, priceIdFor, type StripeSubFields } from "./billing";
 import { sameOriginReturnUrl } from "./billing-return-url";
 import { checkoutIdempotencyKey } from "./billing-request";
 import { createStripeClient, getStripeErrorMessage } from "./stripe.server";
+import { testPaymentsBlocked } from "./payments-open";
+
+const NOT_OPEN = "Online payment is not open yet.";
 
 const env = z.enum(["sandbox", "live"]);
 const returnUrl = z.string().url().max(1000);
@@ -36,6 +39,8 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<{ clientSecret: string } | { error: string }> => {
     const { supabase, userId } = context;
     await assertOwner(supabase, data.orgId);
+    if (testPaymentsBlocked(data.environment, new URL(getRequest().url).hostname))
+      return { error: NOT_OPEN };
     const returnUrl = sameOriginReturnUrl(data.returnUrl, new URL(getRequest().url).origin);
     const res = await supabase
       .from("subscriptions")
@@ -113,6 +118,8 @@ export const createBillingPortal = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ orgId: z.guid(), returnUrl, environment: env }).parse(d))
   .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
     await assertOwner(context.supabase, data.orgId);
+    if (testPaymentsBlocked(data.environment, new URL(getRequest().url).hostname))
+      return { error: NOT_OPEN };
     const returnUrl = sameOriginReturnUrl(data.returnUrl, new URL(getRequest().url).origin);
     const res = await context.supabase
       .from("subscriptions")

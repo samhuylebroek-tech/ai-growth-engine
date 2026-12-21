@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { I18nProvider, readLocale, useI18n } from "@/lib/i18n";
 import { CookieConsent } from "@/components/public/cookie-consent";
 import { CONSENT_DEFAULTS } from "@/lib/consent-defaults";
+import { translate } from "@/lib/i18n/messages";
 
 function NotFoundComponent() {
   const { t } = useI18n();
@@ -43,18 +44,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   beforeLoad: () => ({ locale: readLocale() }),
   head: () => ({
     scripts: [{ children: CONSENT_DEFAULTS, defer: true }],
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Fallback metadata; each content route sets its own head(). Never add og:image or twitter:image
+    // here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Upnova" },
-      { name: "description", content: "The operating system for business growth." },
+      { name: "description", content: translate(readLocale(), "head.home.d") },
       { property: "og:title", content: "Upnova" },
-      { property: "og:description", content: "The operating system for business growth." },
+      { property: "og:description", content: translate(readLocale(), "head.home.d") },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "theme-color", content: "#f8fafb" },
       // Staging builds are never indexed (the server also sends X-Robots-Tag).
       ...(import.meta.env["VITE_APP_ENVIRONMENT"] === "staging"

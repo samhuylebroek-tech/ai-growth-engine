@@ -198,7 +198,7 @@ export function BudgetAllocations({
     return (
       <p className="rounded-lg border p-3 text-sm text-muted-foreground">{tr("ba.notInstalled")}</p>
     );
-  if (allocQ.error || spendQ.error)
+  if (allocQ.error || spendQ.error || campaignsQ.error)
     return <p className="rounded-lg border p-3 text-sm text-destructive">{tr("ba.loadFailed")}</p>;
 
   async function submit() {
@@ -590,7 +590,14 @@ export function BudgetAllocations({
 
       <div className="space-y-2 border-t pt-3">
         <p className="text-sm font-medium">{tr("ba.requests")}</p>
-        {(requestsQ.data ?? []).length === 0 ? (
+        {requestsQ.error ? (
+          <p role="alert" className="text-xs text-destructive">
+            {tr("ba.loadFailed")}{" "}
+            <Button variant="link" size="sm" onClick={() => requestsQ.refetch()}>
+              {tr("pg.retry")}
+            </Button>
+          </p>
+        ) : requestsQ.isLoading ? null : (requestsQ.data ?? []).length === 0 ? (
           <p className="text-xs text-muted-foreground">{tr("ba.noRequests")}</p>
         ) : (
           <ul className="space-y-2">
@@ -612,7 +619,14 @@ export function BudgetAllocations({
 
       <details className="border-t pt-3 text-sm">
         <summary className="cursor-pointer font-medium">{tr("ba.history")}</summary>
-        {(eventsQ.data ?? []).length === 0 ? (
+        {eventsQ.error ? (
+          <p role="alert" className="mt-2 text-xs text-destructive">
+            {tr("ba.loadFailed")}{" "}
+            <Button variant="link" size="sm" onClick={() => eventsQ.refetch()}>
+              {tr("pg.retry")}
+            </Button>
+          </p>
+        ) : eventsQ.isLoading ? null : (eventsQ.data ?? []).length === 0 ? (
           <p className="mt-2 text-xs text-muted-foreground">{tr("ba.noHistory")}</p>
         ) : (
           <ul className="mt-2 space-y-1.5">

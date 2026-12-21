@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe-js";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -11,13 +11,30 @@ import {
   paymentsTestMode,
 } from "@/lib/stripe";
 import { useI18n } from "@/lib/i18n";
+import { testPaymentsBlocked } from "@/lib/payments-open";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
+/** True on the public site while only test payments exist; read after load so server and browser render alike. */
+function useCheckoutClosed(): boolean {
+  const [closed, setClosed] = useState(false);
+  useEffect(() => {
+    setClosed(paymentsTestMode && testPaymentsBlocked("sandbox", window.location.hostname));
+  }, []);
+  return closed;
+}
+
 export function PaymentModeNote() {
   const { t } = useI18n();
+  const closed = useCheckoutClosed();
   if (!paymentsConfigured)
     return <p className="text-sm text-destructive">{t("account.checkout.notConfigured")}</p>;
+  if (closed)
+    return (
+      <p className="rounded-md border border-border bg-muted px-3 py-2 text-sm">
+        {t("account.checkout.notOpen")}
+      </p>
+    );
   if (!paymentsTestMode) return null;
   return (
     <p className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm">
@@ -39,7 +56,8 @@ export function PlanCheckoutButton({
   const start = useServerFn(createPlanCheckout);
   const [cycle, setCycle] = useState<BillingCycle | null>(null);
   const requestKey = useRef<string | null>(null);
-  if (!paymentsConfigured) return null;
+  const closed = useCheckoutClosed();
+  if (!paymentsConfigured || closed) return null;
   const openCheckout = (next: BillingCycle) => {
     requestKey.current = crypto.randomUUID();
     setCycle(next);
@@ -110,6 +128,8 @@ export function ManageSubscriptionButton({ orgId }: { orgId: string }) {
         onClick={async () => {
           setBusy(true);
           const tab = window.open("", "_blank");
+          // The payment page must not keep a handle on this app's window.
+          if (tab) tab.opener = null;
           const r = await portal({
             data: { orgId, environment: getStripeEnvironment(), returnUrl: window.location.href },
           }).finally(() => setBusy(false));

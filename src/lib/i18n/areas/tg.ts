@@ -10,8 +10,8 @@ export const tg = defineArea("tg", {
     "tg.start": "Start here",
     "tg.steps": "Pages in this journey",
     "tg.limit": "Not available yet",
-    "tg.s.ok": "Ready to test",
-    "tg.s.part": "Partly ready",
+    "tg.s.ok": "Available",
+    "tg.s.part": "Partly available",
     "tg.onboarding.t": "1. Set up your business",
     "tg.onboarding.x":
       "Answer the guided questions, check your business knowledge, then ask Nova a question about it.",
@@ -53,8 +53,8 @@ export const tg = defineArea("tg", {
     "tg.start": "Begin hier",
     "tg.steps": "Pagina's in dit traject",
     "tg.limit": "Nog niet beschikbaar",
-    "tg.s.ok": "Klaar om te testen",
-    "tg.s.part": "Gedeeltelijk klaar",
+    "tg.s.ok": "Beschikbaar",
+    "tg.s.part": "Gedeeltelijk beschikbaar",
     "tg.onboarding.t": "1. Je bedrijf instellen",
     "tg.onboarding.x":
       "Beantwoord de begeleide vragen, controleer je bedrijfskennis en stel Nova er een vraag over.",
@@ -98,8 +98,8 @@ export const tg = defineArea("tg", {
     "tg.start": "Commencer ici",
     "tg.steps": "Pages de ce parcours",
     "tg.limit": "Pas encore disponible",
-    "tg.s.ok": "Prêt à tester",
-    "tg.s.part": "Partiellement prêt",
+    "tg.s.ok": "Disponible",
+    "tg.s.part": "Partiellement disponible",
     "tg.onboarding.t": "1. Configurer votre entreprise",
     "tg.onboarding.x":
       "Répondez aux questions guidées, vérifiez la connaissance de votre entreprise, puis posez une question à Nova.",

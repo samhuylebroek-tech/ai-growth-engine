@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { readBoundedText } from "@/lib/request-limits";
 import {
   checkDelivery,
+  MAX_BODY_BYTES,
   outcomeStatus,
   SIGNATURE_HEADER,
   TIMESTAMP_HEADER,
@@ -15,7 +17,9 @@ export const Route = createFileRoute("/api/public/integrations/webhook/$id")({
       POST: async ({ request, params }) => {
         const id = z.guid().safeParse(params.id);
         if (!id.success) return Response.json({ status: "unknown" }, { status: 404 });
-        const body = await request.text();
+        // Stop reading at the limit: a body without a declared length must not fill memory before the size check.
+        const body = await readBoundedText(request, MAX_BODY_BYTES);
+        if (body === null) return Response.json({ status: "too_large" }, { status: 413 });
         const check = checkDelivery(
           request.headers.get(TIMESTAMP_HEADER),
           request.headers.get(SIGNATURE_HEADER),

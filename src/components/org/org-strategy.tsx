@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { serverErrorText } from "@/lib/server-error";
+import { serverErrorText, userErrorText } from "@/lib/server-error";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -354,7 +354,7 @@ function StrategyCard({ s }: { s: OrgStrategyRow }) {
     try {
       const r = await growthDb.rpc("decide_org_strategy", { _id: s.id, _decision: d, _note: note });
       if (r.error) {
-        toast.error(r.error.message);
+        toast.error(userErrorText(r.error.message));
         return;
       }
       toast.success(t(tk(`ogo.strat.decided.${d}`)));

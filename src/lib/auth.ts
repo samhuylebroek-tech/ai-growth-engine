@@ -22,3 +22,17 @@ export function takeRecoveryIntent(): boolean {
 }
 
 captureRecoveryIntent();
+
+// Sign-in failures are shown in the visitor's language and never repeat the provider's own wording, which is
+// English and can describe account state. Unknown failures fall back to one general message.
+export type AuthErrorKind = "credentials" | "weakPassword" | "unconfirmed" | "tooMany" | "general";
+
+export function authErrorKind(error: unknown): AuthErrorKind {
+  const e = (error ?? {}) as { code?: unknown; status?: unknown; name?: unknown };
+  const code = typeof e.code === "string" ? e.code : "";
+  if (code === "weak_password" || e.name === "AuthWeakPasswordError") return "weakPassword";
+  if (code === "invalid_credentials") return "credentials";
+  if (code === "email_not_confirmed") return "unconfirmed";
+  if (code.startsWith("over_") || e.status === 429) return "tooMany";
+  return "general";
+}

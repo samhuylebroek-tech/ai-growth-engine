@@ -151,6 +151,8 @@ export const marketing = defineArea("marketing", {
     "marketing.seo.reads":
       "Reads up to 15 public pages, robots.txt and the sitemap. No AI credits are used.",
     "marketing.seo.none": "No website checks yet.",
+    "marketing.seo.historyFailed": "Earlier website checks could not be loaded.",
+    "marketing.seo.taskFound": "Found by the website check on {date}.",
     "marketing.seo.pages": "Pages checked",
     "marketing.seo.high": "High issues",
     "marketing.seo.medium": "Medium issues",
@@ -227,6 +229,18 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.noChanges": "Checked: no changes since last time",
     "marketing.comp.checkFailed": "The check could not finish.",
     "marketing.comp.check": "Check website",
+    "marketing.comp.task.title": "Competitor {name}: {statement}",
+    "marketing.comp.task.fact": "Verified fact, observed on {date}",
+    "marketing.comp.task.interpretation": "Interpretation, observed on {date}",
+    "marketing.comp.task.source": "Source",
+    "marketing.comp.brief.title": "Brief: angle versus {name}",
+    "marketing.comp.brief.intro": "Original content brief inspired by observations about {name}.",
+    "marketing.comp.brief.rule":
+      "Write original content for our own business. Do not copy competitor wording; use these observations only to find gaps and angles:",
+    "marketing.comp.brief.source": "source",
+    "marketing.comp.brief.ownNote": "own note",
+    "marketing.comp.brief.angle":
+      "Angle: explain what we do differently, based on our verified facts only.",
     "marketing.comp.edit": "Edit",
     "marketing.comp.archive": "Archive",
     "marketing.comp.restore": "Restore",
@@ -661,6 +675,8 @@ export const marketing = defineArea("marketing", {
     "marketing.seo.reads":
       "Leest tot 15 publieke pagina's, robots.txt en de sitemap. Er wordt geen AI-tegoed gebruikt.",
     "marketing.seo.none": "Nog geen websitecontroles.",
+    "marketing.seo.historyFailed": "Eerdere websitecontroles konden niet worden geladen.",
+    "marketing.seo.taskFound": "Gevonden door de websitecontrole van {date}.",
     "marketing.seo.pages": "Gecontroleerde pagina's",
     "marketing.seo.high": "Grote problemen",
     "marketing.seo.medium": "Middelgrote problemen",
@@ -739,6 +755,19 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.noChanges": "Gecontroleerd: geen wijzigingen sinds de vorige keer",
     "marketing.comp.checkFailed": "De controle kon niet afronden.",
     "marketing.comp.check": "Website controleren",
+    "marketing.comp.task.title": "Concurrent {name}: {statement}",
+    "marketing.comp.task.fact": "Geverifieerd feit, vastgesteld op {date}",
+    "marketing.comp.task.interpretation": "Interpretatie, vastgesteld op {date}",
+    "marketing.comp.task.source": "Bron",
+    "marketing.comp.brief.title": "Briefing: invalshoek tegenover {name}",
+    "marketing.comp.brief.intro":
+      "Briefing voor originele content, geïnspireerd door vaststellingen over {name}.",
+    "marketing.comp.brief.rule":
+      "Schrijf originele content voor ons eigen bedrijf. Neem geen formuleringen van de concurrent over; gebruik deze vaststellingen alleen om hiaten en invalshoeken te vinden:",
+    "marketing.comp.brief.source": "bron",
+    "marketing.comp.brief.ownNote": "eigen notitie",
+    "marketing.comp.brief.angle":
+      "Invalshoek: leg uit wat wij anders doen, uitsluitend op basis van onze geverifieerde feiten.",
     "marketing.comp.edit": "Bewerken",
     "marketing.comp.archive": "Archiveren",
     "marketing.comp.restore": "Terugzetten",
@@ -1175,6 +1204,8 @@ export const marketing = defineArea("marketing", {
     "marketing.seo.reads":
       "Lit jusqu’à 15 pages publiques, robots.txt et le sitemap. Aucun crédit IA n’est utilisé.",
     "marketing.seo.none": "Aucune vérification du site.",
+    "marketing.seo.historyFailed": "Impossible de charger les vérifications précédentes.",
+    "marketing.seo.taskFound": "Trouvé par la vérification du site du {date}.",
     "marketing.seo.pages": "Pages vérifiées",
     "marketing.seo.high": "Problèmes importants",
     "marketing.seo.medium": "Problèmes moyens",
@@ -1252,6 +1283,19 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.noChanges": "Vérifié : aucun changement depuis la dernière fois",
     "marketing.comp.checkFailed": "La vérification n’a pas pu se terminer.",
     "marketing.comp.check": "Vérifier le site",
+    "marketing.comp.task.title": "Concurrent {name} : {statement}",
+    "marketing.comp.task.fact": "Fait vérifié, constaté le {date}",
+    "marketing.comp.task.interpretation": "Interprétation, constatée le {date}",
+    "marketing.comp.task.source": "Source",
+    "marketing.comp.brief.title": "Brief : angle face à {name}",
+    "marketing.comp.brief.intro":
+      "Brief de contenu original inspiré par des observations sur {name}.",
+    "marketing.comp.brief.rule":
+      "Rédigez un contenu original pour notre propre entreprise. Ne reprenez pas les formulations du concurrent ; utilisez ces observations uniquement pour trouver des manques et des angles :",
+    "marketing.comp.brief.source": "source",
+    "marketing.comp.brief.ownNote": "note personnelle",
+    "marketing.comp.brief.angle":
+      "Angle : expliquez ce que nous faisons différemment, uniquement à partir de nos faits vérifiés.",
     "marketing.comp.edit": "Modifier",
     "marketing.comp.archive": "Archiver",
     "marketing.comp.restore": "Restaurer",

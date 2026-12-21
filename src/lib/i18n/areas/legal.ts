@@ -32,6 +32,7 @@ export const legal = defineArea("legal", {
     "legal.p.share.t": "Who receives data",
     "legal.p.share.d":
       "Lovable provides hosting, visitor analytics and the Lovable Cloud backend, authentication, database and file storage. Lovable AI Gateway routes requested AI calls to the configured model provider. Google and Microsoft can process sign-in data when you choose those sign-in methods. Stripe processes subscription and payment data in the currently authorized test environment only. Google Fonts supplies the typefaces loaded by public pages. A customer-configured integration receives or returns only the data needed for that connection. No advertising pixel is installed.",
+    "legal.p.analytics.link": "Lovable privacy policy",
     "legal.p.analytics.t": "Lovable visitor analytics",
     "legal.p.analytics.d":
       "Lovable's analytics uses no cookies, stores nothing on the visitor's device, doesn't keep IP addresses and doesn't identify visitors. Lovable collects this data for us. Its privacy policy explains how it handles it.",
@@ -225,6 +226,7 @@ export const legal = defineArea("legal", {
     "legal.p.share.t": "Wie gegevens ontvangt",
     "legal.p.share.d":
       "Lovable levert hosting, bezoekersanalyse en de Lovable Cloud-backend, authenticatie, database en bestandsopslag. Lovable AI Gateway stuurt gevraagde AI-oproepen naar de ingestelde modelprovider. Google en Microsoft verwerken aanmeldgegevens wanneer je die aanmeldmethode kiest. Stripe verwerkt abonnements- en betalingsgegevens uitsluitend in de momenteel toegestane testomgeving. Google Fonts levert de lettertypen die publieke pagina's laden. Een door de klant ingestelde integratie ontvangt of levert alleen gegevens die voor die koppeling nodig zijn. Er is geen advertentiepixel geïnstalleerd.",
+    "legal.p.analytics.link": "Privacybeleid van Lovable",
     "legal.p.analytics.t": "Bezoekersanalyse van Lovable",
     "legal.p.analytics.d":
       "De analyse van Lovable gebruikt geen cookies, slaat niets op op het apparaat van de bezoeker, bewaart geen IP-adressen en identificeert bezoekers niet. Lovable verzamelt deze gegevens voor ons. Het privacybeleid van Lovable legt uit hoe het ermee omgaat.",
@@ -419,6 +421,7 @@ export const legal = defineArea("legal", {
     "legal.p.share.t": "Destinataires des données",
     "legal.p.share.d":
       "Lovable fournit l’hébergement, l’analyse des visiteurs et le backend Lovable Cloud, l’authentification, la base de données et le stockage. Lovable AI Gateway achemine les appels IA demandés vers le fournisseur configuré. Google et Microsoft traitent les données de connexion si vous choisissez ces méthodes. Stripe traite les données d’abonnement et de paiement uniquement dans l’environnement de test actuellement autorisé. Google Fonts fournit les polices chargées par les pages publiques. Une intégration configurée par le client ne reçoit ou ne renvoie que les données nécessaires. Aucun pixel publicitaire n’est installé.",
+    "legal.p.analytics.link": "Politique de confidentialité de Lovable",
     "legal.p.analytics.t": "Analyse des visiteurs par Lovable",
     "legal.p.analytics.d":
       "L’analyse de Lovable n’utilise aucun cookie, ne stocke rien sur l’appareil du visiteur, ne conserve pas les adresses IP et n’identifie pas les visiteurs. Lovable collecte ces données pour nous. Sa politique de confidentialité explique leur traitement.",

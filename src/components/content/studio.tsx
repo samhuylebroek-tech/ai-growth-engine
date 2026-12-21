@@ -1139,6 +1139,7 @@ function Profiles({ orgId, wsId, canEdit }: { orgId: string; wsId: string; canEd
                 <Button
                   size="sm"
                   variant="ghost"
+                  aria-label={`${tx("marketing.comp.edit")}: ${p.name}`}
                   onClick={() => {
                     setEditing(p.id);
                     setF({

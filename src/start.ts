@@ -4,6 +4,7 @@ import { setResponseHeader } from "@tanstack/react-start/server";
 import { renderErrorPage } from "./lib/error-page";
 import { checkRuntimeEnvironment } from "./lib/environment";
 import { bodyLimitRefusal } from "./lib/request-limits";
+import { securityHeaders } from "./lib/security-headers";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
@@ -43,6 +44,14 @@ const environmentMiddleware = createMiddleware().server(async ({ next }) => {
   return next();
 });
 
+// Browser protections on every response: no content-type guessing, limited referrers and device access, HTTPS
+// pinning, and on public hosts a content security policy plus a framing ban (see src/lib/security-headers.ts).
+const securityHeadersMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const headers = securityHeaders(new URL(request.url).hostname, process.env["SUPABASE_URL"]);
+  for (const [name, value] of Object.entries(headers)) setResponseHeader(name, value);
+  return next();
+});
+
 // Refuses oversized request bodies before any parsing or validation (see src/lib/request-limits.ts).
 const bodyLimitMiddleware = createMiddleware().server(async ({ next, request, handlerType }) => {
   const refusal = bodyLimitRefusal(request.method, request.headers, handlerType);
@@ -69,5 +78,11 @@ const csrfMiddleware = createCsrfMiddleware({
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, environmentMiddleware, bodyLimitMiddleware, csrfMiddleware],
+  requestMiddleware: [
+    errorMiddleware,
+    securityHeadersMiddleware,
+    environmentMiddleware,
+    bodyLimitMiddleware,
+    csrfMiddleware,
+  ],
 }));

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { userErrorText } from "@/lib/server-error";
 import { evidenceQuality, fromClassified } from "@/lib/evidence";
 import { QualityBadge } from "@/components/bi/evidence";
 import { useNavigate } from "@tanstack/react-router";
@@ -164,7 +165,7 @@ function DraftCard({ d, canTrack }: { d: OppDraft; canTrack: boolean }) {
         },
       });
       if (r.error) {
-        toast.error(r.error.message);
+        toast.error(userErrorText(r.error.message));
         return;
       }
       toast.success(t("ogo.opp.trackedToast"));
@@ -312,7 +313,7 @@ function TrackedCard({ x }: { x: OrgOpportunityRow }) {
         _note: note,
       });
       if (r.error) {
-        toast.error(r.error.message);
+        toast.error(userErrorText(r.error.message));
         return;
       }
       setNote("");

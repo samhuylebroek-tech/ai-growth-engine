@@ -12,6 +12,8 @@ export const account = defineArea("account", {
       "Change plan, update your card, see invoices or cancel. Plan changes apply right away with a prorated price; after cancelling you keep access until the paid period ends.",
     "account.checkout.test": "Test mode: no real money is charged. Use card 4242 4242 4242 4242.",
     "account.checkout.notConfigured": "Online payment is not available in this version yet.",
+    "account.checkout.notOpen":
+      "Online payment is not open yet. Your current plan stays as it is; nothing is charged.",
     "account.checkout.done": "Payment received. Your plan updates within a minute.",
     "account.checkout.cancelAt": "Cancelled: access until {date}.",
     "account.checkout.renews": "Renews on {date}.",
@@ -228,6 +230,8 @@ export const account = defineArea("account", {
     "account.checkout.test":
       "Testmodus: er wordt geen echt geld afgeschreven. Gebruik kaart 4242 4242 4242 4242.",
     "account.checkout.notConfigured": "Online betalen is in deze versie nog niet beschikbaar.",
+    "account.checkout.notOpen":
+      "Online betalen is nog niet geopend. Je huidige plan blijft zoals het is; er wordt niets aangerekend.",
     "account.checkout.done": "Betaling ontvangen. Je plan wordt binnen een minuut bijgewerkt.",
     "account.checkout.cancelAt": "Opgezegd: toegang tot {date}.",
     "account.checkout.renews": "Wordt verlengd op {date}.",
@@ -448,6 +452,8 @@ export const account = defineArea("account", {
       "Mode test : aucun argent réel n’est débité. Utilisez la carte 4242 4242 4242 4242.",
     "account.checkout.notConfigured":
       "Le paiement en ligne n’est pas encore disponible dans cette version.",
+    "account.checkout.notOpen":
+      "Le paiement en ligne n’est pas encore ouvert. Votre formule actuelle reste inchangée ; rien n’est facturé.",
     "account.checkout.done": "Paiement reçu. Votre formule est mise à jour en moins d’une minute.",
     "account.checkout.cancelAt": "Résilié : accès jusqu’au {date}.",
     "account.checkout.renews": "Renouvellement le {date}.",

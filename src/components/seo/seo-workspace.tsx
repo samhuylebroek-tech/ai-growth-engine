@@ -99,6 +99,7 @@ function Seo({
         .eq("workspace_id", wsId)
         .contains("labels", ["seo"])
         .limit(500);
+      if (r.error) throw r.error;
       return new Set((r.data ?? []).map((t) => `${t.title}|${t.description.split("\n")[0]}`));
     },
   });
@@ -134,12 +135,14 @@ function Seo({
   };
   const toTask = async (f: SeoFinding) => {
     const key = taskKey(f);
-    if (existing.data?.has(key)) return;
+    // Without the list of tasks already made, a new one could be a duplicate.
+    if (!existing.data || existing.data.has(key)) return;
     const r = await supabase.from("tasks").insert({
       org_id: orgId,
       workspace_id: wsId,
       title: `SEO: ${f.message}`.slice(0, 200),
-      description: `Page: ${f.url}\nFound by the website check on ${new Date(current?.created_at ?? Date.now()).toLocaleDateString()}.`,
+      // The first line stays "Page: <url>": it is the key that prevents a second task for the same finding.
+      description: `Page: ${f.url}\n${tx("marketing.seo.taskFound", { date: new Date(current?.created_at ?? Date.now()).toLocaleDateString(tag) })}`,
       priority: f.severity === "high" ? "high" : f.severity === "medium" ? "medium" : "low",
       labels: ["seo", f.code],
       owner_id: userId,
@@ -176,6 +179,13 @@ function Seo({
 
       {audits.isLoading ? (
         <p className="text-muted-foreground">{tx("marketing.seo.loading")}</p>
+      ) : audits.error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {tx("marketing.seo.historyFailed")}{" "}
+          <Button variant="link" onClick={() => audits.refetch()}>
+            {tx("pg.retry")}
+          </Button>
+        </p>
       ) : !current ? (
         <p className="rounded-md border border-dashed border-border p-6 text-sm text-muted-foreground">
           {tx("marketing.seo.none")}

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { userErrorText } from "@/lib/server-error";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -424,7 +425,7 @@ function CreateOrganization() {
     });
     setBusy(false);
     if (error) {
-      toast.error(error.message);
+      toast.error(userErrorText(error.message));
       return;
     }
     o.setOrgId(data as string);

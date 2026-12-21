@@ -34,6 +34,8 @@ export const settings = defineArea("settings", {
     "settings.ownersNote":
       "Organization owners can administer all workspaces. Other team members need an explicit assignment.",
     "settings.members": "Members",
+    "settings.teamFailed": "Team members could not be loaded.",
+    "settings.invitesFailed": "Open invitations could not be loaded.",
     "settings.you": "You ({email})",
     "settings.remove": "Remove",
     "settings.roleFor": "Role for {name}",
@@ -95,6 +97,8 @@ export const settings = defineArea("settings", {
     "settings.ownersNote":
       "Eigenaars van de organisatie beheren alle werkruimtes. Andere teamleden hebben een expliciete toewijzing nodig.",
     "settings.members": "Leden",
+    "settings.teamFailed": "De teamleden konden niet worden geladen.",
+    "settings.invitesFailed": "De openstaande uitnodigingen konden niet worden geladen.",
     "settings.you": "Jij ({email})",
     "settings.remove": "Verwijderen",
     "settings.roleFor": "Rol van {name}",
@@ -156,6 +160,8 @@ export const settings = defineArea("settings", {
     "settings.ownersNote":
       "Les propriétaires de l’organisation gèrent tous les espaces. Les autres membres ont besoin d’une attribution explicite.",
     "settings.members": "Membres",
+    "settings.teamFailed": "Impossible de charger les membres de l’équipe.",
+    "settings.invitesFailed": "Impossible de charger les invitations en attente.",
     "settings.you": "Vous ({email})",
     "settings.remove": "Retirer",
     "settings.roleFor": "Rôle de {name}",

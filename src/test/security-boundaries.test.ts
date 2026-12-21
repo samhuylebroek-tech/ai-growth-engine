@@ -106,8 +106,18 @@ describe("security boundaries in app code", () => {
 
   it("keeps the request body limit and the environment guard installed", () => {
     const start = SRC.find((f) => f.path === "start.ts")!.text;
-    expect(start).toMatch(
-      /requestMiddleware: \[errorMiddleware, environmentMiddleware, bodyLimitMiddleware, csrfMiddleware\]/,
-    );
+    const installed = /requestMiddleware: \[([^\]]*)\]/.exec(start)?.[1] ?? "";
+    expect(
+      installed
+        .split(",")
+        .map((name) => name.trim())
+        .filter(Boolean),
+    ).toEqual([
+      "errorMiddleware",
+      "securityHeadersMiddleware",
+      "environmentMiddleware",
+      "bodyLimitMiddleware",
+      "csrfMiddleware",
+    ]);
   });
 });
