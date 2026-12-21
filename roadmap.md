@@ -7,8 +7,11 @@
 - [ ] Nieuwe productfilm in productie (stil, zonder ondertitels, volledig scherm met echte productinterface en cursor, v2-bestanden in Files); na oplevering nakijken en de eerste film vervangen.
 - [x] Getalvelden: bedragen in de ROI-module blijven leeg in plaats van 0 en nemen over wat je typt; elk getalveld in de app selecteert zijn inhoud bij aanklikken.
 - [x] ROI toont effectiviteit (extra klanten) en efficiëntie (teruggewonnen tijd) apart, effectiviteit eerst.
-- [ ] Prijsdocument: vier vaste formules Essential 39/390, Growth 89/890, Pro 179/1.790, Business 349/3.490 (100/350/900/2.000 credits). Voorstel 0110 + terugdraaistap geschreven; eigenaar antwoordde "Nog niet": niets toegepast, website toont nog de richtprijzen. Code herkent de nieuwe namen al.
-- [ ] Rest van het prijsdocument (vaste credits per actie, creditbundels, Commercial Control Center, kortingen, Founding Customer, rapportage) nog niet gebouwd; vraagt databasevoorstellen met aparte goedkeuring.
+- [ ] Definitieve commerciële strategie (vervangt het eerste prijsdocument): Essential 19/190 · 75 credits, Growth 39/390 · 250, Pro 79/790 · 750, Business 149/1.490 · 1.750; bundels 100/€9, 300/€24, 750/€49. Voorstel 0110 + terugdraaistap bijgewerkt en opnieuw ter goedkeuring voorgelegd; niets toegepast. Code herkent de nieuwe namen al.
+- [ ] Na goedkeuring: formules toepassen, Stripe-testprijzen aanmaken, prijspagina aanvullen (vergelijkingstabel, CTA per formule, "2 maanden gratis", Growth aanbevolen), alle schermen nalopen op dezelfde prijzen.
+- [ ] Vaste credits per AI-actie (1/3/5/10/15/20) in plaats van telling per antwoordlengte; creditbundels; meldingen bij 50/80/100%.
+- [ ] Commercial Control Center (overzicht, formules, prijzen, credits, klanten, correcties met reden en audit, promoties, facturen, rapporten met CSV).
+- [ ] Verplichte unit-economicsmodule: kosten per klant/functie/formule, marge met streefwaarde 80–85%, minimum 75%, kritiek 65%, waarschuwingen, simulaties; nooit automatisch wijzigen. Eerste meting: 51 aanvragen, ±€0,01 geraamde AI-kost per credit (lijstprijs, kleine steekproef).
 
 ## Actueel — nieuwe publieke website (21 dec 2026)
 
