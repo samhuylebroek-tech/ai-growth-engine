@@ -261,6 +261,7 @@ export function Integrations() {
                   canImport={importer}
                   metricsReady={tracked.data !== undefined && !tracked.isError}
                   googleReady={google.data?.google === true}
+                  googleUnknown={!google.isSuccess}
                 />
               ) : (
                 <div className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
@@ -293,9 +294,6 @@ export function Integrations() {
           </article>
         ))}
       </div>
-      {!items.length && (
-        <p className="py-10 text-sm text-muted-foreground">{tx("pages.int.noMatch")}</p>
-      )}
     </>
   );
 }

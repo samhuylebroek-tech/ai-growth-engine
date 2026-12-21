@@ -1091,7 +1091,9 @@ function Profiles({ orgId, wsId, canEdit }: { orgId: string; wsId: string; canEd
   };
   const [f, setF] = useState(empty);
   const [editing, setEditing] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const submit = async () => {
+    if (saving) return;
     if (!f.name.trim()) return void toast.error(tx("marketing.cs.pNameNeeded"));
     if (f.examples.trim() && !f.examples_authorized)
       return void toast.error(tx("marketing.cs.pAuthNeeded"));
@@ -1107,16 +1109,20 @@ function Profiles({ orgId, wsId, canEdit }: { orgId: string; wsId: string; canEd
       examples: f.examples,
       examples_authorized: f.examples_authorized,
     };
+    setSaving(true);
     const r = editing
       ? await supabase
           .from("writing_profiles")
           .update(row)
           .eq("id", editing)
           .eq("workspace_id", wsId)
+          .select("id")
       : await supabase
           .from("writing_profiles")
-          .insert({ ...row, org_id: orgId, workspace_id: wsId });
-    if (r.error) return void toast.error(tx("marketing.cs.pFailed"));
+          .insert({ ...row, org_id: orgId, workspace_id: wsId })
+          .select("id");
+    setSaving(false);
+    if (r.error || !r.data.length) return void toast.error(tx("marketing.cs.pFailed"));
     toast.success(tx("marketing.cs.pSaved"));
     setF(empty);
     setEditing(null);
@@ -1213,7 +1219,9 @@ function Profiles({ orgId, wsId, canEdit }: { orgId: string; wsId: string; canEd
             {tx("marketing.cs.p.authorized")}
           </label>
           <div className="flex gap-2">
-            <Button onClick={submit}>{tx("marketing.cs.p.save")}</Button>
+            <Button onClick={submit} disabled={saving}>
+              {tx("marketing.cs.p.save")}
+            </Button>
             {editing && (
               <Button
                 variant="ghost"

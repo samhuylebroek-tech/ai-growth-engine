@@ -199,10 +199,28 @@ function Overview({
           single={single}
         />
       )}
-      {active === "strategy" && <StrategyTab m={m} />}
-      {active === "opportunities" && <OpportunitiesTab m={m} />}
-      {active === "initiatives" && <InitiativesTab m={m} />}
-      {active === "resources" && <ResourcesTab m={m} orgId={orgId} finance={finance} />}
+      {m.intel.isError &&
+        ["strategy", "opportunities", "initiatives", "resources"].includes(active) && (
+          <div
+            role="alert"
+            className="mb-4 flex flex-wrap items-center gap-3 text-sm text-destructive"
+          >
+            <p>
+              {String((m.intel.error as Error | null)?.message ?? "").startsWith("too_many")
+                ? t("org.tooMany")
+                : t("org.loadFailed")}
+            </p>
+            <Button size="sm" variant="outline" onClick={() => m.intel.refetch()}>
+              {t("account.retry")}
+            </Button>
+          </div>
+        )}
+      {active === "strategy" && !m.intel.isError && <StrategyTab m={m} />}
+      {active === "opportunities" && !m.intel.isError && <OpportunitiesTab m={m} />}
+      {active === "initiatives" && !m.intel.isError && <InitiativesTab m={m} />}
+      {active === "resources" && !m.intel.isError && (
+        <ResourcesTab m={m} orgId={orgId} finance={finance} />
+      )}
       {active === "economics" && (
         <OrgEconomics
           orgId={orgId}

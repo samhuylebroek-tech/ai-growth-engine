@@ -402,6 +402,7 @@ export const ogo = defineArea("ogo", {
     "ogo.pending.proposals": "Resource proposals waiting: {n}",
     "ogo.pending.validated": "Validated opportunities without initiative: {n}",
     "ogo.hist.title": "Decision history",
+    "ogo.hist.other": "Organization decision",
     "ogo.hist.intro": "Organization decisions are recorded permanently and cannot be edited.",
     "ogo.hist.adminsOnly": "Only organization administrators can read the decision history.",
     "ogo.hist.failed": "The history could not be loaded.",
@@ -932,6 +933,7 @@ export const ogo = defineArea("ogo", {
     "ogo.pending.proposals": "Wachtende voorstellen voor middelen: {n}",
     "ogo.pending.validated": "Bevestigde kansen zonder initiatief: {n}",
     "ogo.hist.title": "Beslissingsgeschiedenis",
+    "ogo.hist.other": "Organisatiebeslissing",
     "ogo.hist.intro":
       "Beslissingen van de organisatie worden blijvend vastgelegd en kunnen niet gewijzigd worden.",
     "ogo.hist.adminsOnly": "Alleen organisatiebeheerders kunnen de beslissingsgeschiedenis lezen.",
@@ -1473,6 +1475,7 @@ export const ogo = defineArea("ogo", {
     "ogo.pending.proposals": "Propositions de ressources en attente : {n}",
     "ogo.pending.validated": "Opportunités validées sans initiative : {n}",
     "ogo.hist.title": "Historique des décisions",
+    "ogo.hist.other": "Décision de l’organisation",
     "ogo.hist.intro":
       "Les décisions de l’organisation sont enregistrées de façon permanente et ne peuvent pas être modifiées.",
     "ogo.hist.adminsOnly": "Seuls les administrateurs de l’organisation peuvent lire l’historique.",

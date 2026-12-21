@@ -27,7 +27,7 @@ const ROUTE: Partial<
 
 export function RisksTab({ m, open }: { m: OrgModel; open: Open }) {
   const o = useOrg();
-  const { t } = useI18n();
+  const { t, tag } = useI18n();
   const name = useNames();
   const f = useFmt();
   const admin = can(o.role, "audit.read");
@@ -139,12 +139,16 @@ export function RisksTab({ m, open }: { m: OrgModel; open: Open }) {
                 <li key={h.id} className="flex flex-wrap justify-between gap-2 py-2 text-xs">
                   <span>
                     <span className="font-medium">
-                      {key in MESSAGES.en ? t(tk(key)) : h.action}
+                      {key in MESSAGES.en ? t(tk(key)) : t("ogo.hist.other")}
                     </span>{" "}
                     · {h.actor_id === o.userId ? t("ogo.hist.you") : t("ogo.hist.someone")}
                   </span>
                   <span className="tabular-nums text-muted-foreground">
-                    {f.date(h.created_at)} {new Date(h.created_at).toISOString().slice(11, 16)} UTC
+                    {f.date(h.created_at)}{" "}
+                    {new Date(h.created_at).toLocaleTimeString(tag, {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </span>
                 </li>
               );

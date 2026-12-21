@@ -1,6 +1,7 @@
 // "What we know about your business": one line per topic with its state and what to do about it.
 // Conflicts already decided (resolve_fact_conflict) do not count as contradicting; when the decision history cannot be
 // read, every detected conflict stays contradicting, so nothing looks settled that might not be.
+import { readAllRows } from "@/lib/pagination";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -42,13 +43,18 @@ export const conflictEventsOptions = (org: string | undefined, ws: string | unde
   queryKey: ["understanding-conflict-events", org, ws] as const,
   enabled: !!org && !!ws,
   queryFn: async () => {
-    const r = await growthDb
-      .from("fact_conflict_events")
-      .select("*")
-      .eq("org_id", org!)
-      .eq("workspace_id", ws!)
-      .order("created_at", { ascending: false })
-      .limit(500);
+    const r = await readAllRows(
+      (from, to) =>
+        growthDb
+          .from("fact_conflict_events")
+          .select("*")
+          .eq("org_id", org!)
+          .eq("workspace_id", ws!)
+          .order("created_at", { ascending: false })
+          .order("id")
+          .range(from, to),
+      20000,
+    );
     if (r.error) throw r.error;
     return (r.data ?? []) as ConflictEvent[];
   },

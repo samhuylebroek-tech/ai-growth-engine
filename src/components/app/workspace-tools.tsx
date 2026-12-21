@@ -220,11 +220,11 @@ export function WorkspaceTools() {
         </PopoverTrigger>
         <PopoverContent align="end">
           <p className="mb-3 text-sm font-semibold">{t("ux.bell.title")}</p>
-          {q.isError ? (
+          {q.isError || execution.isError ? (
             <p role="alert" className="text-xs text-destructive">
               {t("ux.bell.error")}
             </p>
-          ) : count ? (
+          ) : (q.data?.approvalCount ?? 0) > 0 ? (
             <>
               <p className="text-xs text-muted-foreground">
                 {t("ux.bell.review", { n: q.data?.approvalCount ?? 0 })}
@@ -237,10 +237,10 @@ export function WorkspaceTools() {
                 </Link>
               </Button>
             </>
-          ) : (
-            <p className="text-xs text-muted-foreground">
-              {q.isLoading ? t("ux.bell.checking") : t("ux.bell.none")}
-            </p>
+          ) : q.isLoading || execution.isLoading ? (
+            <p className="text-xs text-muted-foreground">{t("ux.bell.checking")}</p>
+          ) : taskCount > 0 ? null : (
+            <p className="text-xs text-muted-foreground">{t("ux.bell.none")}</p>
           )}
           {taskCount > 0 && (
             <Button variant="link" className="mt-2 px-0" size="sm" asChild>

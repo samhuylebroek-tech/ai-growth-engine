@@ -1,6 +1,7 @@
 // Growth experiments (proposal 0079): design → review → administrator approval → schedule/run → data collection →
 // evaluation → outcome. The database decides which outcomes the recorded data supports; the screen shows the same
 // rules up front (src/lib/experiment-stats.ts) so nobody can call an early or correlational result a success.
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { userErrorText } from "@/lib/server-error";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -186,6 +187,8 @@ function Card({
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: biKey(o.org?.id, o.workspace?.id) });
     void qc.invalidateQueries({ queryKey: experimentDetailKey(o.org?.id, o.workspace?.id) });
+    void qc.invalidateQueries({ queryKey: ["execution"] });
+    void refreshGrowthJourney(qc, o.org?.id, o.workspace?.id);
   };
   async function act(action: ExperimentAction, data: Record<string, string> = {}) {
     if ((action === "pause" || action === "cancel") && !note.trim())

@@ -584,7 +584,7 @@ function CostLedger({
   canModel: boolean;
   money: (n: number, c: string) => string;
 }) {
-  const { t } = useI18n();
+  const { t, tag } = useI18n();
   const qc = useQueryClient();
   const month = new Date().toISOString().slice(0, 7);
   const [f, setF] = useState({
@@ -659,8 +659,14 @@ function CostLedger({
           {current
             ? t("ge.modelCurrent", {
                 m: t(`ge.model.${current.model}` as MessageKey),
-                d: current.effective_from,
-                r: current.margin_rate !== null ? `${Number(current.margin_rate) * 100}%` : "",
+                d: new Date(`${current.effective_from}T12:00:00`).toLocaleDateString(tag),
+                r:
+                  current.margin_rate !== null
+                    ? new Intl.NumberFormat(tag, {
+                        style: "percent",
+                        maximumFractionDigits: 2,
+                      }).format(Number(current.margin_rate))
+                    : "",
               })
             : t("ge.modelNone")}
         </p>

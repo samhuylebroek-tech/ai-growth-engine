@@ -45,6 +45,7 @@ export function useBusinessRights(ids: readonly string[]) {
             rpc.call(growthDb, "has_workspace_role", { _workspace: id, _min: "editor" }),
             rpc.call(growthDb, "has_workspace_role", { _workspace: id, _min: "member" }),
           ]);
+          for (const x of [a, e, m]) if (x.error) throw x.error;
           out[id] = { admin: !!a.data, editor: !!e.data, member: !!m.data };
         }),
       );

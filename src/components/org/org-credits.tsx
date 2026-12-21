@@ -41,7 +41,9 @@ export function CreditsSection({ orgId }: { orgId: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const num = (v: number) => v.toLocaleString(tag);
   const spec = (k: string) =>
-    k === "growth_officer" ? t("ogo.cr.businessOfficer") : known(`run.sp.${k}`, k);
+    k === "growth_officer"
+      ? t("ogo.cr.businessOfficer")
+      : known(`run.sp.${k}`, known(`ge.agent.${k}`, k));
   if (q.isLoading)
     return (
       <Section title={t("ogo.cr.title")}>

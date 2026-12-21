@@ -1,3 +1,4 @@
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { caughtErrorText } from "@/lib/server-error";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
@@ -406,6 +407,7 @@ function BasicsFlow() {
   async function saveSuggestion(index: number) {
     const suggestion = suggestions[index];
     if (!suggestion || !o.org || !o.workspace || choices[index] === "saved") return;
+    setChoices((c) => ({ ...c, [index]: "saved" }));
     const { error } = await supabase.from("business_facts").insert({
       org_id: o.org.id,
       workspace_id: o.workspace.id,
@@ -417,11 +419,17 @@ function BasicsFlow() {
       verified: false,
     });
     if (error) {
+      setChoices((c) => {
+        const next = { ...c };
+        delete next[index];
+        return next;
+      });
       toast.error(t("account.discovery.saveOpportunityFailed"));
       return;
     }
-    setChoices((c) => ({ ...c, [index]: "saved" }));
     toast.success(t("account.discovery.opportunitySaved"));
+    void qc.invalidateQueries({ queryKey: ["profile"] });
+    void refreshGrowthJourney(qc, o.org.id, o.workspace.id);
   }
   async function confirm() {
     if (!o.org || !o.workspace || busy || !editable) return;

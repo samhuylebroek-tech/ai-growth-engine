@@ -124,11 +124,12 @@ function Profile() {
     if (pending) return;
     setPending(`verify:${id}`);
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("business_facts")
         .update({ verified: true })
-        .eq("id", id);
-      if (error) toast.error(t("account.notAllowed"));
+        .eq("id", id)
+        .select("id");
+      if (error || !data.length) toast.error(t("account.notAllowed"));
       else toast.success(t("account.confirmed"));
       await refresh();
     } finally {
@@ -139,8 +140,12 @@ function Profile() {
     if (pending) return;
     setPending(`delete:${id}`);
     try {
-      const { error } = await supabase.from("business_facts").delete().eq("id", id);
-      if (error) toast.error(t("account.notAllowed"));
+      const { data, error } = await supabase
+        .from("business_facts")
+        .delete()
+        .eq("id", id)
+        .select("id");
+      if (error || !data.length) toast.error(t("account.notAllowed"));
       else toast.success(t("account.profile.deleted"));
       await refresh();
     } finally {

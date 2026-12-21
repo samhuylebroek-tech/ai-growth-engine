@@ -19,17 +19,19 @@ export const monthStartIso = (d = new Date()) =>
 function complete<T>(
   r: { data: T[] | null; error: unknown; count?: number | null },
   what: string,
+  limit = ORG_LIMIT,
 ): T[] {
   if (r.error) throw r.error;
-  if ((r.count ?? 0) > ORG_LIMIT) throw new Error(`too_many:${what}`);
+  if ((r.count ?? 0) > limit) throw new Error(`too_many:${what}`);
   return r.data ?? [];
 }
 function optional<T>(
   r: { data: T[] | null; error: unknown; count?: number | null },
   what: string,
+  limit = ORG_LIMIT,
 ): T[] | null {
   if (r.error && isNotInstalled(r.error)) return null;
-  return complete(r, what);
+  return complete(r, what, limit);
 }
 
 export function orgOverviewOptions(
@@ -252,10 +254,10 @@ export async function fetchOrgIntel(org: string, db: SupabaseClient<PendingDatab
   return {
     installed: strat !== null,
     strategies: strat ?? [],
-    opportunities: optional(opportunities, "opportunities") ?? [],
-    initiatives: optional(initiatives, "initiatives") ?? [],
-    commitments: optional(commitments, "commitments") ?? [],
-    proposals: optional(proposals, "proposals") ?? [],
+    opportunities: optional(opportunities, "opportunities", 300) ?? [],
+    initiatives: optional(initiatives, "initiatives", 200) ?? [],
+    commitments: optional(commitments, "commitments", 1000) ?? [],
+    proposals: optional(proposals, "proposals", 200) ?? [],
   };
 }
 export type OrgIntelData = Awaited<ReturnType<typeof fetchOrgIntel>>;

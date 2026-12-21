@@ -1,3 +1,4 @@
+import { userErrorText } from "@/lib/server-error";
 import { useState } from "react";
 import { PageHeader } from "@/components/app/status";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -63,14 +64,15 @@ function Seo({
   const { t: tx, tag } = useI18n();
   const site = useQuery({
     queryKey: ["seo-site", wsId],
-    queryFn: async () =>
-      (
-        await supabase
-          .from("business_profiles")
-          .select("website")
-          .eq("workspace_id", wsId)
-          .maybeSingle()
-      ).data?.website ?? "",
+    queryFn: async () => {
+      const r = await supabase
+        .from("business_profiles")
+        .select("website")
+        .eq("workspace_id", wsId)
+        .maybeSingle();
+      if (r.error) throw r.error;
+      return r.data?.website ?? "";
+    },
   });
   const audits = useQuery({
     queryKey: ["seo-audits", wsId],
@@ -122,7 +124,7 @@ function Seo({
       const r = await run({ data: { workspaceId: wsId, url: target } });
       if (!r.ok)
         return void toast.error(
-          r.error === "not_registered" ? tx("marketing.seo.notRegistered") : r.error,
+          r.error === "not_registered" ? tx("marketing.seo.notRegistered") : userErrorText(r.error),
         );
       setPicked(r.id);
       await qc.invalidateQueries({ queryKey: ["seo-audits", wsId] });

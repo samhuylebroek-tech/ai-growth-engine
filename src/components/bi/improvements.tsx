@@ -1,5 +1,6 @@
 // Continuous improvement: findings from recorded performance, improvement proposals, approval, conversion into
 // work and outcome measurement. Approved proposals become tasks; nothing changes strategies, budgets or campaigns.
+import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { userErrorText } from "@/lib/server-error";
 import { beforeAfter } from "@/lib/kpi-periods";
 import { useMemo, useState } from "react";
@@ -491,6 +492,8 @@ function ProposalCard({ p, d }: { p: ProposalRow; d: BiData }) {
     );
     setNote("");
     void qc.invalidateQueries({ queryKey: biKey(o.org?.id, o.workspace?.id) });
+    void qc.invalidateQueries({ queryKey: ["execution"] });
+    void refreshGrowthJourney(qc, o.org?.id, o.workspace?.id);
   }
   const evidence = Array.isArray(p.evidence)
     ? (p.evidence as { label?: string }[])

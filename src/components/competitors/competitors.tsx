@@ -1,3 +1,4 @@
+import { readAllRows } from "@/lib/pagination";
 import { useState } from "react";
 import { serverErrorText } from "@/lib/server-error";
 import { PageHeader } from "@/components/app/status";
@@ -112,8 +113,8 @@ function Competitors({
     qc.invalidateQueries({ queryKey: ["competitors", wsId] });
   };
   const setStatus = async (id: string, status: "active" | "archived") => {
-    const r = await supabase.from("competitors").update({ status }).eq("id", id);
-    if (r.error) return void toast.error(tx("marketing.comp.updateFailed"));
+    const r = await supabase.from("competitors").update({ status }).eq("id", id).select("id");
+    if (r.error || !r.data.length) return void toast.error(tx("marketing.comp.updateFailed"));
     qc.invalidateQueries({ queryKey: ["competitors", wsId] });
   };
 
@@ -324,46 +325,60 @@ function Observations({
   });
   const goals = useQuery({
     queryKey: ["competitor-goals", wsId],
-    queryFn: async () =>
-      (
-        await supabase
-          .from("growth_goals")
-          .select("id,title")
-          .eq("workspace_id", wsId)
-          .neq("status", "archived")
-          .limit(100)
-      ).data ?? [],
+    queryFn: async () => {
+      const r = await readAllRows(
+        (from, to) =>
+          supabase
+            .from("growth_goals")
+            .select("id,title")
+            .eq("workspace_id", wsId)
+            .neq("status", "archived")
+            .order("id")
+            .range(from, to),
+        5000,
+      );
+      if (r.error) throw r.error;
+      return r.data ?? [];
+    },
   });
   const tasks = useQuery({
     queryKey: ["competitor-tasks", wsId],
-    queryFn: async () =>
-      new Set(
-        (
-          (
-            await supabase
-              .from("tasks")
-              .select("labels")
-              .eq("workspace_id", wsId)
-              .contains("labels", ["competitor"])
-              .limit(1000)
-          ).data ?? []
-        ).flatMap((t) => t.labels),
-      ),
+    queryFn: async () => {
+      const r = await readAllRows(
+        (from, to) =>
+          supabase
+            .from("tasks")
+            .select("labels")
+            .eq("workspace_id", wsId)
+            .contains("labels", ["competitor"])
+            .order("id")
+            .range(from, to),
+        20000,
+      );
+      if (r.error) throw r.error;
+      return new Set((r.data ?? []).flatMap((t) => t.labels));
+    },
   });
   const [filter, setFilter] = useState<"all" | Review>("all");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [note, setNote] = useState("");
   const [noteBusy, setNoteBusy] = useState(false);
   const [briefBusy, setBriefBusy] = useState(false);
+  const [taskBusy, setTaskBusy] = useState(false);
   const refresh = () => qc.invalidateQueries({ queryKey: key });
   const rows = (obs.data ?? []).filter((o) => filter === "all" || o.review_status === filter);
   const update = async (id: string, patch: { review_status?: Review; goal_id?: string | null }) => {
-    const r = await supabase.from("competitor_observations").update(patch).eq("id", id);
-    if (r.error) toast.error(tx("marketing.comp.updateFailed"));
+    const r = await supabase
+      .from("competitor_observations")
+      .update(patch)
+      .eq("id", id)
+      .select("id");
+    if (r.error || !r.data.length) toast.error(tx("marketing.comp.updateFailed"));
     refresh();
   };
   const toTask = async (o: NonNullable<typeof obs.data>[number]) => {
-    if (tasks.data?.has(`obs:${o.id}`)) return;
+    if (taskBusy || !tasks.data || tasks.data.has(`obs:${o.id}`)) return;
+    setTaskBusy(true);
     const r = await supabase.from("tasks").insert({
       org_id: orgId,
       workspace_id: wsId,
@@ -377,6 +392,7 @@ function Observations({
       owner_id: userId,
       created_by: userId,
     });
+    setTaskBusy(false);
     if (r.error) return void toast.error(tx("marketing.comp.taskFailed"));
     toast.success(tx("marketing.comp.taskAdded"));
     qc.invalidateQueries({ queryKey: ["competitor-tasks", wsId] });
@@ -532,6 +548,7 @@ function Observations({
                       aria-label={tx("marketing.comp.linkGoal")}
                       className="h-8 max-w-full rounded-md border border-input bg-background px-2 text-xs"
                       value={o.goal_id ?? ""}
+                      disabled={!goals.isSuccess}
                       onChange={(e) => update(o.id, { goal_id: e.target.value || null })}
                     >
                       <option value="">{tx("marketing.comp.noGoal")}</option>
@@ -541,7 +558,12 @@ function Observations({
                         </option>
                       ))}
                     </select>
-                    <Button size="sm" variant="outline" disabled={done} onClick={() => toTask(o)}>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={done || taskBusy || !tasks.isSuccess}
+                      onClick={() => toTask(o)}
+                    >
                       <ListPlus />
                       {done ? tx("marketing.comp.taskDone") : tx("marketing.comp.createTask")}
                     </Button>

@@ -51,6 +51,7 @@ type Props = {
   canImport: boolean;
   metricsReady: boolean;
   googleReady: boolean;
+  googleUnknown?: boolean;
 };
 
 const isGoogle = (c: ReadOnlyConnector) => c === "google_analytics" || c === "search_console";
@@ -67,6 +68,7 @@ export function ReadOnlyConnection({
   canImport,
   metricsReady,
   googleReady,
+  googleUnknown = false,
 }: Props) {
   const qc = useQueryClient();
   const { t: tx, tag } = useI18n();
@@ -321,7 +323,7 @@ export function ReadOnlyConnection({
         )}
       </div>
       {isGoogle(connector) && !googleReady && canManage && (
-        <p>{tx("pages.int.googleNotConfigured")}</p>
+        <p>{googleUnknown ? tx("pages.int.googleUnknown") : tx("pages.int.googleNotConfigured")}</p>
       )}
       {open && (
         <form onSubmit={connect} className="space-y-2 rounded-md border border-border p-3">
