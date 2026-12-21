@@ -1,11 +1,13 @@
 // Caller-RLS reads for business performance intelligence. One shared query per workspace; fails closed when a
 // required read fails, so partial data is never shown as a complete overview.
+import { readAllRows } from "@/lib/pagination";
 import { newestFirst, readFactPages } from "@/lib/facts-read";
 import { supabase } from "@/integrations/supabase/client";
 import { growthDb, isNotInstalled, retryUnlessNotInstalled } from "@/lib/pending-schema";
 import type { BiData } from "@/lib/bi/view";
 
-const LIMIT = 3000;
+// Ceiling for one summed list, read completely in pages; above it the screen says so instead of undercounting.
+const LIMIT = 20000;
 export const biKey = (orgId?: string, wsId?: string) =>
   ["business-intelligence", orgId, wsId] as const;
 
@@ -48,17 +50,27 @@ export function biOptions(orgId: string | undefined, wsId: string | undefined) {
               "id,key,label,unit,currency,direction,goal_id,initiative_id,campaign_id,unit_id,channel,category,archived",
             ),
         ).limit(500),
-        sc(growthDb.from("revenue_events").select("*", { count: "exact" }))
-          .order("occurred_at", { ascending: false })
-          .limit(LIMIT),
-        sc(
-          growthDb
-            .from("attribution_touchpoints")
-            .select(
-              "id,revenue_event_id,campaign_id,initiative_id,channel,touched_at,evidence,retracted_at",
-              { count: "exact" },
-            ),
-        ).limit(LIMIT * 2),
+        readAllRows(
+          (from, to) =>
+            sc(growthDb.from("revenue_events").select("*"))
+              .order("occurred_at", { ascending: false })
+              .order("id")
+              .range(from, to),
+          LIMIT,
+        ),
+        readAllRows(
+          (from, to) =>
+            sc(
+              growthDb
+                .from("attribution_touchpoints")
+                .select(
+                  "id,revenue_event_id,campaign_id,initiative_id,channel,touched_at,evidence,retracted_at",
+                ),
+            )
+              .order("id")
+              .range(from, to),
+          LIMIT * 2,
+        ),
         sc(growthDb.from("business_units").select("id,kind,name,parent_id,archived")).limit(200),
         sc(
           supabase
@@ -84,26 +96,51 @@ export function biOptions(orgId: string | undefined, wsId: string | undefined) {
         )
           .neq("status", "archived")
           .limit(500),
-        sc(
-          growthDb
-            .from("budget_lines")
-            .select("id,goal_id,initiative_id,channel,period_month,planned,actual,currency"),
-        ).limit(LIMIT),
-        sc(
-          supabase.from("crm_deals").select("stage,value,currency,created_at,closed_at,goal_id"),
-        ).limit(LIMIT),
-        sc(
-          supabase
-            .from("tasks")
-            .select("id,title,project_id,campaign_id,status,updated_at,created_at"),
-        ).limit(LIMIT),
-        sc(
-          growthDb
-            .from("task_runs")
-            .select("id,task_id,specialist_key,status,credits_charged,created_at,finished_at"),
-        )
-          .order("created_at", { ascending: false })
-          .limit(LIMIT),
+        readAllRows(
+          (from, to) =>
+            sc(
+              growthDb
+                .from("budget_lines")
+                .select("id,goal_id,initiative_id,channel,period_month,planned,actual,currency"),
+            )
+              .order("id")
+              .range(from, to),
+          LIMIT,
+        ),
+        readAllRows(
+          (from, to) =>
+            sc(
+              supabase
+                .from("crm_deals")
+                .select("stage,value,currency,created_at,closed_at,goal_id"),
+            )
+              .order("id")
+              .range(from, to),
+          LIMIT,
+        ),
+        readAllRows(
+          (from, to) =>
+            sc(
+              supabase
+                .from("tasks")
+                .select("id,title,project_id,campaign_id,status,updated_at,created_at"),
+            )
+              .order("id")
+              .range(from, to),
+          LIMIT,
+        ),
+        readAllRows(
+          (from, to) =>
+            sc(
+              growthDb
+                .from("task_runs")
+                .select("id,task_id,specialist_key,status,credits_charged,created_at,finished_at"),
+            )
+              .order("created_at", { ascending: false })
+              .order("id")
+              .range(from, to),
+          LIMIT,
+        ),
         sc(growthDb.from("growth_experiments").select("*"))
           .order("created_at", { ascending: false })
           .limit(300),
@@ -154,8 +191,9 @@ export function biOptions(orgId: string | undefined, wsId: string | undefined) {
         connections,
       ] as R[];
       for (const r of required) if (r.error) throw r.error;
-      if ((revenue as R).count && (revenue as R).count! > LIMIT) throw new Error("too_many");
-      if ((touches as R).count && (touches as R).count! > LIMIT * 2) throw new Error("too_many");
+      if ((touches.count ?? 0) > LIMIT * 2) throw new Error("too_many");
+      for (const r of [revenue, budget, deals, tasks, runs])
+        if ((r.count ?? 0) > LIMIT) throw new Error("too_many");
       const ids = rows<{ id: string }>(initiatives as R).map((i) => i.id);
       const ops = ids.length
         ? await growthDb

@@ -1,3 +1,4 @@
+import { readAllRows } from "@/lib/pagination";
 import { queryOptions } from "@tanstack/react-query";
 import { growthDb as db, retryUnlessNotInstalled } from "@/lib/pending-schema";
 import type { Measurement } from "@/lib/performance";
@@ -47,16 +48,23 @@ export const measurementsOptions = (wsId: string) =>
     queryKey: ["performance-measurements", wsId],
     retry: retryUnlessNotInstalled,
     queryFn: async () => {
-      const r = await db
-        .from("performance_measurements")
-        .select(
-          "id,metric_id,kind,period_start,period_end,value,corrects_id,created_at,note,source",
-        )
-        .eq("workspace_id", wsId)
-        .order("period_start", { ascending: false })
-        .order("created_at", { ascending: false })
-        .limit(2000);
+      // Corrections refer to earlier rows, so the whole history is read; a cut-off would change the figures.
+      const r = await readAllRows(
+        (from, to) =>
+          db
+            .from("performance_measurements")
+            .select(
+              "id,metric_id,kind,period_start,period_end,value,corrects_id,created_at,note,source",
+            )
+            .eq("workspace_id", wsId)
+            .order("period_start", { ascending: false })
+            .order("created_at", { ascending: false })
+            .order("id")
+            .range(from, to),
+        50_000,
+      );
       if (r.error) throw r.error;
+      if ((r.count ?? 0) > 50_000) throw new Error("too_many");
       return r.data as Measurement[];
     },
   });

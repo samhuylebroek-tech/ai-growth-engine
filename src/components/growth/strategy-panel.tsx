@@ -12,11 +12,7 @@ import { Compass } from "lucide-react";
 import { toast } from "sonner";
 import { planGrowthStrategy } from "@/lib/ai.functions";
 import { strategySchema, type Strategy } from "@/lib/growth-strategy";
-import {
-  growthDb as supabase,
-  GROWTH_PLANS_NOT_INSTALLED,
-  isNotInstalled,
-} from "@/lib/pending-schema";
+import { growthDb as supabase, isNotInstalled } from "@/lib/pending-schema";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -263,7 +259,7 @@ export function StrategyPanel({
       await qc.invalidateQueries({ queryKey: ["growth-initiatives", orgId, wsId] });
       await refreshGrowthJourney(qc, orgId, wsId);
     } catch (error) {
-      toast.error(isNotInstalled(error) ? GROWTH_PLANS_NOT_INSTALLED : tr("goals.s.draftFailed"));
+      toast.error(isNotInstalled(error) ? tr("pg.notOn.plans") : tr("goals.s.draftFailed"));
     } finally {
       setCreating(false);
     }

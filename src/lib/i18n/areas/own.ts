@@ -5,6 +5,7 @@ export const own = defineArea("own", {
   en: {
     "own.loading": "Loading…",
     "own.denied": "This area requires Platform Owner access.",
+    "own.loadFailed": "The owner overview could not be loaded. Nothing was changed.",
     "own.back": "Back to app",
     "own.title": "Owner control center",
     "own.desc":
@@ -87,6 +88,7 @@ export const own = defineArea("own", {
   nl: {
     "own.loading": "Laden…",
     "own.denied": "Voor dit onderdeel is Platform Owner-toegang nodig.",
+    "own.loadFailed": "Het eigenaarsoverzicht kon niet worden geladen. Er is niets gewijzigd.",
     "own.back": "Terug naar de app",
     "own.title": "Eigenaarscentrum",
     "own.desc":
@@ -173,6 +175,7 @@ export const own = defineArea("own", {
   fr: {
     "own.loading": "Chargement…",
     "own.denied": "Cette section nécessite l'accès Platform Owner.",
+    "own.loadFailed": "La vue propriétaire n’a pas pu être chargée. Rien n’a été modifié.",
     "own.back": "Retour à l'application",
     "own.title": "Centre du propriétaire",
     "own.desc":

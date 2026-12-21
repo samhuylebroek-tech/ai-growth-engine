@@ -1,3 +1,4 @@
+import { caughtErrorText } from "@/lib/server-error";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -572,7 +573,7 @@ function BasicsFlow() {
         search: { section: "documents", ...(goalId ? { goal: goalId } : {}) },
       });
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("account.discovery.saveFailed"));
+      setError(caughtErrorText(e, t("account.discovery.saveFailed")));
     } finally {
       setBusy(false);
     }

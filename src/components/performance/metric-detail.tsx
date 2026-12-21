@@ -8,7 +8,7 @@ import { Archive, ArchiveRestore, Pencil, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { useOrg } from "@/lib/org-context";
 import { hasRole } from "@/lib/permissions";
-import { growthDb as db, isNotInstalled, PERFORMANCE_NOT_INSTALLED } from "@/lib/pending-schema";
+import { growthDb as db, isNotInstalled } from "@/lib/pending-schema";
 import {
   correctionHistory,
   effectiveMeasurements,
@@ -81,6 +81,7 @@ function Detail({
   );
   const [recording, setRecording] = useState<false | Correcting>(false);
   const [editing, setEditing] = useState(false);
+  const [archiving, setArchiving] = useState(false);
   const [kindFilter, setKindFilter] = useState<"all" | MeasurementKind>("all");
   const refresh = () => invalidatePerformance(qc, wsId);
 
@@ -88,7 +89,7 @@ function Detail({
     return (
       <PerformanceShell back>
         <div className="rounded-lg border border-warning/30 bg-warning/5 p-4 text-sm">
-          {PERFORMANCE_NOT_INSTALLED}
+          {t("pg.notOn.performance")}
         </div>
       </PerformanceShell>
     );
@@ -98,10 +99,31 @@ function Detail({
         <p className="text-sm text-muted-foreground">{t("performance.loading")}</p>
       </PerformanceShell>
     );
-  if (metrics.isError)
+  // Recorded values decide the status and history, so they must be read before anything is concluded.
+  if (metrics.isError || values.isError)
     return (
       <PerformanceShell back>
-        <p className="text-sm text-destructive">{t("performance.loadOne")}</p>
+        <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-destructive">
+          <p>{t("performance.loadOne")}</p>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              void metrics.refetch();
+              void values.refetch();
+            }}
+          >
+            {t("pg.retry")}
+          </Button>
+        </div>
+      </PerformanceShell>
+    );
+  if (values.isLoading)
+    return (
+      <PerformanceShell back>
+        <p role="status" className="text-sm text-muted-foreground">
+          {t("performance.loading")}
+        </p>
       </PerformanceShell>
     );
   if (!metric)
@@ -123,13 +145,19 @@ function Detail({
   const initiative = initiatives.data?.find((g) => g.id === metric.initiative_id);
 
   const setArchived = async (archived: boolean) => {
-    const r = await db.rpc("update_metric_definition", {
-      _metric: metric.id,
-      _patch: { archived },
-    });
-    if (r.error) return void toast.error(t("performance.updateFailed"));
-    toast.success(archived ? t("performance.archivedOk") : t("performance.restoredOk"));
-    await refresh();
+    if (archiving) return;
+    setArchiving(true);
+    try {
+      const r = await db.rpc("update_metric_definition", {
+        _metric: metric.id,
+        _patch: { archived },
+      });
+      if (r.error) return void toast.error(t("performance.updateFailed"));
+      toast.success(archived ? t("performance.archivedOk") : t("performance.restoredOk"));
+      await refresh();
+    } finally {
+      setArchiving(false);
+    }
   };
 
   return (

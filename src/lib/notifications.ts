@@ -1,3 +1,4 @@
+import type { Signal, SignalDestination } from "@/lib/signals";
 import { readableRunSummary } from "@/lib/command-center";
 import type { Task } from "@/lib/execution";
 export type NoticeKind =
@@ -7,7 +8,8 @@ export type NoticeKind =
   | "run_failed"
   | "run_done"
   | "document_failed"
-  | "connection_failed";
+  | "connection_failed"
+  | "signal";
 /** `title`/`detail` are English fallbacks; screens translate from `kind`, `subject` (agent or connector key),
  * `date` and `text` (the run's own readable summary or error), so every language shows the same notice. */
 export type Notice = {
@@ -20,8 +22,34 @@ export type Notice = {
   detail: string;
   severity: "urgent" | "attention" | "info";
   time: string;
-  to: "/app/tasks" | "/app/approvals" | "/app/activity" | "/app/documents" | "/app/integrations";
+  to:
+    | "/app/tasks"
+    | "/app/approvals"
+    | "/app/activity"
+    | "/app/documents"
+    | "/app/integrations"
+    | SignalDestination;
 };
+
+/**
+ * Urgent business warnings (budget over plan, goal behind, stalled work…) as notices, from the same rule-based
+ * signals Home shows. The id carries the signal's own id, so a warning marked as read returns only when the
+ * underlying record changes. `subject` is the signal code; the screen translates it.
+ */
+export function signalNotices(signals: Signal[]): Notice[] {
+  return signals
+    .filter((s) => s.urgency === "high")
+    .map((s) => ({
+      id: `signal:${s.id}`,
+      kind: "signal" as const,
+      subject: s.code,
+      title: s.code,
+      detail: "",
+      severity: s.impact === "high" ? ("urgent" as const) : ("attention" as const),
+      time: "",
+      to: s.to,
+    }));
+}
 type Run = {
   id: string;
   agent_key: string;

@@ -639,10 +639,31 @@ function Overview() {
                     to="/app/onboarding"
                   />
                 )}
-                {!attention && (
+                {/* "Nothing needs attention" is only true once tasks, runs and sources were actually read. */}
+                {!attention && execution.isSuccess && work.isSuccess && (
                   <div className="flex items-center gap-2 py-2 text-sm text-muted-foreground">
                     <Check className="h-4 w-4 text-success" />
                     {t("home.nothing")}
+                  </div>
+                )}
+                {(execution.isLoading || work.isLoading) && (
+                  <p role="status" className="py-2 text-sm text-muted-foreground">
+                    {t("home.loading")}
+                  </p>
+                )}
+                {(execution.isError || work.isError) && (
+                  <div role="alert" className="flex flex-wrap items-center gap-2 py-2 text-sm">
+                    <span className="text-destructive">{t("home.attentionUnknown")}</span>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        void execution.refetch();
+                        void work.refetch();
+                      }}
+                    >
+                      {t("home.retry")}
+                    </Button>
                   </div>
                 )}
                 {d.approvalCount > 3 && (

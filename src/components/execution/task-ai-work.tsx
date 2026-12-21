@@ -1,3 +1,4 @@
+import { caughtErrorText } from "@/lib/server-error";
 import { Link } from "@tanstack/react-router";
 import { AiMarkdown } from "@/components/ai/ai-markdown";
 import { SPECIALIST_INTEGRATIONS } from "@/lib/integrations/catalog";
@@ -156,7 +157,7 @@ export function TaskAIWork({
       if (ok) toast.success(ok);
       await refresh();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : t("run.failedAction"));
+      toast.error(caughtErrorText(e, t("run.failedAction")));
     } finally {
       setBusy(false);
     }
@@ -187,7 +188,7 @@ export function TaskAIWork({
       if (row.status === "queued") await startRun(row.id);
       else toast.message(t("run.waitingApproval"));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : t("run.failedAction"));
+      toast.error(caughtErrorText(e, t("run.failedAction")));
     } finally {
       setBusy(false);
       await refresh();
@@ -217,7 +218,7 @@ export function TaskAIWork({
               try {
                 await startRun(runId ?? "");
               } catch (e) {
-                toast.error(e instanceof Error ? e.message : t("run.failedAction"));
+                toast.error(caughtErrorText(e, t("run.failedAction")));
               } finally {
                 setBusy(false);
                 await refresh();

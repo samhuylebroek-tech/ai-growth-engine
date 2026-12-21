@@ -53,6 +53,7 @@ export const account = defineArea("account", {
     "account.billing.feature.client_orgs": "Client organizations",
     "account.billing.feature.ai_assistant": "Nova",
     "account.billing.feature.approvals": "Approval center",
+    "account.billing.feature.other": "Other plan feature",
     "account.billing.trialEnds": "Trial ends {date}",
     "account.billing.included": "{count} included per period",
     "account.billing.credits": "{count} credits",
@@ -216,6 +217,7 @@ export const account = defineArea("account", {
     "account.billing.reason.purchase": "purchase",
     "account.billing.reason.adjustment": "adjustment",
     "account.billing.reason.refund": "returned to balance",
+    "account.billing.reason.other": "other change",
   },
   nl: {
     "account.checkout.choose": "Kies {plan}",
@@ -272,6 +274,7 @@ export const account = defineArea("account", {
     "account.billing.feature.client_orgs": "Klantorganisaties",
     "account.billing.feature.ai_assistant": "Nova",
     "account.billing.feature.approvals": "Goedkeuringscentrum",
+    "account.billing.feature.other": "Ander onderdeel van het abonnement",
     "account.billing.trialEnds": "Proefperiode eindigt op {date}",
     "account.billing.included": "{count} inbegrepen per periode",
     "account.billing.credits": "{count} credits",
@@ -437,6 +440,7 @@ export const account = defineArea("account", {
     "account.billing.reason.purchase": "aankoop",
     "account.billing.reason.adjustment": "correctie",
     "account.billing.reason.refund": "teruggezet op saldo",
+    "account.billing.reason.other": "andere wijziging",
   },
   fr: {
     "account.checkout.choose": "Choisir {plan}",
@@ -495,6 +499,7 @@ export const account = defineArea("account", {
     "account.billing.feature.client_orgs": "Organisations clientes",
     "account.billing.feature.ai_assistant": "Nova",
     "account.billing.feature.approvals": "Centre d’approbation",
+    "account.billing.feature.other": "Autre élément de l’abonnement",
     "account.billing.trialEnds": "Fin de l’essai le {date}",
     "account.billing.included": "{count} inclus par période",
     "account.billing.credits": "{count} crédits",
@@ -661,5 +666,6 @@ export const account = defineArea("account", {
     "account.billing.reason.purchase": "achat",
     "account.billing.reason.adjustment": "ajustement",
     "account.billing.reason.refund": "remis au solde",
+    "account.billing.reason.other": "autre modification",
   },
 });

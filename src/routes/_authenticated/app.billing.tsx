@@ -1,8 +1,9 @@
+import { readAllRows } from "@/lib/pagination";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { MESSAGES, translate, type MessageKey } from "@/lib/i18n/messages";
 import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -53,6 +54,7 @@ function Billing() {
         const grant = await supabase.rpc("ensure_monthly_credit_grant", { _org: orgId });
         if (grant.error) throw grant.error;
       }
+      const since = new Date(Date.now() - 30 * 864e5).toISOString();
       const [sub, bal, ledger, usage, plans, ents, bp] = await Promise.all([
         supabase.from("subscriptions").select("*").eq("org_id", orgId!).maybeSingle(),
         supabase.rpc("credit_balance", { _org: orgId! }),
@@ -62,18 +64,26 @@ function Billing() {
           .eq("org_id", orgId!)
           .order("created_at", { ascending: false })
           .limit(25),
-        supabase
-          .from("ai_usage_events")
-          .select("credits_charged,created_at")
-          .eq("org_id", orgId!)
-          .gte("created_at", new Date(Date.now() - 30 * 864e5).toISOString()),
+        // Summed and counted, so read completely instead of stopping at the first 1,000 calls.
+        readAllRows(
+          (from, to) =>
+            supabase
+              .from("ai_usage_events")
+              .select("credits_charged,created_at")
+              .eq("org_id", orgId!)
+              .gte("created_at", since)
+              .order("id")
+              .range(from, to),
+          100_000,
+        ),
         supabase.from("plans").select("*").order("tier"),
         supabase.from("plan_entitlements").select("*"),
         can(o.role, "billing.manage")
           ? supabase.from("billing_profiles").select("*").eq("org_id", orgId!).maybeSingle()
-          : Promise.resolve({ data: null }),
+          : Promise.resolve({ data: null, error: null }),
       ]);
-      for (const result of [sub, bal, ledger, usage, plans, ents])
+      // Billing details are included: an unread profile shown as empty could be saved over the stored one.
+      for (const result of [sub, bal, ledger, usage, plans, ents, bp])
         if (result.error) throw result.error;
       return {
         sub: sub.data as (NonNullable<typeof sub.data> & StripeSubFields) | null,
@@ -157,7 +167,7 @@ function Billing() {
                   <span>
                     {e.feature_key in FEATURE_LABEL
                       ? t(FEATURE_LABEL[e.feature_key as keyof typeof FEATURE_LABEL])
-                      : e.feature_key}
+                      : t("account.billing.feature.other")}
                   </span>
                   <span className="text-muted-foreground">
                     {e.limit_value === null ? t("account.billing.unlimited") : e.limit_value}
@@ -239,7 +249,7 @@ function Billing() {
                   {new Date(l.created_at).toLocaleString(tag)} ·{" "}
                   {`account.billing.reason.${l.reason}` in MESSAGES.en
                     ? t(`account.billing.reason.${l.reason}` as MessageKey)
-                    : l.reason.replace("_", " ")}
+                    : t("account.billing.reason.other")}
                 </span>
                 <span className={l.delta > 0 ? "text-success" : ""}>
                   {l.delta > 0 ? "+" : ""}
@@ -273,17 +283,28 @@ function BillingProfile({
     vat_id: initial?.vat_id ?? "",
     address: initial?.address ?? "",
   });
+  const qc = useQueryClient();
+  const [saving, setSaving] = useState(false);
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    const { error } = await supabase.from("billing_profiles").upsert({
-      org_id: orgId,
-      legal_name: f.legal_name || null,
-      country: f.country.toUpperCase().slice(0, 2) || null,
-      vat_id: f.vat_id || null,
-      address: f.address || null,
-    });
-    if (error) toast.error(t("account.billing.saveFailed"));
-    else toast.success(t("account.billing.saved"));
+    if (saving) return;
+    setSaving(true);
+    try {
+      const { error } = await supabase.from("billing_profiles").upsert({
+        org_id: orgId,
+        legal_name: f.legal_name || null,
+        country: f.country.toUpperCase().slice(0, 2) || null,
+        vat_id: f.vat_id || null,
+        address: f.address || null,
+      });
+      if (error) toast.error(t("account.billing.saveFailed"));
+      else {
+        toast.success(t("account.billing.saved"));
+        await qc.invalidateQueries({ queryKey: ["billing", orgId] });
+      }
+    } finally {
+      setSaving(false);
+    }
   }
   return (
     <>
@@ -331,7 +352,9 @@ function BillingProfile({
           />
         </div>
         <div>
-          <Button size="sm">{t("account.billing.save")}</Button>
+          <Button size="sm" disabled={saving}>
+            {t("account.billing.save")}
+          </Button>
         </div>
       </form>
     </>

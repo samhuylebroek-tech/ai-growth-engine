@@ -66,9 +66,14 @@ export function BiState({
     );
   if (q.isError || !q.data)
     return (
-      <p role="alert" className="text-sm text-destructive">
-        {(q.error as Error | null)?.message === "too_many" ? t("bi.tooMany") : t("bi.loadFailed")}
-      </p>
+      <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-destructive">
+        <p>
+          {(q.error as Error | null)?.message === "too_many" ? t("bi.tooMany") : t("bi.loadFailed")}
+        </p>
+        <Button size="sm" variant="outline" onClick={() => q.refetch()}>
+          {t("pg.retry")}
+        </Button>
+      </div>
     );
   return <>{children(q.data)}</>;
 }

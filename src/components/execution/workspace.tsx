@@ -1,5 +1,5 @@
 import { campaignHealth } from "@/lib/campaign-health";
-import { userErrorText } from "@/lib/server-error";
+import { caughtErrorText, userErrorText } from "@/lib/server-error";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { CampaignContent } from "@/components/execution/campaign-content";
 import { CampaignTimeline } from "@/components/execution/campaign-timeline";
@@ -341,7 +341,7 @@ export function ExecutionWorkspace({
       if (r.error) throw r.error;
       await refresh();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : tx("work.statusFailed"));
+      toast.error(caughtErrorText(e, tx("work.statusFailed")));
     }
   }
   function close() {
@@ -1205,7 +1205,7 @@ export function WorkForm({
       toast.success(item ? tx("work.updated") : tx("work.created"));
       onSaved();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : tx("work.saveFailed"));
+      toast.error(caughtErrorText(e, tx("work.saveFailed")));
     } finally {
       setBusy(false);
     }
@@ -1449,19 +1449,21 @@ function WorkDetails({
       setDeadline("");
       await refresh();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : tx("work.addFailed"));
+      toast.error(caughtErrorText(e, tx("work.addFailed")));
     } finally {
       setBusy(false);
     }
   }
   async function remove(n: Note) {
+    // The database removes nothing, without an error, when this person may not delete the note: check what went.
     const r = await supabase
       .from("execution_notes")
       .delete()
       .eq("id", n.id)
       .eq("org_id", o.org?.id ?? "")
-      .eq("workspace_id", o.workspace?.id ?? "");
-    if (r.error) toast.error(userErrorText(r.error.message));
+      .eq("workspace_id", o.workspace?.id ?? "")
+      .select("id");
+    if (r.error || !r.data?.length) toast.error(userErrorText(r.error?.message));
     else await refresh();
   }
   async function upload(file: File) {
@@ -1877,16 +1879,17 @@ function WorkDetails({
                   {q.data?.members.find((m) => m.user_id === n.user_id)?.display_name ??
                     tx("work.teammate")}
                 </span>
-                {editable && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={tx("work.removeTeam")}
-                    onClick={() => remove(n)}
-                  >
-                    <X />
-                  </Button>
-                )}
+                {editable &&
+                  (n.created_by === o.userId || can(o.workspaceRole, "members.manage")) && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={tx("work.removeTeam")}
+                      onClick={() => remove(n)}
+                    >
+                      <X />
+                    </Button>
+                  )}
               </div>
             ))}
           {editable && (
@@ -1997,16 +2000,17 @@ function WorkDetails({
                     : tx("work.noScheduled")}{" "}
                   · {tx("work.draftNotPublished")}
                 </p>
-                {editable && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={tx("work.removeContent", { t: n.title })}
-                    onClick={() => remove(n)}
-                  >
-                    <Trash2 />
-                  </Button>
-                )}
+                {editable &&
+                  (n.created_by === o.userId || can(o.workspaceRole, "members.manage")) && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={tx("work.removeContent", { t: n.title })}
+                      onClick={() => remove(n)}
+                    >
+                      <Trash2 />
+                    </Button>
+                  )}
               </article>
             ))}
           {editable && (
@@ -2057,16 +2061,17 @@ function WorkDetails({
                   {q.data?.tasks.find((t) => t.id === n.related_id)?.title} ·{" "}
                   {lbl(q.data?.tasks.find((t) => t.id === n.related_id)?.status ?? "")}
                 </p>
-                {editable && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={tx("work.removeDependency")}
-                    onClick={() => remove(n)}
-                  >
-                    <X />
-                  </Button>
-                )}
+                {editable &&
+                  (n.created_by === o.userId || can(o.workspaceRole, "members.manage")) && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={tx("work.removeDependency")}
+                      onClick={() => remove(n)}
+                    >
+                      <X />
+                    </Button>
+                  )}
               </div>
             ))}
           {editable && (

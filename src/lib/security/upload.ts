@@ -13,13 +13,14 @@ export function validateUpload(
   name: string,
   mime: string,
   size: number,
-): { ok: true } | { ok: false; reason: string } {
+): { ok: true } | { ok: false; reason: string; code: "type" | "empty" | "tooLarge" } {
   const ext = name.split(".").pop()?.toLowerCase() ?? "";
-  if (!EXT_OK.includes(ext)) return { ok: false, reason: "File type not supported" };
+  if (!EXT_OK.includes(ext)) return { ok: false, reason: "File type not supported", code: "type" };
   if (mime && !ALLOWED_UPLOADS[mime] && !(ext === "md" || ext === "csv"))
-    return { ok: false, reason: "File type not supported" };
-  if (size <= 0) return { ok: false, reason: "File is empty" };
-  if (size > MAX_UPLOAD_BYTES) return { ok: false, reason: "File is larger than 20 MB" };
+    return { ok: false, reason: "File type not supported", code: "type" };
+  if (size <= 0) return { ok: false, reason: "File is empty", code: "empty" };
+  if (size > MAX_UPLOAD_BYTES)
+    return { ok: false, reason: "File is larger than 20 MB", code: "tooLarge" };
   return { ok: true };
 }
 

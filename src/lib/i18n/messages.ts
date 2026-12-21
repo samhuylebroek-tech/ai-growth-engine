@@ -239,6 +239,8 @@ const en = {
   "home.loading": "Preparing your business overview…",
   "home.loadError": "Business status could not load.",
   "home.retry": "Retry status",
+  "home.attentionUnknown":
+    "Tasks and connections could not be read, so it is not known whether something needs attention.",
   // signals
   "signals.eyebrow": "Detected from your records · no AI credits used",
   "signals.title": "Next best actions",
@@ -619,6 +621,8 @@ const nl: Dictionary = {
   "home.loading": "Je bedrijfsoverzicht wordt klaargezet…",
   "home.loadError": "De bedrijfsstatus kon niet laden.",
   "home.retry": "Opnieuw proberen",
+  "home.attentionUnknown":
+    "Taken en koppelingen konden niet worden gelezen; het is dus niet bekend of iets aandacht vraagt.",
   "signals.eyebrow": "Afgeleid uit je gegevens · kost geen AI-tegoed",
   "signals.title": "Beste volgende stappen",
   "signals.fix": "Eerst oppakken — signalen in je gegevens",
@@ -1000,6 +1004,8 @@ const fr: Dictionary = {
   "home.loading": "Préparation de votre aperçu…",
   "home.loadError": "L’état de l’entreprise n’a pas pu être chargé.",
   "home.retry": "Réessayer",
+  "home.attentionUnknown":
+    "Les tâches et connexions n’ont pas pu être lues ; on ne sait donc pas si quelque chose demande votre attention.",
   "signals.eyebrow": "Déduit de vos données · sans crédits IA",
   "signals.title": "Prochaines actions",
   "signals.fix": "D'abord — signaux dans vos données",

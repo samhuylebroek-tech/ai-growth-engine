@@ -398,7 +398,7 @@ function Shell() {
           <Outlet />
         </div>
         <NovaPanel
-          key={`${o.org?.id}/${o.workspace?.id}`}
+          key={`nova:${o.org?.id}/${o.workspace?.id}`}
           open={nova}
           onOpenChange={setNova}
           domain={domain?.domain}

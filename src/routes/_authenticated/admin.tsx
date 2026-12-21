@@ -31,10 +31,21 @@ function Admin() {
   const { t, tag } = useI18n();
   const q = useQuery({ queryKey: ["owner"], queryFn: () => fn() });
   const [grant, setGrant] = useState<Record<string, string>>({});
+  const [granting, setGranting] = useState<string | null>(null);
   if (q.isLoading)
     return <div className="p-10 text-sm text-muted-foreground">{t("own.loading")}</div>;
   if (q.data && !q.data.ok && q.data.error === "mfa_required")
     return <MfaChallenge onVerified={() => qc.invalidateQueries({ queryKey: ["owner"] })} />;
+  // A failed read is not a refusal: say so and offer a retry instead of "no access".
+  if (q.isError)
+    return (
+      <div className="p-10" role="alert">
+        <p className="text-sm">{t("own.loadFailed")}</p>
+        <Button className="mt-3" size="sm" variant="outline" onClick={() => q.refetch()}>
+          {t("pg.retry")}
+        </Button>
+      </div>
+    );
   if (!q.data?.ok)
     return (
       <div className="p-10">
@@ -68,16 +79,23 @@ function Admin() {
   }
   async function grantCredits(orgId: string) {
     const n = parseInt(grant[orgId] ?? "", 10);
-    if (!n) return;
-    const { error } = await supabase.rpc("admin_grant_credits", {
-      _org: orgId,
-      _amount: n,
-      _note: "owner center",
-    });
-    if (error) toast.error(t("own.notAllowed"));
-    else {
-      toast.success(t("own.creditsAdjusted"));
-      setGrant({ ...grant, [orgId]: "" });
+    // One grant at a time: a second click while saving would add the credits twice.
+    if (!n || granting) return;
+    setGranting(orgId);
+    try {
+      const { error } = await supabase.rpc("admin_grant_credits", {
+        _org: orgId,
+        _amount: n,
+        _note: "owner center",
+      });
+      if (error) toast.error(t("own.notAllowed"));
+      else {
+        toast.success(t("own.creditsAdjusted"));
+        setGrant((g) => ({ ...g, [orgId]: "" }));
+        await qc.invalidateQueries({ queryKey: ["owner"] });
+      }
+    } finally {
+      setGranting(null);
     }
   }
   return (
@@ -169,7 +187,12 @@ function Admin() {
                       value={grant[r.id] ?? ""}
                       onChange={(e) => setGrant({ ...grant, [r.id]: e.target.value })}
                     />
-                    <Button size="sm" variant="outline" onClick={() => grantCredits(r.id)}>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={granting !== null}
+                      onClick={() => grantCredits(r.id)}
+                    >
                       {t("own.apply")}
                     </Button>
                   </div>

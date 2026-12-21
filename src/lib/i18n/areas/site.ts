@@ -8,7 +8,7 @@ export const site = defineArea("site", {
     "site.kicker": "Your marketing partner",
     "site.promise": "More visibility. More enquiries. More sales.",
     "site.intro":
-      "Save hours every week on marketing, social media and customer follow-up. Nova prepares everything in plain language; nothing goes out without your approval.",
+      "Spend less time on marketing, social media and customer follow-up. Nova prepares everything in plain language; nothing goes out without your approval.",
     "site.cta": "Prepare your first campaign",
     "site.see": "See a campaign take shape",
     "site.nav.work": "How it helps",
@@ -107,7 +107,7 @@ export const site = defineArea("site", {
     "site.kicker": "Jouw marketingpartner",
     "site.promise": "Meer zichtbaarheid. Meer aanvragen. Meer verkopen.",
     "site.intro":
-      "Bespaar elke week uren aan marketing, sociale media en klantopvolging. Nova zet alles klaar in gewone taal; er gaat niets de deur uit zonder jouw akkoord.",
+      "Minder tijd kwijt aan marketing, sociale media en klantopvolging. Nova zet alles klaar in gewone taal; er gaat niets de deur uit zonder jouw akkoord.",
     "site.cta": "Bereid je eerste campagne voor",
     "site.see": "Bekijk hoe een campagne ontstaat",
     "site.nav.work": "Hoe het helpt",
@@ -207,7 +207,7 @@ export const site = defineArea("site", {
     "site.kicker": "Votre partenaire marketing",
     "site.promise": "Plus de visibilité. Plus de demandes. Plus de ventes.",
     "site.intro":
-      "Gagnez des heures chaque semaine sur le marketing, les réseaux sociaux et le suivi client. Nova prépare tout en langage simple ; rien ne part sans votre accord.",
+      "Passez moins de temps sur le marketing, les réseaux sociaux et le suivi client. Nova prépare tout en langage simple ; rien ne part sans votre accord.",
     "site.cta": "Préparez votre première campagne",
     "site.see": "Découvrez une campagne étape par étape",
     "site.nav.work": "Comment ça aide",

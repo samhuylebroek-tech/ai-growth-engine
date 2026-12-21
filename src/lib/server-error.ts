@@ -19,3 +19,17 @@ export function userErrorText(message: string | null | undefined): string {
   if (raw) console.error(`[save failed] ${raw}`);
   return translate(readLocale(), "pg.actionFailed");
 }
+
+/**
+ * Text for a caught failure. A database refusal (it carries a code and details) is technical English, so the
+ * screen's own translated sentence is shown and the detail goes to the console; a server-function message is
+ * already written for the customer and only gets its known refusals translated.
+ */
+export function caughtErrorText(error: unknown, fallback: string): string {
+  if (error && typeof error === "object" && "code" in error && "details" in error) {
+    const message = (error as { message?: unknown }).message;
+    console.error(`[action failed] ${typeof message === "string" ? message : "database error"}`);
+    return fallback;
+  }
+  return error instanceof Error && error.message ? serverErrorText(error.message) : fallback;
+}

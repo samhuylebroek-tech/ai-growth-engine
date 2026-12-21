@@ -519,6 +519,10 @@ function client(
           selected = selected.slice(0, n);
           return q;
         },
+        range(from: number, to: number) {
+          selected = selected.slice(from, to + 1);
+          return q;
+        },
         maybeSingle() {
           return Promise.resolve({ data: error ? null : (selected[0] ?? null), error });
         },
@@ -834,6 +838,7 @@ describe("unified business context — missing, empty, denied and oversized data
             eq: () => failing,
             order: () => failing,
             limit: () => failing,
+            range: () => failing,
             then: (resolve: (v: unknown) => unknown) =>
               Promise.resolve({ data: null, error: { code: "42703" } }).then(resolve),
           };

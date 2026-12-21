@@ -17,6 +17,26 @@ export const Route = createFileRoute("/_authenticated/app/agents")({
   component: Agents,
 });
 
+// Where each specialist's work is done, so "Open workspace" never leads back to this same page.
+type SpecialistScreen =
+  | "/app/intelligence"
+  | "/app/competitors"
+  | "/app/seo"
+  | "/app/content"
+  | "/app/campaigns"
+  | "/app/pipeline";
+const SPECIALIST_SCREEN: Record<string, SpecialistScreen | undefined> = {
+  market_research: "/app/intelligence",
+  competitor_intel: "/app/competitors",
+  marketing_strategy: "/app/intelligence",
+  seo: "/app/seo",
+  content: "/app/content",
+  social: "/app/content",
+  advertising: "/app/campaigns",
+  crm: "/app/pipeline",
+  email: "/app/content",
+};
+
 function Agents() {
   const { t: tx } = useI18n();
   const t = tx as (k: string) => string;
@@ -54,7 +74,7 @@ function Agents() {
                       ? "/app/growth-officer"
                       : a.key === "business_intelligence"
                         ? "/app/onboarding"
-                        : "/app/agents"
+                        : (SPECIALIST_SCREEN[a.key] ?? "/app/growth-officer")
                   }
                 >
                   {t(

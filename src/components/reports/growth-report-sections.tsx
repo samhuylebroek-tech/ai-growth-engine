@@ -1,6 +1,7 @@
 // Initiative, strategy and recommendation-learning report sections (Phase 9). Reads under the caller's RLS; money comes
 // from the shared Growth economics data and rollup, so these sections show the same amounts as that page. A required
 // read that fails hides the section instead of showing partial figures as complete.
+import { readAllRows } from "@/lib/pagination";
 import { FigureLabel } from "@/components/ai/evidence";
 import type { FigureId } from "@/lib/report-claims";
 import { useQuery } from "@tanstack/react-query";
@@ -340,14 +341,17 @@ function LearningSection(s: Shared) {
   const props = useQuery({
     queryKey: ["growth-report-proposals", s.orgId, s.wsId],
     queryFn: async () => {
-      const r = await growthDb
-        .from("optimization_proposals")
-        .select("id,status,outcome,created_at,decided_at,measured_at,campaign_id,category", {
-          count: "exact",
-        })
-        .eq("org_id", s.orgId)
-        .eq("workspace_id", s.wsId)
-        .limit(5000);
+      const r = await readAllRows(
+        (from, to) =>
+          growthDb
+            .from("optimization_proposals")
+            .select("id,status,outcome,created_at,decided_at,measured_at,campaign_id,category")
+            .eq("org_id", s.orgId)
+            .eq("workspace_id", s.wsId)
+            .order("id")
+            .range(from, to),
+        5000,
+      );
       if (r.error) throw r.error;
       if ((r.count ?? 0) > 5000) throw new Error("too_many");
       return (r.data ?? []) as LProposal[];

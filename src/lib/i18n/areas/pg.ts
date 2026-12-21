@@ -19,6 +19,10 @@ export const pg = defineArea("pg", {
     "pg.act.failed": "Activity could not load.",
     "pg.retry": "Retry",
     "pg.actionFailed": "That did not work. Nothing was changed; try again.",
+    "pg.notOn.plans":
+      "Growth plans are not switched on for this business yet. Goals, budget, strategies and work keep working as usual.",
+    "pg.notOn.performance":
+      "Performance tracking is not switched on for this business yet. Goals, budget and work keep working as usual.",
     "pg.act.details": "View details",
     "pg.act.detailsFor": "View {t} details",
     "pg.act.openSaved": "Open saved conversations",
@@ -45,6 +49,8 @@ export const pg = defineArea("pg", {
     "pg.not.f.urgent": "Needs attention",
     "pg.not.f.all": "All",
     "pg.not.failed": "Notifications could not load.",
+    "pg.not.signalsFailed":
+      "Business warnings (budget, goals, results) could not be checked right now.",
     "pg.not.loading": "Loading notifications…",
     "pg.not.read": "Read",
     "pg.not.markOne": "Mark {t} read",
@@ -88,6 +94,9 @@ export const pg = defineArea("pg", {
     "pg.doc.downloadFailed": "Could not download document.",
     "pg.doc.confirmDelete": "Delete {n}?",
     "pg.doc.notAllowed": "Not allowed",
+    "pg.doc.invalid.type": "{n}: this file type is not supported.",
+    "pg.doc.invalid.empty": "{n}: the file is empty.",
+    "pg.doc.invalid.tooLarge": "{n}: the file is larger than 20 MB.",
     "pg.doc.cleanup": "Document removed from the list; stored file cleanup could not finish.",
     "pg.mod.title": "Growth areas",
     "pg.mod.intro": "Your business priorities, brought together.",
@@ -138,6 +147,10 @@ export const pg = defineArea("pg", {
     "pg.act.failed": "De activiteit kon niet laden.",
     "pg.retry": "Opnieuw",
     "pg.actionFailed": "Dat is niet gelukt. Er is niets gewijzigd; probeer opnieuw.",
+    "pg.notOn.plans":
+      "Groeiplannen staan voor dit bedrijf nog niet aan. Doelen, budget, strategieën en werk blijven gewoon werken.",
+    "pg.notOn.performance":
+      "Resultaatmeting staat voor dit bedrijf nog niet aan. Doelen, budget en werk blijven gewoon werken.",
     "pg.act.details": "Details bekijken",
     "pg.act.detailsFor": "Details van {t} bekijken",
     "pg.act.openSaved": "Opgeslagen gesprekken openen",
@@ -165,6 +178,8 @@ export const pg = defineArea("pg", {
     "pg.not.f.urgent": "Vraagt aandacht",
     "pg.not.f.all": "Alle",
     "pg.not.failed": "De meldingen konden niet laden.",
+    "pg.not.signalsFailed":
+      "Bedrijfswaarschuwingen (budget, doelen, resultaten) konden nu niet worden gecontroleerd.",
     "pg.not.loading": "Meldingen laden…",
     "pg.not.read": "Gelezen",
     "pg.not.markOne": "{t} als gelezen markeren",
@@ -208,6 +223,9 @@ export const pg = defineArea("pg", {
     "pg.doc.downloadFailed": "Het document kon niet worden gedownload.",
     "pg.doc.confirmDelete": "{n} verwijderen?",
     "pg.doc.notAllowed": "Niet toegestaan",
+    "pg.doc.invalid.type": "{n}: dit bestandstype wordt niet ondersteund.",
+    "pg.doc.invalid.empty": "{n}: het bestand is leeg.",
+    "pg.doc.invalid.tooLarge": "{n}: het bestand is groter dan 20 MB.",
     "pg.doc.cleanup":
       "Document uit de lijst verwijderd; het opgeslagen bestand kon niet volledig worden opgeruimd.",
     "pg.mod.title": "Groeidomeinen",
@@ -260,6 +278,10 @@ export const pg = defineArea("pg", {
     "pg.act.failed": "L'activité n'a pas pu être chargée.",
     "pg.retry": "Réessayer",
     "pg.actionFailed": "Cela n’a pas fonctionné. Rien n’a été modifié ; réessayez.",
+    "pg.notOn.plans":
+      "Les plans de croissance ne sont pas encore activés pour cette entreprise. Les objectifs, le budget, les stratégies et le travail continuent de fonctionner.",
+    "pg.notOn.performance":
+      "Le suivi des résultats n’est pas encore activé pour cette entreprise. Les objectifs, le budget et le travail continuent de fonctionner.",
     "pg.act.details": "Voir les détails",
     "pg.act.detailsFor": "Voir les détails de {t}",
     "pg.act.openSaved": "Ouvrir les conversations enregistrées",
@@ -287,6 +309,8 @@ export const pg = defineArea("pg", {
     "pg.not.f.urgent": "À traiter",
     "pg.not.f.all": "Toutes",
     "pg.not.failed": "Les notifications n'ont pas pu être chargées.",
+    "pg.not.signalsFailed":
+      "Les alertes de l’entreprise (budget, objectifs, résultats) n’ont pas pu être vérifiées pour le moment.",
     "pg.not.loading": "Chargement des notifications…",
     "pg.not.read": "Lue",
     "pg.not.markOne": "Marquer {t} comme lue",
@@ -332,6 +356,9 @@ export const pg = defineArea("pg", {
     "pg.doc.downloadFailed": "Le document n'a pas pu être téléchargé.",
     "pg.doc.confirmDelete": "Supprimer {n} ?",
     "pg.doc.notAllowed": "Non autorisé",
+    "pg.doc.invalid.type": "{n} : ce type de fichier n’est pas pris en charge.",
+    "pg.doc.invalid.empty": "{n} : le fichier est vide.",
+    "pg.doc.invalid.tooLarge": "{n} : le fichier dépasse 20 Mo.",
     "pg.doc.cleanup":
       "Document retiré de la liste ; le nettoyage du fichier stocké n'a pas pu aboutir.",
     "pg.mod.title": "Domaines de croissance",

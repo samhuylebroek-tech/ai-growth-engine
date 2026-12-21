@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { readAllRows } from "@/lib/pagination";
 import { useState } from "react";
 import { PageHeader } from "@/components/app/status";
 import { useQuery } from "@tanstack/react-query";
@@ -11,7 +13,8 @@ import { rollUpCosts, type Credits, type Level } from "@/lib/cost-rollup";
 import { SectionHeading } from "@/components/app/section-heading";
 
 const LEVELS: Level[] = ["goal", "plan", "initiative", "campaign", "project", "task", "specialist"];
-const RUN_LIMIT = 2000;
+// Ceiling for lists that are summed; they are read completely in pages up to this many rows.
+const RUN_LIMIT = 20000;
 
 export function Costs() {
   const o = useOrg();
@@ -49,14 +52,17 @@ function Report({
       month.setUTCDate(1);
       month.setUTCHours(0, 0, 0, 0);
       const [runs, inits, plans, goals, budget, balance, usage] = await Promise.all([
-        growthDb
-          .from("task_runs")
-          .select("task_id,status,estimated_credits,credits_charged,specialist_key", {
-            count: "exact",
-          })
-          .eq("org_id", orgId)
-          .eq("workspace_id", wsId)
-          .limit(RUN_LIMIT),
+        readAllRows(
+          (from, to) =>
+            growthDb
+              .from("task_runs")
+              .select("task_id,status,estimated_credits,credits_charged,specialist_key")
+              .eq("org_id", orgId)
+              .eq("workspace_id", wsId)
+              .order("id")
+              .range(from, to),
+          RUN_LIMIT,
+        ),
         growthDb
           .from("growth_initiatives")
           .select("id,title,project_id,plan_version_id")
@@ -76,23 +82,34 @@ function Report({
           .eq("workspace_id", wsId)
           .neq("status", "archived")
           .limit(200),
-        supabase
-          .from("budget_lines")
-          .select("goal_id,planned,actual,currency")
-          .eq("org_id", orgId)
-          .eq("workspace_id", wsId)
-          .limit(5000),
+        readAllRows(
+          (from, to) =>
+            supabase
+              .from("budget_lines")
+              .select("goal_id,planned,actual,currency")
+              .eq("org_id", orgId)
+              .eq("workspace_id", wsId)
+              .order("id")
+              .range(from, to),
+          RUN_LIMIT,
+        ),
         supabase.rpc("credit_balance", { _org: orgId }),
-        supabase
-          .from("ai_usage_events")
-          .select("credits_charged", { count: "exact" })
-          .eq("org_id", orgId)
-          .gte("created_at", month.toISOString())
-          .limit(5000),
+        readAllRows(
+          (from, to) =>
+            supabase
+              .from("ai_usage_events")
+              .select("credits_charged")
+              .eq("org_id", orgId)
+              .gte("created_at", month.toISOString())
+              .order("id")
+              .range(from, to),
+          RUN_LIMIT,
+        ),
       ]);
       for (const r of [runs, goals, budget]) if (r.error) throw r.error;
       // Fail closed rather than show undercounted totals.
-      if ((runs.count ?? 0) > RUN_LIMIT) throw new Error("too_many");
+      if ((runs.count ?? 0) > RUN_LIMIT || (budget.count ?? 0) > RUN_LIMIT)
+        throw new Error("too_many");
       const plansOn = !inits.error && !plans.error;
       if (!plansOn && !isNotInstalled(inits.error ?? plans.error)) throw inits.error ?? plans.error;
       return {
@@ -104,7 +121,7 @@ function Report({
         budget: budget.data ?? [],
         balance: balance.error ? null : (balance.data as number),
         orgUsed:
-          usage.error || (usage.count ?? 0) > 5000
+          usage.error || (usage.count ?? 0) > RUN_LIMIT
             ? null
             : (usage.data ?? []).reduce((n, e) => n + Number(e.credits_charged), 0),
       };
@@ -120,9 +137,19 @@ function Report({
     );
   if (q.isError || work.isError || !q.data || !work.data)
     return (
-      <p role="alert" className="p-6 text-destructive">
-        {t("cost.failed")}
-      </p>
+      <div role="alert" className="flex flex-wrap items-center gap-3 p-6 text-destructive">
+        <p>{t("cost.failed")}</p>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            void q.refetch();
+            void work.refetch();
+          }}
+        >
+          {t("pg.retry")}
+        </Button>
+      </div>
     );
   const d = q.data;
   const r = rollUpCosts({

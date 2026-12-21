@@ -36,7 +36,7 @@ export function DocumentsWorkspace() {
       if (!ws || !orgId) return [];
       const result = await supabase
         .from("documents")
-        .select("id,name,mime,size_bytes,status,created_at,storage_path")
+        .select("id,name,mime,size_bytes,status,created_at,storage_path,uploaded_by")
         .eq("org_id", orgId)
         .eq("workspace_id", ws)
         .order("created_at", { ascending: false });
@@ -72,7 +72,7 @@ export function DocumentsWorkspace() {
     for (const file of selectedFiles) {
       const v = validateUpload(file.name, file.type, file.size);
       if (!v.ok) {
-        toast.error(`${file.name}: ${v.reason}`);
+        toast.error(t(`pg.doc.invalid.${v.code}`, { n: file.name }));
         continue;
       }
       if (typeof ent === "number" && uploadedCount >= ent) {
@@ -148,13 +148,15 @@ export function DocumentsWorkspace() {
     const doc = q.data?.find((d) => d.id === id);
     if (!doc) return;
     if (!orgId || !ws || !window.confirm(t("pg.doc.confirmDelete", { n: doc.name }))) return;
-    const { error } = await supabase
+    // The database silently deletes nothing when this person may not remove the file, so ask which row went.
+    const { data: gone, error } = await supabase
       .from("documents")
       .delete()
       .eq("id", id)
       .eq("org_id", orgId)
-      .eq("workspace_id", ws);
-    if (error) {
+      .eq("workspace_id", ws)
+      .select("id");
+    if (error || !gone?.length) {
       toast.error(t("pg.doc.notAllowed"));
       return;
     }
@@ -247,7 +249,7 @@ export function DocumentsWorkspace() {
                     {busy === d.id ? t("pg.doc.reading") : t("pg.doc.extract")}
                   </Button>
                 )}
-                {can(o.workspaceRole, "members.manage") && (
+                {(can(o.role, "members.manage") || d.uploaded_by === o.userId) && (
                   <Button
                     size="sm"
                     variant="ghost"

@@ -7,7 +7,6 @@ import { ArrowUpRight, UserRound } from "lucide-react";
 import { useOrg } from "@/lib/org-context";
 import {
   growthDb as supabase,
-  GROWTH_PLANS_NOT_INSTALLED,
   isNotInstalled,
   retryUnlessNotInstalled,
 } from "@/lib/pending-schema";
@@ -212,7 +211,7 @@ export function GrowthInitiativePulse({
       </p>
     );
   if (plans.isError && isNotInstalled(plans.error))
-    return <p className="py-2 text-xs text-muted-foreground">{GROWTH_PLANS_NOT_INSTALLED}</p>;
+    return <p className="py-2 text-xs text-muted-foreground">{t("pg.notOn.plans")}</p>;
   if (plans.isError || initiatives.isError || operations.isError || goals.isError)
     return (
       <div role="alert" className="py-2 text-xs text-destructive">

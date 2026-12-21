@@ -8,7 +8,7 @@ import { LineChart, Plus, ArrowUpRight, Search } from "lucide-react";
 import { toast } from "sonner";
 import { useOrg } from "@/lib/org-context";
 import { hasRole } from "@/lib/permissions";
-import { growthDb as db, isNotInstalled, PERFORMANCE_NOT_INSTALLED } from "@/lib/pending-schema";
+import { growthDb as db, isNotInstalled } from "@/lib/pending-schema";
 import {
   summarizeMetric,
   metricKey,
@@ -143,7 +143,7 @@ function Board({ wsId, canEdit }: { wsId: string; canEdit: boolean }) {
     return (
       <PerformanceShell>
         <div className="rounded-lg border border-warning/30 bg-warning/5 p-4 text-sm">
-          {PERFORMANCE_NOT_INSTALLED}
+          {t("pg.notOn.performance")}
         </div>
       </PerformanceShell>
     );

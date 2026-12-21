@@ -9,7 +9,13 @@ import { useI18n } from "@/lib/i18n";
 import { useOrg } from "@/lib/org-context";
 import { executionOptions, localDay } from "@/lib/execution";
 import { commandCenterOptions } from "@/lib/command-center";
-import { buildNotifications, notificationPreferenceKey, type Notice } from "@/lib/notifications";
+import {
+  buildNotifications,
+  notificationPreferenceKey,
+  signalNotices,
+  type Notice,
+} from "@/lib/notifications";
+import { growthSignalsOptions } from "@/components/app/growth-signals";
 import { AGENTS } from "@/lib/registry/agents";
 import { CONNECTORS } from "@/lib/registry/connectors";
 import { agentKeyName } from "@/lib/i18n/registry-text";
@@ -47,7 +53,10 @@ function Notifications() {
       /* Browser persistence may be unavailable. */
     }
   }
-  const notices =
+  // Business warnings are an addition: when they cannot be read the other notices still show, with a note.
+  const signals = useQuery(growthSignalsOptions(o.org?.id, o.workspace));
+  const signalVars = new Map((signals.data ?? []).map((s) => [`signal:${s.id}`, s.vars]));
+  const base =
     work.data && center.data
       ? buildNotifications(
           {
@@ -60,6 +69,10 @@ function Notifications() {
           localDay(),
         )
       : [];
+  const rank = { urgent: 0, attention: 1, info: 2 };
+  const notices = [...base, ...signalNotices(signals.data ?? [])].sort(
+    (a, b) => rank[a.severity] - rank[b.severity],
+  );
   const unread = notices.filter((n) => !read.includes(n.id));
   const date = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(tag);
   /** Title and detail in the chosen language; record titles and AI summaries stay as written. */
@@ -83,6 +96,11 @@ function Notifications() {
         return { title: n.title, detail: t("pg.not.k.document") };
       case "connection_failed":
         return { title: connector, detail: t("pg.not.k.connection", { s: n.text ?? "" }) };
+      case "signal":
+        return {
+          title: t(`signal.${n.subject}.title`, signalVars.get(n.id) ?? {}),
+          detail: t(`sx.${n.subject}.do`),
+        };
     }
   }
   const visible = notices.filter(
@@ -182,6 +200,14 @@ function Notifications() {
       ) : (
         <p className="border-t border-border py-8 text-sm text-muted-foreground">
           {t(filter === "unread" ? "pg.not.upToDate" : "pg.not.noMatch")}
+        </p>
+      )}
+      {signals.isError && (
+        <p role="alert" className="mt-4 text-xs text-muted-foreground">
+          {t("pg.not.signalsFailed")}{" "}
+          <Button variant="link" size="sm" className="h-auto p-0" onClick={() => signals.refetch()}>
+            {t("pg.retry")}
+          </Button>
         </p>
       )}
       <p className="mt-6 text-2xs text-muted-foreground">{t("pg.not.footer")}</p>

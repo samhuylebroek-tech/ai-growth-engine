@@ -1,3 +1,4 @@
+import { caughtErrorText } from "@/lib/server-error";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { useNavigate } from "@tanstack/react-router";
@@ -88,7 +89,7 @@ export function PlanReview({ sourceId, content }: { sourceId: string; content: s
         await navigate({ to: "/app/campaigns", search: { item: data.parent_id } });
       else await navigate({ to: "/app/tasks", search: { item: undefined } });
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : tr("officer.plan.saveFailed"));
+      toast.error(caughtErrorText(e, tr("officer.plan.saveFailed")));
     } finally {
       setBusy(false);
     }

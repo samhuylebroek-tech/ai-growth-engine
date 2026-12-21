@@ -1,3 +1,4 @@
+import { readAllRows } from "@/lib/pagination";
 import { useMemo, useState, type ReactNode } from "react";
 import { serverErrorText } from "@/lib/server-error";
 import { PageHeader } from "@/components/app/status";
@@ -102,15 +103,21 @@ function Opportunities({
     queryKey: opportunitiesQueryKey(orgId, wsId),
     retry: retryUnlessNotInstalled,
     queryFn: async () => {
-      const r = await growthDb
-        .from("growth_opportunities")
-        .select("*")
-        .eq("org_id", orgId)
-        .eq("workspace_id", wsId)
-        .order("created_at", { ascending: false })
-        .limit(60);
+      // Every opportunity, newest first: a cut-off list would hide older shortlisted or converted ones.
+      const r = await readAllRows(
+        (from, to) =>
+          growthDb
+            .from("growth_opportunities")
+            .select("*")
+            .eq("org_id", orgId)
+            .eq("workspace_id", wsId)
+            .order("created_at", { ascending: false })
+            .order("id")
+            .range(from, to),
+        5000,
+      );
       if (r.error) throw r.error;
-      return r.data;
+      return r.data ?? [];
     },
   });
   const notInstalled = isNotInstalled(list.error);
@@ -297,9 +304,15 @@ function Opportunities({
             />
           )}
           {list.error && !notInstalled && (
-            <p role="alert" className="text-sm text-destructive">
-              {t("opp.loadError")}
-            </p>
+            <div
+              role="alert"
+              className="flex flex-wrap items-center gap-3 text-sm text-destructive"
+            >
+              <p>{t("opp.loadError")}</p>
+              <Button size="sm" variant="outline" onClick={() => list.refetch()}>
+                {t("pg.retry")}
+              </Button>
+            </div>
           )}
           {list.data &&
             (list.data.length === 0 ? (

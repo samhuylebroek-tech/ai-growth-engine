@@ -8,6 +8,7 @@ export const legal = defineArea("legal", {
     "legal.nav.privacy": "Privacy",
     "legal.nav.cookies": "Cookies",
     "legal.nav.terms": "Terms",
+    "legal.nav.contact": "Contact",
     "legal.back": "Back to Upnova",
     "legal.support.unconfigured":
       "A monitored public support and privacy email address has not been configured yet. Signed-in users can use Settings → Privacy & data for an export or deletion request.",
@@ -202,6 +203,7 @@ export const legal = defineArea("legal", {
     "legal.nav.privacy": "Privacy",
     "legal.nav.cookies": "Cookies",
     "legal.nav.terms": "Voorwaarden",
+    "legal.nav.contact": "Contact",
     "legal.back": "Terug naar Upnova",
     "legal.support.unconfigured":
       "Er is nog geen beheerd openbaar e-mailadres voor support en privacy ingesteld. Ingelogde gebruikers kunnen via Instellingen → Privacy & gegevens een export of verwijderverzoek doen.",
@@ -397,6 +399,7 @@ export const legal = defineArea("legal", {
     "legal.nav.privacy": "Confidentialité",
     "legal.nav.cookies": "Cookies",
     "legal.nav.terms": "Conditions",
+    "legal.nav.contact": "Contact",
     "legal.back": "Retour à Upnova",
     "legal.support.unconfigured":
       "Aucune adresse e-mail publique et supervisée pour l’assistance et la confidentialité n’est encore configurée. Les utilisateurs connectés peuvent demander un export ou une suppression dans Paramètres → Confidentialité et données.",

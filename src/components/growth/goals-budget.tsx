@@ -11,7 +11,6 @@ import { useOrg } from "@/lib/org-context";
 import { hasRole } from "@/lib/permissions";
 import {
   growthDb as supabase,
-  GROWTH_PLANS_NOT_INSTALLED,
   isNotInstalled,
   retryUnlessNotInstalled,
 } from "@/lib/pending-schema";
@@ -1368,7 +1367,7 @@ function GrowthPlanPanel({
           {tr("goals.loadingPlan")}
         </p>
       ) : plans.isError && isNotInstalled(plans.error) ? (
-        <p className="text-xs text-muted-foreground">{GROWTH_PLANS_NOT_INSTALLED}</p>
+        <p className="text-xs text-muted-foreground">{tr("pg.notOn.plans")}</p>
       ) : plans.isError ? (
         <div role="alert" className="flex flex-wrap items-center gap-2 text-xs text-destructive">
           <span>{tr("goals.planFailed")}</span>

@@ -148,21 +148,24 @@ async function hasEditorAccess(sb: DB, workspaceId: string): Promise<boolean> {
 }
 
 async function assertEntitled(sb: DB, orgId: string, feature: string) {
-  const { data: sub } = await sb
+  // A failed read must not look like "no plan": the customer would be told to buy something they already have.
+  const { data: sub, error: subError } = await sb
     .from("subscriptions")
     .select("plan_key,status,trial_ends_at")
     .eq("org_id", orgId)
     .maybeSingle();
+  if (subError) throw new Error("Your plan could not be checked. Nothing was used; try again.");
   if (!sub || !["active", "trialing"].includes(sub.status))
     throw new Error("This organization has no active plan.");
   if (sub.status === "trialing" && sub.trial_ends_at && new Date(sub.trial_ends_at) < new Date())
     throw new Error("Your trial has ended. Choose a plan to continue.");
-  const { data: ent } = await sb
+  const { data: ent, error: entError } = await sb
     .from("plan_entitlements")
     .select("limit_value")
     .eq("plan_key", sub.plan_key)
     .eq("feature_key", feature)
     .maybeSingle();
+  if (entError) throw new Error("Your plan could not be checked. Nothing was used; try again.");
   if (!ent) throw new Error("This feature is not included in your plan.");
   const { error: grantError } = await sb.rpc("ensure_monthly_credit_grant", { _org: orgId });
   if (grantError) throw new Error("Could not prepare this month's AI credits.");

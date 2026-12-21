@@ -3,6 +3,7 @@
 // Every read reports whether it was complete (row count within the read limit); an incomplete read is listed, never
 // silently totalled. AI credits come from the usage ledger (every chargeable AI call, once); campaign credits come
 // from the task runs and reviews that name a campaign's task.
+import { readAllRows } from "@/lib/pagination";
 import type {
   BusinessCostModelRow,
   BusinessCostRow,
@@ -16,7 +17,7 @@ import type { RevenueEvent, Touch } from "@/lib/bi/attribution";
 import type { EconCredit } from "@/lib/econ/rollup";
 import type { PriceVersion } from "@/lib/econ/credit-pricing";
 
-export const ECON_LIMIT = 5000;
+export const ECON_LIMIT = 20000;
 const MISSING = new Set(["42P01", "42703", "PGRST200", "PGRST202", "PGRST204", "PGRST205"]);
 export const econNotInstalled = (e: unknown) =>
   typeof e === "object" && e !== null && MISSING.has(String((e as { code?: unknown }).code ?? ""));
@@ -98,6 +99,7 @@ const rows = <T>(r: R) => (r.data ?? []) as T[];
 type Q = {
   eq(c: string, v: string): Q;
   limit(n: number): Q;
+  range(from: number, to: number): Q;
   order(c: string, o?: { ascending: boolean }): Q;
 } & PromiseLike<R>;
 
@@ -114,6 +116,16 @@ export async function readEconData(
   const sc = (t: string, cols: string) =>
     from(t, cols).eq("org_id", orgId).eq("workspace_id", wsId);
   const L = ECON_LIMIT;
+  // Summed lists are read completely in pages; `count` then says how many rows were really read.
+  const all = (make: () => Q, max = L) =>
+    readAllRows(
+      (a, b) =>
+        make().order("id").range(a, b) as unknown as PromiseLike<{
+          data: unknown[] | null;
+          error: R["error"];
+        }>,
+      max,
+    );
   const [
     campaigns,
     lines,
@@ -136,33 +148,44 @@ export async function readEconData(
     proposals,
     requests,
   ] = (await Promise.all([
-    sc("campaigns", "id,title,status,goal_id,initiative_id,strategy_id,channels,end_date").limit(L),
-    sc(
-      "budget_lines",
-      "id,channel,period_month,planned,currency,goal_id,initiative_id,note,created_at",
-    ).limit(L),
-    sc("campaign_budget_allocations", "*").limit(L),
-    sc("campaign_spend_entries", "*").limit(L),
-    sc("business_cost_entries", "*").order("created_at", { ascending: false }).limit(L),
+    all(() =>
+      sc("campaigns", "id,title,status,goal_id,initiative_id,strategy_id,channels,end_date"),
+    ),
+    all(() =>
+      sc(
+        "budget_lines",
+        "id,channel,period_month,planned,currency,goal_id,initiative_id,note,created_at",
+      ),
+    ),
+    all(() => sc("campaign_budget_allocations", "*")),
+    all(() => sc("campaign_spend_entries", "*")),
+    all(() => sc("business_cost_entries", "*").order("created_at", { ascending: false })),
     sc("business_cost_models", "*").order("effective_from").limit(200),
-    sc("revenue_events", "*").limit(L),
-    sc(
-      "attribution_touchpoints",
-      "id,revenue_event_id,campaign_id,initiative_id,channel,touched_at,evidence,retracted_at",
-    ).limit(L * 2),
-    sc(
-      "task_runs",
-      "id,task_id,status,estimated_credits,credits_charged,agent_run_id,created_at,finished_at",
-    ).limit(L),
-    sc("tasks", "id,campaign_id").limit(L),
-    sc("specialist_reviews", "task_run_id,credits,created_at").limit(L),
-    from(
-      "ai_usage_events",
-      "credits_charged,created_at,run_id,agent_runs!inner(workspace_id,agent_key)",
-    )
-      .eq("org_id", orgId)
-      .eq("agent_runs.workspace_id", wsId)
-      .limit(L),
+    all(() => sc("revenue_events", "*")),
+    all(
+      () =>
+        sc(
+          "attribution_touchpoints",
+          "id,revenue_event_id,campaign_id,initiative_id,channel,touched_at,evidence,retracted_at",
+        ),
+      L * 2,
+    ),
+    all(() =>
+      sc(
+        "task_runs",
+        "id,task_id,status,estimated_credits,credits_charged,agent_run_id,created_at,finished_at",
+      ),
+    ),
+    all(() => sc("tasks", "id,campaign_id")),
+    all(() => sc("specialist_reviews", "task_run_id,credits,created_at")),
+    all(() =>
+      from(
+        "ai_usage_events",
+        "credits_charged,created_at,run_id,agent_runs!inner(workspace_id,agent_key)",
+      )
+        .eq("org_id", orgId)
+        .eq("agent_runs.workspace_id", wsId),
+    ),
     (db as unknown as { rpc(n: string): PromiseLike<R> }).rpc("credit_prices_in_effect"),
     (
       db as unknown as {
@@ -178,13 +201,13 @@ export async function readEconData(
     sc("growth_initiatives", "id,title").limit(2000),
     sc("growth_strategies", "id,summary").limit(500),
     sc("growth_goals", "id,title").limit(500),
-    sc("recommendation_learnings", "*").limit(L),
-    sc(
-      "optimization_proposals",
-      "id,title,status,outcome,measure_after,campaign_id,category,created_at,decided_at,task_id,metric_id,success_measure",
-    )
-      .order("created_at", { ascending: false })
-      .limit(L),
+    all(() => sc("recommendation_learnings", "*")),
+    all(() =>
+      sc(
+        "optimization_proposals",
+        "id,title,status,outcome,measure_after,campaign_id,category,created_at,decided_at,task_id,metric_id,success_measure",
+      ).order("created_at", { ascending: false }),
+    ),
     sc("budget_change_requests", "id,status,kind,campaign_id,decided_at,created_at")
       .order("created_at", { ascending: false })
       .limit(500),
