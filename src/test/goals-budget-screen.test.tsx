@@ -112,7 +112,13 @@ beforeEach(() => {
   state.lines = query([]);
   state.links = query({ projects: [], campaigns: [] });
   state.invalidate.mockResolvedValue(undefined);
-  state.eq.mockResolvedValue({ error: null });
+  // A chain that can be filtered further and awaited: promotion returns the changed row, demotion no error.
+  const chain: Record<string, unknown> = {};
+  for (const m of ["eq", "neq"]) chain[m] = () => chain;
+  chain["select"] = () => Promise.resolve({ data: [{ id: "goal-b" }], error: null });
+  chain["then"] = (resolve: (v: unknown) => unknown) =>
+    Promise.resolve({ error: null }).then(resolve);
+  state.eq.mockReturnValue(chain);
   state.update.mockReturnValue({ eq: state.eq });
   state.from.mockReturnValue({ update: state.update });
 });
@@ -160,6 +166,8 @@ describe("goals and budget screen states — mocked reads, not E2E", () => {
     fireEvent.click(screen.getByRole("button", { name: "Make primary" }));
 
     await waitFor(() => expect(state.update).toHaveBeenCalledWith({ priority: "primary" }));
+    // One main goal per business: the previous main goal is moved back.
+    await waitFor(() => expect(state.update).toHaveBeenCalledWith({ priority: "secondary" }));
     await waitFor(() =>
       expect(state.invalidate).toHaveBeenCalledWith({
         queryKey: ["officer-context", "org-a", "workspace-a"],

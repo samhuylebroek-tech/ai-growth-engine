@@ -1,4 +1,5 @@
 // Revenue & attribution: the permanent revenue ledger, refunds and corrections, touchpoints and attribution models.
+import { userErrorText } from "@/lib/server-error";
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -229,7 +230,7 @@ function RecordRevenue({ d }: { d: BiData }) {
     });
     setBusy(false);
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(t("bi.rev.saved"));
@@ -455,7 +456,7 @@ function Touchpoints({ d, saleId }: { d: BiData; saleId: string }) {
     });
     setBusy(false);
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(t("bi.tp.saved"));
@@ -468,7 +469,7 @@ function Touchpoints({ d, saleId }: { d: BiData; saleId: string }) {
   async function retract(id: string) {
     const r = await growthDb.rpc("retract_touchpoint", { _touchpoint: id });
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(t("bi.tp.retracted"));

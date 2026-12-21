@@ -1,3 +1,4 @@
+import { PlanNotice } from "@/components/app/plan-notice";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { userErrorText } from "@/lib/server-error";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -295,7 +296,12 @@ function Shell() {
                 >
                   <Search />
                   <span className="min-w-0 break-words">
-                    <span className="block">{hit.title}</span>
+                    <span className="block">
+                      {/* Conversation titles are stored with an internal specialist key in front. */}
+                      {hit.kind === "conversations"
+                        ? hit.title.replace(/^[a-z_]+:\s*/, "")
+                        : hit.title}
+                    </span>
                     <span className="text-xs text-muted-foreground">{kindLabel(hit.kind)}</span>
                   </span>
                 </CommandItem>
@@ -395,6 +401,7 @@ function Shell() {
               {t("pages.sh.noAssignment")}
             </div>
           )}
+          <PlanNotice />
           <Outlet />
         </div>
         <NovaPanel

@@ -1,5 +1,6 @@
 // Business performance: executive overview, indicators, next best growth actions, comparisons and what the
 // Growth Officer knows. Every figure shows its source, period and data class; missing data says why.
+import { userErrorText } from "@/lib/server-error";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -430,7 +431,7 @@ export function GrowthActions({
     setBusy(null);
     if (r.error) {
       toast.error(
-        isNotInstalled(r.error) ? t("bi.rec.notInstalled") : t("bi.failed", { e: r.error.message }),
+        isNotInstalled(r.error) ? t("bi.rec.notInstalled") : userErrorText(r.error.message),
       );
       return;
     }
@@ -880,7 +881,7 @@ function Units({ d }: { d: BiData }) {
     });
     setBusy(false);
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(t("bi.units.added"));

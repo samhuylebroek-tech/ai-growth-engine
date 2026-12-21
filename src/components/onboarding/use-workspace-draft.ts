@@ -6,7 +6,10 @@ import { useOrg } from "@/lib/org-context";
 import { DraftConflict, WorkspaceDraftStore, type DraftEnvelope } from "@/lib/onboarding/draft";
 
 export type DraftStatus = "loading" | "saved" | "saving" | "failed" | "conflict" | "unavailable";
-/** Parent is keyed by organization/workspace/section. No browser storage or confirmed-fact writes. */
+/**
+ * Parent is keyed by organization/workspace/section. No browser storage or confirmed-fact writes.
+ * Organization admins and editors of the business may save a concept (editors since proposal 0106).
+ */
 export function useWorkspaceDraft({
   name,
   baseline,
@@ -23,7 +26,8 @@ export function useWorkspaceDraft({
   restore: (payload: unknown) => void;
 }) {
   const o = useOrg();
-  const writable = editable && can(o.role, "extensions.manage");
+  const writable =
+    editable && (can(o.role, "extensions.manage") || can(o.workspaceRole, "profile.confirm"));
   const [status, setStatus] = useState<DraftStatus>("loading");
   const [loaded, setLoaded] = useState(false);
   const latest = useRef({ value, restore, baseline });

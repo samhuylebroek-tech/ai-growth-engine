@@ -1,5 +1,6 @@
 // External actions: one traceable lifecycle for every action on a connected platform.
 // Recommendation (the task) → draft → review → approval → execution → verification → result.
+import { userErrorText } from "@/lib/server-error";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -202,7 +203,7 @@ function Prepare({ data, initialTask }: { data: HubData; initialTask?: string | 
     });
     setBusy(false);
     if (r.error) {
-      toast.error(t("xa.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(t("xa.draftSaved"));

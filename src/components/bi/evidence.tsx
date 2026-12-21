@@ -1,6 +1,7 @@
 // Evidence governance on screen (proposal 0073): quality labels with their reasons, the evidence linked to an
 // improvement proposal with accept/reject for editors, and adding evidence from a business record or as a statement.
 // The database checks every source and refuses what does not qualify; the screen only explains and offers.
+import { userErrorText } from "@/lib/server-error";
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -129,7 +130,7 @@ export function EvidenceList({
     });
     setBusy(null);
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(
@@ -348,7 +349,7 @@ function AddEvidence({ p, d, onDone }: { p: ProposalRow; d: BiData; onDone: () =
     setBusy(false);
     const err = r.error ?? l?.error;
     if (err) {
-      toast.error(t("bi.failed", { e: err.message }));
+      toast.error(userErrorText(err.message));
       return;
     }
     toast.success(t("ev.saved"));

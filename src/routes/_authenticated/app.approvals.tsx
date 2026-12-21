@@ -1,3 +1,4 @@
+import { userErrorText } from "@/lib/server-error";
 import { localHead } from "@/lib/page-head";
 import { AiMarkdown } from "@/components/ai/ai-markdown";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -94,7 +95,11 @@ function Approvals() {
         _note: "",
       });
       if (error)
-        toast.error(error.message.includes("forbidden") ? t("apv.onlyAdminsToast") : error.message);
+        toast.error(
+          error.message.includes("forbidden")
+            ? t("apv.onlyAdminsToast")
+            : userErrorText(error.message),
+        );
       else toast.success(t(approve ? "apv.approved" : "apv.rejected"));
       qc.invalidateQueries({ queryKey: ["approvals"] });
       qc.invalidateQueries({ queryKey: ["overview"] });

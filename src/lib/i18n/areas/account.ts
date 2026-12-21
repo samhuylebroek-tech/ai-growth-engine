@@ -55,6 +55,13 @@ export const account = defineArea("account", {
     "account.billing.feature.approvals": "Approval center",
     "account.billing.feature.other": "Other plan feature",
     "account.billing.trialEnds": "Trial ends {date}",
+    "account.billing.trialEnded":
+      "Your trial ended on {date}. Nova and other AI work are paused until a plan is chosen; your data stays available.",
+    "account.plan.trialEnding":
+      "Your trial ends on {date} ({n} day(s) left). After that, Nova and other AI work pause until a plan is chosen.",
+    "account.plan.inactive":
+      "This organization has no active plan. Nova and other AI work are paused; your data stays available.",
+    "account.plan.view": "View plan",
     "account.billing.included": "{count} included per period",
     "account.billing.credits": "{count} credits",
     "account.billing.calls": "{count} AI calls",
@@ -276,6 +283,13 @@ export const account = defineArea("account", {
     "account.billing.feature.approvals": "Goedkeuringscentrum",
     "account.billing.feature.other": "Ander onderdeel van het abonnement",
     "account.billing.trialEnds": "Proefperiode eindigt op {date}",
+    "account.billing.trialEnded":
+      "Je proefperiode is afgelopen op {date}. Nova en ander AI-werk staan stil tot je een abonnement kiest; je gegevens blijven beschikbaar.",
+    "account.plan.trialEnding":
+      "Je proefperiode eindigt op {date} (nog {n} dag(en)). Daarna staan Nova en ander AI-werk stil tot je een abonnement kiest.",
+    "account.plan.inactive":
+      "Deze organisatie heeft geen actief abonnement. Nova en ander AI-werk staan stil; je gegevens blijven beschikbaar.",
+    "account.plan.view": "Abonnement bekijken",
     "account.billing.included": "{count} inbegrepen per periode",
     "account.billing.credits": "{count} credits",
     "account.billing.calls": "{count} AI-aanroepen",
@@ -501,6 +515,13 @@ export const account = defineArea("account", {
     "account.billing.feature.approvals": "Centre d’approbation",
     "account.billing.feature.other": "Autre élément de l’abonnement",
     "account.billing.trialEnds": "Fin de l’essai le {date}",
+    "account.billing.trialEnded":
+      "Votre essai s’est terminé le {date}. Nova et les autres travaux d’IA sont en pause jusqu’au choix d’un abonnement ; vos données restent disponibles.",
+    "account.plan.trialEnding":
+      "Votre essai se termine le {date} (encore {n} jour(s)). Ensuite, Nova et les autres travaux d’IA seront en pause jusqu’au choix d’un abonnement.",
+    "account.plan.inactive":
+      "Cette organisation n’a pas d’abonnement actif. Nova et les autres travaux d’IA sont en pause ; vos données restent disponibles.",
+    "account.plan.view": "Voir l’abonnement",
     "account.billing.included": "{count} inclus par période",
     "account.billing.credits": "{count} crédits",
     "account.billing.calls": "{count} appels IA",

@@ -259,6 +259,30 @@ function Planner({
     await refresh();
   };
 
+  // One main goal per business: promoting a goal moves the previous main goal(s) back to secondary. The
+  // promotion goes first, so a refusal (the database allows it to editors) leaves everything as it was.
+  const makePrimary = async (id: string) => {
+    const promoted = await supabase
+      .from("growth_goals")
+      .update({ priority: "primary" })
+      .eq("id", id)
+      .eq("workspace_id", wsId)
+      .select("id");
+    if (promoted.error || !promoted.data?.length) {
+      toast.error(tr("goals.updateGoalFailed"));
+      return void (await refresh());
+    }
+    const demoted = await supabase
+      .from("growth_goals")
+      .update({ priority: "secondary" })
+      .eq("org_id", orgId)
+      .eq("workspace_id", wsId)
+      .eq("priority", "primary")
+      .neq("id", id);
+    if (demoted.error) toast.error(tr("goals.updateGoalFailed"));
+    await refresh();
+  };
+
   const [b, setB] = useState({
     channel: "",
     planned: "",
@@ -610,16 +634,20 @@ function Planner({
                     />
                     {/* Mirrors the database rule: primary gives tasks precedence, so only editors may award it,
                         unless the business has no active primary goal yet. */}
+                    {/* Older businesses can hold several main goals; an editor can keep just this one. */}
+                    {x.priority === "primary" &&
+                      canBudget &&
+                      (goals.data ?? []).filter((g) => g.priority === "primary").length > 1 && (
+                        <Button size="sm" variant="ghost" onClick={() => makePrimary(x.id)}>
+                          {tr("goals.onlyPrimary")}
+                        </Button>
+                      )}
                     {x.priority !== "primary" &&
                       (canBudget ||
                         !(goals.data ?? []).some(
                           (g) => g.status === "active" && g.priority === "primary",
                         )) && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => updateGoal(x.id, { priority: "primary" })}
-                        >
+                        <Button size="sm" variant="ghost" onClick={() => makePrimary(x.id)}>
                           {tr("goals.makePrimary")}
                         </Button>
                       )}

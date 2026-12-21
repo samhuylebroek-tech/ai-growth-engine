@@ -8,6 +8,9 @@
 - [x] 225 bestanden/1.498 tests, lint 0 fouten, build OK; 18/18 browsercontroles met afgedwongen inhoudsbeleid. Rapport `docs/product-completion/LAUNCH_HARDENING_2026-12-21.md`.
 - [x] Databasevoorstel 0104 door de eigenaar goedgekeurd en toegepast (drizzle 0100): triggerfuncties niet meer aanroepbaar, vast zoekpad, collega-namen alleen bij actieve organisatie. Rechtencontrole 7/7 groen; databasecontrole meldt nog 4 bewust publieke functies. De isolatiesuite is niet op de live database gedraaid omdat ze tijdelijke accounts aanmaakt.
 - [x] Doel "primair" maken vereist nu bewerker of hoger (drizzle 0101), behalve bij het eerste primaire doel; scherm volgt dezelfde regel. Alle acht scanbevindingen afgehandeld: 3 hersteld, 5 als bewust ontwerp gemarkeerd.
+- [x] 21 dec, vervolgronde: pakketcontrole op GitHub hersteld (vite 8.1.7); 36 ingelogde schermen op desktop en telefoon bekeken onder het eigenaarsaccount (alleen lezen); 17 gebreken hersteld (volledige cijferlezing voorbij 1.000 rijen, dubbelklikbeveiliging, stille weigeringen, opnieuw-knoppen); alle serverzinnen NL/FR; meldingen tonen dringende bedrijfswaarschuwingen; melding bij aflopende/afgelopen proefperiode; één hoofddoel per bedrijf.
+- [x] Eigenaar keurde goed (21 dec) en toegepast op de live database: 0060 Kansen, 0097/0098 inkomende koppelingen, 0102 privacyverzoeken, 0106 conceptbewaring voor bewerkers (drizzle 0102–0107, incl. indexen). Rechtencontrole 4/4 groen; Kansen, Gegevensbronnen en Instellingen laden zonder ontbrekende tabellen. Geen schrijfactie op echte gegevens uitgevoerd.
+- [ ] Open eigenaarsbeslissing: aanvraagformulieren staan op de live site uit (alleen staging); inschakelen vraagt een limiet per bezoeker.
 - [ ] Eigenaarsacties: publiceren, live betalingen, verzendende e-mail, staging-QA-login; limiet per bezoeker vóór publieke aanvraagformulieren.
 
 ## Actueel — autonome bouw- en publicatiegereedheid (15 dec 2026)

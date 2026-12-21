@@ -5,6 +5,7 @@ import { useState } from "react";
 const db = vi.hoisted(() => ({
   org: "org-a",
   role: "admin",
+  wsRole: "admin" as string | undefined,
   ws: "ws-a",
   failRead: false,
   failWrite: false,
@@ -12,7 +13,12 @@ const db = vi.hoisted(() => ({
   filters: [] as Array<Record<string, unknown>>,
 }));
 vi.mock("@/lib/org-context", () => ({
-  useOrg: () => ({ org: { id: db.org }, workspace: { id: db.ws }, role: db.role }),
+  useOrg: () => ({
+    org: { id: db.org },
+    workspace: { id: db.ws },
+    role: db.role,
+    workspaceRole: db.wsRole,
+  }),
 }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -97,6 +103,7 @@ beforeEach(() => {
   db.filters = [];
   db.org = "org-a";
   db.role = "admin";
+  db.wsRole = "admin";
   db.ws = "ws-a";
   db.failRead = false;
   db.failWrite = false;
@@ -160,8 +167,20 @@ describe("onboarding autosave screen (mocked Cloud, not real E2E)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
     await screen.findByLabelText("Audience");
   });
-  it("retains editor confirmation without claiming persistence where existing RLS refuses it", async () => {
+  it("saves the concept of an editor of the business", async () => {
     db.role = "editor";
+    db.wsRole = "editor";
+    open();
+    await screen.findByLabelText("Audience");
+    fireEvent.change(screen.getByLabelText("Audience"), {
+      target: { value: "Editor concept" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+    await waitFor(() => expect(db.rows.size).toBe(1));
+  });
+  it("does not claim persistence for a member, who may not save concepts", async () => {
+    db.role = "member";
+    db.wsRole = "member";
     open();
     await screen.findByLabelText("Audience");
     fireEvent.change(screen.getByLabelText("Audience"), {

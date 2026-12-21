@@ -1,3 +1,4 @@
+import { serverErrorText } from "@/lib/server-error";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/app/status";
 import { useQuery } from "@tanstack/react-query";
@@ -90,7 +91,7 @@ function Notifications() {
       case "run_done":
         return {
           title: t(n.kind === "run_failed" ? "pg.not.k.runFailed" : "pg.not.k.runDone", { a: who }),
-          detail: n.text ? plainPreview(n.text, 220) : t("pg.not.k.run"),
+          detail: n.text ? plainPreview(serverErrorText(n.text), 220) : t("pg.not.k.run"),
         };
       case "document_failed":
         return { title: n.title, detail: t("pg.not.k.document") };

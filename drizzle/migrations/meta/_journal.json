@@ -715,6 +715,48 @@
       "when": 1797857467160,
       "tag": "0101_goal_priority_requires_editor",
       "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1797859379049,
+      "tag": "0102_revenue_opportunities_0060",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1797859396275,
+      "tag": "0103_inbound_webhooks_0097",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1797859411883,
+      "tag": "0104_webhook_value_hardening_0098",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1797859425292,
+      "tag": "0105_privacy_rights_requests_0102",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1797859440075,
+      "tag": "0106_editor_onboarding_drafts_0106",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1797859457764,
+      "tag": "0107_index_new_foreign_keys",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,6 @@
 // Continuous improvement: findings from recorded performance, improvement proposals, approval, conversion into
 // work and outcome measurement. Approved proposals become tasks; nothing changes strategies, budgets or campaigns.
+import { userErrorText } from "@/lib/server-error";
 import { beforeAfter } from "@/lib/kpi-periods";
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -136,7 +137,7 @@ function FindingCard({ c, governed }: { c: Candidate; governed: boolean }) {
         });
         if (e.error) {
           setBusy(false);
-          toast.error(t("bi.failed", { e: e.error.message }));
+          toast.error(userErrorText(e.error.message));
           return;
         }
         const id = (e.data as { evidence_id?: string } | null)?.evidence_id;
@@ -168,7 +169,7 @@ function FindingCard({ c, governed }: { c: Candidate; governed: boolean }) {
     });
     setBusy(false);
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(t("bi.imp.saved"));
@@ -283,7 +284,7 @@ function TeamProposal({ governed }: { governed: boolean }) {
     });
     setBusy(false);
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(t("bi.imp.saved"));
@@ -478,7 +479,7 @@ function ProposalCard({ p, d }: { p: ProposalRow; d: BiData }) {
     });
     setBusy(false);
     if (r.error) {
-      toast.error(t("bi.failed", { e: r.error.message }));
+      toast.error(userErrorText(r.error.message));
       return;
     }
     toast.success(

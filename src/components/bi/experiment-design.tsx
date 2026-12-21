@@ -1,5 +1,6 @@
 // Experiment design form (proposal 0079): creates a draft, a follow-up, or revises a draft/in-review design.
 // The sample size shown here is computed with the same formula the database stores.
+import { userErrorText } from "@/lib/server-error";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -143,7 +144,7 @@ export function ExperimentDesigner({
           _p: p as Json,
         });
     setBusy(false);
-    if (r.error) return void toast.error(t("bi.failed", { e: r.error.message }));
+    if (r.error) return void toast.error(userErrorText(r.error.message));
     toast.success(edit ? t("exp.revised") : t("exp.saved"));
     void qc.invalidateQueries({ queryKey: biKey(o.org.id, o.workspace.id) });
     void qc.invalidateQueries({ queryKey: experimentDetailKey(o.org.id, o.workspace.id) });

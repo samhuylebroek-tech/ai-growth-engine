@@ -1,4 +1,4 @@
-import { caughtErrorText } from "@/lib/server-error";
+import { caughtErrorText, serverErrorText } from "@/lib/server-error";
 import { Link } from "@tanstack/react-router";
 import { AiMarkdown } from "@/components/ai/ai-markdown";
 import { SPECIALIST_INTEGRATIONS } from "@/lib/integrations/catalog";
@@ -484,7 +484,7 @@ export function TaskAIWork({
               </Badge>
               {latest.status === "running" && t("run.runningHint")}
               {latest.status === "uncertain" && t("run.uncertainHint")}
-              {latest.error && latest.status !== "uncertain" ? latest.error : ""}
+              {latest.error && latest.status !== "uncertain" ? serverErrorText(latest.error) : ""}
             </div>
           )}
           {latest?.status === "awaiting_approval" && role === "admin" && (

@@ -1,6 +1,7 @@
 // Growth experiments (proposal 0079): design → review → administrator approval → schedule/run → data collection →
 // evaluation → outcome. The database decides which outcomes the recorded data supports; the screen shows the same
 // rules up front (src/lib/experiment-stats.ts) so nobody can call an early or correlational result a success.
+import { userErrorText } from "@/lib/server-error";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -196,7 +197,7 @@ function Card({
       _data: { note, ...data } as Json,
     });
     setBusy(false);
-    if (res.error) return void toast.error(t("bi.failed", { e: res.error.message }));
+    if (res.error) return void toast.error(userErrorText(res.error.message));
     toast.success(t("exp.done", { a: t(tk(`exp.a.${action}`)) }));
     setNote("");
     refresh();
@@ -535,7 +536,7 @@ function RecordResults({
       } as Json,
     });
     setBusy(false);
-    if (r.error) return void toast.error(t("bi.failed", { e: r.error.message }));
+    if (r.error) return void toast.error(userErrorText(r.error.message));
     toast.success(t("exp.done", { a: t("exp.h.observation") }));
     setKey(crypto.randomUUID());
     setV({ vn: "", vc: "", cn: "", cc: "" });

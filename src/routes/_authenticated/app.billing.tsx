@@ -126,13 +126,22 @@ function Billing() {
               <div className="mt-1 flex items-center gap-2 font-display text-xl font-bold">
                 {plan?.name ?? "—"} {d?.sub && <StatusChip status={d.sub.status} />}
               </div>
-              {d?.sub?.trial_ends_at && d.sub.status === "trialing" && (
-                <div className="mt-1 text-xs text-muted-foreground">
-                  {t("account.billing.trialEnds", {
-                    date: new Date(d.sub.trial_ends_at).toLocaleDateString(tag),
-                  })}
-                </div>
-              )}
+              {d?.sub?.trial_ends_at &&
+                d.sub.status === "trialing" &&
+                (new Date(d.sub.trial_ends_at) < new Date() ? (
+                  // An ended trial is said plainly: AI work is refused until a plan is chosen.
+                  <div role="status" className="mt-1 text-xs font-medium text-warning">
+                    {t("account.billing.trialEnded", {
+                      date: new Date(d.sub.trial_ends_at).toLocaleDateString(tag),
+                    })}
+                  </div>
+                ) : (
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {t("account.billing.trialEnds", {
+                      date: new Date(d.sub.trial_ends_at).toLocaleDateString(tag),
+                    })}
+                  </div>
+                ))}
             </div>
             <div>
               <div className="text-xs text-muted-foreground">{t("account.billing.remaining")}</div>
