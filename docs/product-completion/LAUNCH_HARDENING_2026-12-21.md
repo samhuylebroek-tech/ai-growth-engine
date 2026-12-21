@@ -30,7 +30,7 @@ Opdracht: alles bouwen tot het domein effectief gekoppeld kan worden, eerdere ve
 - Niet bewezen: ingelogde schermen onder het inhoudsbeleid, en alle ingelogde schrijfreizen (geen QA-login).
 
 ## Open
-1. Databasevoorstel `docs/proposals/0104_security_hardening.sql` (rechten op interne triggerfuncties intrekken, vast zoekpad, collega-namen alleen bij actieve organisatie): wacht op goedkeuring van de eigenaar.
+1. Databasevoorstel 0104 is goedgekeurd en toegepast (rechten op interne triggerfuncties ingetrokken, vast zoekpad, collega-namen alleen bij actieve organisatie). Rechtencontrole 7/7 groen. De isolatiesuite is niet op de live database gedraaid omdat ze tijdelijke accounts aanmaakt; een schrijfactie door een aangemelde gebruiker is daarna dus nog niet in de praktijk bevestigd.
 2. Ontwerpkeuze: elk werkruimtelid kan een doel "primair" maken en zo taken vooraan in de automatische wachtrij zetten. Beperken tot beheerders vergt een rechtenwijziging.
 3. Formulier voor publieke aanvragen heeft alleen een limiet per formulier; staat in productie uit. Vóór inschakelen: limiet per bezoeker.
 4. Live betalingen, verzendende e-mail, en de staging-QA-login blijven eigenaarsacties.

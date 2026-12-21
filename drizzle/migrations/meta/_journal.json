@@ -701,6 +701,13 @@
       "when": 1796906526973,
       "tag": "0099_competitor_observation_integrity",
       "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1797857353108,
+      "tag": "0100_security_hardening_0104",
+      "breakpoints": true
     }
   ]
 }
