@@ -1,5 +1,14 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — finale test, inbraakpoging, betalingsreview en commandocentrum (21 dec 2026, nacht)
+
+- [ ] Inbraakpoging (anoniem, klant-naar-klant, rechten, geld/credits, invoer, webhooks) en gaten dichten met blijvende tests. Anoniem deel gedaan: 118 van 120 tabellen dicht, alleen publieke formules leesbaar; beheerfuncties geweigerd.
+- [ ] Diepe beveiligingsscan verwerken.
+- [ ] Betalingsreview (verzoek eigenaar 22:17 UTC): catalogus, aanmelden, betalen, accountbeheer, rechten, verlenging en de Stripe-koppeling doorlichten; gaten oplijsten, vragen stellen, herstellen; testplan met testkaart.
+- [ ] Volledige testronde publieke en ingelogde schermen; bugs herstellen.
+- [ ] Bruikbaarheidsoordeel per onderdeel.
+- [ ] Commandocentrum voor de platformeigenaar (overzicht, klanten, formules, credits, promoties, facturen, marge, rapporten, logboek); databasevoorstellen eerst ter goedkeuring.
+
 ## Actueel — website-opmaak opnieuw + commercieel beheer (21 dec 2026, avond)
 
 - [x] Publieke website opnieuw opgemaakt in de door de eigenaar gekozen stijl "Strak en zakelijk" (wit, zwart, één blauw accent, Nunito Sans, links uitgelijnde koppen, zwarte ronde knoppen, naar het voorbeeld cockpit.sandbox.uman.ai); startpagina volledig nieuw opgebouwd met de film bovenaan; 7 pagina's op computer en telefoon zonder overloop.
