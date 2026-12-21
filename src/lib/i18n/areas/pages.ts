@@ -122,6 +122,30 @@ export const pages = defineArea("pages", {
     "pages.int.g.finishing": "Finishing the connection…",
     "pages.int.g.nothing": "No sign-in to finish.",
     "pages.int.g.back": "Back to data sources",
+    "pages.int.g.adminOnly": "Only workspace administrators can connect Google data sources.",
+    "pages.int.g.originBlocked":
+      "Google cannot return to this app address yet. Ask the owner to configure the allowed return address.",
+    "pages.int.g.expired":
+      "This Google connection attempt expired or belongs to another session. Start again from this browser.",
+    "pages.int.g.offlineMissing":
+      "Google did not grant lasting read access. Reconnect and allow the requested read-only permission.",
+    "pages.int.g.accessDenied":
+      "Google did not grant access to this property. Check account access, then reconnect or choose an accessible property.",
+    "pages.int.g.providerFailed":
+      "Google could not verify access. Check that the required Google APIs are enabled, then try again. Nothing was connected.",
+    "pages.int.g.chooseNote":
+      "Google consent is complete, but no data source is connected yet. Choose a property below; no results are imported automatically.",
+    "pages.int.g.choose": "Choose a Google property",
+    "pages.int.g.choosePlaceholder": "Select a property…",
+    "pages.int.g.noProperties":
+      "No accessible properties were returned. Nothing is connected. Check your Google account access and the required APIs, then reconnect.",
+    "pages.int.g.saveSelection": "Check and save data source",
+    "pages.int.g.cancelSelection": "Cancel selection",
+    "pages.int.g.popupBlocked": "Allow a new window to open to connect Google.",
+    "pages.int.g.popupClosed":
+      "The Google window was closed or the attempt expired. Nothing new was connected.",
+    "pages.int.g.startNote":
+      "Google opens in a separate window. After consent, choose one of your accessible properties.",
     "pages.pub.plans": "Plans",
     "pages.pub.signIn": "Sign in",
     "pages.pub.language": "Language",
@@ -342,6 +366,30 @@ export const pages = defineArea("pages", {
     "pages.int.g.finishing": "Koppeling afronden…",
     "pages.int.g.nothing": "Er is geen aanmelding om af te ronden.",
     "pages.int.g.back": "Terug naar gegevensbronnen",
+    "pages.int.g.adminOnly": "Alleen werkruimtebeheerders kunnen Google-gegevensbronnen koppelen.",
+    "pages.int.g.originBlocked":
+      "Google kan nog niet naar dit app-adres terugkeren. Laat de eigenaar het toegestane terugkeeradres instellen.",
+    "pages.int.g.expired":
+      "Deze Google-koppelpoging is verlopen of hoort bij een andere sessie. Begin opnieuw vanuit deze browser.",
+    "pages.int.g.offlineMissing":
+      "Google gaf geen blijvende leestoegang. Koppel opnieuw en sta de gevraagde alleen-lezen toegang toe.",
+    "pages.int.g.accessDenied":
+      "Google gaf geen toegang tot deze bron. Controleer de accountrechten en koppel opnieuw of kies een toegankelijke bron.",
+    "pages.int.g.providerFailed":
+      "Google kon de toegang niet controleren. Controleer of de vereiste Google-diensten aanstaan en probeer opnieuw. Er is niets gekoppeld.",
+    "pages.int.g.chooseNote":
+      "De Google-toestemming is klaar, maar er is nog geen gegevensbron gekoppeld. Kies hieronder een bron; resultaten worden niet automatisch geïmporteerd.",
+    "pages.int.g.choose": "Kies een Google-property",
+    "pages.int.g.choosePlaceholder": "Selecteer een property…",
+    "pages.int.g.noProperties":
+      "Er zijn geen toegankelijke properties teruggegeven. Er is niets gekoppeld. Controleer je Google-accounttoegang en de vereiste diensten en koppel opnieuw.",
+    "pages.int.g.saveSelection": "Gegevensbron controleren en bewaren",
+    "pages.int.g.cancelSelection": "Keuze annuleren",
+    "pages.int.g.popupBlocked": "Sta het openen van een nieuw venster toe om Google te koppelen.",
+    "pages.int.g.popupClosed":
+      "Het Google-venster is gesloten of de poging is verlopen. Er is geen nieuwe bron gekoppeld.",
+    "pages.int.g.startNote":
+      "Google opent in een apart venster. Na toestemming kies je een van jouw toegankelijke properties.",
     "pages.pub.plans": "Abonnementen",
     "pages.pub.signIn": "Aanmelden",
     "pages.pub.language": "Taal",
@@ -560,6 +608,32 @@ export const pages = defineArea("pages", {
     "pages.int.g.finishing": "Finalisation de la connexion…",
     "pages.int.g.nothing": "Aucune connexion à finaliser.",
     "pages.int.g.back": "Retour aux sources de données",
+    "pages.int.g.adminOnly":
+      "Seuls les administrateurs de l’espace peuvent connecter les sources Google.",
+    "pages.int.g.originBlocked":
+      "Google ne peut pas encore revenir à cette adresse. Demandez au propriétaire de configurer l’adresse de retour autorisée.",
+    "pages.int.g.expired":
+      "Cette tentative Google a expiré ou appartient à une autre session. Recommencez depuis ce navigateur.",
+    "pages.int.g.offlineMissing":
+      "Google n’a pas accordé un accès durable en lecture. Reconnectez-vous et autorisez l’accès en lecture seule demandé.",
+    "pages.int.g.accessDenied":
+      "Google n’a pas accordé l’accès à cette propriété. Vérifiez vos droits puis reconnectez-vous ou choisissez une propriété accessible.",
+    "pages.int.g.providerFailed":
+      "Google n’a pas pu vérifier l’accès. Vérifiez que les services Google requis sont activés puis réessayez. Rien n’a été connecté.",
+    "pages.int.g.chooseNote":
+      "Le consentement Google est terminé, mais aucune source n’est encore connectée. Choisissez une propriété ci-dessous ; aucun résultat n’est importé automatiquement.",
+    "pages.int.g.choose": "Choisir une propriété Google",
+    "pages.int.g.choosePlaceholder": "Sélectionnez une propriété…",
+    "pages.int.g.noProperties":
+      "Aucune propriété accessible n’a été renvoyée. Rien n’est connecté. Vérifiez les droits de votre compte Google et les services requis puis reconnectez-vous.",
+    "pages.int.g.saveSelection": "Vérifier et enregistrer la source",
+    "pages.int.g.cancelSelection": "Annuler la sélection",
+    "pages.int.g.popupBlocked":
+      "Autorisez l’ouverture d’une nouvelle fenêtre pour connecter Google.",
+    "pages.int.g.popupClosed":
+      "La fenêtre Google a été fermée ou la tentative a expiré. Aucune nouvelle source n’a été connectée.",
+    "pages.int.g.startNote":
+      "Google s’ouvre dans une fenêtre séparée. Après le consentement, choisissez une propriété accessible.",
     "pages.pub.plans": "Formules",
     "pages.pub.signIn": "Se connecter",
     "pages.pub.language": "Langue",

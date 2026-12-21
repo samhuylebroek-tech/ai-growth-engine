@@ -1,5 +1,14 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — Google-gegevensbron afronden (21 dec 2026)
+
+- [x] Google Client ID en Client secret via veilige invoer ontvangen; geen waarden getoond.
+- [x] Alleen-lezen Google-toestemming, ondertekende publieke popup-terugkeer en expliciete propertykeuze gebouwd; tijdelijke versleutelde HttpOnly-selectie, gebruiker/werkruimte/connector gebonden; geen gedeelde workspaceverbinding voor klantgegevens.
+- [x] 37 gerichte tests, volledige regressie 239 bestanden/1.551 tests, 12 desktop-/mobiele browserchecks; onafhankelijke codereview clean, lint 0 fouten/58 bestaande waarschuwingen, platformcodecontrole build OK. Rapport: `docs/product-completion/GOOGLE_DATA_SOURCE_2026-12-21.md`.
+- [x] Exacte preview-/domeinterugkeeradressen en Google-accountinstellingen vastgelegd in `.lovable/reviews/google-setup.md`; sleutels en bestaande allowlist gecontroleerd zonder waarden te tonen.
+- [ ] Echte Google-toestemming en koppeling met toegestane testproperty: wacht op eigenaarsinstellingen en accounttoestemming bij Google; niets geïmporteerd.
+- [ ] Exacte GitHub-CI voor de nieuwe Google-commit: controleren na commit; geen oudere groene run als bewijs. Geen publicatie of migratie.
+
 ## Actueel — lanceringsronde: afwerking en beveiliging (21 dec 2026)
 
 - [x] Domein gecontroleerd: upnova.be en www gekoppeld, DNS in orde; canonical, sitemap en robots toegevoegd. Publiceren niet uitgevoerd.
@@ -14,8 +23,8 @@
 - [ ] Niet getest: AI-antwoorden, uploads en uitnodigingen met een actief abonnement (proefperiode eigenaar afgelopen), echte betaling, mailaflevering, aanmelden als lid/lezer in de browser.
 - [x] 21 dec: aanvraagformulieren live met 5 aanvragen per bezoeker per uur (0109, drizzle 0109); in de app bewezen: 5 aanvaard, 6e geweigerd, aanvraag zichtbaar voor de eigenaar; testformulier daarna uitgeschakeld.
 - [x] 21 dec: versleutelde sleutelopslag voor Stripe/HubSpot/Google (0108, drizzle 0110); 31 databasecontroles op staging. Niet bewezen: een echte koppeling met een geldige alleen-lezen sleutel.
-- [ ] Google als gegevensbron vraagt eenmalig Google-inloggegevens van de eigenaar (GOOGLE_OAUTH_CLIENT_ID/SECRET, INTEGRATIONS_STATE_SECRET, APP_PUBLIC_ORIGINS); tot dan toont het scherm "niet ingesteld".
-- [ ] Eigenaarsacties: publiceren, live betalingen, verzendende e-mail, staging-QA-login; limiet per bezoeker vóór publieke aanvraagformulieren.
+- [ ] Echte Google-koppeling wacht op Google-accountinstellingen en toestemming voor een testproperty; Client ID/secret inmiddels veilig ontvangen en de twee Google-bronnen tonen geconfigureerde beschikbaarheid (zie Google-afronding bovenaan).
+- [ ] Eigenaarsacties: publiceren, live betalingen, verzendende e-mail, staging-QA-login. Aanvraagformulieren hebben inmiddels de goedgekeurde limiet van 5 per bezoeker per uur.
 
 ## Actueel — autonome bouw- en publicatiegereedheid (15 dec 2026)
 

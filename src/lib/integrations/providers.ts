@@ -9,6 +9,13 @@ import {
   type ReadOnlyConnector,
 } from "./read-only";
 
+import {
+  selectedGoogleProperty,
+  websiteProperty,
+  type GoogleConnector,
+  type GoogleProperty,
+} from "./google-properties";
+
 export type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 export type HealthStatus = "expired" | "insufficient_scope" | "error";
 /** Why a pasted key was refused, so the screen can explain it in the user's language. */
@@ -107,6 +114,98 @@ export async function googleAccessToken(
   return j.access_token;
 }
 
+/** Lists actual accessible properties, never guesses from a URL or a typed property ID. */
+export async function listGoogleProperties(
+  f: Fetch,
+  accessToken: string,
+  connector: GoogleConnector,
+): Promise<GoogleProperty[]> {
+  const headers = { authorization: `Bearer ${accessToken}` };
+  if (connector === "search_console") {
+    const sites = (await call(
+      f,
+      "https://www.googleapis.com/webmasters/v3/sites",
+      { headers },
+      "Search Console",
+    )) as {
+      siteEntry?: { siteUrl?: string; permissionLevel?: string }[];
+    };
+    if (!Array.isArray(sites.siteEntry) && sites.siteEntry !== undefined)
+      throw new ProviderError("error", "Search Console returned an unreadable response.");
+    const properties = (sites.siteEntry ?? [])
+      .filter(
+        (s) =>
+          typeof s.siteUrl === "string" &&
+          websiteProperty(s.siteUrl) &&
+          ["siteOwner", "siteFullUser", "siteRestrictedUser"].includes(s.permissionLevel ?? ""),
+      )
+      .map((s) => ({ id: s.siteUrl!, label: s.siteUrl! }));
+    return [...new Map(properties.map((p) => [p.id, p])).values()];
+  }
+  const properties = new Map<string, GoogleProperty>();
+  let token = "";
+  const seen = new Set<string>();
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const query = new URLSearchParams({ pageSize: "200" });
+    if (token) query.set("pageToken", token);
+    const result = (await call(
+      f,
+      `https://analyticsadmin.googleapis.com/v1beta/accountSummaries?${query}`,
+      { headers },
+      "Google Analytics",
+    )) as {
+      accountSummaries?: { propertySummaries?: { property?: string; displayName?: string }[] }[];
+      nextPageToken?: string;
+    };
+    if (!Array.isArray(result.accountSummaries) && result.accountSummaries !== undefined)
+      throw new ProviderError("error", "Google Analytics returned an unreadable response.");
+    for (const account of result.accountSummaries ?? []) {
+      for (const property of account.propertySummaries ?? []) {
+        const match = /^properties\/(\d{4,20})$/.exec(property.property ?? "");
+        if (match?.[1])
+          properties.set(match[1], {
+            id: match[1],
+            label: property.displayName?.slice(0, 200) || match[1],
+          });
+      }
+    }
+    token = result.nextPageToken ?? "";
+    if (!token) return [...properties.values()];
+    if (seen.has(token))
+      throw new ProviderError(
+        "error",
+        "Google Analytics returned an incomplete property list. Try again.",
+      );
+    seen.add(token);
+  }
+  throw new ProviderError(
+    "error",
+    "Google Analytics returned an incomplete property list. Try again.",
+  );
+}
+
+export async function verifyGoogleProperty(
+  f: Fetch,
+  accessToken: string,
+  connector: GoogleConnector,
+  property: string,
+): Promise<void> {
+  const properties = await listGoogleProperties(f, accessToken, connector);
+  if (!selectedGoogleProperty(properties, property))
+    throw new ProviderError(
+      "insufficient_scope",
+      "The selected Google property is no longer accessible. Choose an accessible property.",
+    );
+  if (connector === "google_analytics") {
+    await call(
+      f,
+      `https://analyticsdata.googleapis.com/v1beta/properties/${property}/metadata`,
+      { headers: { authorization: `Bearer ${accessToken}` } },
+      "Google Analytics",
+    );
+  }
+}
+
 export async function fetchGa4(
   f: Fetch,
   accessToken: string,
@@ -115,6 +214,7 @@ export async function fetchGa4(
 ): Promise<FetchResult> {
   if (!/^\d{4,20}$/.test(propertyId))
     throw new ProviderError("error", "The Google Analytics property ID is not valid.");
+  await verifyGoogleProperty(f, accessToken, "google_analytics", propertyId);
   const report = await call(
     f,
     `https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:runReport`,
@@ -139,20 +239,9 @@ export async function fetchSearchConsole(
   siteUrl: string,
   range: Range,
 ): Promise<FetchResult> {
-  if (!/^(https:\/\/|sc-domain:)[^\s]{3,200}$/.test(siteUrl))
+  if (!websiteProperty(siteUrl))
     throw new ProviderError("error", "The Search Console property is not valid.");
-  const sites = (await call(
-    f,
-    "https://www.googleapis.com/webmasters/v3/sites",
-    { headers: { authorization: `Bearer ${accessToken}` } },
-    "Search Console",
-  )) as { siteEntry?: { siteUrl?: string; permissionLevel?: string }[] };
-  const selected = (sites.siteEntry ?? []).find((site) => site.siteUrl === siteUrl);
-  if (!selected || selected.permissionLevel === "siteUnverifiedUser")
-    throw new ProviderError(
-      "insufficient_scope",
-      "The selected Search Console property is not verified for this connection. Reconnect or choose a verified property.",
-    );
+  await verifyGoogleProperty(f, accessToken, "search_console", siteUrl);
   const resp = (await call(
     f,
     `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`,

@@ -37,25 +37,29 @@ import {
 type DB = SupabaseClient<PendingDatabase>;
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 const CONNECTOR = z.enum(["google_analytics", "search_console", "stripe", "hubspot"]);
-const GOOGLE_SCOPES = {
-  google_analytics: "https://www.googleapis.com/auth/analytics.readonly",
-  search_console: "https://www.googleapis.com/auth/webmasters.readonly",
-} as const;
+import {
+  GOOGLE_READ_SCOPES,
+  googleConnector,
+  type GoogleSelection,
+} from "@/lib/integrations/google-properties";
+import { GOOGLE_RETURN_PATH } from "@/lib/integrations/google-popup";
+import {
+  readGoogleConfig,
+  googleCookieOptions,
+  retainGoogleSelection,
+  readGoogleSelection,
+  clearGoogleSelectionCookie,
+  googleSelection,
+  saveSelectedGoogleProperty,
+} from "@/lib/integrations/google-connection.server";
+import { serverT } from "@/lib/rate-limit-server";
 
 function proof() {
   const p = process.env["AI_ACCOUNTING_SECRET"];
   if (!p) throw new Error("Server verification is not configured.");
   return p;
 }
-function googleConfig() {
-  const id = process.env["GOOGLE_OAUTH_CLIENT_ID"],
-    secret = process.env["GOOGLE_OAUTH_CLIENT_SECRET"],
-    state = process.env["INTEGRATIONS_STATE_SECRET"],
-    origins = process.env["APP_PUBLIC_ORIGINS"];
-  return id && secret && state && state.length >= 32 && origins
-    ? { id, secret, state, origins }
-    : null;
-}
+const googleConfig = readGoogleConfig;
 const PKCE_COOKIE = "ago_oauth_pkce";
 const fail = (e: unknown): { ok: false; error: string } => ({
   ok: false,
@@ -144,67 +148,56 @@ export const startGoogleIntegration = createServerFn({ method: "POST" })
     z
       .object({
         workspaceId: z.guid(),
-        connector: z.enum(["google_analytics", "search_console"]),
+        connector: googleConnector,
         origin: z.string().url().max(200),
-        property: z.string().trim().min(3).max(200),
+        property: z.string().trim().max(200).optional(),
       })
       .parse(d),
   )
-  .handler(async ({ data, context }): Promise<Result<{ url: string }>> => {
-    const g = googleConfig();
-    if (!g)
+  .handler(async ({ data, context }): Promise<Result<{ url: string; state: string }>> => {
+    try {
+      const g = googleConfig();
+      if (!g) return { ok: false, error: serverT("pages.int.googleNotConfigured") };
+      const sb = db(context.supabase);
+      const admin = await sb.rpc("has_workspace_role", {
+        _workspace: data.workspaceId,
+        _min: "admin",
+      });
+      if (admin.error || !admin.data) return { ok: false, error: serverT("pages.int.g.adminOnly") };
+      const origin = allowedRedirectOrigin(data.origin, g.origins);
+      if (!origin) return { ok: false, error: serverT("pages.int.g.originBlocked") };
+      const redirect = `${origin}${GOOGLE_RETURN_PATH}`;
+      const nonce = crypto.randomUUID();
+      const { verifier, challenge } = await pkcePair();
+      const state = await signState(g.state, {
+        u: context.userId,
+        w: data.workspaceId,
+        c: data.connector,
+        p: "",
+        r: redirect,
+        e: Date.now() + 600_000,
+        n: nonce,
+      });
+      setCookie(PKCE_COOKIE, `${nonce}.${verifier}`, googleCookieOptions(origin));
+      const qs = new URLSearchParams({
+        client_id: g.id,
+        redirect_uri: redirect,
+        response_type: "code",
+        scope: GOOGLE_READ_SCOPES[data.connector],
+        access_type: "offline",
+        prompt: "consent",
+        include_granted_scopes: "false",
+        state,
+        code_challenge: challenge,
+        code_challenge_method: "S256",
+      });
       return {
-        ok: false,
-        error: "Google sign-in for data sources is not configured for this environment.",
+        ok: true,
+        data: { url: `https://accounts.google.com/o/oauth2/v2/auth?${qs}`, state },
       };
-    const admin = await db(context.supabase).rpc("has_workspace_role", {
-      _workspace: data.workspaceId,
-      _min: "admin",
-    });
-    if (admin.error || !admin.data)
-      return { ok: false, error: "Only workspace administrators can connect data sources." };
-    if (data.connector === "google_analytics" && !/^\d{4,20}$/.test(data.property))
-      return { ok: false, error: "Enter the numeric Google Analytics property ID." };
-    if (data.connector === "search_console" && !/^(https:\/\/|sc-domain:)/.test(data.property))
-      return {
-        ok: false,
-        error:
-          "Enter the Search Console property, e.g. https://example.com/ or sc-domain:example.com.",
-      };
-    const origin = allowedRedirectOrigin(data.origin, g.origins);
-    if (!origin) return { ok: false, error: "Google sign-in is not allowed from this address." };
-    const redirect = `${origin}/app/integrations/google`;
-    const nonce = crypto.randomUUID();
-    const { verifier, challenge } = await pkcePair();
-    const state = await signState(g.state, {
-      u: context.userId,
-      w: data.workspaceId,
-      c: data.connector,
-      p: data.property,
-      r: redirect,
-      e: Date.now() + 10 * 60_000,
-      n: nonce,
-    });
-    setCookie(PKCE_COOKIE, `${nonce}.${verifier}`, {
-      httpOnly: true,
-      secure: origin.startsWith("https://"),
-      sameSite: "lax",
-      path: "/",
-      maxAge: 600,
-    });
-    const qs = new URLSearchParams({
-      client_id: g.id,
-      redirect_uri: redirect,
-      response_type: "code",
-      scope: GOOGLE_SCOPES[data.connector],
-      access_type: "offline",
-      prompt: "consent",
-      include_granted_scopes: "false",
-      state,
-      code_challenge: challenge,
-      code_challenge_method: "S256",
-    });
-    return { ok: true, data: { url: `https://accounts.google.com/o/oauth2/v2/auth?${qs}` } };
+    } catch {
+      return { ok: false, error: serverT("pages.int.g.failed") };
+    }
   });
 
 export const completeGoogleIntegration = createServerFn({ method: "POST" })
@@ -212,29 +205,22 @@ export const completeGoogleIntegration = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) =>
     z.object({ code: z.string().min(4).max(2000), state: z.string().min(10).max(2000) }).parse(d),
   )
-  .handler(async ({ data, context }): Promise<Result<{ status: string; connector: string }>> => {
+  .handler(async ({ data, context }): Promise<Result<GoogleSelection>> => {
     try {
       const g = googleConfig();
-      if (!g)
-        return {
-          ok: false,
-          error: "Google sign-in for data sources is not configured for this environment.",
-        };
+      if (!g) return { ok: false, error: serverT("pages.int.googleNotConfigured") };
       const s = await verifyState(g.state, data.state);
-      if (!s)
-        return {
-          ok: false,
-          error: "This sign-in link is not valid or has expired. Start the connection again.",
-        };
-      if (!safeEqual(s.u, context.userId))
-        return { ok: false, error: "This sign-in was started by another account." };
-      if (!allowedRedirectOrigin(s.r, g.origins))
-        return { ok: false, error: "Google sign-in is not allowed from this address." };
-      // PKCE: only the browser that started the sign-in holds the verifier; it is used once.
+      if (!s || !safeEqual(s.u, context.userId) || !allowedRedirectOrigin(s.r, g.origins))
+        return { ok: false, error: serverT("pages.int.g.expired") };
+      const sb = db(context.supabase);
+      const admin = await sb.rpc("has_workspace_role", { _workspace: s.w, _min: "admin" });
+      if (admin.error || !admin.data) return { ok: false, error: serverT("pages.int.g.adminOnly") };
       const [cookieNonce, verifier] = (getCookie(PKCE_COOKIE) ?? "").split(".");
-      deleteCookie(PKCE_COOKIE, { path: "/" });
       if (!cookieNonce || !verifier || !safeEqual(cookieNonce, s.n))
-        return { ok: false, error: "Start the connection again from this browser." };
+        return { ok: false, error: serverT("pages.int.g.expired") };
+      const limited = await takeLimit(sb, "connect", s.w);
+      if (limited) return { ok: false, error: limited };
+      deleteCookie(PKCE_COOKIE, { path: "/" }); // one exchange per browser-started attempt
       const res = await fetch("https://oauth2.googleapis.com/token", {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -248,34 +234,143 @@ export const completeGoogleIntegration = createServerFn({ method: "POST" })
         }),
         signal: AbortSignal.timeout(15_000),
       });
-      if (!res.ok)
-        return {
-          ok: false,
-          error: "Google did not accept the sign-in. Start the connection again.",
-        };
-      const t = (await res.json()) as { refresh_token?: string; scope?: string };
-      if (!t.refresh_token)
-        return {
-          ok: false,
-          error:
-            "Google did not grant lasting read access. Remove the app's access in your Google account and connect again.",
-        };
-      const r = await db(context.supabase).rpc("store_connector_credential_verified", {
-        _workspace: s.w,
-        _connector: s.c,
-        _secret: JSON.stringify({ refresh_token: t.refresh_token }),
-        _scopes: (t.scope ?? "").split(" ").filter(Boolean),
-        _expires: null,
-        _account_label: s.p,
-        _config: (s.c === "google_analytics" ? { property_id: s.p } : { site_url: s.p }) as Json,
-        _proof: proof(),
-      });
-      if (r.error) return fail(r.error);
-      return { ok: true, data: { status: (r.data as { status: string }).status, connector: s.c } };
+      if (!res.ok) return { ok: false, error: serverT("pages.int.g.failed") };
+      const parsed = z
+        .object({
+          access_token: z.string().min(1),
+          refresh_token: z.string().min(1),
+          scope: z.string(),
+        })
+        .safeParse(await res.json());
+      if (!parsed.success) return { ok: false, error: serverT("pages.int.g.offlineMissing") };
+      const token = parsed.data;
+      const pending = {
+        state: s,
+        refreshToken: token.refresh_token,
+        scopes: token.scope.split(" ").filter(Boolean),
+      };
+      const selection = await googleSelection(fetch, token.access_token, pending);
+      await retainGoogleSelection(g, pending);
+      return { ok: true, data: selection };
     } catch (e) {
-      return fail(e);
+      return googleFailure(e);
     }
   });
+
+const googleSelectionInput = z.object({
+  workspaceId: z.guid().optional(),
+  connector: googleConnector.optional(),
+});
+export const pendingGoogleIntegration = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => googleSelectionInput.parse(d))
+  .handler(async ({ data, context }): Promise<Result<GoogleSelection | null>> => {
+    try {
+      const g = googleConfig();
+      if (!g) return { ok: true, data: null };
+      const pending = await readGoogleSelection(g, context.userId);
+      if (
+        !pending ||
+        (data.workspaceId && data.workspaceId !== pending.state.w) ||
+        (data.connector && data.connector !== pending.state.c)
+      )
+        return { ok: true, data: null };
+      const sb = db(context.supabase);
+      const admin = await sb.rpc("has_workspace_role", {
+        _workspace: pending.state.w,
+        _min: "admin",
+      });
+      if (admin.error || !admin.data) return { ok: false, error: serverT("pages.int.g.adminOnly") };
+      const limited = await takeLimit(sb, "connect", pending.state.w);
+      if (limited) return { ok: false, error: limited };
+      const token = await googleAccessToken(fetch, pending.refreshToken, g.id, g.secret);
+      return { ok: true, data: await googleSelection(fetch, token, pending) };
+    } catch (e) {
+      return googleFailure(e);
+    }
+  });
+
+export const selectGoogleIntegration = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        workspaceId: z.guid(),
+        connector: googleConnector,
+        property: z.string().min(1).max(200),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data, context }): Promise<Result<{ status: string }>> => {
+    try {
+      const g = googleConfig();
+      const pending = g && (await readGoogleSelection(g, context.userId));
+      if (
+        !g ||
+        !pending ||
+        pending.state.w !== data.workspaceId ||
+        pending.state.c !== data.connector
+      )
+        return { ok: false, error: serverT("pages.int.g.expired") };
+      const sb = db(context.supabase);
+      const admin = await sb.rpc("has_workspace_role", {
+        _workspace: data.workspaceId,
+        _min: "admin",
+      });
+      if (admin.error || !admin.data) return { ok: false, error: serverT("pages.int.g.adminOnly") };
+      const limited = await takeLimit(sb, "connect", data.workspaceId);
+      if (limited) return { ok: false, error: limited };
+      const result = await saveSelectedGoogleProperty(
+        fetch,
+        g,
+        pending,
+        data.property,
+        async (secret, config) => {
+          const r = await sb.rpc("store_connector_credential_verified", {
+            _workspace: data.workspaceId,
+            _connector: data.connector,
+            _secret: secret,
+            _scopes: pending.scopes,
+            _expires: null,
+            _account_label: data.property,
+            _config: config as Json,
+            _proof: proof(),
+          });
+          if (r.error) throw r.error;
+          return z.object({ status: z.string() }).parse(r.data);
+        },
+      );
+      clearGoogleSelectionCookie();
+      return { ok: true, data: result };
+    } catch (e) {
+      return googleFailure(e);
+    }
+  });
+
+export const cancelGoogleIntegration = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ workspaceId: z.guid(), connector: googleConnector }).parse(d),
+  )
+  .handler(async ({ data, context }): Promise<Result<null>> => {
+    const g = googleConfig();
+    const pending = g && (await readGoogleSelection(g, context.userId));
+    if (pending && pending.state.w === data.workspaceId && pending.state.c === data.connector)
+      clearGoogleSelectionCookie();
+    return { ok: true, data: null };
+  });
+
+function googleFailure(e: unknown): { ok: false; error: string } {
+  const key =
+    e instanceof ProviderError
+      ? e.health === "expired"
+        ? "pages.int.g.expired"
+        : e.health === "insufficient_scope"
+          ? "pages.int.g.accessDenied"
+          : "pages.int.g.providerFailed"
+      : "pages.int.g.failed";
+  return { ok: false, error: serverT(key) };
+}
 
 export const syncIntegration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

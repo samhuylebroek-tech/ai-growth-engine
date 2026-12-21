@@ -7,6 +7,10 @@ const mocks = vi.hoisted(() => ({
   disconnect: vi.fn(),
   connect: vi.fn(),
   google: vi.fn(),
+  complete: vi.fn(),
+  pending: vi.fn(),
+  select: vi.fn(),
+  cancel: vi.fn(),
   rpc: vi.fn(),
   invalidate: vi.fn(),
   success: vi.fn(),
@@ -18,10 +22,18 @@ vi.mock("@/lib/integrations.functions", () => ({
   connectTokenIntegration: "connect",
   disconnectIntegration: "disconnect",
   startGoogleIntegration: "google",
+  completeGoogleIntegration: "complete",
+  pendingGoogleIntegration: "pending",
+  selectGoogleIntegration: "select",
+  cancelGoogleIntegration: "cancel",
   syncIntegration: "sync",
 }));
 vi.mock("@tanstack/react-start", () => ({
-  useServerFn: (fn: unknown) => mocks[String(fn) as "sync" | "disconnect" | "connect" | "google"],
+  useServerFn: (fn: unknown) =>
+    mocks[
+      String(fn) as
+        "sync" | "disconnect" | "connect" | "google" | "complete" | "pending" | "select" | "cancel"
+    ],
 }));
 vi.mock("@/lib/pending-schema", () => ({ growthDb: { rpc: mocks.rpc } }));
 vi.mock("@/components/integrations/hub-data", () => ({
@@ -87,6 +99,7 @@ describe("read-only integration interactions (mocked server, not provider accept
     vi.clearAllMocks();
     mocks.rpc.mockResolvedValue({ data: null, error: null });
     mocks.invalidate.mockResolvedValue(undefined);
+    mocks.pending.mockResolvedValue({ ok: true, data: null });
     Object.defineProperty(window.crypto, "randomUUID", {
       configurable: true,
       value: () => "00000000-0000-4000-8000-000000000001",

@@ -98,7 +98,21 @@ export async function verifyState(
     return null;
   try {
     const s = JSON.parse(unb64(payload)) as GoogleState;
-    return typeof s.e === "number" && now <= s.e ? s : null;
+    return typeof s.e === "number" &&
+      Number.isFinite(s.e) &&
+      now <= s.e &&
+      s.e <= now + 600_000 &&
+      typeof s.u === "string" &&
+      s.u.length > 0 &&
+      typeof s.w === "string" &&
+      s.w.length > 0 &&
+      (s.c === "google_analytics" || s.c === "search_console") &&
+      typeof s.p === "string" &&
+      typeof s.r === "string" &&
+      typeof s.n === "string" &&
+      s.n.length > 0
+      ? s
+      : null;
   } catch {
     return null;
   }

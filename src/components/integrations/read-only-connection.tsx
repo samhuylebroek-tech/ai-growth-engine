@@ -1,6 +1,6 @@
 // Read-only connection panel for one data source: health, connect/disconnect (admins), import (members),
 // which provided values are tracked as metrics, and the import history.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -15,11 +15,16 @@ import {
   connectTokenIntegration,
   disconnectIntegration,
   startGoogleIntegration,
+  completeGoogleIntegration,
+  pendingGoogleIntegration,
   syncIntegration,
 } from "@/lib/integrations.functions";
 
 import { connectionErrorText } from "@/lib/integrations/error-text";
 import { hubKey } from "@/components/integrations/hub-data";
+import { GooglePropertyPicker } from "./google-property-picker";
+import type { GoogleSelection } from "@/lib/integrations/google-properties";
+import { waitForGooglePopup } from "@/lib/integrations/google-popup";
 export type ConnectionInfo = {
   connector_key: string;
   status: string;
@@ -85,9 +90,32 @@ export function ReadOnlyConnection({
     `pages.int.m.${m.key}` in MESSAGES.en ? tx(`pages.int.m.${m.key}` as MessageKey) : m.label;
   const connectToken = useServerFn(connectTokenIntegration),
     startGoogle = useServerFn(startGoogleIntegration),
+    completeGoogle = useServerFn(completeGoogleIntegration),
+    resumeGoogle = useServerFn(pendingGoogleIntegration),
     sync = useServerFn(syncIntegration),
     disconnect = useServerFn(disconnectIntegration);
   const [open, setOpen] = useState(false);
+  const [selection, setSelection] = useState<GoogleSelection | null>(null);
+  const popup = useRef<Window | null>(null);
+  useEffect(() => {
+    if (!isGoogle(connector) || !canManage || !googleReady) return;
+    let active = true;
+    void resumeGoogle({
+      data: { workspaceId, connector: connector as "google_analytics" | "search_console" },
+    })
+      .then((r) => {
+        if (!active) return;
+        if (r.ok && r.data) setSelection(r.data);
+        else if (!r.ok) toast.error(r.error);
+      })
+      .catch(() => {
+        if (active) toast.error(tx("pages.int.g.failed"));
+      });
+    return () => {
+      active = false;
+      popup.current?.close();
+    };
+  }, [connector, workspaceId, canManage, googleReady, resumeGoogle, tx]);
   const [secret, setSecret] = useState("");
   const [extra, setExtra] = useState(connector === "hubspot" ? "EUR" : "");
   const [busy, setBusy] = useState(false);
@@ -106,6 +134,7 @@ export function ReadOnlyConnection({
     fn: () => Promise<{ ok: true; data: T } | { ok: false; error: string; code?: string }>,
     done: (d: T) => void,
   ) {
+    if (busy) return;
     setBusy(true);
     try {
       const r = await fn();
@@ -126,21 +155,53 @@ export function ReadOnlyConnection({
   }
   async function connect(e: React.FormEvent) {
     e.preventDefault();
-    if (isGoogle(connector))
-      return run(
-        () =>
-          startGoogle({
-            data: {
-              workspaceId,
-              connector: connector as "google_analytics" | "search_console",
-              origin: window.location.origin,
-              property: extra.trim(),
-            },
-          }),
-        (d) => {
-          window.location.assign(d.url);
-        },
-      );
+    if (busy) return;
+    if (isGoogle(connector)) {
+      const win = window.open("about:blank", "", "width=600,height=760");
+      if (!win) {
+        toast.error(tx("pages.int.g.popupBlocked"));
+        return;
+      }
+      popup.current = win;
+      setBusy(true);
+      try {
+        const start = await startGoogle({
+          data: {
+            workspaceId,
+            connector: connector as "google_analytics" | "search_console",
+            origin: window.location.origin,
+          },
+        });
+        if (!start.ok) {
+          win.close();
+          toast.error(start.error);
+          return;
+        }
+        const completion = waitForGooglePopup(win, start.data.state);
+        win.location.assign(start.data.url);
+        const returned = await completion;
+        if (returned.error || !returned.code) {
+          toast.info(tx("pages.int.g.cancelled"));
+          return;
+        }
+        const result = await completeGoogle({
+          data: { code: returned.code, state: returned.state },
+        });
+        if (!result.ok) {
+          toast.error(result.error);
+          return;
+        }
+        setSelection(result.data);
+        setOpen(false);
+      } catch {
+        win.close();
+        toast.error(tx("pages.int.g.popupClosed"));
+      } finally {
+        setBusy(false);
+        popup.current = null;
+      }
+      return;
+    }
     return run(
       () =>
         connectToken({
@@ -296,7 +357,7 @@ export function ReadOnlyConnection({
             </Button>
           </>
         )}
-        {canManage && (!linked || status !== "connected") && (
+        {canManage && (!linked || status !== "connected" || isGoogle(connector)) && (
           <Button
             size="sm"
             variant="outline"
@@ -328,17 +389,7 @@ export function ReadOnlyConnection({
       {open && (
         <form onSubmit={connect} className="space-y-2 rounded-md border border-border p-3">
           {isGoogle(connector) ? (
-            <label className="block">
-              {connector === "google_analytics"
-                ? tx("pages.int.gaProperty")
-                : tx("pages.int.gscProperty")}
-              <Input
-                value={extra}
-                onChange={(e) => setExtra(e.target.value)}
-                required
-                className="mt-1 h-8 text-xs"
-              />
-            </label>
+            <p>{tx("pages.int.g.startNote")}</p>
           ) : (
             <>
               <label className="block">
@@ -370,6 +421,19 @@ export function ReadOnlyConnection({
             {isGoogle(connector) ? tx("pages.int.toGoogle") : tx("pages.int.checkConnect")}
           </Button>
         </form>
+      )}
+      {selection && (
+        <GooglePropertyPicker
+          key={`${selection.workspaceId}:${selection.connector}`}
+          selection={selection}
+          onCancel={() => setSelection(null)}
+          onSaved={(status) => {
+            setSelection(null);
+            refresh();
+            if (status === "connected") toast.success(tx("pages.int.connected", { name }));
+            else toast.error(tx("pages.int.g.noScope"));
+          }}
+        />
       )}
       {runs.length > 0 && (
         <div>

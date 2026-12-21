@@ -90,3 +90,4 @@ use the editor.
 - Masterplan phases: docs under `docs/phase-<n>/`, status atop `roadmap.md`; one report per phase.
 
 - Onboarding draft rules: see src/lib/onboarding/AGENTS.md.
+- Google data-source consent uses a signed public popup relay and a short-lived encrypted, user/workspace/connector-bound selection cookie; durable credentials are saved only after explicit property selection and fresh provider-access verification, so consent alone never implies a connected source.
