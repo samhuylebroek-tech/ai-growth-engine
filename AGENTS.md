@@ -91,5 +91,7 @@ use the editor.
 
 - Onboarding draft rules: see src/lib/onboarding/AGENTS.md.
 - Google data-source consent uses a signed public popup relay and a short-lived encrypted, user/workspace/connector-bound selection cookie; durable credentials are saved only after explicit property selection and fresh provider-access verification, so consent alone never implies a connected source.
+- Owner command center (`/admin`, `src/components/admin/command-center.tsx`): server reads require the exact Platform Owner role plus two-step verification and go through staff RLS reads; margin, signals and simulations are pure `src/lib/command-center/economics.ts` and only recommend; every change uses a role-checked SQL function with a recorded reason, so the screen itself can never alter prices or limits.
+- Checkout sells only `SELLABLE_PLANS` that are on sale in the database and stops when the provider's amount differs from the listed price (`chargeMatchesListPrice`), so a stale provider price is never charged.
 - Public website pages share `SiteLayout` (`src/components/public/site-layout.tsx`) and take their copy from i18n area `web`; prices come only from `publicPlansQuery`, the ROI calculator is pure `src/lib/roi.ts` over visitor-entered numbers starting at zero, and every product screen or scenario is a labelled example, so the site never states an invented price, customer or result.
 - The public website's look is the `.site` scope in `src/styles.css` (own tokens and typeface, always light), set by `SiteLayout`, so restyling the website never changes the signed-in app.

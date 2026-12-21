@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { mapStripeStatus, parsePriceId, priceIdFor } from "@/lib/billing";
+import {
+  chargeMatchesListPrice,
+  isSellablePlan,
+  mapStripeStatus,
+  parsePriceId,
+  priceIdFor,
+} from "@/lib/billing";
 import { verifySignature } from "@/lib/stripe.server";
 
 describe("billing rules", () => {
@@ -22,6 +28,21 @@ describe("billing rules", () => {
       expect(parsePriceId(priceIdFor(plan, "monthly"))).toEqual({ plan, cycle: "monthly" });
     expect(parsePriceId("enterprise_monthly")).toBeNull();
     expect(parsePriceId(undefined)).toBeNull();
+  });
+  it("sells only the four current plans, never an earlier one", () => {
+    for (const plan of ["essential", "growth", "pro", "business"])
+      expect(isSellablePlan(plan)).toBe(true);
+    for (const plan of ["starter", "professional", "agency", "trial", "enterprise"])
+      expect(isSellablePlan(plan)).toBe(false);
+  });
+  it("refuses checkout when the charged amount differs from the listed price", () => {
+    expect(chargeMatchesListPrice(14900, "eur", 149)).toBe(true);
+    expect(chargeMatchesListPrice(1900, "EUR", "19.00")).toBe(true);
+    // The earlier Business price of 399 must never be charged for a plan listed at 149.
+    expect(chargeMatchesListPrice(39900, "eur", 149)).toBe(false);
+    expect(chargeMatchesListPrice(14900, "usd", 149)).toBe(false);
+    expect(chargeMatchesListPrice(null, "eur", 149)).toBe(false);
+    expect(chargeMatchesListPrice(0, "eur", 0)).toBe(false);
   });
   it("rejects forged or old payment notifications", async () => {
     const secret = "whsec_test";

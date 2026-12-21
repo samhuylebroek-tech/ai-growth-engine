@@ -1,12 +1,14 @@
 -- Signed inbound webhook lifecycle on a staging metric whose organization has an active plan.
 DO $$
-DECLARE m public.metric_definitions%ROWTYPE; owner uuid; r jsonb; id uuid; s text; ts bigint; b text; n int; pass int := 0;
+DECLARE m public.metric_definitions%ROWTYPE; owner uuid; r jsonb; id uuid; s text; ts bigint; b text; n int; n0 int; pass int := 0;
   sig text;
 BEGIN
   SELECT md.* INTO m FROM public.metric_definitions md WHERE NOT md.archived AND md.unit='count'
     AND public.org_plan_active(md.org_id) LIMIT 1;
   IF m.id IS NULL THEN RAISE EXCEPTION 'FAIL no count metric with an active plan on staging'; END IF;
   SELECT o.created_by INTO owner FROM public.organizations o WHERE o.id=m.org_id;
+  -- Earlier deliveries on this staging metric are not part of this run: only the rows this run adds are counted.
+  SELECT count(*) INTO n0 FROM public.performance_measurements WHERE source='webhook:zapier' AND metric_id=m.id AND kind='imported_actual';
   PERFORM set_config('request.jwt.claims', json_build_object('role','authenticated','sub',owner)::text, true);
   SET LOCAL ROLE authenticated;
   r := public.create_integration_webhook(m.id, 'zapier', 'QA Zapier');
@@ -44,7 +46,7 @@ BEGIN
   EXCEPTION WHEN insufficient_privilege THEN pass := pass+1; END;
   RESET ROLE;
   SELECT count(*) INTO n FROM public.performance_measurements WHERE source='webhook:zapier' AND metric_id=m.id AND kind='imported_actual';
-  IF n <> 2 THEN RAISE EXCEPTION 'FAIL measurements %', n; END IF; pass := pass+1;
+  IF n - n0 <> 2 THEN RAISE EXCEPTION 'FAIL measurements %', n - n0; END IF; pass := pass+1;
   PERFORM set_config('request.jwt.claims', json_build_object('role','authenticated','sub',owner)::text, true);
   SET LOCAL ROLE authenticated;
   PERFORM public.revoke_integration_webhook(id);

@@ -5,7 +5,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { PAID_PLANS, priceIdFor, type StripeSubFields } from "./billing";
+import {
+  SELLABLE_PLANS,
+  chargeMatchesListPrice,
+  priceIdFor,
+  type StripeSubFields,
+} from "./billing";
 import { sameOriginReturnUrl } from "./billing-return-url";
 import { checkoutIdempotencyKey } from "./billing-request";
 import { createStripeClient, getStripeErrorMessage } from "./stripe.server";
@@ -28,7 +33,7 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
     z
       .object({
         orgId: z.guid(),
-        plan: z.enum(PAID_PLANS),
+        plan: z.enum(SELLABLE_PLANS),
         cycle: z.enum(["monthly", "yearly"]),
         returnUrl,
         environment: env,
@@ -57,11 +62,27 @@ export const createPlanCheckout = createServerFn({ method: "POST" })
         error:
           "This organization already has a subscription. Use Manage subscription to change plans.",
       };
+    // Only a plan that is on sale right now can be bought, at exactly its listed price.
+    const listed = await supabase
+      .from("plans")
+      .select("key,active,is_public,price_monthly_eur,price_yearly_eur")
+      .eq("key", data.plan)
+      .maybeSingle();
+    if (listed.error)
+      return { error: "Your plan could not be checked. Nothing was used; try again." };
+    if (!listed.data?.active || !listed.data.is_public)
+      return { error: "This plan is not available." };
+    const listPrice =
+      data.cycle === "yearly" ? listed.data.price_yearly_eur : listed.data.price_monthly_eur;
     try {
       const stripe = createStripeClient(data.environment);
       const prices = await stripe.prices.list({ lookup_keys: [priceIdFor(data.plan, data.cycle)] });
       const price = prices.data[0];
       if (!price) return { error: "Price not found" };
+      if (!chargeMatchesListPrice(price.unit_amount, price.currency, listPrice)) {
+        console.error(`[payments] price mismatch for ${data.plan}_${data.cycle}`);
+        return { error: "This plan is not available." };
+      }
       const { data: u } = await supabase.auth.getUser();
       // A customer made in test mode does not exist in live mode (and the reverse).
       let customer =

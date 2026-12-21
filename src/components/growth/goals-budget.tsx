@@ -230,7 +230,8 @@ function Planner({
       baseline: num(g.baseline),
       target: num(g.target),
       due_date: g.due || null,
-      priority: (goals.data?.length ?? 0) === 0 ? "primary" : "secondary",
+      // Only an editor or higher sets the main goal; a member's first goal waits for one of them to promote it.
+      priority: canBudget && (goals.data?.length ?? 0) === 0 ? "primary" : "secondary",
       ...(g.unit ? { unit_id: g.unit } : {}),
     });
     if (r.error) return void toast.error(tr("goals.saveGoalFailed"));
@@ -645,15 +646,11 @@ function Planner({
                           {tr("goals.onlyPrimary")}
                         </Button>
                       )}
-                    {x.priority !== "primary" &&
-                      (canBudget ||
-                        !(goals.data ?? []).some(
-                          (g) => g.status === "active" && g.priority === "primary",
-                        )) && (
-                        <Button size="sm" variant="ghost" onClick={() => makePrimary(x.id)}>
-                          {tr("goals.makePrimary")}
-                        </Button>
-                      )}
+                    {x.priority !== "primary" && canBudget && (
+                      <Button size="sm" variant="ghost" onClick={() => makePrimary(x.id)}>
+                        {tr("goals.makePrimary")}
+                      </Button>
+                    )}
                     {x.status === "active" ? (
                       <Button
                         size="sm"

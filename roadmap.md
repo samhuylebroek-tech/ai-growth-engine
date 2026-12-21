@@ -2,12 +2,17 @@
 
 ## Actueel — finale test, inbraakpoging, betalingsreview en commandocentrum (21 dec 2026, nacht)
 
-- [ ] Inbraakpoging (anoniem, klant-naar-klant, rechten, geld/credits, invoer, webhooks) en gaten dichten met blijvende tests. Anoniem deel gedaan: 118 van 120 tabellen dicht, alleen publieke formules leesbaar; beheerfuncties geweigerd.
-- [ ] Diepe beveiligingsscan verwerken.
-- [ ] Betalingsreview (verzoek eigenaar 22:17 UTC): catalogus, aanmelden, betalen, accountbeheer, rechten, verlenging en de Stripe-koppeling doorlichten; gaten oplijsten, vragen stellen, herstellen; testplan met testkaart.
-- [ ] Volledige testronde publieke en ingelogde schermen; bugs herstellen.
-- [ ] Bruikbaarheidsoordeel per onderdeel.
-- [ ] Commandocentrum voor de platformeigenaar (overzicht, klanten, formules, credits, promoties, facturen, marge, rapporten, logboek); databasevoorstellen eerst ter goedkeuring.
+- [x] Inbraakpoging op de live omgeving als onbekende en als aangemelde klant: 118 van 120 tabellen dicht (alleen publieke formules leesbaar), geen schrijfrechten, opslag dicht, alle beheer-, credit- en betaalfuncties geweigerd, vervalste betaalmelding en te grote aanvraag geweigerd, andere organisatie onzichtbaar. Op staging 70 terugrollende suites (69 groen; de ene fout was een telfout in de test zelf, hersteld).
+- [x] Diepe scan: 5 waarschuwingen. Eén als bewust ontwerp gemarkeerd (bewerker bevestigt bedrijfsfeiten); vier gedicht met voorstel 0111 (experimentresultaten, hoofddoel, logboekregels): getest op staging (11/11), door de eigenaar goedgekeurd op 21 dec 22:35 UTC en toegepast (drizzle 0111); geen bevindingen meer open. Scherm: hoofddoel alleen nog door bewerker of hoger.
+- [x] Betalingsreview: Stripe-testcatalogus kende alleen de oude formules en Business stond er op €399 terwijl de site €149 toont; Essential/Growth/Pro aangemaakt en Business vervangen (testmodus). Betaalstart aanvaardt alleen de vier huidige formules en stopt bij een afwijkend bedrag; klantportaal in testmodus ingesteld. Rapport en testplan: `.lovable/reviews/payments-review.md`.
+- [x] Mislukte verlenging: eigenaar bevestigt dat toegang meteen stopt (geen wachtperiode).
+- [x] Ongebruikte credits: eigenaar beslist dat ze meegaan naar de volgende maand (vervallen niet).
+- [ ] Betalingen, open (beslissing of databasewijziging nodig): creditbundels kopen, vaste credits per actie, meldingen 50/80/100% voor klanten, opzeggen bij accountverwijdering, proefcredits (200) hoger dan Essential (75), testabonnementen niet laten meetellen na livegang, live catalogus en portaal.
+- [x] Commandocentrum fase A (alleen lezen + creditcorrectie met verplichte reden): overzicht met signalen, klanten met detail, formules en limieten, credits met 50/80/100%, marge per formule en klant met streefwaarden 80/75/65 en wat-als-berekening, facturen uit de betaalaanbieder, CSV-rapporten, logboek. Rekenregels en scherm getest met voorbeeldgegevens.
+- [ ] Commandocentrum fase B (databasevoorstel nodig): prijzen/credits/limieten aanpassen met reden, promoties, creditbundels, kost per functie.
+- [ ] Niet in de browser bekeken met echte gegevens: het commandocentrum zelf. Er bestaat nog geen Platform Owner in de live omgeving; die moet eenmalig via de gecontroleerde procedure worden aangesteld en tweestapsverificatie instellen.
+- [x] Volledige rondgang: 78 publieke en 70 ingelogde schermladingen zonder fouten; bruikbaarheidsoordeel per onderdeel in `docs/product-completion/FINAL_SECURITY_AND_USABILITY_2026-12-21.md`.
+- [ ] Niet bewezen: nieuwe klant van registratie tot eerste Nova-antwoord, testbetaling tot actief abonnement in de preview, leden-/lezersrol in de browser.
 
 ## Actueel — website-opmaak opnieuw + commercieel beheer (21 dec 2026, avond)
 

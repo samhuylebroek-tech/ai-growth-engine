@@ -9246,6 +9246,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      require_evidence_editor: {
+        Args: { _workspace: string }
+        Returns: undefined
+      }
       reserve_ai_credits: {
         Args: { _amount: number; _run: string }
         Returns: number

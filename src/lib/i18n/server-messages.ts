@@ -13,6 +13,11 @@ const NOT_SENT_NL = "Er is geen AI-aanvraag verstuurd.";
 const NOT_SENT_FR = "Aucune demande d’IA n’a été envoyée.";
 
 export const SERVER_MESSAGES: Record<string, readonly [nl: string, fr: string]> = {
+  "This plan is not available.": [
+    "Deze formule is niet beschikbaar.",
+    "Cette formule n’est pas disponible.",
+  ],
+  "Price not found": ["De prijs is niet gevonden.", "Le prix est introuvable."],
   "AI accounting is not configured.": [
     "De AI-verrekening is niet ingesteld.",
     "La comptabilité de l’IA n’est pas configurée.",

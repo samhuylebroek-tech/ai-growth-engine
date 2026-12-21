@@ -778,6 +778,13 @@
       "when": 1797865824563,
       "tag": "0110_connector_key_storage_0108",
       "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1797892558868,
+      "tag": "0111_evidence_and_audit_integrity",
+      "breakpoints": true
     }
   ]
 }

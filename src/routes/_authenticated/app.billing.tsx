@@ -18,9 +18,7 @@ import {
   PaymentModeNote,
   PlanCheckoutButton,
 } from "@/components/billing/plan-checkout";
-import { PAID_PLANS, type PaidPlan, type StripeSubFields } from "@/lib/billing";
-
-const isPaidPlan = (k: string): k is PaidPlan => (PAID_PLANS as readonly string[]).includes(k);
+import { isSellablePlan, type StripeSubFields } from "@/lib/billing";
 
 export const Route = createFileRoute("/_authenticated/app/billing")({
   head: () =>
@@ -215,7 +213,10 @@ function Billing() {
           )}
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             {d?.plans
-              .filter((p) => p.key !== "trial")
+              .filter(
+                (p) =>
+                  p.key !== "trial" && ((p.active && p.is_public) || p.key === d.sub?.plan_key),
+              )
               .map((p) => (
                 <Panel key={p.key} className={p.key === d.sub?.plan_key ? "border-primary/40" : ""}>
                   <div className="font-semibold">{p.name}</div>
@@ -236,7 +237,9 @@ function Billing() {
                   </div>
                   {orgId &&
                     can(o.role, "billing.manage") &&
-                    isPaidPlan(p.key) &&
+                    isSellablePlan(p.key) &&
+                    p.active &&
+                    p.is_public &&
                     !(d.sub?.provider === "stripe" && d.sub.status !== "canceled") && (
                       <PlanCheckoutButton orgId={orgId} plan={p.key} name={p.name} />
                     )}

@@ -3,7 +3,7 @@ import { EmbeddedCheckout, EmbeddedCheckoutProvider } from "@stripe/react-stripe
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { createBillingPortal, createPlanCheckout } from "@/lib/billing.functions";
-import type { BillingCycle, PaidPlan } from "@/lib/billing";
+import type { BillingCycle, SellablePlan } from "@/lib/billing";
 import {
   getStripe,
   getStripeEnvironment,
@@ -49,7 +49,7 @@ export function PlanCheckoutButton({
   name,
 }: {
   orgId: string;
-  plan: PaidPlan;
+  plan: SellablePlan;
   name: string;
 }) {
   const { t } = useI18n();
