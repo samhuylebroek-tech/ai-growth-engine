@@ -14,7 +14,6 @@ import { useI18n } from "@/lib/i18n";
 import { LOCALES, LOCALE_NAME, type Locale } from "@/lib/i18n/messages";
 import { collectPages } from "@/lib/pagination";
 import { pipelineMatches } from "@/lib/pipeline";
-import { browserEnvironment } from "@/lib/environment";
 import {
   leadFormConfigSchema,
   LEAD_TRIAGE,
@@ -66,11 +65,9 @@ function Inbox({
     [selected, setSelected] = useState<LeadFormRow | undefined>();
   const [search, setSearch] = useState("");
   const [stage, setStage] = useState("all");
-  const staging = browserEnvironment(import.meta.env["VITE_APP_ENVIRONMENT"]) === "staging";
   const key = ["lead-inbox", orgId, workspaceId];
   const result = useQuery({
     queryKey: key,
-    enabled: staging,
     queryFn: async () => {
       const watermark = new Date().toISOString();
       const forms = await collectPages(async (cursor, size) => {
@@ -155,14 +152,12 @@ function Inbox({
         }
       />
       {!canEdit && <p className="text-sm text-muted-foreground">{t("lead.viewOnly")}</p>}
-      {!staging || result.isError ? (
+      {result.isError ? (
         <div role="alert" className="space-y-3 border-l-2 border-warning pl-4">
-          <p>{t("lead.unavailable")}</p>
-          {staging && (
-            <Button variant="outline" onClick={() => void result.refetch()}>
-              {t("lead.retry")}
-            </Button>
-          )}
+          <p>{t("lead.readFailed")}</p>
+          <Button variant="outline" onClick={() => void result.refetch()}>
+            {t("lead.retry")}
+          </Button>
         </div>
       ) : result.isPending ? (
         <p role="status">{t("lead.loading")}</p>
@@ -216,7 +211,7 @@ function Inbox({
                             void navigator.clipboard
                               .writeText(`${location.origin}/enquire/${f.form_key}`)
                               .then(() => toast.success(t("lead.copied")))
-                              .catch(() => toast.error(t("lead.unavailable")))
+                              .catch(() => toast.error(t("lead.saveFailed")))
                           }
                         >
                           <Copy />
@@ -381,13 +376,13 @@ function FormConfig({
     setBusy(true);
     try {
       const r = await save({ data: input.data });
-      if (!r.ok) toast.error(t("lead.unavailable"));
+      if (!r.ok) toast.error(t("lead.saveFailed"));
       else {
         toast.success(t("lead.saved"));
         await onSaved();
       }
     } catch {
-      toast.error(t("lead.unavailable"));
+      toast.error(t("lead.saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -536,13 +531,13 @@ function LeadItem({
     setBusy(true);
     try {
       const r = await qualify({ data: { submissionId: s.id, decision: value, note } });
-      if (!r.ok) toast.error(t("lead.unavailable"));
+      if (!r.ok) toast.error(t("lead.saveFailed"));
       else {
         setNote("");
         await refresh();
       }
     } catch {
-      toast.error(t("lead.unavailable"));
+      toast.error(t("lead.saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -560,10 +555,10 @@ function LeadItem({
     setBusy(true);
     try {
       const r = await prepare({ data: input.data });
-      if (!r.ok) toast.error(t("lead.unavailable"));
+      if (!r.ok) toast.error(t("lead.saveFailed"));
       else await refresh();
     } catch {
-      toast.error(t("lead.unavailable"));
+      toast.error(t("lead.saveFailed"));
     } finally {
       setBusy(false);
     }

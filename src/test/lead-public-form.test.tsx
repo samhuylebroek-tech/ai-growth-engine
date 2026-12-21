@@ -114,7 +114,7 @@ describe("public form interactions (mocked transport, not persistence E2E)", () 
     render(<PublicForm form={form} />);
     await fill();
     fireEvent.click(screen.getByRole("button", { name: "Send enquiry" }));
-    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("too many requests"));
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Too many requests"));
     expect(screen.queryByRole("status")).toBeNull();
   });
   it("does not open a session or send when the business form is unavailable", () => {

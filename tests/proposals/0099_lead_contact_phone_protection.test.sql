@@ -5,6 +5,9 @@ declare
   u uuid; o uuid; w uuid; f uuid; s uuid; r uuid := gen_random_uuid(); r2 uuid := gen_random_uuid();
   n int; p int := 0; fail int := 0; msgs text := ''; phone_now text; payload jsonb; i int;
 begin
+ -- Since proposal 0109 visitors reach these functions only through the app server; this suite checks the
+ -- inner rules, so it re-grants direct access inside its own rolled-back transaction.
+ EXECUTE 'GRANT EXECUTE ON FUNCTION public.open_lead_session(text), public.submit_public_lead(jsonb) TO anon';
   select id into u from auth.users
     where raw_app_meta_data->>'staging_test_user'='true' and email_confirmed_at is not null
     order by id limit 1;

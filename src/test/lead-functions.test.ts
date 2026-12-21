@@ -8,6 +8,10 @@ vi.mock("@/lib/lead-contract", async (original) => ({
   leadRuntimeAllowed: (env: Record<string, string | undefined>) =>
     env["APP_ENVIRONMENT"] === "staging",
 }));
+vi.mock("@tanstack/react-start/server", () => ({
+  getRequestHeader: (name: string) => (name === "cf-connecting-ip" ? "203.0.113.7" : undefined),
+  getRequestIP: () => "198.51.100.1",
+}));
 vi.mock("@supabase/supabase-js", () => ({
   createClient: (...args: unknown[]) => {
     db.create(...args);
@@ -30,6 +34,7 @@ vi.mock("@tanstack/react-start", () => ({
   },
 }));
 import { getPublicLeadForm, openLeadSession, submitPublicLead } from "@/lib/lead.functions";
+import { leadVisitorHash } from "@/lib/lead-visitor";
 const copy = {
   title: "Test enquiry",
   intro: "",
@@ -98,7 +103,35 @@ describe("public lead server boundary (mocked SQL transport)", () => {
   it("sends the immutable consent/request snapshot through one narrow atomic RPC", async () => {
     db.rpc.mockResolvedValue({ data: true, error: null });
     expect(await submitPublicLead({ data: input })).toEqual({ ok: true });
-    expect(db.rpc).toHaveBeenCalledExactlyOnceWith("submit_public_lead", { _input: input });
+    expect(db.rpc).toHaveBeenCalledExactlyOnceWith("submit_public_lead_verified", {
+      _input: input,
+      _visitor: expect.stringMatching(/^[0-9a-f]{64}$/),
+      _proof: "test-proof",
+    });
+  });
+  it("names the visitor on the server from the connection, never from the request, and never sends the address", async () => {
+    db.rpc.mockResolvedValue({ data: "b0000000-0000-0000-0000-000000000009", error: null });
+    await openLeadSession({ data: { formKey: form.key } });
+    await openLeadSession({
+      data: { formKey: form.key, visitor: "f".repeat(64) } as unknown as { formKey: string },
+    });
+    const calls = db.rpc.mock.calls as [string, Record<string, string>][];
+    expect(calls.map((c) => c[0])).toEqual([
+      "open_lead_session_verified",
+      "open_lead_session_verified",
+    ]);
+    const expected = await leadVisitorHash("test-proof", "203.0.113.7", new Date());
+    expect(calls[0]?.[1]["_visitor"]).toBe(expected);
+    expect(calls[1]?.[1]["_visitor"]).toBe(expected);
+    expect(JSON.stringify(calls)).not.toContain("203.0.113.7");
+  });
+  it("refuses without the server proof instead of calling the database", async () => {
+    vi.stubEnv("AI_ACCOUNTING_SECRET", "");
+    expect(await openLeadSession({ data: { formKey: form.key } })).toEqual({
+      ok: false,
+      error: "unavailable",
+    });
+    expect(db.rpc).not.toHaveBeenCalled();
   });
   it("turns a session rate refusal into a safe public error", async () => {
     db.rpc.mockResolvedValue({ data: null, error: { message: "lead_limited" } });

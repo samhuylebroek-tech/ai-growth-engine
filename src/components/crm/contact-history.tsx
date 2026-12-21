@@ -9,7 +9,6 @@ import type {
 } from "@/lib/lead-contract";
 import { collectPages } from "@/lib/pagination";
 import { contactEvents } from "@/lib/crm-history";
-import { browserEnvironment } from "@/lib/environment";
 import { customerTaskState } from "@/lib/customer-work";
 import { localDay } from "@/lib/execution";
 import { STAGES, type Stage } from "@/lib/pipeline";
@@ -27,7 +26,6 @@ export function ContactHistory({
   contactId: string;
 }) {
   const { t, tag } = useI18n();
-  const staging = browserEnvironment(import.meta.env["VITE_APP_ENVIRONMENT"]) === "staging";
   const q = useQuery({
     queryKey: ["crm-history", orgId, wsId, contactId],
     queryFn: async () => {
@@ -69,7 +67,7 @@ export function ContactHistory({
       let submissions: LeadSubmissionRow[] = [];
       const decisions: LeadDecisionRow[] = [];
       const followups: LeadFollowupRow[] = [];
-      if (staging) {
+      {
         submissions = await collectPages(async (cursor, size) => {
           let query = leadDb
             .from("lead_submissions")
@@ -139,11 +137,6 @@ export function ContactHistory({
     <div className="space-y-3">
       <p className="font-medium">{q.data.contact.name}</p>
       <p className="text-sm text-muted-foreground">{t("marketing.crm.historyNote")}</p>
-      {!staging && (
-        <p className="text-xs text-muted-foreground">
-          {t("marketing.crm.historyLeadsUnavailable")}
-        </p>
-      )}
       {!q.data.events.length ? (
         <p>{t("marketing.crm.historyEmpty")}</p>
       ) : (

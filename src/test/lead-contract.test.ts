@@ -124,7 +124,7 @@ describe("lead contract", () => {
     expect(leadFormConfigSchema.safeParse({ ...config, hourlyLimit: 0 }).success).toBe(false);
     expect(leadFormConfigSchema.safeParse({ ...config, dailyLimit: 1001 }).success).toBe(false);
   });
-  it("fails closed outside the authorized unmixed staging environment", () => {
+  it("fails closed in a mixed environment or without the server proof", () => {
     const staging = {
       APP_ENVIRONMENT: "staging",
       SUPABASE_URL: STAGING_URL,
@@ -134,6 +134,15 @@ describe("lead contract", () => {
     };
     expect(leadRuntimeAllowed(staging)).toBe(true);
     expect(leadRuntimeAllowed({})).toBe(false);
+    // The platform preview and the live app declare no environment: allowed once the proof is configured.
+    const live = {
+      SUPABASE_URL: `https://${PRODUCTION_REF}.supabase.co`,
+      SUPABASE_PUBLISHABLE_KEY: "test-key",
+      AI_ACCOUNTING_SECRET: "test-proof",
+    };
+    expect(leadRuntimeAllowed(live)).toBe(true);
+    expect(leadRuntimeAllowed({ ...live, AI_ACCOUNTING_SECRET: "" })).toBe(false);
+    expect(leadRuntimeAllowed({ ...live, APP_ENVIRONMENT: "sandbox" })).toBe(false);
     expect(leadRuntimeAllowed({ ...staging, APP_ENVIRONMENT: "production" })).toBe(false);
     expect(leadRuntimeAllowed({ ...staging, SUPABASE_PROJECT_ID: PRODUCTION_REF })).toBe(false);
   });

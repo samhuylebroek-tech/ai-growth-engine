@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { getRequestHeader, getRequestIP } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   formKeySchema,
@@ -12,6 +13,7 @@ import {
   type LeadDatabase,
   type LeadError,
 } from "@/lib/lead-contract";
+import { leadVisitorHash, visitorAddress } from "@/lib/lead-visitor";
 import type { Json } from "@/integrations/supabase/types";
 
 // No service role. Public form RPCs enforce all validation, limits, association and dedupe in SQL.
@@ -28,6 +30,14 @@ function publicClient(url: string, key: string) {
       },
     },
   });
+}
+/** The fingerprint is derived on the server from the connection, never from anything the visitor sends. */
+async function visitor(proof: string) {
+  const address = visitorAddress(
+    getRequestHeader("cf-connecting-ip"),
+    getRequestIP({ xForwardedFor: true }),
+  );
+  return leadVisitorHash(proof, address, new Date());
 }
 type Failure = { ok: false; error: LeadError };
 const unavailable: Failure = { ok: false, error: "unavailable" };
@@ -53,9 +63,14 @@ export const openLeadSession = createServerFn({ method: "POST" })
     if (!leadRuntimeAllowed(process.env)) return unavailable;
     const url = process.env["SUPABASE_URL"],
       key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-    if (!url || !key) return unavailable;
+    const proof = process.env["AI_ACCOUNTING_SECRET"];
+    if (!url || !key || !proof) return unavailable;
     try {
-      const result = await publicClient(url, key).rpc("open_lead_session", { _key: data.formKey });
+      const result = await publicClient(url, key).rpc("open_lead_session_verified", {
+        _key: data.formKey,
+        _visitor: await visitor(proof),
+        _proof: proof,
+      });
       if (result.error) return { ok: false as const, error: leadError(result.error.message) };
       const parsed = z.guid().safeParse(result.data);
       if (!parsed.success) return unavailable;
@@ -70,10 +85,13 @@ export const submitPublicLead = createServerFn({ method: "POST" })
     if (!leadRuntimeAllowed(process.env)) return unavailable;
     const url = process.env["SUPABASE_URL"],
       key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-    if (!url || !key) return unavailable;
+    const proof = process.env["AI_ACCOUNTING_SECRET"];
+    if (!url || !key || !proof) return unavailable;
     try {
-      const result = await publicClient(url, key).rpc("submit_public_lead", {
+      const result = await publicClient(url, key).rpc("submit_public_lead_verified", {
         _input: data as Json,
+        _visitor: await visitor(proof),
+        _proof: proof,
       });
       if (result.error) return { ok: false as const, error: leadError(result.error.message) };
       return result.data === true ? { ok: true as const } : unavailable;

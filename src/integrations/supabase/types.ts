@@ -2181,6 +2181,7 @@ export type Database = {
       }
       connector_credentials: {
         Row: {
+          ciphertext: string | null
           connection_id: string
           created_at: string
           created_by: string
@@ -2189,6 +2190,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ciphertext?: string | null
           connection_id: string
           created_at?: string
           created_by: string
@@ -2196,6 +2198,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          ciphertext?: string | null
           connection_id?: string
           created_at?: string
           created_by?: string
@@ -5065,6 +5068,7 @@ export type Database = {
           form_id: string
           id: string
           used_at: string | null
+          visitor_hash: string | null
         }
         ComputedFields: never
         Insert: {
@@ -5072,12 +5076,14 @@ export type Database = {
           form_id: string
           id?: string
           used_at?: string | null
+          visitor_hash?: string | null
         }
         Update: {
           created_at?: string
           form_id?: string
           id?: string
           used_at?: string | null
+          visitor_hash?: string | null
         }
         Relationships: [
           {
@@ -8416,6 +8422,10 @@ export type Database = {
         }
         Returns: Json
       }
+      connector_credential_key: {
+        Args: { _connection: string; _proof: string }
+        Returns: string
+      }
       connector_required_scopes: {
         Args: { _connector: string }
         Returns: string[]
@@ -8908,6 +8918,10 @@ export type Database = {
         Returns: Json
       }
       open_lead_session: { Args: { _key: string }; Returns: string }
+      open_lead_session_verified: {
+        Args: { _key: string; _proof: string; _visitor: string }
+        Returns: string
+      }
       org_credit_overview: {
         Args: { _month: string; _org: string }
         Returns: Json
@@ -9530,6 +9544,10 @@ export type Database = {
       }
       submit_external_action: { Args: { _action: string }; Returns: Json }
       submit_public_lead: { Args: { _input: Json }; Returns: boolean }
+      submit_public_lead_verified: {
+        Args: { _input: Json; _proof: string; _visitor: string }
+        Returns: boolean
+      }
       task_execution_settings: {
         Args: { _workspace: string }
         Returns: {

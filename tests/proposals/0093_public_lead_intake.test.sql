@@ -5,6 +5,9 @@ DECLARE u uuid:=gen_random_uuid(); viewer uuid:=gen_random_uuid(); outsider uuid
  f uuid; session uuid; request uuid:=gen_random_uuid(); lead uuid; contact uuid; task uuid; n int; p int:=0;
  config jsonb; payload jsonb; visible jsonb;
 BEGIN
+ -- Since proposal 0109 visitors reach these functions only through the app server; this suite checks the
+ -- inner rules, so it re-grants direct access inside its own rolled-back transaction.
+ EXECUTE 'GRANT EXECUTE ON FUNCTION public.open_lead_session(text), public.submit_public_lead(jsonb) TO anon';
  INSERT INTO auth.users(id,email,aud,role,instance_id) VALUES
  (u,'lead-owner@test.local','authenticated','authenticated','00000000-0000-0000-0000-000000000000'),
  (viewer,'lead-viewer@test.local','authenticated','authenticated','00000000-0000-0000-0000-000000000000'),

@@ -24,6 +24,7 @@ const suites = [
   "proposals/0092_campaign_proposal_decisions.test.sql",
   "proposals/0096_initiative_campaign_work.test.sql",
   "proposals/0098_webhook_value_hardening.test.sql",
+  "proposals/0109_lead_visitor_limit.test.sql",
   "staging/phase6-commercial.sql",
 ];
 const { sql } = await connectStaging();

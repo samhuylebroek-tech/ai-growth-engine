@@ -49,10 +49,18 @@ export const leadSubmitSchema = z.object({
     .default({ source: "", medium: "", campaign: "" }),
 });
 export type LeadSubmit = z.infer<typeof leadSubmitSchema>;
-/** Lead writes are deliberately unavailable in the connected production preview. */
+/**
+ * Enquiry forms run wherever the environment is unmixed and the server proof is configured: the database
+ * only accepts form writes that carry that proof, which is what enforces the limit per visitor.
+ */
 export function leadRuntimeAllowed(env: Record<string, string | undefined>) {
   const check = checkRuntimeEnvironment(env);
-  return check.environment === "staging" && check.problems.length === 0;
+  return (
+    check.problems.length === 0 &&
+    !!env["AI_ACCOUNTING_SECRET"] &&
+    !!env["SUPABASE_URL"] &&
+    !!env["SUPABASE_PUBLISHABLE_KEY"]
+  );
 }
 export type LeadError = "unavailable" | "invalid" | "limited" | "expired";
 export function leadError(message: string): LeadError {
@@ -138,8 +146,14 @@ export type LeadDatabase = Omit<Database, "public"> & {
     };
     Functions: Database["public"]["Functions"] & {
       public_lead_form: { Args: { _key: string }; Returns: Json };
-      open_lead_session: { Args: { _key: string }; Returns: string };
-      submit_public_lead: { Args: { _input: Json }; Returns: boolean };
+      open_lead_session_verified: {
+        Args: { _key: string; _visitor: string; _proof: string };
+        Returns: string;
+      };
+      submit_public_lead_verified: {
+        Args: { _input: Json; _visitor: string; _proof: string };
+        Returns: boolean;
+      };
       configure_lead_form: { Args: { _input: Json }; Returns: string };
       qualify_lead: {
         Args: { _submission: string; _decision: string; _note: string };

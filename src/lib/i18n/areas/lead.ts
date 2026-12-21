@@ -32,7 +32,9 @@ export const lead = defineArea("lead", {
     "lead.inbox": "Incoming enquiries",
     "lead.empty": "No enquiries recorded yet",
     "lead.emptyText": "Share an active enquiry form to collect requests in this business.",
-    "lead.unavailable": "Enquiry forms are not switched on yet. Nothing has been submitted.",
+    "lead.unavailable": "This form is not available right now. Nothing has been submitted.",
+    "lead.readFailed": "Enquiries could not be loaded. Nothing is treated as absent.",
+    "lead.saveFailed": "This could not be saved. Nothing has changed.",
     "lead.retry": "Try again",
     "lead.loading": "Loading enquiries…",
     "lead.name": "Name",
@@ -43,7 +45,8 @@ export const lead = defineArea("lead", {
     "lead.sending": "Sending…",
     "lead.success": "Your enquiry has been received.",
     "lead.invalid": "Check your details and consent before submitting.",
-    "lead.limited": "This form is receiving too many requests. Please try again later.",
+    "lead.limited":
+      "Too many requests were sent in a short time. Please try again in an hour. Nothing has been submitted.",
     "lead.expired": "This form session has expired. Reopen the form to try again.",
     "lead.privacy": "Privacy notice",
     "lead.language": "Language",
@@ -137,7 +140,10 @@ export const lead = defineArea("lead", {
     "lead.empty": "Nog geen aanvragen vastgelegd",
     "lead.emptyText":
       "Deel een actief aanvraagformulier om aanvragen voor dit bedrijf te ontvangen.",
-    "lead.unavailable": "Aanvraagformulieren zijn nog niet ingeschakeld. Er is niets verzonden.",
+    "lead.unavailable": "Dit formulier is nu niet beschikbaar. Er is niets verzonden.",
+    "lead.readFailed":
+      "De aanvragen konden niet worden geladen. Niets wordt als afwezig beschouwd.",
+    "lead.saveFailed": "Dit kon niet worden bewaard. Er is niets gewijzigd.",
     "lead.retry": "Opnieuw proberen",
     "lead.loading": "Aanvragen laden…",
     "lead.name": "Naam",
@@ -148,7 +154,8 @@ export const lead = defineArea("lead", {
     "lead.sending": "Verzenden…",
     "lead.success": "Je aanvraag is ontvangen.",
     "lead.invalid": "Controleer je gegevens en toestemming voordat je verzendt.",
-    "lead.limited": "Dit formulier ontvangt te veel aanvragen. Probeer het later opnieuw.",
+    "lead.limited":
+      "Er zijn in korte tijd te veel aanvragen verstuurd. Probeer het over een uur opnieuw. Er is niets verzonden.",
     "lead.expired": "Deze formuliersessie is verlopen. Open het formulier opnieuw.",
     "lead.privacy": "Privacyverklaring",
     "lead.language": "Taal",
@@ -242,8 +249,10 @@ export const lead = defineArea("lead", {
     "lead.empty": "Aucune demande enregistrée",
     "lead.emptyText":
       "Partagez un formulaire actif pour recueillir les demandes de cette entreprise.",
-    "lead.unavailable":
-      "Les formulaires de demande ne sont pas encore activés. Rien n'a été envoyé.",
+    "lead.unavailable": "Ce formulaire n'est pas disponible pour le moment. Rien n'a été envoyé.",
+    "lead.readFailed":
+      "Les demandes n'ont pas pu être chargées. Rien n'est considéré comme absent.",
+    "lead.saveFailed": "L'enregistrement a échoué. Rien n'a été modifié.",
     "lead.retry": "Réessayer",
     "lead.loading": "Chargement des demandes…",
     "lead.name": "Nom",
@@ -254,7 +263,8 @@ export const lead = defineArea("lead", {
     "lead.sending": "Envoi…",
     "lead.success": "Votre demande a été reçue.",
     "lead.invalid": "Vérifiez vos coordonnées et votre consentement avant l'envoi.",
-    "lead.limited": "Ce formulaire reçoit trop de demandes. Veuillez réessayer plus tard.",
+    "lead.limited":
+      "Trop de demandes ont été envoyées en peu de temps. Réessayez dans une heure. Rien n'a été envoyé.",
     "lead.expired": "Cette session a expiré. Rouvrez le formulaire pour réessayer.",
     "lead.privacy": "Politique de confidentialité",
     "lead.language": "Langue",
