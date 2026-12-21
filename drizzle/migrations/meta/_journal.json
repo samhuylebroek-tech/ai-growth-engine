@@ -708,6 +708,13 @@
       "when": 1797857353108,
       "tag": "0100_security_hardening_0104",
       "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1797857467160,
+      "tag": "0101_goal_priority_requires_editor",
+      "breakpoints": true
     }
   ]
 }

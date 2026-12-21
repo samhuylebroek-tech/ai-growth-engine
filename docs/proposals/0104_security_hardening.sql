@@ -35,3 +35,6 @@ as $function$
       join public.organizations o on o.id = a.org_id
      where a.user_id = auth.uid() and b.user_id = _user and o.status = 'active')
 $function$;
+
+-- Follow-up applied the same day as drizzle migration 0101 (proposal 0105): a BEFORE trigger on growth_goals lets
+-- only editors and above set priority = 'primary', except when the business has no other active primary goal.

@@ -609,15 +609,21 @@ function Planner({
                         if (n !== x.current_value) void updateGoal(x.id, { current_value: n });
                       }}
                     />
-                    {x.priority !== "primary" && (
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => updateGoal(x.id, { priority: "primary" })}
-                      >
-                        {tr("goals.makePrimary")}
-                      </Button>
-                    )}
+                    {/* Mirrors the database rule: primary gives tasks precedence, so only editors may award it,
+                        unless the business has no active primary goal yet. */}
+                    {x.priority !== "primary" &&
+                      (canBudget ||
+                        !(goals.data ?? []).some(
+                          (g) => g.status === "active" && g.priority === "primary",
+                        )) && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => updateGoal(x.id, { priority: "primary" })}
+                        >
+                          {tr("goals.makePrimary")}
+                        </Button>
+                      )}
                     {x.status === "active" ? (
                       <Button
                         size="sm"
