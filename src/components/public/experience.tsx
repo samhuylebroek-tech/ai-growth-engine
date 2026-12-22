@@ -42,7 +42,11 @@ function HeroPreview() {
 }
 
 /** What a business adds after its first goal, in the order most do. */
-const LATER = FEATURE_GROUPS.filter(({ key }) => key !== "brain" && key !== "plan");
+const LATER_KEYS = ["research", "work", "results", "team"] as const;
+const LATER = LATER_KEYS.map((key) => ({
+  key,
+  Icon: FEATURE_GROUPS.find((g) => g.key === key)?.Icon ?? ArrowRight,
+}));
 
 export function PublicExperience() {
   const { t, tag, locale } = useI18n();

@@ -1,4 +1,4 @@
-import { readLocale } from "@/lib/i18n";
+import { requestLocale } from "@/lib/request-locale.server";
 import { createServerFn } from "@tanstack/react-start";
 import {
   decideWebsiteScope,
@@ -289,7 +289,7 @@ function friendly(e: unknown): string {
 function languageRule(): string {
   let name: string | null = null;
   try {
-    name = { en: "English", nl: "Dutch", fr: "French" }[readLocale()];
+    name = { en: "English", nl: "Dutch", fr: "French" }[requestLocale()];
   } catch {
     name = null;
   }
