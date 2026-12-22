@@ -799,6 +799,13 @@
       "when": 1797928104273,
       "tag": "0113_suspended_webhooks_and_website_change",
       "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1797928403963,
+      "tag": "0114_close_public_leads_for_suspended_orgs",
+      "breakpoints": true
     }
   ]
 }
