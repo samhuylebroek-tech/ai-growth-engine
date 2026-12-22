@@ -61,8 +61,8 @@ export const ux = defineArea("ux", {
     "ux.ob.draft.unavailable":
       "Draft storage is currently available only to organization owners and administrators. Your editor confirmation still works, but unconfirmed edits are not saved after reloading.",
     "ux.ob.draft.loading": "Loading your workspace draft…",
-    "ux.ob.draft.saved": "Draft saved for this workspace",
-    "ux.ob.draft.saving": "Saving draft… Wait before reloading.",
+    "ux.ob.draft.saved": "Saved automatically",
+    "ux.ob.draft.saving": "Saving…",
     "ux.ob.draft.failed": "The draft could not be saved. Keep this page open and retry.",
     "ux.ob.draft.conflict":
       "Another tab changed this draft. Copy your changes before reloading; nothing was overwritten.",
@@ -334,8 +334,8 @@ export const ux = defineArea("ux", {
     "ux.ob.draft.unavailable":
       "Conceptbewaring is momenteel alleen beschikbaar voor organisatie-eigenaars en beheerders. Je kunt als bewerker nog bevestigen, maar onbevestigde wijzigingen blijven niet bewaard na herladen.",
     "ux.ob.draft.loading": "Je werkruimteconcept wordt geladen…",
-    "ux.ob.draft.saved": "Concept bewaard voor deze werkruimte",
-    "ux.ob.draft.saving": "Concept wordt bewaard… Wacht voordat je herlaadt.",
+    "ux.ob.draft.saved": "Automatisch bewaard",
+    "ux.ob.draft.saving": "Bewaren…",
     "ux.ob.draft.failed":
       "Het concept kon niet worden bewaard. Houd deze pagina open en probeer opnieuw.",
     "ux.ob.draft.conflict":
@@ -612,8 +612,8 @@ export const ux = defineArea("ux", {
     "ux.ob.draft.unavailable":
       "Les brouillons sont actuellement réservés aux propriétaires et administrateurs de l’organisation. Les éditeurs peuvent toujours confirmer, mais leurs modifications non confirmées ne sont pas conservées après rechargement.",
     "ux.ob.draft.loading": "Chargement du brouillon de cet espace…",
-    "ux.ob.draft.saved": "Brouillon enregistré pour cet espace",
-    "ux.ob.draft.saving": "Enregistrement… Attendez avant de recharger.",
+    "ux.ob.draft.saved": "Enregistré automatiquement",
+    "ux.ob.draft.saving": "Enregistrement…",
     "ux.ob.draft.failed":
       "Le brouillon n’a pas pu être enregistré. Gardez cette page ouverte et réessayez.",
     "ux.ob.draft.conflict":

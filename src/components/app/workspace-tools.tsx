@@ -64,10 +64,12 @@ export function WorkspaceContext() {
           aria-label={t("ogo.context.change")}
         >
           <span className="min-w-0">
-            <span className="block max-w-40 truncate text-2xs text-muted-foreground">
-              {o.org?.name}
-              {!onOrg && multi ? ` · ${t("ogo.context.business")}` : ""}
-            </span>
+            {(onOrg || multi || o.org?.name !== label) && (
+              <span className="block max-w-40 truncate text-2xs text-muted-foreground">
+                {o.org?.name}
+                {!onOrg && multi ? ` · ${t("ogo.context.business")}` : ""}
+              </span>
+            )}
             <span className="block max-w-40 truncate text-xs font-semibold">
               {label}
               {unit ? ` · ${unit.name}` : ""}

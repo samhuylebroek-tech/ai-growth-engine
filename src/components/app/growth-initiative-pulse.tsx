@@ -245,13 +245,7 @@ export function GrowthInitiativePulse({
         : ""}
     </p>
   ) : null;
-  if (!issues.length)
-    return (
-      <>
-        {summary}
-        <p className="py-2 text-xs text-muted-foreground">{t("goals.p.none")}</p>
-      </>
-    );
+  if (!issues.length) return summary;
 
   return (
     <div className="space-y-2">

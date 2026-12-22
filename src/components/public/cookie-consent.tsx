@@ -14,6 +14,8 @@ export function CookieConsent() {
   const { t } = useI18n();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const policyRoute = pathname === "/privacy" || pathname === "/cookies";
+  // Inside the signed-in app the settings open from the account menu, so no button floats over the work.
+  const inApp = pathname.startsWith("/app") || pathname.startsWith("/admin");
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -107,7 +109,7 @@ export function CookieConsent() {
 
   return (
     <>
-      {!open && (
+      {!open && !inApp && (
         <Button
           type="button"
           variant="ghost"

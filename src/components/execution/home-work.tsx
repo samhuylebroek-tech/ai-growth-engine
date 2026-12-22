@@ -233,15 +233,13 @@ export function HomeWork({
           </div>
         </div>
       ))}
-      {!tasks.length && !(section === "active" && d.active.length) && (
+      {!tasks.length && section !== "attention" && !(section === "active" && d.active.length) && (
         <p className="py-3 text-xs text-muted-foreground">
-          {section === "attention"
-            ? tr("work.noAttention")
-            : section === "priorities"
-              ? tr("work.noToday")
-              : section === "upcoming"
-                ? tr("work.noUpcoming")
-                : tr("work.noActive")}
+          {section === "priorities"
+            ? tr("work.noToday")
+            : section === "upcoming"
+              ? tr("work.noUpcoming")
+              : tr("work.noActive")}
         </p>
       )}
       {section === "upcoming" &&

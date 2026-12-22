@@ -126,11 +126,10 @@ export function ChannelHub({
   return (
     <section className="mb-10 space-y-8" aria-labelledby="kh-title">
       <div>
-        <h2 id="kh-title" className="font-display text-2xl">
+        <h2 id="kh-title" className="sr-only">
           {t("kh.title")}
         </h2>
-        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("kh.intro")}</p>
-        <p className="mt-2 max-w-2xl text-xs text-muted-foreground">{t("kh.honest")}</p>
+        <p className="max-w-2xl text-xs text-muted-foreground">{t("kh.honest")}</p>
       </div>
       {unavailable && (
         <IntegrationReadState

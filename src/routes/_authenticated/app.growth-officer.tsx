@@ -23,6 +23,7 @@ import {
   Download,
   CheckSquare,
   FileText,
+  SlidersHorizontal,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrg } from "@/lib/org-context";
@@ -39,7 +40,6 @@ import type { ExecutionRef } from "@/lib/execution-context";
 import { consumeGrowthDraft, consumeGrowthContext, growthDraftKey } from "@/lib/growth-draft";
 import { NovaAvatar } from "@/components/app/nova-avatar";
 import { NOVA_NAME } from "@/lib/nova";
-import { GrowthJourney } from "@/components/growth/growth-journey";
 import { ConversationHistoryStatus } from "@/components/app/conversation-history-status";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/app/field";
@@ -89,6 +89,9 @@ export function GrowthOfficer() {
   const end = useRef<HTMLDivElement>(null);
   const restoredDraft = useRef<string | null>(null);
   const [executionContext, setExecutionContext] = useState<ExecutionRef[]>([]);
+  const [moreOptions, setMoreOptions] = useState(false);
+  // Advanced choices stay folded away until someone asks for them or one is already in use.
+  const optionsOpen = moreOptions || deepAnalysis || publicResearch || executionContext.length > 0;
   const [contextOpen, setContextOpen] = useState(false);
   const orgId = o.org?.id;
   const workspaceId = o.workspace?.id;
@@ -457,7 +460,6 @@ export function GrowthOfficer() {
                     </Button>
                   ))}
                 </div>
-                <GrowthJourney />
               </div>
             ) : (
               <div className="space-y-6 pb-4">
@@ -524,7 +526,38 @@ export function GrowthOfficer() {
                     }
                   }}
                 />
-                <div className="mt-2 flex flex-wrap items-center gap-2">
+                <div className="mt-2 flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    aria-expanded={optionsOpen}
+                    aria-controls="nova-options"
+                    onClick={() => setMoreOptions(!optionsOpen)}
+                  >
+                    <SlidersHorizontal />
+                    {t("gx.nova.options")}
+                  </Button>
+                  <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
+                    <BookOpen className="h-3.5 w-3.5" />
+                    {t("officer.factsScoped", { n: verified.length })}
+                  </span>
+                  <Button
+                    type="submit"
+                    size="icon"
+                    className="ml-auto"
+                    disabled={busy || !text.trim()}
+                    aria-label={t("officer.send")}
+                    title={t("officer.sendTitle")}
+                  >
+                    <Send />
+                  </Button>
+                </div>
+                <div
+                  id="nova-options"
+                  hidden={!optionsOpen}
+                  className="mt-2 flex flex-wrap items-center gap-2"
+                >
                   <ExecutionContextPicker
                     value={executionContext}
                     onChange={setExecutionContext}
@@ -549,36 +582,22 @@ export function GrowthOfficer() {
                     />
                     <span className="font-medium">{t("officer.deepTitle")}</span>
                   </label>
-                  <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
-                    <BookOpen className="h-3.5 w-3.5" />
-                    {t("officer.factsScoped", { n: verified.length })}
-                  </span>
-                  <Button
-                    type="submit"
-                    size="icon"
-                    className="ml-auto"
-                    disabled={busy || !text.trim()}
-                    aria-label={t("officer.send")}
-                    title={t("officer.sendTitle")}
+                  <label
+                    className="flex min-h-9 items-center gap-2 text-xs"
+                    htmlFor="nova-public-research"
                   >
-                    <Send />
-                  </Button>
+                    <Checkbox
+                      id="nova-public-research"
+                      checked={publicResearch}
+                      disabled={busy}
+                      onCheckedChange={(v) => {
+                        setPublicResearch(v === true);
+                        if (v === true) setDeepAnalysis(false);
+                      }}
+                    />
+                    {t("ux.research.live")}
+                  </label>
                 </div>
-                <label
-                  className="mt-3 flex min-h-11 items-center gap-2 text-xs"
-                  htmlFor="nova-public-research"
-                >
-                  <Checkbox
-                    id="nova-public-research"
-                    checked={publicResearch}
-                    disabled={busy}
-                    onCheckedChange={(v) => {
-                      setPublicResearch(v === true);
-                      if (v === true) setDeepAnalysis(false);
-                    }}
-                  />
-                  {t("ux.research.live")}
-                </label>
                 {publicResearch && (
                   <div className="space-y-2 pb-2">
                     <Field label={t("ux.research.publicQuery")}>

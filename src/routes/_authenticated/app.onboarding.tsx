@@ -21,6 +21,7 @@ import {
 } from "@/lib/discovery";
 import { pageHead } from "@/lib/page-head";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -72,32 +73,21 @@ export const Route = createFileRoute("/_authenticated/app/onboarding")({
 function Onboarding() {
   const { t } = useI18n();
   const { section } = Route.useSearch();
+  // The first step shows its own progress and the overview needs none, so the three-part bar appears from the plan on.
+  if (!section || section === "basics")
+    return (
+      <div className="space-y-6">
+        <OnboardingContent />
+      </div>
+    );
   return (
     <div className="space-y-6">
       <header className="mx-auto max-w-4xl border-b border-border pb-6">
-        {section && section !== "basics" && (
-          <>
-            <h2 className="text-xl font-semibold sm:text-2xl">{t("gx.setup.title")}</h2>
-            <p className="mb-5 mt-2 max-w-xl text-sm text-muted-foreground">
-              {t("gx.setup.intro")}
-            </p>
-          </>
-        )}
         <ol aria-label={t("account.discovery.progress")} className="grid grid-cols-3 gap-2 text-xs">
           {(["business", "plan", "later"] as const).map((item, index) => (
             <li
               key={item}
-              aria-current={
-                (
-                  !section || section === "basics"
-                    ? index === 0
-                    : section === "plan"
-                      ? index === 1
-                      : index === 2
-                )
-                  ? "step"
-                  : undefined
-              }
+              aria-current={(section === "plan" ? index === 1 : index === 2) ? "step" : undefined}
               className="border-t-2 border-border pt-3 aria-[current=step]:border-primary aria-[current=step]:font-semibold aria-[current=step]:text-primary"
             >
               {index + 1}. {t(`gx.setup.${item}`)}
@@ -237,6 +227,13 @@ const basicsDraft = z.object({
   moreReview: z.boolean(),
   goalAttempt: z.object({ id: z.string(), fingerprint: z.string() }).nullable(),
 });
+const GOAL_CHOICES = [
+  "gx.goal.customers",
+  "gx.goal.enquiries",
+  "gx.goal.sales",
+  "gx.goal.known",
+  "gx.goal.loyal",
+] as const;
 const list = (text: string) =>
   text
     .split("\n")
@@ -312,7 +309,7 @@ function BasicsFlow() {
         setAlreadyCompleted(!!data.onboarding_completed_at);
         setWebsite(data.website ?? "");
         setGoals(Array.isArray(data.objectives) ? data.objectives.join("\n") : "");
-        setBudget(data.monthly_budget_eur?.toString() ?? "");
+        setBudget(data.monthly_budget_eur ? data.monthly_budget_eur.toString() : "");
       })
       .catch(() => {
         if (active) setProfileError(true);
@@ -891,11 +888,43 @@ function BasicsFlow() {
         <div className="max-w-2xl">
           <h1 className="text-3xl font-semibold">{t("account.discovery.direction")}</h1>
           <div className="mt-8 space-y-6">
+            <div>
+              <p className="text-sm text-muted-foreground">{t("gx.goal.pick")}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {GOAL_CHOICES.map((key) => {
+                  const label = t(key);
+                  const picked = list(goals).includes(label);
+                  return (
+                    <Button
+                      key={key}
+                      type="button"
+                      variant="outline"
+                      className={cn(
+                        "min-h-12 text-base sm:text-sm",
+                        picked && "border-primary bg-primary/10 text-primary hover:bg-primary/15",
+                      )}
+                      aria-pressed={picked}
+                      onClick={() =>
+                        setGoals(
+                          (picked
+                            ? list(goals).filter((line) => line !== label)
+                            : [...list(goals), label]
+                          ).join("\n"),
+                        )
+                      }
+                    >
+                      {picked && <Check />}
+                      {label}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="growth-objectives">{t("account.discovery.objectives")}</Label>
               <Textarea
                 id="growth-objectives"
-                rows={4}
+                rows={3}
                 value={goals}
                 onChange={(e) => setGoals(e.target.value)}
                 placeholder={t("account.discovery.priorities")}
@@ -909,7 +938,8 @@ function BasicsFlow() {
                 type="number"
                 min={0}
                 max={100000000}
-                value={budget}
+                value={budget === "0" ? "" : budget}
+                placeholder="0"
                 onChange={(e) => setBudget(e.target.value)}
               />
             </div>
@@ -969,12 +999,13 @@ function BasicsFlow() {
               })}
             </div>
           </div>
-          <div className="mt-8 flex justify-between gap-3">
+          <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
             <Button variant="ghost" onClick={() => setStep("review")} disabled={busy}>
               <Pencil />
               {t("account.review")}
             </Button>
             <Button
+              size="lg"
               onClick={confirm}
               disabled={busy || !editable || !draft.loaded || draft.status === "conflict"}
             >

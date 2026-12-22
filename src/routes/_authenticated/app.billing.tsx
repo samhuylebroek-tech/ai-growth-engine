@@ -122,7 +122,8 @@ function Billing() {
             <div>
               <div className="text-xs text-muted-foreground">{t("account.billing.current")}</div>
               <div className="mt-1 flex items-center gap-2 font-display text-xl font-bold">
-                {plan?.name ?? "—"} {d?.sub && <StatusChip status={d.sub.status} />}
+                {plan?.key === "trial" ? t("gx.plan.trial") : (plan?.name ?? "—")}{" "}
+                {d?.sub && plan?.key !== "trial" && <StatusChip status={d.sub.status} />}
               </div>
               {d?.sub?.trial_ends_at &&
                 d.sub.status === "trialing" &&

@@ -2,6 +2,8 @@
 
 ## Actueel — samenhangende website, instap en taal (22 dec 2026)
 
+- [x] Eenvoudronde tool (22 dec, 11:00 UTC): fout "{answered} van {total}" op Vandaag hersteld; instap met één voortgangsbalk, aanklikbare doelen ("Meer nieuwe klanten" …), gewone taal in de controlestap, volle-breedteknop "Maak mijn plan" op telefoon; Nova zonder 11-stappenlijst en met geavanceerde keuzes achter "Meer opties"; doelen standaard ingeklapt; koppelscherm met één inleiding; cookie-instellingen in het accountmenu in plaats van een zwevende knop; bedrijfsnaam niet meer dubbel; "Gratis proefperiode" vertaald. Aangemeld doorlopen op 390 en 1280 px; 1.574 tests groen.
+- [ ] Niet getest: een volledig nieuwe proefklant (registratie → eerste plan → Nova-antwoord): de eigenaarsproef is verlopen en er worden geen testaccounts in de live omgeving aangemaakt. Oude Engelse QA-gesprekken en -doelen in "Foodlo aapp" zijn opgeslagen inhoud.
 - [x] Productfilm v3: drie stille taalversies van 59 seconden, met concrete Google Ads-/Meta Ads-voorbeelden, e-mail/SEO, menselijke goedkeuring en gelabelde voorbeeldresultaten; vervangt v2 op beide websitepagina’s. Geen echte koppeling, publicatie of klantresultaten gesimuleerd als bewijs.
 - [x] Website: nieuwe marketingbelofte en kanaalshowcase in NL/FR/EN; alle vijf keuzes en toetsenbordbediening op telefoon/computer gecontroleerd. Voorbeelden zijn geen externe uitvoering.
 - [x] Tool: vijf rustige hoofdbestemmingen met uitklapbare subpagina’s; bedrijf/doel → eerste plan, documenten/vragen/koppelingen optioneel. Bestaande routes en gegevens behouden. Vandaag, instap, plan, taken en koppelingen aangemeld op telefoon/computer nagekeken; geen nieuwe klantgegevens gemaakt.

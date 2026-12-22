@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, type RefObject } from "react";
 import {
   ChevronDown,
+  Cookie,
   Plug,
   ChevronsLeft,
   ChevronsRight,
@@ -105,7 +106,9 @@ export function AppSidebar(p: Props) {
           <p className="truncate font-medium text-sidebar-foreground">
             {p.org.workspace?.name ?? t("shell.noWorkspace")}
           </p>
-          <p className="mt-0.5 truncate text-sidebar-muted">{p.org.org?.name}</p>
+          {p.org.org?.name !== p.org.workspace?.name && (
+            <p className="mt-0.5 truncate text-sidebar-muted">{p.org.org?.name}</p>
+          )}
         </div>
       )}
 
@@ -382,6 +385,11 @@ export function AppSidebar(p: Props) {
                 </button>
               ))}
             </div>
+            <DropdownMenuItem
+              onSelect={() => window.dispatchEvent(new Event("ago:cookie-settings"))}
+            >
+              <Cookie className="size-4" /> {t("legal.consent.settings")}
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={p.onSignOut}>
               <LogOut className="size-4" /> {t("shell.signOut")}

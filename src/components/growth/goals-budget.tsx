@@ -478,10 +478,7 @@ function Planner({
                 <GoalMeasurementLine goal={x} />
                 {(() => {
                   const open =
-                    openGoals[x.id] ??
-                    (focusGoalId === x.id ||
-                      x.priority === "primary" ||
-                      (goals.data ?? []).length === 1);
+                    openGoals[x.id] ?? (focusGoalId === x.id || (goals.data ?? []).length === 1);
                   return (
                     <>
                       <Button

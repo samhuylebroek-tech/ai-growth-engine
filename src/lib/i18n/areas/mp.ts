@@ -29,7 +29,7 @@ export const mp = defineArea("mp", {
     "mp.noGoal": "Add your main goal before preparing a growth plan.",
     "mp.invalid": "Enter a goal and non-negative, valid budget and target amounts.",
     "mp.details": "Optional: targets and timing",
-    "mp.confirm": "Save and prepare my plan",
+    "mp.confirm": "Make my plan",
     "mp.budgetTitle": "Explore your marketing budget",
     "mp.budgetIntro": "Planning only. No money is reserved or spent.",
     "mp.monthly": "Monthly budget",
@@ -93,7 +93,7 @@ export const mp = defineArea("mp", {
     "mp.invalid":
       "Vul een doel en geldige, niet-negatieve bedragen voor budget en streefwaarde in.",
     "mp.details": "Optioneel: streefwaarden en timing",
-    "mp.confirm": "Opslaan en mijn plan voorbereiden",
+    "mp.confirm": "Maak mijn plan",
     "mp.budgetTitle": "Verken je marketingbudget",
     "mp.budgetIntro": "Alleen een planning. Er wordt geen geld gereserveerd of uitgegeven.",
     "mp.monthly": "Maandbudget",
@@ -157,7 +157,7 @@ export const mp = defineArea("mp", {
     "mp.invalid":
       "Saisissez un objectif et des montants valides et non négatifs pour le budget et la cible.",
     "mp.details": "Facultatif : cibles et calendrier",
-    "mp.confirm": "Enregistrer et préparer mon plan",
+    "mp.confirm": "Créer mon plan",
     "mp.budgetTitle": "Explorer votre budget marketing",
     "mp.budgetIntro": "Planification uniquement. Aucun montant n’est réservé ou dépensé.",
     "mp.monthly": "Budget mensuel",

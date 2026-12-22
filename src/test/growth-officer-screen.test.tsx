@@ -200,6 +200,9 @@ describe("Nova conversation screen (mocked data and server, not authenticated E2
   });
   it("starts a genuinely fresh conversation without inherited references or paid deep mode", async () => {
     render(<GrowthOfficer />);
+    // Advanced choices are folded away until asked for.
+    expect(screen.getByLabelText("Deep analysis")).not.toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "More options" }));
     fireEvent.click(screen.getByRole("button", { name: "Add execution reference" }));
     expect(screen.getByText("Selected references: 1")).toBeVisible();
     fireEvent.click(screen.getByLabelText("Deep analysis"));

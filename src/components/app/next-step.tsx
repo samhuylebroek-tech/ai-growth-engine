@@ -93,7 +93,7 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
   const why = (s: Step) =>
     s.signal
       ? `${t(`sx.${s.signal.code}.why` as MessageKey)} ${t(`sx.${s.signal.code}.do` as MessageKey)}`
-      : t(`gx.step.${s.code}.why` as MessageKey);
+      : t(`gx.step.${s.code}.why` as MessageKey, s.vars);
   const cta = (s: Step) =>
     s.signal ? t("gx.step.signal.cta") : t(`gx.step.${s.code}.cta` as MessageKey);
   return (

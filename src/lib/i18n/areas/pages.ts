@@ -3,8 +3,9 @@ import { defineArea } from "../define";
 // Interface texts for the "pages" area. Keys start with "pages.".
 export const pages = defineArea("pages", {
   en: {
-    "pages.int.title": "Data sources",
-    "pages.int.desc": "A stronger business picture starts with reliable sources.",
+    "pages.int.title": "Connect your tools",
+    "pages.int.desc":
+      "Connect the places where customers see you. Nothing is posted, sent or paid without your approval.",
     "pages.int.researchWebsite": "Research website",
     "pages.int.manageDocs": "Manage documents",
     "pages.int.search": "Search data sources",
@@ -241,8 +242,9 @@ export const pages = defineArea("pages", {
     "pages.co.continue": "Continue",
   },
   nl: {
-    "pages.int.title": "Gegevensbronnen",
-    "pages.int.desc": "Een sterker beeld van je bedrijf begint bij betrouwbare bronnen.",
+    "pages.int.title": "Je tools koppelen",
+    "pages.int.desc":
+      "Koppel de plekken waar klanten je zien. Zonder jouw akkoord wordt niets geplaatst, verstuurd of betaald.",
     "pages.int.researchWebsite": "Website onderzoeken",
     "pages.int.manageDocs": "Documenten beheren",
     "pages.int.search": "Gegevensbronnen zoeken",
@@ -486,8 +488,9 @@ export const pages = defineArea("pages", {
     "pages.co.continue": "Verder",
   },
   fr: {
-    "pages.int.title": "Sources de données",
-    "pages.int.desc": "Une meilleure vision de votre entreprise commence par des sources fiables.",
+    "pages.int.title": "Connecter vos outils",
+    "pages.int.desc":
+      "Connectez les endroits où vos clients vous voient. Rien n’est publié, envoyé ou payé sans votre accord.",
     "pages.int.researchWebsite": "Analyser le site web",
     "pages.int.manageDocs": "Gérer les documents",
     "pages.int.search": "Rechercher des sources",

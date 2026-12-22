@@ -98,7 +98,7 @@ export function PlanLaunch({ goalId }: { goalId?: string }) {
         </div>
       </section>
       <div className="flex flex-wrap gap-3 border-t border-border pt-5">
-        <Button asChild>
+        <Button asChild variant="outline">
           <Link to="/app/goals">{t("mp.plans")}</Link>
         </Button>
         <Button asChild variant="outline">
