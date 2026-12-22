@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
 import {
+  ChevronDown,
+  Plug,
   ChevronsLeft,
   ChevronsRight,
   LogOut,
@@ -51,12 +53,13 @@ function pagesOf(names: readonly string[]): NavItem[] {
 }
 
 const ITEM =
-  "flex min-h-9 w-full items-center gap-3 rounded-lg px-2.5 text-sm text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sidebar-ring";
+  "flex min-h-11 w-full items-center gap-3 rounded-lg px-2.5 text-sm text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sidebar-ring";
 
 /** The one app menu: full (logo + name + pages) or collapsed to logo and icons. */
 export function AppSidebar(p: Props) {
   const { t, locale, setLocale } = useI18n();
   const mini = p.collapsed && p.desktop;
+  const [expanded, setExpanded] = useState<string | null>(null);
   const close = () => {
     if (!p.desktop) p.onClose();
   };
@@ -177,7 +180,6 @@ export function AppSidebar(p: Props) {
                 to={d.to}
                 onClick={close}
                 aria-current={active ? "location" : undefined}
-                aria-expanded={active}
                 className={cn(
                   ITEM,
                   "h-10 font-medium",
@@ -193,7 +195,25 @@ export function AppSidebar(p: Props) {
                 <span className="truncate">{label}</span>
               </Link>
               {active && items.length > 1 && (
-                <ul className="my-1 ml-[19px] space-y-0.5 border-l border-sidebar-border pl-2">
+                <button
+                  type="button"
+                  className={cn(ITEM, "pl-10 text-xs text-sidebar-muted")}
+                  aria-expanded={expanded === d.domain}
+                  aria-controls={`nav-pages-${d.domain}`}
+                  onClick={() => setExpanded(expanded === d.domain ? null : d.domain)}
+                >
+                  <span className="flex-1 text-left">{t("gx.nav.pages", { name: label })}</span>
+                  <ChevronDown
+                    className={cn("size-4 shrink-0", expanded === d.domain && "rotate-180")}
+                    aria-hidden
+                  />
+                </button>
+              )}
+              {active && expanded === d.domain && items.length > 1 && (
+                <ul
+                  id={`nav-pages-${d.domain}`}
+                  className="my-1 ml-[19px] space-y-0.5 border-l border-sidebar-border pl-2"
+                >
                   {items.map((it) => {
                     const here = p.isAt(it.to);
                     return (
@@ -218,6 +238,16 @@ export function AppSidebar(p: Props) {
             </div>
           );
         })}
+        {!mini && (
+          <Link
+            to="/app/integrations"
+            onClick={close}
+            className={cn(ITEM, "mt-5 border-t border-sidebar-border pt-3")}
+          >
+            <Plug className="size-4 shrink-0 text-sidebar-muted" aria-hidden />
+            <span>{t("gx.nav.connect")}</span>
+          </Link>
+        )}
         {!mini && p.activeGroup === "Organization" && (
           <div className="mb-4">
             <p className="mb-1 px-2.5 text-2xs font-semibold uppercase tracking-wider text-sidebar-muted">

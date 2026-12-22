@@ -4,6 +4,20 @@ import { defineArea } from "../define";
 // summary. Keys start with "gx.". Written for someone who has never used marketing or AI software.
 export const gx = defineArea("gx", {
   en: {
+    "gx.setup.title": "A small start. A clear next step.",
+    "gx.setup.intro":
+      "Tell us about your business, choose one goal and prepare your first plan. Add more when you need it.",
+    "gx.setup.business": "Your business",
+    "gx.setup.plan": "Your first plan",
+    "gx.setup.later": "Add later",
+    "gx.setup.optional":
+      "Optional: add more knowledge or connect your figures. Your first plan does not require every connection.",
+    "gx.setup.documents": "Add documents",
+    "gx.setup.sources": "Connect figures",
+    "gx.setup.knowledge": "Tell us more",
+    "gx.nav.pages": "Explore {name}",
+    "gx.nav.connect": "Connect your tools",
+
     "gx.step.awaiting_decision.title": "Proposals waiting for an administrator: {n}",
     "gx.step.awaiting_decision.why":
       "Only administrators can approve or reject them. Until then nothing in them is carried out; you can follow their status.",
@@ -121,6 +135,20 @@ export const gx = defineArea("gx", {
     "gx.u.area.budget": "Monthly marketing budget",
   },
   nl: {
+    "gx.setup.title": "Klein beginnen. Meteen een volgende stap.",
+    "gx.setup.intro":
+      "Vertel over je bedrijf, kies één doel en bereid je eerste plan voor. Voeg meer toe wanneer je het nodig hebt.",
+    "gx.setup.business": "Je bedrijf",
+    "gx.setup.plan": "Je eerste plan",
+    "gx.setup.later": "Later uitbreiden",
+    "gx.setup.optional":
+      "Optioneel: voeg kennis toe of koppel je cijfers. Voor je eerste plan hoef je niet alles te verbinden.",
+    "gx.setup.documents": "Documenten toevoegen",
+    "gx.setup.sources": "Cijfers koppelen",
+    "gx.setup.knowledge": "Meer over je bedrijf",
+    "gx.nav.pages": "Ontdek {name}",
+    "gx.nav.connect": "Je tools koppelen",
+
     "gx.step.awaiting_decision.title": "Voorstellen die wachten op een beheerder: {n}",
     "gx.step.awaiting_decision.why":
       "Alleen beheerders kunnen ze goedkeuren of afwijzen. Tot dan wordt er niets van uitgevoerd; je kunt de status volgen.",
@@ -242,6 +270,20 @@ export const gx = defineArea("gx", {
     "gx.u.area.budget": "Maandelijks marketingbudget",
   },
   fr: {
+    "gx.setup.title": "Un petit début. Une suite claire.",
+    "gx.setup.intro":
+      "Présentez votre entreprise, choisissez un objectif et préparez votre premier plan. Ajoutez le reste au besoin.",
+    "gx.setup.business": "Votre entreprise",
+    "gx.setup.plan": "Votre premier plan",
+    "gx.setup.later": "Compléter plus tard",
+    "gx.setup.optional":
+      "Facultatif : ajoutez des connaissances ou connectez vos chiffres. Toutes les connexions ne sont pas nécessaires pour votre premier plan.",
+    "gx.setup.documents": "Ajouter des documents",
+    "gx.setup.sources": "Connecter les chiffres",
+    "gx.setup.knowledge": "En dire plus",
+    "gx.nav.pages": "Explorer {name}",
+    "gx.nav.connect": "Connecter vos outils",
+
     "gx.step.awaiting_decision.title": "Propositions en attente d'un administrateur : {n}",
     "gx.step.awaiting_decision.why":
       "Seuls les administrateurs peuvent les approuver ou les refuser. D'ici là, rien n'est exécuté ; vous pouvez suivre leur statut.",

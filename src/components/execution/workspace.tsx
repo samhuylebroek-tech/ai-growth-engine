@@ -1,3 +1,4 @@
+import { taskDisplayTitle } from "@/lib/task-display";
 import { campaignHealth } from "@/lib/campaign-health";
 import { caughtErrorText, userErrorText } from "@/lib/server-error";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
@@ -267,7 +268,7 @@ export function ExecutionWorkspace({
   const channels = kind === "campaigns" ? [...new Set(items.flatMap(campaignChannels))].sort() : [];
   const filtered = items.filter(
     (x) =>
-      `${x.title} ${x.description} ${"labels" in x ? x.labels.join(" ") : ""}`
+      `${taskDisplayTitle(x, tx)} ${taskDisplayTitle(x, tx)} ${x.description} ${"labels" in x ? x.labels.join(" ") : ""}`
         .toLowerCase()
         .includes(search.toLowerCase()) &&
       (status === "all" || x.status === status) &&
@@ -615,7 +616,7 @@ export function ExecutionWorkspace({
                       size="icon"
                       variant="ghost"
                       className="h-7 w-7"
-                      aria-label={tx("work.completeX", { t: x.title })}
+                      aria-label={tx("work.completeX", { t: taskDisplayTitle(x, tx) })}
                       disabled={x.status === "done"}
                       onClick={() => updateStatus(x, "done")}
                     >
@@ -632,7 +633,7 @@ export function ExecutionWorkspace({
                       className="h-auto min-h-6 min-w-6 justify-start whitespace-normal p-0 text-left text-sm text-foreground"
                       onClick={() => open(x)}
                     >
-                      {x.title}
+                      {taskDisplayTitle(x, tx)}
                     </Button>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {name(x.owner_id)} · {lbl(x.priority)}
@@ -696,7 +697,7 @@ export function ExecutionWorkspace({
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label={tx("work.openX", { t: x.title })}
+                    aria-label={tx("work.openX", { t: taskDisplayTitle(x, tx) })}
                     onClick={() => open(x)}
                   >
                     <ArrowUpRight />
@@ -750,7 +751,7 @@ export function ExecutionWorkspace({
                           className="h-auto min-h-6 min-w-6 justify-start whitespace-normal p-0 text-left text-sm text-foreground"
                           onClick={() => open(x)}
                         >
-                          {x.title}
+                          {taskDisplayTitle(x, tx)}
                         </Button>
                         <p className="mt-3 text-xs text-muted-foreground">
                           {name(x.owner_id)} · {lbl(x.priority)}
@@ -772,7 +773,7 @@ export function ExecutionWorkspace({
                         {editable && !phaseBoard && (
                           <select
                             className={`${inputClass} mt-3 w-full`}
-                            aria-label={tx("work.statusFor", { t: x.title })}
+                            aria-label={tx("work.statusFor", { t: taskDisplayTitle(x, tx) })}
                             value={x.status}
                             onChange={(e) => updateStatus(x, e.target.value)}
                           >
@@ -851,7 +852,7 @@ export function ExecutionWorkspace({
                           className="mb-1 h-auto w-full justify-start whitespace-normal break-words p-1 text-left text-2xs leading-tight"
                           onClick={() => open(x)}
                         >
-                          {x.title}
+                          {taskDisplayTitle(x, tx)}
                         </Button>
                       ))}
                   </div>
@@ -889,7 +890,7 @@ export function ExecutionWorkspace({
                       className="h-auto justify-start whitespace-normal p-0 text-left text-sm"
                       onClick={() => open(x)}
                     >
-                      {x.title}
+                      {taskDisplayTitle(x, tx)}
                     </Button>
                   </div>
                 ))}
@@ -981,7 +982,7 @@ export function ExecutionWorkspace({
       >
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
           <DialogHeader>
-            <DialogTitle>{active?.title}</DialogTitle>
+            <DialogTitle>{active ? taskDisplayTitle(active, tx) : undefined}</DialogTitle>
             <DialogDescription>
               {tx(`work.one.${kind}`)} · {o.workspace?.name}
             </DialogDescription>
@@ -1752,7 +1753,7 @@ function WorkDetails({
               key={t.id}
               className="flex items-center justify-between gap-2 border-b border-border py-3"
             >
-              <span className="min-w-0 break-words text-sm">{t.title}</span>
+              <span className="min-w-0 break-words text-sm">{taskDisplayTitle(t, tx)}</span>
               <span className="shrink-0 text-xs text-muted-foreground">
                 {lbl(t.status)} ·{" "}
                 {t.due_date
@@ -2101,7 +2102,7 @@ function WorkDetails({
                   )
                   .map((t) => (
                     <option value={t.id} key={t.id}>
-                      {t.title}
+                      {taskDisplayTitle(t, tx)}
                     </option>
                   ))}
               </select>

@@ -74,33 +74,30 @@ function Onboarding() {
   const { section } = Route.useSearch();
   return (
     <div className="space-y-6">
-      <header className="mx-auto max-w-4xl rounded-2xl border border-border bg-card p-4 sm:p-6">
-        <h2 className="text-lg font-semibold">{t("ux.ob.title")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("ux.ob.intro")}</p>
+      <header className="mx-auto max-w-4xl border-b border-border pb-6">
+        <h2 className="text-xl font-semibold sm:text-2xl">{t("gx.setup.title")}</h2>
+        <p className="mt-2 max-w-xl text-sm text-muted-foreground">{t("gx.setup.intro")}</p>
         <ol
           aria-label={t("account.discovery.progress")}
-          className="mt-4 flex flex-wrap gap-2 text-xs"
+          className="mt-5 grid grid-cols-3 gap-2 text-xs"
         >
-          {(["basics", "documents", ...SECTIONS, "summary", "plan"] as const).map((item, index) => (
+          {(["business", "plan", "later"] as const).map((item, index) => (
             <li
               key={item}
-              aria-current={section === item ? "step" : undefined}
-              className={
-                section === item
-                  ? "rounded-full bg-primary px-3 py-1 text-primary-foreground"
-                  : "rounded-full bg-muted px-3 py-1 text-muted-foreground"
+              aria-current={
+                (
+                  !section || section === "basics"
+                    ? index === 0
+                    : section === "plan"
+                      ? index === 1
+                      : index === 2
+                )
+                  ? "step"
+                  : undefined
               }
+              className="border-t-2 border-border pt-3 aria-[current=step]:border-primary aria-[current=step]:font-semibold aria-[current=step]:text-primary"
             >
-              {index + 1}.{" "}
-              {item === "basics"
-                ? t("account.discovery.step1")
-                : item === "documents"
-                  ? t("ux.ob.documents")
-                  : item === "summary"
-                    ? t("ob.sum.title")
-                    : item === "plan"
-                      ? t("ux.ob.plan")
-                      : t(`ob.section.${item}.title`)}
+              {index + 1}. {t(`gx.setup.${item}`)}
             </li>
           ))}
         </ol>
@@ -578,7 +575,7 @@ function BasicsFlow() {
       );
       navigate({
         to: "/app/onboarding",
-        search: { section: "documents", ...(goalId ? { goal: goalId } : {}) },
+        search: { section: "plan", ...(goalId ? { goal: goalId } : {}) },
       });
     } catch (e) {
       setError(caughtErrorText(e, t("account.discovery.saveFailed")));

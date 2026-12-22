@@ -58,35 +58,40 @@ export function HowItWorks({
           <X />
         </Button>
       </div>
-      <ol className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
-        {STEPS.map((s) => (
-          <li key={s.n} className="flex gap-2 rounded-lg bg-card p-2.5 sm:gap-3 sm:p-3">
-            <span
-              aria-hidden
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary"
-            >
-              {s.n}
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm font-medium">{t(`gx.guide.${s.n}.title` as MessageKey)}</p>
-              {/* On phones the six titles carry the story; the explanations appear from tablet width up. */}
-              <p className="mt-1 hidden text-xs leading-relaxed text-muted-foreground sm:block">
-                {t(`gx.guide.${s.n}.text` as MessageKey)}
-              </p>
-              <Link
-                to={s.to}
-                className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs text-primary underline-offset-2 hover:underline"
+      <details className="mt-4">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">
+          {t("gx.guide.open")}
+        </summary>
+        <ol className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
+          {STEPS.map((s) => (
+            <li key={s.n} className="flex gap-2 rounded-lg bg-card p-2.5 sm:gap-3 sm:p-3">
+              <span
+                aria-hidden
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary"
               >
-                {t("gx.guide.go")} <ArrowUpRight className="h-3 w-3" aria-hidden />
-                <span className="sr-only">: {t(`gx.guide.${s.n}.title` as MessageKey)}</span>
-              </Link>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <Button variant="outline" size="sm" className="mt-4" onClick={close}>
-        {t("gx.guide.close")}
-      </Button>
+                {s.n}
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-medium">{t(`gx.guide.${s.n}.title` as MessageKey)}</p>
+                {/* On phones the six titles carry the story; the explanations appear from tablet width up. */}
+                <p className="mt-1 hidden text-xs leading-relaxed text-muted-foreground sm:block">
+                  {t(`gx.guide.${s.n}.text` as MessageKey)}
+                </p>
+                <Link
+                  to={s.to}
+                  className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs text-primary underline-offset-2 hover:underline"
+                >
+                  {t("gx.guide.go")} <ArrowUpRight className="h-3 w-3" aria-hidden />
+                  <span className="sr-only">: {t(`gx.guide.${s.n}.title` as MessageKey)}</span>
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Button variant="outline" size="sm" className="mt-4" onClick={close}>
+          {t("gx.guide.close")}
+        </Button>
+      </details>
     </section>
   );
 }

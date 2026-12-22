@@ -1,3 +1,4 @@
+import { taskDisplayTitle } from "@/lib/task-display";
 import { useQuery } from "@tanstack/react-query";
 import { Compass } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -118,7 +119,7 @@ export function NextActions({
             className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border p-2"
           >
             <div className="min-w-0 flex-1">
-              <p className="break-words font-medium">{a.task.title}</p>
+              <p className="break-words font-medium">{taskDisplayTitle(a.task, t)}</p>
               <p className="text-xs text-muted-foreground">
                 {t(`orch.kind.${a.kind}` as MessageKey, { t: a.blocker?.title ?? "" })}
                 {a.why.length
@@ -141,7 +142,7 @@ export function NextActions({
           {necks.map((n) => (
             <p key={n.task.id}>
               <span className="font-medium">{t("orch.bottlenecks")}:</span>{" "}
-              {t("orch.bottleLine", { t: n.task.title, n: n.blocks })}
+              {t("orch.bottleLine", { t: taskDisplayTitle(n.task, t), n: n.blocks })}
             </p>
           ))}
           {dups.map((d) => (

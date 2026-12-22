@@ -6,6 +6,7 @@ import { FEATURE_GROUPS } from "@/components/public/site-data";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
 import { pageHead } from "@/lib/page-head";
+import { MarketingHub } from "@/components/public/marketing-hub";
 
 export const Route = createFileRoute("/features")({
   head: () => {
@@ -47,6 +48,7 @@ function Features() {
         </nav>
       </PageIntro>
 
+      <MarketingHub />
       <section className="page-container section-space grid gap-5 md:grid-cols-2">
         {FEATURE_GROUPS.map(({ key, Icon, tint }) => (
           <article

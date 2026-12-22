@@ -9,6 +9,7 @@ import { ClosingCta, Faq, SiteLayout, TrialButton } from "@/components/public/si
 import { FEATURE_GROUPS, STEPS } from "@/components/public/site-data";
 import { useI18n } from "@/lib/i18n";
 import { publicPlansQuery } from "@/lib/public-plans";
+import { MarketingHub } from "@/components/public/marketing-hub";
 
 /** A labelled illustration of the Today page; it shows work waiting for approval, never results. */
 function HeroPreview() {
@@ -87,6 +88,8 @@ export function PublicExperience() {
           <ExplainerPlayer key={locale} media={explainerMedia(locale)} autoPlay />
         </div>
       </header>
+
+      <MarketingHub />
 
       <section className="page-container section-space">
         <h2 className="max-w-3xl text-3xl sm:text-5xl lg:text-6xl">{t("web.home.start.title")}</h2>

@@ -1,5 +1,16 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — samenhangende website, instap en taal (22 dec 2026)
+
+- [x] Website: nieuwe marketingbelofte en kanaalshowcase in NL/FR/EN; alle vijf keuzes en toetsenbordbediening op telefoon/computer gecontroleerd. Voorbeelden zijn geen externe uitvoering.
+- [x] Tool: vijf rustige hoofdbestemmingen met uitklapbare subpagina’s; bedrijf/doel → eerste plan, documenten/vragen/koppelingen optioneel. Bestaande routes en gegevens behouden. Vandaag, instap, plan, taken en koppelingen aangemeld op telefoon/computer nagekeken; geen nieuwe klantgegevens gemaakt.
+- [x] Taal: exact herkenbare SEO-taaktitels gedeeld vertaald op Vandaag, taaklijst, detail en campagnewerk; tests bewaren eigen teksten.
+- [ ] Andere oude Engelse strategietaken zijn opgeslagen klantinhoud, geen interfaceteksten; volledige vertaling van vrije tekst vraagt een expliciete vertaalfunctie. AI-antwoord in de gekozen taal en een nieuwe gratis klantreis nog niet echt getest (eigenaarsproefperiode verlopen).
+- [x] E-mail: alle centrale Upnova-adressen op info@upnova.be; tests aangepast.
+- [ ] Echte afzender en aflevercontrole wachten op koppeling van upnova.be als verzenddomein aan dit project; de eigenaar bevestigde alleen dat de mailbox bestaat. Geen e-mail verzonden.
+- [x] Browserchecks op telefoon/computer, alle 1.573 tests groen; codecontrole build OK, lint geen fouten (3 bestaande waarschuwingen).
+- [ ] GitHub-controles op de nieuwe commit kunnen pas na platformsynchronisatie bevestigd worden.
+
 ## Actueel — Upnova zonder platformbranding (22 dec 2026)
 
 - [x] Publicatiebadge uitgeschakeld; gewone cookie-instellingen en onderzoeksteksten gebruiken geen Lovable-merk in NL/FR/EN. Privacyverklaring blijft transparant over daadwerkelijke verwerkers.

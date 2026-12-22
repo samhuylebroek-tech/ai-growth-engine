@@ -15,8 +15,8 @@ describe("Upnova visible identity", () => {
   it("uses the approved name, domain and desired contact without claiming mail delivery", () => {
     expect(BRAND.name).toBe("Upnova");
     expect(BRAND.domain).toBe("upnova.be");
-    expect(BRAND.email.noreply).toBe("noreply@upnova.be");
-    expect(BRAND.email.support).toBe("support@upnova.be");
+    expect(BRAND.email.noreply).toBe("info@upnova.be");
+    expect(BRAND.email.support).toBe("info@upnova.be");
     expect(SUPPORT_EMAIL).toBe("info@upnova.be");
   });
 

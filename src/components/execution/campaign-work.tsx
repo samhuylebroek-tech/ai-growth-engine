@@ -1,3 +1,4 @@
+import { taskDisplayTitle } from "@/lib/task-display";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -100,7 +101,7 @@ export function CampaignWork({
               <li key={task.id} className="min-w-0 space-y-3 py-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="break-words text-sm font-medium">{task.title}</p>
+                    <p className="break-words text-sm font-medium">{taskDisplayTitle(task, t)}</p>
                     <p className="text-xs text-muted-foreground">
                       {profile
                         ? t(`run.sp.${profile.specialist_key}` as MessageKey)

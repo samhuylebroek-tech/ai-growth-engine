@@ -20,14 +20,14 @@ export const web = defineArea("web", {
     "web.more": "Read more",
     "web.example": "Example for illustration. No customer data, no measured results.",
 
-    "web.home.head.t": "From website to growth plan, today",
+    "web.home.head.t": "Your marketing, working together for growth",
     "web.home.head.d":
-      "Enter your website. Nova learns your business, finds your best growth opportunities and prepares your first campaign. You approve. 14 days free.",
+      "Upnova brings your business knowledge, goals, campaigns and content together. Prepare marketing for more customers, with you in control.",
     "web.home.kicker": "14 days free · no card needed",
-    "web.home.h1a": "Enter your website.",
-    "web.home.h1b": "Get your growth plan today.",
+    "web.home.h1a": "Your marketing. Taken care of.",
+    "web.home.h1b": "Built for more revenue.",
     "web.home.intro":
-      "Nova reads your site, finds where you can win customers and prepares your first campaign. You approve. That is all you need to know how to do.",
+      "From ads to content and newsletters: one place to turn your business knowledge into focused marketing. Nova prepares the plan and the work. You decide what goes ahead.",
     "web.hero.biz": "Example · a bakery in Ghent",
     "web.hero.greet": "Good morning! Your first campaign is ready.",
     "web.hero.next": "Your next step",
@@ -36,7 +36,7 @@ export const web = defineArea("web", {
     "web.hero.edit": "Adjust",
     "web.step.0.t": "Understand",
     "web.step.0.d":
-      "You enter your website. Nova lists what you sell, to whom and where. You confirm or correct.",
+      "Share your offer, audience and ambition. Your website and documents help fill the picture; you confirm what is right.",
     "web.step.0.you": "You: check the facts and add what is missing.",
     "web.step.0.nova": "Nova: reads your site and documents.",
     "web.step.1.t": "Research",
@@ -157,7 +157,7 @@ export const web = defineArea("web", {
     "web.how.head.t": "How it works",
     "web.how.head.d":
       "From your website address to a growth plan and work you can approve: this is how Upnova works, step by step, and what you do yourself.",
-    "web.how.title": "From website to plan, in five steps",
+    "web.how.title": "From your business to your marketing",
     "web.how.intro": "One step at a time. Nova does the groundwork, you decide.",
     "web.how.steps": "Step by step",
 
@@ -349,8 +349,9 @@ export const web = defineArea("web", {
 
     "web.home.cta2": "See how it works",
     "web.home.start.title": "Three steps. No manual.",
-    "web.home.start.0.t": "Enter your website",
-    "web.home.start.0.d": "Nova reads your pages and sums up what you sell, to whom and where.",
+    "web.home.start.0.t": "Tell us about your business",
+    "web.home.start.0.d":
+      "Your offer, customers and ambition. Add your website, documents or connected figures when useful.",
     "web.home.start.1.t": "Pick one goal",
     "web.home.start.1.d":
       "More enquiries, more orders, a fuller diary. You choose, Nova makes the plan.",
@@ -377,6 +378,24 @@ export const web = defineArea("web", {
     "web.foot.more": "More",
     "web.foot.legal": "Legal",
     "web.foot.signin": "Sign in",
+    "web.home.hub.title": "One goal. Every channel working together.",
+    "web.home.hub.intro":
+      "No separate plans for every tool. Your ads, content and emails start from the same business knowledge.",
+    "web.home.hub.goal": "Example goal · more enquiries for one offer",
+    "web.home.hub.status": "Prepared example · not published or sent",
+    "web.home.hub.note":
+      "Upnova prepares and organises the work. Publishing, sending and ad spend are separate steps through authorised connections; they are not automatic.",
+    "web.home.hub.ads.t": "Ads",
+    "web.home.hub.ads.d": "A campaign angle, ad copy and a proposed budget.",
+    "web.home.hub.content.t": "Content & social",
+    "web.home.hub.content.d": "Posts and articles that tell the same story, in your voice.",
+    "web.home.hub.email.t": "Newsletters",
+    "web.home.hub.email.d": "An email draft that brings the offer to existing customers.",
+    "web.home.hub.seo.t": "Search visibility",
+    "web.home.hub.seo.d": "Website checks and tasks to help people find the offer.",
+    "web.home.hub.followup.t": "Enquiries & results",
+    "web.home.hub.followup.d": "Follow up enquiries and compare recorded revenue with costs.",
+    "web.home.hub.shared": "Same business. Same goal. Connected work.",
   },
   nl: {
     "web.video.label": "Korte film zonder geluid: Upnova van website tot groeiplan",
@@ -395,14 +414,14 @@ export const web = defineArea("web", {
     "web.more": "Lees meer",
     "web.example": "Voorbeeld ter illustratie. Geen klantgegevens, geen gemeten resultaten.",
 
-    "web.home.head.t": "Van website naar groeiplan, vandaag nog",
+    "web.home.head.t": "Je marketing in handen. Gericht op meer omzet.",
     "web.home.head.d":
-      "Geef je website op. Nova leest je bedrijf in, zoekt je beste groeikansen en zet je eerste campagne klaar. Jij keurt goed. 14 dagen gratis.",
+      "Upnova brengt je bedrijfskennis, doelen, campagnes en content samen. Bereid marketing voor die klanten aantrekt, met jou aan het stuur.",
     "web.home.kicker": "14 dagen gratis · geen kaart nodig",
-    "web.home.h1a": "Geef je website op.",
-    "web.home.h1b": "Krijg vandaag je groeiplan.",
+    "web.home.h1a": "Je marketing in handen.",
+    "web.home.h1b": "Meer ruimte voor omzet.",
     "web.home.intro":
-      "Nova leest je site, zoekt waar je klanten kunt winnen en zet je eerste campagne klaar. Jij keurt goed. Meer hoef je niet te kunnen.",
+      "Van advertenties tot content en nieuwsbrieven: één plek waar je bedrijfskennis marketing wordt. Nova bereidt je plan en het werk voor. Jij beslist wat doorgaat.",
     "web.hero.biz": "Voorbeeld · een bakkerij in Gent",
     "web.hero.greet": "Goedemorgen! Je eerste campagne staat klaar.",
     "web.hero.next": "Je volgende stap",
@@ -411,7 +430,7 @@ export const web = defineArea("web", {
     "web.hero.edit": "Aanpassen",
     "web.step.0.t": "Begrijpen",
     "web.step.0.d":
-      "Je geeft je website op. Nova zet op een rij wat je verkoopt, aan wie en waar. Jij bevestigt of verbetert.",
+      "Deel je aanbod, doelgroep en ambitie. Je website en documenten vullen het beeld aan; jij bevestigt wat klopt.",
     "web.step.0.you": "Jij: kijkt de feiten na en vult aan wat ontbreekt.",
     "web.step.0.nova": "Nova: leest je site en je documenten.",
     "web.step.1.t": "Onderzoeken",
@@ -535,7 +554,7 @@ export const web = defineArea("web", {
     "web.how.head.t": "Hoe het werkt",
     "web.how.head.d":
       "Van je websiteadres tot een groeiplan en werk dat je kunt goedkeuren: zo werkt Upnova, stap voor stap, en dit doe je zelf.",
-    "web.how.title": "Van website tot plan, in vijf stappen",
+    "web.how.title": "Van jouw bedrijf naar jouw marketing",
     "web.how.intro": "Je zet één stap tegelijk. Nova doet het voorwerk, jij beslist.",
     "web.how.steps": "Stap voor stap",
 
@@ -728,8 +747,9 @@ export const web = defineArea("web", {
 
     "web.home.cta2": "Zo werkt het",
     "web.home.start.title": "Drie stappen. Geen handleiding.",
-    "web.home.start.0.t": "Geef je website op",
-    "web.home.start.0.d": "Nova leest je pagina's en vat samen wat je verkoopt, aan wie en waar.",
+    "web.home.start.0.t": "Vertel over je bedrijf",
+    "web.home.start.0.d":
+      "Je aanbod, klanten en ambitie. Vul aan met je website, documenten of gekoppelde cijfers wanneer dat helpt.",
     "web.home.start.1.t": "Kies één doel",
     "web.home.start.1.d":
       "Meer aanvragen, meer bestellingen, een vollere agenda. Jij kiest, Nova maakt het plan.",
@@ -756,6 +776,24 @@ export const web = defineArea("web", {
     "web.foot.more": "Meer",
     "web.foot.legal": "Juridisch",
     "web.foot.signin": "Aanmelden",
+    "web.home.hub.title": "Eén doel. Alle kanalen werken samen.",
+    "web.home.hub.intro":
+      "Geen losse plannen per tool. Je advertenties, content en mails vertrekken vanuit dezelfde kennis van je bedrijf.",
+    "web.home.hub.goal": "Voorbeelddoel · meer aanvragen voor één aanbod",
+    "web.home.hub.status": "Voorbereid voorbeeld · niet gepubliceerd of verzonden",
+    "web.home.hub.note":
+      "Upnova bereidt het werk voor en brengt het samen. Publiceren, verzenden en advertentiebudget uitgeven zijn aparte stappen via toegestane koppelingen; dat gebeurt niet automatisch.",
+    "web.home.hub.ads.t": "Advertenties",
+    "web.home.hub.ads.d": "Een campagne-insteek, advertentieteksten en een budgetvoorstel.",
+    "web.home.hub.content.t": "Content & sociale media",
+    "web.home.hub.content.d": "Posts en artikels die hetzelfde verhaal vertellen, in jouw toon.",
+    "web.home.hub.email.t": "Nieuwsbrieven",
+    "web.home.hub.email.d": "Een mailconcept dat je aanbod bij bestaande klanten brengt.",
+    "web.home.hub.seo.t": "Vindbaarheid",
+    "web.home.hub.seo.d": "Websitechecks en taken om je aanbod beter vindbaar te maken.",
+    "web.home.hub.followup.t": "Aanvragen & resultaten",
+    "web.home.hub.followup.d": "Aanvragen opvolgen en geboekte omzet naast de kosten leggen.",
+    "web.home.hub.shared": "Hetzelfde bedrijf. Hetzelfde doel. Verbonden werk.",
   },
   fr: {
     "web.video.label": "Court film sans son : Upnova, du site web au plan de croissance",
@@ -774,14 +812,14 @@ export const web = defineArea("web", {
     "web.more": "En savoir plus",
     "web.example": "Exemple à titre d'illustration. Aucune donnée client, aucun résultat mesuré.",
 
-    "web.home.head.t": "Du site web au plan de croissance, dès aujourd'hui",
+    "web.home.head.t": "Votre marketing réuni, au service de votre croissance",
     "web.home.head.d":
-      "Indiquez votre site. Nova découvre votre entreprise, repère vos meilleures pistes de croissance et prépare votre première campagne. Vous validez. 14 jours gratuits.",
+      "Upnova réunit la connaissance de votre entreprise, vos objectifs, campagnes et contenus. Préparez un marketing qui attire des clients, en gardant la main.",
     "web.home.kicker": "14 jours gratuits · sans carte",
-    "web.home.h1a": "Indiquez votre site.",
-    "web.home.h1b": "Recevez votre plan aujourd'hui.",
+    "web.home.h1a": "Votre marketing, pris en main.",
+    "web.home.h1b": "Place au chiffre d’affaires.",
     "web.home.intro":
-      "Nova lit votre site, cherche où gagner des clients et prépare votre première campagne. Vous validez. C'est tout ce qu'il faut savoir faire.",
+      "Publicités, contenus, newsletters : un seul endroit pour transformer la connaissance de votre entreprise en marketing. Nova prépare le plan et le travail. Vous décidez de la suite.",
     "web.hero.biz": "Exemple · une boulangerie à Gand",
     "web.hero.greet": "Bonjour ! Votre première campagne est prête.",
     "web.hero.next": "Votre prochaine étape",
@@ -790,7 +828,7 @@ export const web = defineArea("web", {
     "web.hero.edit": "Modifier",
     "web.step.0.t": "Comprendre",
     "web.step.0.d":
-      "Vous indiquez votre site. Nova liste ce que vous vendez, à qui et où. Vous confirmez ou corrigez.",
+      "Partagez votre offre, votre public et votre ambition. Votre site et vos documents complètent le tableau ; vous confirmez ce qui est juste.",
     "web.step.0.you": "Vous : vérifiez les faits et complétez ce qui manque.",
     "web.step.0.nova": "Nova : lit votre site et vos documents.",
     "web.step.1.t": "Analyser",
@@ -919,7 +957,7 @@ export const web = defineArea("web", {
     "web.how.head.t": "Comment ça marche",
     "web.how.head.d":
       "De l'adresse de votre site à un plan de croissance et un travail à approuver : voici comment fonctionne Upnova, étape par étape, et ce que vous faites vous-même.",
-    "web.how.title": "Du site web au plan, en cinq étapes",
+    "web.how.title": "De votre entreprise à votre marketing",
     "web.how.intro": "Une étape à la fois. Nova prépare, vous décidez.",
     "web.how.steps": "Étape par étape",
 
@@ -1115,8 +1153,9 @@ export const web = defineArea("web", {
 
     "web.home.cta2": "Comment ça marche",
     "web.home.start.title": "Trois étapes. Pas de mode d'emploi.",
-    "web.home.start.0.t": "Indiquez votre site",
-    "web.home.start.0.d": "Nova lit vos pages et résume ce que vous vendez, à qui et où.",
+    "web.home.start.0.t": "Parlez de votre entreprise",
+    "web.home.start.0.d":
+      "Votre offre, vos clients et votre ambition. Ajoutez votre site, des documents ou des chiffres connectés si cela aide.",
     "web.home.start.1.t": "Choisissez un objectif",
     "web.home.start.1.d":
       "Plus de demandes, plus de commandes, un agenda mieux rempli. Vous choisissez, Nova fait le plan.",
@@ -1144,5 +1183,26 @@ export const web = defineArea("web", {
     "web.foot.more": "Plus",
     "web.foot.legal": "Mentions légales",
     "web.foot.signin": "Se connecter",
+    "web.home.hub.title": "Un objectif. Tous les canaux réunis.",
+    "web.home.hub.intro":
+      "Fini les plans séparés pour chaque outil. Publicités, contenus et emails partent de la même connaissance de votre entreprise.",
+    "web.home.hub.goal": "Objectif illustratif · plus de demandes pour une offre",
+    "web.home.hub.status": "Exemple préparé · ni publié ni envoyé",
+    "web.home.hub.note":
+      "Upnova prépare et organise le travail. La publication, l’envoi et les dépenses publicitaires sont des étapes distinctes via des connexions autorisées ; rien n’est automatique.",
+    "web.home.hub.ads.t": "Publicités",
+    "web.home.hub.ads.d": "Un angle de campagne, des textes publicitaires et un budget proposé.",
+    "web.home.hub.content.t": "Contenus & réseaux sociaux",
+    "web.home.hub.content.d":
+      "Des publications et articles qui racontent la même histoire, avec votre ton.",
+    "web.home.hub.email.t": "Newsletters",
+    "web.home.hub.email.d": "Un brouillon d’email pour présenter l’offre aux clients existants.",
+    "web.home.hub.seo.t": "Visibilité",
+    "web.home.hub.seo.d":
+      "Des vérifications du site et des tâches pour rendre l’offre plus visible.",
+    "web.home.hub.followup.t": "Demandes & résultats",
+    "web.home.hub.followup.d":
+      "Suivez les demandes et comparez le chiffre d’affaires enregistré aux coûts.",
+    "web.home.hub.shared": "Même entreprise. Même objectif. Travail connecté.",
   },
 });

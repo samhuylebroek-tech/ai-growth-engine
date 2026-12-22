@@ -3,11 +3,11 @@ export const BRAND = {
   name: "Upnova",
   domain: "upnova.be",
   email: {
-    /** Desired public contact; mailbox delivery is not verified. */
+    /** Owner-confirmed mailbox; app sending still requires a verified sender domain. */
     info: "info@upnova.be",
     /** Sender for automatic (test) mails only after the sending domain is verified. */
-    noreply: "noreply@upnova.be",
-    support: "support@upnova.be",
+    noreply: "info@upnova.be",
+    support: "info@upnova.be",
   },
 } as const;
 

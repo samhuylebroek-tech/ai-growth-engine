@@ -157,8 +157,9 @@ export const account = defineArea("account", {
     "account.discovery.time": "About 3 minutes · you review every detail",
     "account.discovery.progress": "Business setup progress",
     "account.discovery.permission": "Editor access is required to confirm the business profile.",
-    "account.discovery.start": "Start with your website.",
-    "account.discovery.intro": "Build the foundation for your first growth analysis.",
+    "account.discovery.start": "Let’s get to know your business.",
+    "account.discovery.intro":
+      "Use your website as a starting point, or enter your details yourself. You check the information and choose one goal.",
     "account.discovery.website": "Business website",
     "account.discovery.url": "https://yourbusiness.com",
     "account.discovery.busy": "Discovering…",
@@ -387,8 +388,9 @@ export const account = defineArea("account", {
     "account.discovery.progress": "Voortgang bedrijfsinstelling",
     "account.discovery.permission":
       "Je hebt bewerkersrechten nodig om het bedrijfsprofiel te bevestigen.",
-    "account.discovery.start": "Begin met je website.",
-    "account.discovery.intro": "Leg de basis voor je eerste groeianalyse.",
+    "account.discovery.start": "We leren je bedrijf kennen.",
+    "account.discovery.intro":
+      "Gebruik je website als startpunt, of vul je gegevens zelf in. Jij kijkt de informatie na en kiest één doel.",
     "account.discovery.website": "Bedrijfswebsite",
     "account.discovery.url": "https://jouwbedrijf.be",
     "account.discovery.busy": "Analyseren…",
@@ -620,8 +622,9 @@ export const account = defineArea("account", {
     "account.discovery.progress": "Progression de la configuration",
     "account.discovery.permission":
       "Les droits de modification sont nécessaires pour confirmer le profil de l’entreprise.",
-    "account.discovery.start": "Commencez par votre site web.",
-    "account.discovery.intro": "Posez les bases de votre première analyse de croissance.",
+    "account.discovery.start": "Faisons connaissance avec votre entreprise.",
+    "account.discovery.intro":
+      "Partez de votre site ou saisissez vos informations. Vous les vérifiez, puis choisissez un objectif.",
     "account.discovery.website": "Site web de l’entreprise",
     "account.discovery.url": "https://votreentreprise.be",
     "account.discovery.busy": "Analyse en cours…",

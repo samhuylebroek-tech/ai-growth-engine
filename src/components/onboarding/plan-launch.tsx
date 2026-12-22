@@ -72,6 +72,31 @@ export function PlanLaunch({ goalId }: { goalId?: string }) {
           {t(goals.data ? "ob.readOnly" : "mp.noGoal")}
         </p>
       )}
+      <section className="rounded-2xl border border-border bg-card p-5">
+        <h2 className="font-semibold">{t("gx.setup.later")}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t("gx.setup.optional")}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button variant="outline" asChild>
+            <Link
+              to="/app/onboarding"
+              search={{ section: "documents", ...(goalId ? { goal: goalId } : {}) }}
+            >
+              {t("gx.setup.documents")}
+            </Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/app/integrations">{t("gx.setup.sources")}</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link
+              to="/app/onboarding"
+              search={{ section: "customers", ...(goalId ? { goal: goalId } : {}) }}
+            >
+              {t("gx.setup.knowledge")}
+            </Link>
+          </Button>
+        </div>
+      </section>
       <div className="flex flex-wrap gap-3 border-t border-border pt-5">
         <Button asChild>
           <Link to="/app/goals">{t("mp.plans")}</Link>

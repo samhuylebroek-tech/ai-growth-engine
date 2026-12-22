@@ -1,3 +1,4 @@
+import { taskDisplayTitle } from "@/lib/task-display";
 import { Link } from "@tanstack/react-router";
 import { userErrorText } from "@/lib/server-error";
 import { useI18n } from "@/lib/i18n";
@@ -211,7 +212,7 @@ export function HomeWork({
               variant="ghost"
               size="icon"
               className="h-6 w-6 shrink-0"
-              aria-label={tr("work.complete", { t: t.title })}
+              aria-label={tr("work.complete", { t: taskDisplayTitle(t, tr) })}
               onClick={() => complete(t)}
             >
               <Check className="h-3.5 w-3.5" />
@@ -223,7 +224,7 @@ export function HomeWork({
               search={{ item: t.id }}
               className="inline-flex min-h-6 items-center break-words text-xs font-medium hover:text-primary"
             >
-              {t.title}
+              {taskDisplayTitle(t, tr)}
             </Link>
             <p className="mt-1 text-2xs text-muted-foreground">
               {t.due_date ? day(t.due_date) : tr("work.noDeadline")} · {pr(t.priority)} ·{" "}
