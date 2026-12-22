@@ -17,6 +17,9 @@ export const gx = defineArea("gx", {
     "gx.setup.knowledge": "Tell us more",
     "gx.nav.pages": "Explore {name}",
     "gx.nav.connect": "Connect your tools",
+    "gx.int.count": "{n} channels",
+    "gx.int.advanced": "All connections and technical settings",
+    "gx.setup.stepOf": "Step {n} of 3",
 
     "gx.step.awaiting_decision.title": "Proposals waiting for an administrator: {n}",
     "gx.step.awaiting_decision.why":
@@ -148,6 +151,9 @@ export const gx = defineArea("gx", {
     "gx.setup.knowledge": "Meer over je bedrijf",
     "gx.nav.pages": "Ontdek {name}",
     "gx.nav.connect": "Je tools koppelen",
+    "gx.int.count": "{n} kanalen",
+    "gx.int.advanced": "Alle koppelingen en technische instellingen",
+    "gx.setup.stepOf": "Stap {n} van 3",
 
     "gx.step.awaiting_decision.title": "Voorstellen die wachten op een beheerder: {n}",
     "gx.step.awaiting_decision.why":
@@ -283,6 +289,9 @@ export const gx = defineArea("gx", {
     "gx.setup.knowledge": "En dire plus",
     "gx.nav.pages": "Explorer {name}",
     "gx.nav.connect": "Connecter vos outils",
+    "gx.int.count": "{n} canaux",
+    "gx.int.advanced": "Toutes les connexions et réglages techniques",
+    "gx.setup.stepOf": "Étape {n} sur 3",
 
     "gx.step.awaiting_decision.title": "Propositions en attente d'un administrateur : {n}",
     "gx.step.awaiting_decision.why":

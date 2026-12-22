@@ -242,7 +242,7 @@ export function AppSidebar(p: Props) {
           <Link
             to="/app/integrations"
             onClick={close}
-            className={cn(ITEM, "mt-5 border-t border-sidebar-border pt-3")}
+            className={cn(ITEM, "mb-4 mt-5 border-t border-sidebar-border pt-3")}
           >
             <Plug className="size-4 shrink-0 text-sidebar-muted" aria-hidden />
             <span>{t("gx.nav.connect")}</span>

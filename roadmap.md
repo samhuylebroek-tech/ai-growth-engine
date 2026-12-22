@@ -6,6 +6,8 @@
 - [x] Tool: vijf rustige hoofdbestemmingen met uitklapbare subpagina’s; bedrijf/doel → eerste plan, documenten/vragen/koppelingen optioneel. Bestaande routes en gegevens behouden. Vandaag, instap, plan, taken en koppelingen aangemeld op telefoon/computer nagekeken; geen nieuwe klantgegevens gemaakt.
 - [x] Taal: exact herkenbare SEO-taaktitels gedeeld vertaald op Vandaag, taaklijst, detail en campagnewerk; tests bewaren eigen teksten.
 - [ ] Andere oude Engelse strategietaken zijn opgeslagen klantinhoud, geen interfaceteksten; volledige vertaling van vrije tekst vraagt een expliciete vertaalfunctie. AI-antwoord in de gekozen taal en een nieuwe gratis klantreis nog niet echt getest (eigenaarsproefperiode verlopen).
+- [x] Eigenaar keurde goed (22 dec 09:48 UTC): 15 oude Engelse testtaken van 15–16 nov in "Foodlo aapp" op geannuleerd gezet (13 strategie, 1 QA, 1 concurrent-QA); niets verwijderd, status per taak terug te zetten. Vandaag toont ze niet meer (aangemeld gecontroleerd).
+- [x] Vervolgronde tool: Vandaag zonder dubbele bedrijfsnaam, knoppen naast de titel op telefoon, uitleg onderaan; instap met één voortgangsbalk en stille bewaarmelding; kanalen per groep inklapbaar, technische koppelingen ingeklapt tot er een bron bestaat. Aangemeld gecontroleerd op 1280 en 390 px; 1.573 tests groen.
 - [x] E-mail: alle centrale Upnova-adressen op info@upnova.be; tests aangepast.
 - [ ] Echte afzender en aflevercontrole wachten op koppeling van upnova.be als verzenddomein aan dit project; de eigenaar bevestigde alleen dat de mailbox bestaat. Geen e-mail verzonden.
 - [x] Browserchecks op telefoon/computer, alle 1.573 tests groen; codecontrole build OK, lint geen fouten (3 bestaande waarschuwingen).

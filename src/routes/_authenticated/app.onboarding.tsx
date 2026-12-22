@@ -75,12 +75,15 @@ function Onboarding() {
   return (
     <div className="space-y-6">
       <header className="mx-auto max-w-4xl border-b border-border pb-6">
-        <h2 className="text-xl font-semibold sm:text-2xl">{t("gx.setup.title")}</h2>
-        <p className="mt-2 max-w-xl text-sm text-muted-foreground">{t("gx.setup.intro")}</p>
-        <ol
-          aria-label={t("account.discovery.progress")}
-          className="mt-5 grid grid-cols-3 gap-2 text-xs"
-        >
+        {section && section !== "basics" && (
+          <>
+            <h2 className="text-xl font-semibold sm:text-2xl">{t("gx.setup.title")}</h2>
+            <p className="mb-5 mt-2 max-w-xl text-sm text-muted-foreground">
+              {t("gx.setup.intro")}
+            </p>
+          </>
+        )}
+        <ol aria-label={t("account.discovery.progress")} className="grid grid-cols-3 gap-2 text-xs">
           {(["business", "plan", "later"] as const).map((item, index) => (
             <li
               key={item}
@@ -608,46 +611,29 @@ function BasicsFlow() {
   return (
     <div className="mx-auto max-w-4xl">
       {editable && <DraftNotice status={draft.status} save={draft.flush} />}
-      <div className="mb-9 rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-5">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-medium text-muted-foreground">{t("account.discovery.time")}</p>
-          <span className="shrink-0 text-2xs font-semibold text-primary">{stepIndex + 1}/3</span>
-        </div>
+      <div className="mb-8">
+        <p className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
+          <span>
+            <span className="font-semibold text-primary">
+              {t("gx.setup.stepOf", { n: stepIndex + 1 })}
+            </span>{" "}
+            · {t(`account.discovery.step${stepIndex + 1}` as "account.discovery.step1")}
+          </span>
+          <span className="hidden sm:inline">{t("account.discovery.time")}</span>
+        </p>
         <div
           role="progressbar"
           aria-label={t("account.discovery.progress")}
           aria-valuemin={1}
           aria-valuemax={3}
           aria-valuenow={stepIndex + 1}
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"
+          className="mt-2 h-1 overflow-hidden rounded-full bg-muted"
         >
           <div
             className="h-full rounded-full bg-primary transition-[width] motion-reduce:transition-none"
             style={{ width: `${((stepIndex + 1) / 3) * 100}%` }}
           />
         </div>
-        <ol className="mt-4 grid grid-cols-3 gap-2">
-          {(["step1", "step2", "step3"] as const).map((label, index) => (
-            <li
-              key={label}
-              aria-current={index === stepIndex ? "step" : undefined}
-              className={index === stepIndex ? "font-medium text-primary" : "text-muted-foreground"}
-            >
-              <span className="flex items-center gap-2 text-2xs sm:text-xs">
-                <span
-                  className={`flex size-6 shrink-0 items-center justify-center rounded-full border ${
-                    index <= stepIndex
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background"
-                  }`}
-                >
-                  {index < stepIndex ? <Check className="size-3.5" /> : index + 1}
-                </span>
-                <span className="min-w-0 leading-snug">{t(`account.discovery.${label}`)}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
       </div>
       {!editable && (
         <p role="alert" className="mb-6 text-destructive">

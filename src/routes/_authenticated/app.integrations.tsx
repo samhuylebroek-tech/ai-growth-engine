@@ -1,7 +1,7 @@
 import { localHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plug, ArrowUpRight, Globe2, FileText, Search } from "lucide-react";
+import { Plug, ArrowUpRight, ChevronDown, Globe2, FileText, Search } from "lucide-react";
 import { CONNECTORS } from "@/lib/registry/connectors";
 import { PageHeader, StatusChip } from "@/components/app/status";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,8 @@ export const Route = createFileRoute("/_authenticated/app/integrations")({
 export function Integrations() {
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
+  // Folded for newcomers; open by itself once this business has a source to manage.
+  const [tech, setTech] = useState<boolean | null>(null);
   const o = useOrg();
   const { t: tx } = useI18n();
   const opt = (k: string, fallback: string) => (k in MESSAGES.en ? tx(k as MessageKey) : fallback);
@@ -169,6 +171,7 @@ export function Integrations() {
         connectionsLoading={connections.isLoading}
         connectionsError={connections.isError}
         onRetryConnections={() => void connections.refetch()}
+        onTech={() => setTech(true)}
         connected={
           new Set(
             [...(connections.data?.rows.values() ?? [])]
@@ -177,123 +180,136 @@ export function Integrations() {
           )
         }
       />
-      <h2 id="integration-tech" className="mb-4 scroll-mt-24 text-sm font-semibold">
-        {tx("kh.tech")}
-      </h2>
-      <IntegrationHub />
-      <InboundWebhooks />
-      <div className="mb-8 grid gap-6 border-y border-border py-6 md:grid-cols-2">
-        {CONNECTORS.filter((c) => c.status === "implemented").map((c) => (
-          <div key={c.key} className="flex items-start gap-3">
-            {c.key === "website" ? (
-              <Globe2 className="h-5 w-5 shrink-0 text-primary" />
-            ) : (
-              <FileText className="h-5 w-5 shrink-0 text-chart-2" />
-            )}
-            <div>
-              <h2 className="text-sm font-semibold">{nameOf(c)}</h2>
-              <p className="mt-1 text-xs text-muted-foreground">{descOf(c)}</p>
-              <Button variant="link" size="sm" className="mt-2 px-0" asChild>
-                <Link to={c.key === "website" ? "/app/onboarding" : "/app/documents"}>
-                  {c.key === "website"
-                    ? tx("pages.int.researchWebsite")
-                    : tx("pages.int.manageDocs")}
-                  <ArrowUpRight />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2">
-          <Search className="h-4 w-4 text-muted-foreground" />
-          <Input
-            aria-label={tx("pages.int.search")}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={tx("pages.int.searchPh")}
-            className="max-w-xs"
+      <details
+        id="integration-tech"
+        open={tech ?? (connections.data?.rows.size ?? 0) > 0}
+        onToggle={(e) => setTech(e.currentTarget.open)}
+        className="group scroll-mt-24 border-t border-border pt-2"
+      >
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+          {tx("gx.int.advanced")}
+          <ChevronDown
+            className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden
           />
-        </div>
-        <select
-          aria-label={tx("pages.int.category")}
-          className="rounded-md border border-border bg-card px-3 text-xs"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        >
-          <option value="all">{tx("pages.int.allCategories")}</option>
-          {categories.map((c) => (
-            <option key={c} value={c}>
-              {catLabel(c)}
-            </option>
-          ))}
-        </select>
-      </div>
-      {!items.length && (
-        <p className="mb-6 rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground">
-          {tx("pages.int.noMatch")}
-        </p>
-      )}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {items.map((c) => (
-          <article key={c.key} className="rounded-lg border border-border bg-card p-5">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <Plug className="h-5 w-5 text-muted-foreground" />
-              <StatusChip status={statusOf(c.key, c.status === "implemented")} />
-            </div>
-            <h3 className="text-sm font-semibold">{nameOf(c)}</h3>
-            <p className="mt-1 text-2xs text-muted-foreground">{catLabel(c.category)}</p>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{descOf(c)}</p>
-            {c.key in READ_ONLY_METRICS &&
-              (connections.isLoading || connections.isError ? null : connections.data?.installed &&
-                o.workspace &&
-                o.org ? (
-                <ReadOnlyConnection
-                  connector={c.key as ReadOnlyConnector}
-                  name={nameOf(c)}
-                  orgId={o.org.id}
-                  workspaceId={o.workspace.id}
-                  connection={connections.data.rows.get(c.key) ?? null}
-                  runs={(runs.data ?? []).filter((r) => r.connector_key === c.key)}
-                  trackedKeys={tracked.data ?? new Set()}
-                  canManage={manage}
-                  canImport={importer}
-                  metricsReady={tracked.data !== undefined && !tracked.isError}
-                  googleReady={google.data?.google === true}
-                  googleUnknown={!google.isSuccess}
-                />
+        </summary>
+        <h2 className="mb-4 mt-4 text-sm font-semibold">{tx("kh.tech")}</h2>
+        <IntegrationHub />
+        <InboundWebhooks />
+        <div className="mb-8 grid gap-6 border-y border-border py-6 md:grid-cols-2">
+          {CONNECTORS.filter((c) => c.status === "implemented").map((c) => (
+            <div key={c.key} className="flex items-start gap-3">
+              {c.key === "website" ? (
+                <Globe2 className="h-5 w-5 shrink-0 text-primary" />
               ) : (
-                <div className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
-                  <p className="font-medium text-foreground">{tx("pages.int.readOnlyWould")}</p>
-                  <p className="mt-1">
-                    {READ_ONLY_METRICS[c.key as ReadOnlyConnector]
-                      .map((m) => opt(`pages.int.m.${m.key}`, m.label))
-                      .join(" · ")}
-                  </p>
-                  <p className="mt-1">
-                    {tx("pages.int.nothingChanged", { name: nameOf(c), req: c.requires ?? "" })}
-                  </p>
-                  {connections.data && !connections.data.installed && (
-                    <p className="mt-1">{tx("pages.int.notInstalled")}</p>
-                  )}
-                </div>
-              ))}
-            {c.status === "planned" && !(c.key in READ_ONLY_METRICS) && (
-              <p className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
-                {tx("pages.int.notAvailable")}
-              </p>
-            )}
-            {c.status === "implemented" && (
-              <Button variant="link" size="sm" className="mt-3 px-0" asChild>
-                <Link to={c.key === "website" ? "/app/onboarding" : "/app/documents"}>
-                  {tx("pages.int.openSource")} <ArrowUpRight />
-                </Link>
-              </Button>
-            )}
-          </article>
-        ))}
-      </div>
+                <FileText className="h-5 w-5 shrink-0 text-chart-2" />
+              )}
+              <div>
+                <h2 className="text-sm font-semibold">{nameOf(c)}</h2>
+                <p className="mt-1 text-xs text-muted-foreground">{descOf(c)}</p>
+                <Button variant="link" size="sm" className="mt-2 px-0" asChild>
+                  <Link to={c.key === "website" ? "/app/onboarding" : "/app/documents"}>
+                    {c.key === "website"
+                      ? tx("pages.int.researchWebsite")
+                      : tx("pages.int.manageDocs")}
+                    <ArrowUpRight />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <Search className="h-4 w-4 text-muted-foreground" />
+            <Input
+              aria-label={tx("pages.int.search")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={tx("pages.int.searchPh")}
+              className="max-w-xs"
+            />
+          </div>
+          <select
+            aria-label={tx("pages.int.category")}
+            className="rounded-md border border-border bg-card px-3 text-xs"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
+            <option value="all">{tx("pages.int.allCategories")}</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>
+                {catLabel(c)}
+              </option>
+            ))}
+          </select>
+        </div>
+        {!items.length && (
+          <p className="mb-6 rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground">
+            {tx("pages.int.noMatch")}
+          </p>
+        )}
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {items.map((c) => (
+            <article key={c.key} className="rounded-lg border border-border bg-card p-5">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <Plug className="h-5 w-5 text-muted-foreground" />
+                <StatusChip status={statusOf(c.key, c.status === "implemented")} />
+              </div>
+              <h3 className="text-sm font-semibold">{nameOf(c)}</h3>
+              <p className="mt-1 text-2xs text-muted-foreground">{catLabel(c.category)}</p>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{descOf(c)}</p>
+              {c.key in READ_ONLY_METRICS &&
+                (connections.isLoading || connections.isError ? null : connections.data
+                    ?.installed &&
+                  o.workspace &&
+                  o.org ? (
+                  <ReadOnlyConnection
+                    connector={c.key as ReadOnlyConnector}
+                    name={nameOf(c)}
+                    orgId={o.org.id}
+                    workspaceId={o.workspace.id}
+                    connection={connections.data.rows.get(c.key) ?? null}
+                    runs={(runs.data ?? []).filter((r) => r.connector_key === c.key)}
+                    trackedKeys={tracked.data ?? new Set()}
+                    canManage={manage}
+                    canImport={importer}
+                    metricsReady={tracked.data !== undefined && !tracked.isError}
+                    googleReady={google.data?.google === true}
+                    googleUnknown={!google.isSuccess}
+                  />
+                ) : (
+                  <div className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
+                    <p className="font-medium text-foreground">{tx("pages.int.readOnlyWould")}</p>
+                    <p className="mt-1">
+                      {READ_ONLY_METRICS[c.key as ReadOnlyConnector]
+                        .map((m) => opt(`pages.int.m.${m.key}`, m.label))
+                        .join(" · ")}
+                    </p>
+                    <p className="mt-1">
+                      {tx("pages.int.nothingChanged", { name: nameOf(c), req: c.requires ?? "" })}
+                    </p>
+                    {connections.data && !connections.data.installed && (
+                      <p className="mt-1">{tx("pages.int.notInstalled")}</p>
+                    )}
+                  </div>
+                ))}
+              {c.status === "planned" && !(c.key in READ_ONLY_METRICS) && (
+                <p className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
+                  {tx("pages.int.notAvailable")}
+                </p>
+              )}
+              {c.status === "implemented" && (
+                <Button variant="link" size="sm" className="mt-3 px-0" asChild>
+                  <Link to={c.key === "website" ? "/app/onboarding" : "/app/documents"}>
+                    {tx("pages.int.openSource")} <ArrowUpRight />
+                  </Link>
+                </Button>
+              )}
+            </article>
+          ))}
+        </div>
+      </details>
     </>
   );
 }

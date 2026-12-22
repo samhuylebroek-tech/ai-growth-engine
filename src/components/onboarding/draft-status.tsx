@@ -9,6 +9,13 @@ export function DraftNotice({
   save: () => Promise<boolean>;
 }) {
   const { t } = useI18n();
+  // Routine saving is a quiet line; only a problem gets a box and the explanation.
+  if (status === "saved" || status === "saving" || status === "loading")
+    return (
+      <p role="status" className="mb-3 text-right text-2xs text-muted-foreground">
+        {t(`ux.ob.draft.${status}`)}
+      </p>
+    );
   return (
     <div className="mb-4 rounded-xl border border-border bg-muted/30 p-3 text-sm">
       <p role={status === "failed" || status === "conflict" ? "alert" : "status"}>

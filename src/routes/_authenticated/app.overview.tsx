@@ -416,17 +416,13 @@ function Overview() {
       <PageHeader
         eyebrow={t("home.eyebrow")}
         title={t("home.title")}
-        description={
-          <>
-            {o.workspace?.name} <span className="mx-1">/</span> {o.org?.name}
-          </>
-        }
+        inline
         actions={
           <>
             {guide === false && (
               <Button variant="ghost" size="sm" onClick={() => setGuide(true)}>
                 <HelpCircle />
-                {t("gx.guide.open")}
+                <span className="sr-only sm:not-sr-only">{t("gx.guide.open")}</span>
               </Button>
             )}
             <Button
@@ -546,7 +542,6 @@ function Overview() {
               overdueTasks: es?.overdue.length ?? 0,
             }}
           />
-          <HowItWorks userId={o.userId} open={guide} onOpenChange={setGuide} />
           <section aria-label={t("home.officer")} className="mb-8 max-w-3xl">
             <GrowthQuestion compact />
           </section>
@@ -790,6 +785,9 @@ function Overview() {
             )}
           </div>
           <HomeExtend />
+          <div className="mt-10">
+            <HowItWorks userId={o.userId} open={guide} onOpenChange={setGuide} />
+          </div>
           {
             <Button
               variant="outline"

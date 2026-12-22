@@ -70,6 +70,7 @@ export function PageHeader({
   icon,
   back,
   meta,
+  inline,
 }: {
   title: ReactNode;
   description?: ReactNode;
@@ -78,9 +79,16 @@ export function PageHeader({
   icon?: ReactNode;
   back?: ReactNode;
   meta?: ReactNode;
+  /** Keep the actions beside the title on phones too. */
+  inline?: boolean;
 }) {
   return (
-    <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+    <div
+      className={cn(
+        "mb-8 flex gap-5 sm:flex-row sm:items-start sm:justify-between",
+        inline ? "flex-row items-start justify-between" : "flex-col",
+      )}
+    >
       <div className="min-w-0 flex-1">
         {back && <div className="mb-2 text-xs text-muted-foreground">{back}</div>}
         {eyebrow && <p className="section-label mb-2">{eyebrow}</p>}
@@ -96,7 +104,12 @@ export function PageHeader({
         {meta && <div className="mt-2 text-xs text-muted-foreground">{meta}</div>}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
+        <div
+          className={cn(
+            "flex items-center gap-2 sm:shrink-0 sm:justify-end",
+            inline ? "shrink-0" : "flex-wrap",
+          )}
+        >
           {actions}
         </div>
       )}

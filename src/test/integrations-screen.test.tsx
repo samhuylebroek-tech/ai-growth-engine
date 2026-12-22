@@ -98,6 +98,9 @@ describe("integration screen read failures (mocked queries, not signed-in E2E)",
     state.runs = { data: undefined, isLoading: false, isError: true };
     render(<Integrations />);
     expect(screen.getByRole("alert")).toHaveTextContent("Earlier imports may still exist");
+    // Newcomers see the technical list folded; it opens on request.
+    expect(screen.getByTestId("connection-stripe")).not.toBeVisible();
+    fireEvent.click(screen.getByText("All connections and technical settings"));
     expect(screen.getByTestId("connection-stripe")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(state.runsRetry).toHaveBeenCalledOnce();

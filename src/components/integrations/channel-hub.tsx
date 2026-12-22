@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { CheckCircle2, Clock, FlaskConical, Plus, PlugZap } from "lucide-react";
+import { CheckCircle2, ChevronDown, Clock, FlaskConical, Plus, PlugZap } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useOrg } from "@/lib/org-context";
 import { useI18n } from "@/lib/i18n";
@@ -41,11 +41,14 @@ export function ChannelHub({
   connectionsLoading,
   connectionsError,
   onRetryConnections,
+  onTech,
 }: {
   connected: ReadonlySet<string>;
   connectionsLoading: boolean;
   connectionsError: boolean;
   onRetryConnections: () => void;
+  /** Opens the folded technical section before the page jumps to it. */
+  onTech?: () => void;
 }) {
   const o = useOrg();
   const { t } = useI18n();
@@ -141,10 +144,23 @@ export function ChannelHub({
         />
       )}
       {!unavailable &&
-        CHANNEL_GROUPS.map((g) => (
-          <div key={g}>
-            <h3 className="mb-3 text-sm font-semibold">{t(`kh.g.${g}` as MessageKey)}</h3>
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        CHANNEL_GROUPS.map((g, groupIndex) => (
+          <details
+            key={g}
+            open={groupIndex === 0 || undefined}
+            className="group rounded-xl border border-border bg-card/40 open:bg-transparent"
+          >
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+              <span>{t(`kh.g.${g}` as MessageKey)}</span>
+              <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
+                {t("gx.int.count", { n: CHANNELS.filter((c) => c.group === g).length })}
+                <ChevronDown
+                  className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden
+                />
+              </span>
+            </summary>
+            <ul className="grid gap-3 px-4 pb-4 sm:grid-cols-2 xl:grid-cols-3">
               {CHANNELS.filter((c) => c.group === g).map((ch) => {
                 const state = channelState(ch, connected, requested);
                 const Icon = STATE_ICON[state];
@@ -184,12 +200,16 @@ export function ChannelHub({
                         ))}
                       {state === "test" && (
                         <Button size="sm" variant="outline" asChild>
-                          <a href="#integration-tech">{t("kh.tryTest")}</a>
+                          <a href="#integration-tech" onClick={onTech}>
+                            {t("kh.tryTest")}
+                          </a>
                         </Button>
                       )}
                       {state === "connected" && (
                         <Button size="sm" variant="ghost" asChild>
-                          <a href="#integration-tech">{t("kh.connect")}</a>
+                          <a href="#integration-tech" onClick={onTech}>
+                            {t("kh.connect")}
+                          </a>
                         </Button>
                       )}
                       {state === "requested" && (
@@ -202,7 +222,7 @@ export function ChannelHub({
                 );
               })}
             </ul>
-          </div>
+          </details>
         ))}
       {!unavailable && (
         <CustomConnection
