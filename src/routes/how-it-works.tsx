@@ -3,7 +3,6 @@ import { User } from "lucide-react";
 import { NovaAvatar } from "@/components/app/nova-avatar";
 import { ExplainerPlayer } from "@/components/public/explainer-player";
 import { explainerMedia } from "@/components/public/explainer-media";
-import { ProductTour } from "@/components/public/product-tour";
 import { ClosingCta, Faq, PageIntro, SiteLayout } from "@/components/public/site-layout";
 import { STEPS } from "@/components/public/site-data";
 import { readLocale, useI18n } from "@/lib/i18n";
@@ -33,8 +32,6 @@ function HowItWorks() {
           key={locale}
           className="mx-auto max-w-5xl"
         />
-        <h2 className="mt-16 text-center text-3xl sm:text-4xl">{t("web.video.interactive")}</h2>
-        <ProductTour className="mt-8" />
       </section>
       <section className="bg-surface">
         <div className="page-container section-space">

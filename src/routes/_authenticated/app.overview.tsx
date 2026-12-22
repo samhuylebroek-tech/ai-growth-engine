@@ -68,6 +68,7 @@ import { GrowthJourney } from "@/components/growth/growth-journey";
 import { HowItWorks, useGuide } from "@/components/app/how-it-works";
 import { HelpCircle, BarChart3 } from "lucide-react";
 import { NovaWelcome } from "@/components/app/nova";
+import { HomeExtend } from "@/components/app/home-extend";
 
 export const Route = createFileRoute("/_authenticated/app/overview")({
   head: () => localHead("command"),
@@ -517,7 +518,6 @@ function Overview() {
           </>
         }
       />
-      <NovaWelcome />
       {q.isLoading && (
         <p role="status" className="py-8 text-sm text-muted-foreground">
           {t("home.loading")}
@@ -534,7 +534,6 @@ function Overview() {
           </Button>
         </div>
       )}
-      <BusinessIdentity />
       {d && (
         <>
           <NextStep
@@ -548,41 +547,18 @@ function Overview() {
             }}
           />
           <HowItWorks userId={o.userId} open={guide} onOpenChange={setGuide} />
-          {
-            <Button
-              variant="outline"
-              size="sm"
-              className="mb-6"
-              aria-expanded={details}
-              onClick={() => setDetails((v) => !v)}
-            >
-              <BarChart3 />
-              {details ? t("gx.more.hide") : t("gx.more.show")}
-            </Button>
-          }
-          {details && (
-            <>
-              <div className="my-6">
-                <GrowthJourney compact />
-              </div>
-              <HomeBusinessSummary />
-              <BusinessTiles />
-              <ExecutionTiles />
-              <ExternalTiles />
-              <div className="my-8 space-y-8">
-                <section>
-                  <SectionHeading title={t("home.priorities")} />
-                  <HomeWork section="priorities" />
-                </section>
-                <GrowthSignals growth={<HomeGrowthActions />} />
-                <BusinessCheck />
-                <HomeOpportunities />
-              </div>
-            </>
-          )}
+          <section aria-label={t("home.officer")} className="mb-8 max-w-3xl">
+            <GrowthQuestion compact />
+          </section>
           <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
             <div className="min-w-0 space-y-8">
-              <section className="border-l-2 border-primary pl-4">
+              <section
+                className={cn(
+                  "border-l-2 border-primary pl-4",
+                  // With nothing to follow up the block is hidden, but stays mounted: its parts report their own counts.
+                  !attention && execution.isSuccess && work.isSuccess && "hidden",
+                )}
+              >
                 <SectionHeading
                   eyebrow={
                     attention ? t("home.attentionCount", { n: attention }) : t("home.noFollowUp")
@@ -674,9 +650,9 @@ function Overview() {
                   </Button>
                 )}
               </section>
-              <HomeThisWeek />
-              <PrimaryGrowthFocus />
-              <section>
+              {details && <HomeThisWeek />}
+              {details && <PrimaryGrowthFocus />}
+              <section className={details ? undefined : "hidden"}>
                 <SectionHeading
                   eyebrow={t("home.underway")}
                   title={t("home.activeWork")}
@@ -790,33 +766,66 @@ function Overview() {
                     );
                   })}
             </div>
-            <aside className="min-w-0 space-y-7 border-t border-border pt-7 xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
-              <section aria-label={t("home.officer")}>
-                <GrowthQuestion />
-                <p className="mt-3 text-2xs text-muted-foreground">
-                  {t("home.confirmedFacts", { n: confirmed.length, ws: o.workspace?.name ?? "" })}
-                </p>
-              </section>
-              <section className="border-t border-border pt-6">
-                <SectionHeading title={t("home.quick")} />
-                <div className="space-y-1">
-                  {ai && (
-                    <Quick to="/app/growth-officer" icon={<Plus />} label={t("home.q.newAi")} />
-                  )}
-                  {canConfirm && (
-                    <Quick to="/app/onboarding" icon={<Target />} label={t("home.q.research")} />
-                  )}
-                  {can(o.workspaceRole, "documents.upload") && (
-                    <Quick to="/app/documents" icon={<FileText />} label={t("home.q.doc")} />
-                  )}
-                  {can(o.role, "members.invite") && (
-                    <Quick to="/app/settings" icon={<Plus />} label={t("home.q.invite")} />
-                  )}
-                  <Quick to="/app/integrations" icon={<Plug />} label={t("home.q.sources")} />
-                </div>
-              </section>
-            </aside>
+            {details && (
+              <aside className="min-w-0 space-y-7 border-t border-border pt-7 xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
+                <section>
+                  <SectionHeading title={t("home.quick")} />
+                  <div className="space-y-1">
+                    {ai && (
+                      <Quick to="/app/growth-officer" icon={<Plus />} label={t("home.q.newAi")} />
+                    )}
+                    {canConfirm && (
+                      <Quick to="/app/onboarding" icon={<Target />} label={t("home.q.research")} />
+                    )}
+                    {can(o.workspaceRole, "documents.upload") && (
+                      <Quick to="/app/documents" icon={<FileText />} label={t("home.q.doc")} />
+                    )}
+                    {can(o.role, "members.invite") && (
+                      <Quick to="/app/settings" icon={<Plus />} label={t("home.q.invite")} />
+                    )}
+                    <Quick to="/app/integrations" icon={<Plug />} label={t("home.q.sources")} />
+                  </div>
+                </section>
+              </aside>
+            )}
           </div>
+          <HomeExtend />
+          {
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-10"
+              aria-expanded={details}
+              onClick={() => setDetails((v) => !v)}
+            >
+              <BarChart3 />
+              {details ? t("gx.more.hide") : t("gx.more.show")}
+            </Button>
+          }
+          {details && (
+            <>
+              <div className="mt-6">
+                <NovaWelcome />
+                <BusinessIdentity />
+              </div>
+              <div className="my-6">
+                <GrowthJourney compact />
+              </div>
+              <HomeBusinessSummary />
+              <BusinessTiles />
+              <ExecutionTiles />
+              <ExternalTiles />
+              <div className="my-8 space-y-8">
+                <section>
+                  <SectionHeading title={t("home.priorities")} />
+                  <HomeWork section="priorities" />
+                </section>
+                <GrowthSignals growth={<HomeGrowthActions />} />
+                <BusinessCheck />
+                <HomeOpportunities />
+              </div>
+            </>
+          )}
         </>
       )}
       <Dialog

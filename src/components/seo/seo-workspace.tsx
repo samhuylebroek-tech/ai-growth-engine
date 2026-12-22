@@ -97,15 +97,20 @@ function Seo({
     queryFn: async () => {
       const r = await supabase
         .from("tasks")
-        .select("title,description")
+        .select("description,labels")
         .eq("workspace_id", wsId)
         .contains("labels", ["seo"])
         .limit(500);
       if (r.error) throw r.error;
-      return new Set((r.data ?? []).map((t) => `${t.title}|${t.description.split("\n")[0]}`));
+      // Keyed by finding code and page, not by title: titles are written in the language of whoever made the task.
+      return new Set(
+        (r.data ?? []).map(
+          (t) => `${t.labels.find((l) => l !== "seo") ?? ""}|${t.description.split("\n")[0]}`,
+        ),
+      );
     },
   });
-  const taskKey = (f: SeoFinding) => `${`SEO: ${f.message}`.slice(0, 200)}|Page: ${f.url}`;
+  const taskKey = (f: SeoFinding) => `${f.code}|Page: ${f.url}`;
   const target = url || site.data || "";
   const current = audits.data?.find((a) => a.id === picked) ?? audits.data?.[0];
   const findings = ((current?.findings ?? []) as SeoFinding[])
@@ -142,7 +147,7 @@ function Seo({
     const r = await supabase.from("tasks").insert({
       org_id: orgId,
       workspace_id: wsId,
-      title: `SEO: ${f.message}`.slice(0, 200),
+      title: `SEO: ${findingText(f, tx)}`.slice(0, 200),
       // The first line stays "Page: <url>": it is the key that prevents a second task for the same finding.
       description: `Page: ${f.url}\n${tx("marketing.seo.taskFound", { date: new Date(current?.created_at ?? Date.now()).toLocaleDateString(tag) })}`,
       priority: f.severity === "high" ? "high" : f.severity === "medium" ? "medium" : "low",

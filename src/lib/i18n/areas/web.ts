@@ -4,11 +4,8 @@ import { defineArea } from "../define";
 // Rules: no invented customers, results or numbers; every example is labelled as an example.
 export const web = defineArea("web", {
   en: {
-    "web.video.label": "Upnova explained in a short film without sound",
-    "web.video.title": "Watch Upnova from start to finish",
-    "web.video.note": "A short film without sound. The screens are examples, not customer results.",
-    "web.video.error": "The video could not load. You can still use the interactive tour below.",
-    "web.video.interactive": "Explore the interactive tour",
+    "web.video.label": "Short silent film: Upnova from website to growth plan",
+    "web.video.error": "The video could not load. Reload the page to try again.",
     "web.nav.features": "Features",
     "web.nav.how": "How it works",
     "web.nav.cases": "Cases & ROI",
@@ -18,182 +15,88 @@ export const web = defineArea("web", {
     "web.nav.menu": "Open menu",
     "web.nav.close": "Close menu",
     "web.nav.try": "Try it free",
-    "web.cta.trial": "Start your free trial",
+    "web.cta.trial": "Start free",
     "web.cta.note": "14 days free · 200 AI credits · no card needed",
-    "web.cta.tour": "Watch the tour (2 min)",
     "web.more": "Read more",
     "web.example": "Example for illustration. No customer data, no measured results.",
 
-    "web.home.head.t": "Your marketing sorted, without hiring a team",
+    "web.home.head.t": "From website to growth plan, today",
     "web.home.head.d":
-      "Upnova gets to know your business, finds where your opportunities are and prepares your plan, campaigns and copy. You review and decide. Try it free for 14 days.",
-    "web.home.kicker": "For business owners who would rather run their business",
-    "web.home.h1a": "Your marketing sorted.",
-    "web.home.h1b": "Without hiring a team.",
+      "Enter your website. Nova learns your business, finds your best growth opportunities and prepares your first campaign. You approve. 14 days free.",
+    "web.home.kicker": "14 days free · no card needed",
+    "web.home.h1a": "Enter your website.",
+    "web.home.h1b": "Get your growth plan today.",
     "web.home.intro":
-      "Upnova gets to know your business, works out where your opportunities are and prepares a plan, campaigns and copy for you. Nova, your digital colleague, does the groundwork. You read, adjust and decide.",
+      "Nova reads your site, finds where you can win customers and prepares your first campaign. You approve. That is all you need to know how to do.",
     "web.hero.biz": "Example · a bakery in Ghent",
-    "web.hero.greet": "Good morning! Three things are waiting for you.",
+    "web.hero.greet": "Good morning! Your first campaign is ready.",
     "web.hero.next": "Your next step",
-    "web.hero.task": "Review the copy for your new catering page",
-    "web.hero.ready": "Ready for your review",
-    "web.hero.item.0": "Post: “Order your Sunday pastries by Friday”",
-    "web.hero.item.1": "Plan for the next 90 days",
-    "web.hero.item.2": "Three questions local customers keep asking",
+    "web.hero.task": "Read through the text for your catering page",
     "web.hero.approve": "Approve",
     "web.hero.edit": "Adjust",
-    "web.hero.nova": "Nova prepared this. Nothing goes out until you say so.",
-
-    "web.home.pain.title": "Sound familiar?",
-    "web.home.pain.0":
-      "You know you should do something about marketing. You just don't know what comes first.",
-    "web.home.pain.1": "An agency is too expensive, and doing it yourself eats your evenings.",
-    "web.home.pain.2": "You post something now and then, but you never see what it brings in.",
-    "web.home.pain.answer":
-      "That is exactly where Upnova starts: one place that knows your business, tells you what to do next and keeps track of what it delivers.",
-
-    "web.home.tour.title": "See how it works in two minutes",
-    "web.home.tour.d":
-      "From your website address to a plan you can act on. Press play, or click a chapter to jump ahead.",
-
-    "web.home.steps.title": "Five steps, one thread",
-    "web.home.steps.d":
-      "Everything builds on what came before. Your plan uses what Upnova learned about your business, and your results feed the next plan.",
     "web.step.0.t": "Understand",
     "web.step.0.d":
-      "Enter your website. Nova reads it and lists what it found: what you sell, to whom, where. You confirm or correct each point.",
+      "You enter your website. Nova lists what you sell, to whom and where. You confirm or correct.",
     "web.step.0.you": "You: check the facts and add what is missing.",
     "web.step.0.nova": "Nova: reads your site and documents.",
     "web.step.1.t": "Research",
     "web.step.1.d":
-      "Nova looks at your market, your audience and your competitors, with a view that fits your sector. Every claim shows where it comes from.",
+      "Nova looks at your market, your audience and your competitors. Every statement shows its source.",
     "web.step.1.you": "You: ask questions in plain words.",
     "web.step.1.nova": "Nova: answers, and says what is fact and what is a guess.",
     "web.step.2.t": "Plan",
-    "web.step.2.d":
-      "You set a goal and a budget. Nova proposes audiences, channels and a plan for 90 or 180 days. You can change every line.",
+    "web.step.2.d": "You pick a goal and a budget. Nova proposes a plan for 90 or 180 days.",
     "web.step.2.you": "You: choose the goal and approve the plan.",
     "web.step.2.nova": "Nova: turns it into concrete steps.",
     "web.step.3.t": "Do the work",
-    "web.step.3.d":
-      "Campaigns, copy and tasks are prepared for you. You approve the exact version before anything is used.",
+    "web.step.3.d": "Campaigns, texts and tasks are ready. You approve the exact version.",
     "web.step.3.you": "You: approve, adjust or park it.",
     "web.step.3.nova": "Nova: writes drafts and keeps the to-do list tidy.",
     "web.step.4.t": "Measure",
     "web.step.4.d":
-      "Revenue, costs and AI credits sit next to each goal. Real figures and estimates are never mixed up.",
+      "Revenue and costs sit next to each goal. Real numbers and estimates stay apart.",
     "web.step.4.you": "You: see what worked and decide what is next.",
     "web.step.4.nova": "Nova: points at the evidence, not at a gut feeling.",
     "web.step.you": "What you do",
     "web.step.nova": "What Nova does",
-
-    "web.home.feat.title": "Everything in one place",
-    "web.home.feat.d": "No pile of separate tools. One workspace that knows your business.",
-    "web.home.feat.link": "See all features",
-    "web.home.who.title": "Made for businesses like yours",
-    "web.home.who.d":
-      "Whether you run a restaurant, a salon, a web shop or a B2B company: the questions Nova asks and the plan it proposes fit your sector.",
-    "web.home.who.link": "See your sector",
-    "web.home.roi.title": "When does it pay for itself?",
-    "web.home.roi.d":
-      "Fill in your own numbers: the hours you spend on marketing now and what a new customer is worth to you. You see straight away how many extra customers cover your plan.",
+    "web.home.roi.title": "How many extra customers cover your plan?",
+    "web.home.roi.d": "Enter your own numbers and see it straight away.",
     "web.home.roi.link": "Do the maths",
     "web.home.sec.title": "You decide. Always.",
-    "web.home.sec.d":
-      "Nova prepares, you approve. That is not a setting, it is how the product is built.",
-    "web.home.sec.0": "Nothing is published, sent or spent without your approval.",
-    "web.home.sec.1": "Your data is kept separate from every other business.",
-    "web.home.sec.2": "Connections to your tools are read-only and stored encrypted.",
+    "web.home.sec.d": "Nova prepares. Nothing goes out without your approval.",
+    "web.home.sec.0": "Nothing is published or spent without you.",
+    "web.home.sec.1": "Your data is kept apart from every other business.",
+    "web.home.sec.2": "Connections are read-only and encrypted.",
     "web.home.sec.link": "How we protect your data",
-    "web.home.price.title": "Clear prices, no surprises",
-    "web.home.price.d":
-      "A fixed amount per month, with your AI credits included. Your own advertising budget is the only thing that comes on top, and you set that yourself.",
-    "web.home.price.link": "View all plans",
+    "web.home.price.title": "One fixed price. Stop whenever you like.",
+    "web.home.price.d": "AI credits included. Only your own ad budget comes on top.",
+    "web.home.price.link": "See the plans",
     "web.home.price.from": "From",
     "web.home.faq.title": "Questions we often get",
     "web.home.faq.0.q": "Do I need to know anything about marketing?",
     "web.home.faq.0.a":
-      "No. You tell us what your business does and what you want to improve. Nova asks follow-up questions in plain language and explains why it suggests something.",
+      "No. You say what your business does and what you want to improve. Nova asks follow-up questions in plain language.",
     "web.home.faq.1.q": "Will Nova post or spend money on its own?",
     "web.home.faq.1.a":
-      "No. Nova prepares copy, campaigns and tasks. Publishing, sending and advertising stay in your hands. You use the approved copy in your own channels.",
+      "No. Nova gets everything ready; publishing and advertising stay with you, in your own channels.",
     "web.home.faq.2.q": "How long before I have something useful?",
     "web.home.faq.2.a":
-      "The website scan takes a few minutes. After you confirm the facts you can ask Nova your first question and draw up a plan in the same session.",
+      "The website scan takes a few minutes. In the same session you make your first plan.",
     "web.home.faq.3.q": "Is this a replacement for my agency or marketer?",
     "web.home.faq.3.a":
-      "It can be, but it doesn't have to be. Many businesses have nobody for marketing; for them Upnova is the first structure. If you do work with someone, you both work from the same facts and the same plan.",
+      "It can, but it does not have to. If you work with someone, you both start from the same facts and the same plan.",
     "web.home.faq.4.q": "Do you promise more customers?",
     "web.home.faq.4.a":
-      "No, and be wary of anyone who does. Results depend on your business and your market. What we do promise: a clear plan, work that is ready on time and honest figures about what it delivered.",
-    "web.home.close.title": "Start with one goal.",
-    "web.home.close.d":
-      "Enter your website, and within a few minutes you see what Nova has learned about your business.",
-
-    "web.tour.label": "Interactive product tour",
-    "web.tour.play": "Play tour",
-    "web.tour.pause": "Pause tour",
-    "web.tour.restart": "Start again",
-    "web.tour.chapters": "Chapters",
-    "web.tour.c.0.t": "Your website",
-    "web.tour.c.0.say":
-      "You start with one thing: your website address. Nova reads your pages and notes what your business does.",
-    "web.tour.c.1.t": "Company brain",
-    "web.tour.c.1.say":
-      "You confirm what is right and fix what isn't. From now on everything in Upnova works from these facts.",
-    "web.tour.c.2.t": "Research",
-    "web.tour.c.2.say":
-      "Ask a question in your own words. Nova answers, and marks what is a fact, an estimate or a recommendation.",
-    "web.tour.c.3.t": "Growth plan",
-    "web.tour.c.3.say":
-      "Pick a goal and a budget. You get a plan for 90 days that you can edit line by line.",
-    "web.tour.c.4.t": "The work",
-    "web.tour.c.4.say":
-      "Copy and campaigns are prepared. You approve the exact version. Until then nothing leaves the building.",
-    "web.tour.c.5.t": "Results",
-    "web.tour.c.5.say":
-      "Your revenue and costs sit next to each goal, so you can see what is worth repeating.",
-    "web.tour.s.url": "Your website",
-    "web.tour.s.domain": "www.yourbusiness.com",
-    "web.tour.s.reading": "Nova is reading your website…",
-    "web.tour.s.found": "Found on your website",
-    "web.tour.s.f0": "Artisan bakery with a shop in Ghent",
-    "web.tour.s.f1": "Bread, pastries and catering for companies",
-    "web.tour.s.f2": "Open Tuesday to Sunday",
-    "web.tour.s.confirm": "Confirm",
-    "web.tour.s.confirmed": "Confirmed",
-    "web.tour.s.fix": "Correct",
-    "web.tour.s.doc": "Price list 2026.pdf added",
-    "web.tour.s.q": "Which customers should I focus on first?",
-    "web.tour.s.fact": "Fact",
-    "web.tour.s.est": "Estimate",
-    "web.tour.s.rec": "Recommendation",
-    "web.tour.s.a0": "You already offer catering for companies.",
-    "web.tour.s.a1": "Offices nearby probably order for meetings on weekdays.",
-    "web.tour.s.a2": "Start with a catering page and a clear order form.",
-    "web.tour.s.src": "Source: your website",
-    "web.tour.s.goal": "Goal: more catering orders from companies",
-    "web.tour.s.m1": "Month 1 · Catering page and order form",
-    "web.tour.s.m2": "Month 2 · Three posts for local companies",
-    "web.tour.s.m3": "Month 3 · Review what came in and adjust",
-    "web.tour.s.editable": "You can edit every line",
-    "web.tour.s.draft": "Draft · version 2",
-    "web.tour.s.copy": "“Lunch for your team? Order before 10 a.m. and we deliver fresh at noon.”",
-    "web.tour.s.waiting": "Waiting for your approval",
-    "web.tour.s.approved": "Approved by you",
-    "web.tour.s.res": "Per goal",
-    "web.tour.s.rev": "Revenue",
-    "web.tour.s.cost": "Costs",
-    "web.tour.s.real": "Recorded",
-    "web.tour.s.guess": "Estimate",
-    "web.tour.s.yours": "Your own figures appear here once you record them or connect a source.",
+      "No. Results depend on your business and your market. What we do promise: a clear plan, work that is ready and honest numbers.",
+    "web.home.close.title": "Start with your website.",
+    "web.home.close.d": "Within minutes you see what Nova has learned about your business.",
 
     "web.feat.head.t": "Features",
     "web.feat.head.d":
       "Everything Upnova does, from getting to know your business to measuring what your marketing delivers. And, honestly, what it doesn't do yet.",
-    "web.feat.title": "What you get with Upnova",
+    "web.feat.title": "Everything that is in it",
     "web.feat.intro":
-      "Six parts that work together. You don't have to use all of them on day one. Most businesses start with the company brain and one goal.",
+      "Six parts that work together. You start with the company brain and one goal; the rest is for when you are ready.",
     "web.feat.tabs": "Feature groups",
     "web.feat.g.brain.t": "Company brain",
     "web.feat.g.brain.d":
@@ -254,17 +157,15 @@ export const web = defineArea("web", {
     "web.how.head.t": "How it works",
     "web.how.head.d":
       "From your website address to a growth plan and work you can approve: this is how Upnova works, step by step, and what you do yourself.",
-    "web.how.title": "From website address to working plan",
-    "web.how.intro":
-      "No onboarding call, no thick manual. You start with your website and take it one step at a time. This is what happens.",
+    "web.how.title": "From website to plan, in five steps",
+    "web.how.intro": "One step at a time. Nova does the groundwork, you decide.",
     "web.how.steps": "Step by step",
 
     "web.case.head.t": "Cases & ROI",
     "web.case.head.d":
       "Work out for yourself when Upnova pays for itself, see how ROI is tracked inside the product and read worked examples per sector.",
     "web.case.title": "What does it bring in? Do the maths.",
-    "web.case.intro":
-      "No promises with three exclamation marks. Below you enter your own numbers and see what has to happen for Upnova to earn its keep.",
+    "web.case.intro": "Enter your own numbers and see when Upnova pays for itself.",
     "web.case.honest.t": "About customer stories",
     "web.case.honest.d":
       "Upnova is new. We publish customer stories as soon as customers agree to share their figures, with their name on it. You won't find made-up success stories or stock-photo testimonials here.",
@@ -333,8 +234,8 @@ export const web = defineArea("web", {
     "web.price.head.t": "Pricing",
     "web.price.head.d":
       "Fixed monthly prices with AI credits included. See what every plan contains, what costs credits and what doesn't, and how cancelling works.",
-    "web.price.title": "Clear prices. Cancel monthly.",
-    "web.price.sub": "Every plan starts with 14 days free and 200 AI credits. No card needed.",
+    "web.price.title": "Pick what fits. Switch whenever you like.",
+    "web.price.sub": "14 days free, 200 AI credits, no card needed.",
     "web.price.monthly": "Monthly",
     "web.price.yearly": "Yearly",
     "web.price.period": "Billing period",
@@ -393,14 +294,14 @@ export const web = defineArea("web", {
       "Not yet. Online payment is being switched on. Until then you can try everything in the trial and we confirm your plan with you before anything is charged.",
     "web.price.faq.3.q": "Which plan should I pick?",
     "web.price.faq.3.a":
-      "One business and up to three people: Starter. Several businesses or a larger team: Professional or Business. Managing clients: Agency. You can switch at any time.",
+      "Starting on your own: Essential. A small team that is growing: Growth. Marketing every week: Pro. Several brands or locations: Business. You can always switch.",
 
     "web.sec.head.t": "Security & data protection",
     "web.sec.head.d":
       "How Upnova protects your business data: separated per business, approval before every external action, encrypted connections and your privacy rights.",
     "web.sec.title": "Your business data stays yours",
     "web.sec.intro":
-      "You put a lot into Upnova: your customers, your figures, your plans. Here is, in plain words, how we handle that. No marketing certificates, just what is actually built.",
+      "Your customers, your numbers, your plans: here is, in plain words, how we protect them.",
     "web.sec.c.0.t": "You approve, then it happens",
     "web.sec.c.0.d":
       "Nova can prepare, never act on its own. Approval applies to one exact version. Change the text and it needs your approval again.",
@@ -446,20 +347,40 @@ export const web = defineArea("web", {
     "web.sec.report.d":
       "If you think you have found a vulnerability, email us. We read every report.",
 
-    "web.foot.tag": "Your marketing sorted, without hiring a team.",
+    "web.home.cta2": "See how it works",
+    "web.home.start.title": "Three steps. No manual.",
+    "web.home.start.0.t": "Enter your website",
+    "web.home.start.0.d": "Nova reads your pages and sums up what you sell, to whom and where.",
+    "web.home.start.1.t": "Pick one goal",
+    "web.home.start.1.d":
+      "More enquiries, more orders, a fuller diary. You choose, Nova makes the plan.",
+    "web.home.start.2.t": "Approve and go",
+    "web.home.start.2.d": "Your first campaign and texts are ready. You read them and approve.",
+    "web.home.day.title": "What you have after your first session",
+    "web.home.day.0": "A clear picture of your business, confirmed by you",
+    "web.home.day.1": "Your best growth opportunities, each with its source",
+    "web.home.day.2": "A 90-day plan you can change line by line",
+    "web.home.day.3": "A first campaign with its texts, ready for you to read",
+    "web.home.grow.title": "Start small. Add more when you want.",
+    "web.home.grow.d":
+      "You do not have to use everything. Start with one goal; the rest is there for later.",
+    "web.home.grow.start.label": "You start here",
+    "web.home.grow.start.t": "Your business, one goal, one campaign",
+    "web.home.grow.start.d": "Enough to have your first action ready this week.",
+    "web.home.grow.later": "Add later",
+    "web.home.grow.research": "Keep an eye on your market and competitors",
+    "web.home.grow.work": "More campaigns, texts and enquiry forms",
+    "web.home.grow.results": "Revenue, costs and ROI per goal",
+    "web.home.grow.team": "Colleagues and several businesses",
+    "web.foot.tag": "From website to growth plan.",
     "web.foot.product": "Product",
     "web.foot.more": "More",
     "web.foot.legal": "Legal",
     "web.foot.signin": "Sign in",
   },
   nl: {
-    "web.video.label": "Upnova uitgelegd in een korte film zonder geluid",
-    "web.video.title": "Bekijk Upnova van begin tot eind",
-    "web.video.note":
-      "Een korte film zonder geluid. De schermen zijn voorbeelden, geen klantresultaten.",
-    "web.video.error":
-      "De video kon niet laden. Je kunt hieronder wel de interactieve rondleiding volgen.",
-    "web.video.interactive": "Verken de interactieve rondleiding",
+    "web.video.label": "Korte film zonder geluid: Upnova van website tot groeiplan",
+    "web.video.error": "De video kon niet laden. Probeer de pagina opnieuw te laden.",
     "web.nav.features": "Functionaliteiten",
     "web.nav.how": "Hoe het werkt",
     "web.nav.cases": "Cases & ROI",
@@ -469,181 +390,89 @@ export const web = defineArea("web", {
     "web.nav.menu": "Menu openen",
     "web.nav.close": "Menu sluiten",
     "web.nav.try": "Gratis proberen",
-    "web.cta.trial": "Start je gratis proefperiode",
+    "web.cta.trial": "Start gratis",
     "web.cta.note": "14 dagen gratis · 200 AI-credits · geen kaart nodig",
-    "web.cta.tour": "Bekijk de rondleiding (2 min)",
     "web.more": "Lees meer",
     "web.example": "Voorbeeld ter illustratie. Geen klantgegevens, geen gemeten resultaten.",
 
-    "web.home.head.t": "Je marketing op orde, zonder extra team",
+    "web.home.head.t": "Van website naar groeiplan, vandaag nog",
     "web.home.head.d":
-      "Upnova leert je bedrijf kennen, zoekt uit waar je kansen liggen en zet je plan, campagnes en teksten klaar. Jij leest na en beslist. Probeer het 14 dagen gratis.",
-    "web.home.kicker": "Voor ondernemers die liever ondernemen",
-    "web.home.h1a": "Je marketing op orde.",
-    "web.home.h1b": "Zonder extra team.",
+      "Geef je website op. Nova leest je bedrijf in, zoekt je beste groeikansen en zet je eerste campagne klaar. Jij keurt goed. 14 dagen gratis.",
+    "web.home.kicker": "14 dagen gratis · geen kaart nodig",
+    "web.home.h1a": "Geef je website op.",
+    "web.home.h1b": "Krijg vandaag je groeiplan.",
     "web.home.intro":
-      "Upnova leert je bedrijf kennen, zoekt uit waar je kansen liggen en zet een plan, campagnes en teksten voor je klaar. Nova, je digitale collega, doet het voorbereidende werk. Jij leest na, stuurt bij en beslist.",
+      "Nova leest je site, zoekt waar je klanten kunt winnen en zet je eerste campagne klaar. Jij keurt goed. Meer hoef je niet te kunnen.",
     "web.hero.biz": "Voorbeeld · een bakkerij in Gent",
-    "web.hero.greet": "Goedemorgen! Er liggen drie dingen voor je klaar.",
+    "web.hero.greet": "Goedemorgen! Je eerste campagne staat klaar.",
     "web.hero.next": "Je volgende stap",
-    "web.hero.task": "Lees de tekst voor je nieuwe cateringpagina na",
-    "web.hero.ready": "Klaar om na te lezen",
-    "web.hero.item.0": "Bericht: “Bestel je zondagsgebak vóór vrijdag”",
-    "web.hero.item.1": "Plan voor de komende 90 dagen",
-    "web.hero.item.2": "Drie vragen die klanten uit de buurt vaak stellen",
+    "web.hero.task": "Lees de tekst voor je cateringpagina na",
     "web.hero.approve": "Goedkeuren",
     "web.hero.edit": "Aanpassen",
-    "web.hero.nova": "Nova heeft dit voorbereid. Er gaat niets buiten tot jij het zegt.",
-
-    "web.home.pain.title": "Herkenbaar?",
-    "web.home.pain.0": "Je weet dat je iets met marketing moet. Alleen: wat eerst?",
-    "web.home.pain.1": "Een bureau is te duur, en zelf doen kost je je avonden.",
-    "web.home.pain.2": "Je post af en toe iets, maar je ziet nooit wat het oplevert.",
-    "web.home.pain.answer":
-      "Precies daar begint Upnova: één plek die je bedrijf kent, je zegt wat de volgende stap is en bijhoudt wat het opbrengt.",
-
-    "web.home.tour.title": "Bekijk in twee minuten hoe het loopt",
-    "web.home.tour.d":
-      "Van je websiteadres tot een plan waar je mee aan de slag kunt. Druk op play, of klik op een hoofdstuk om door te springen.",
-
-    "web.home.steps.title": "Vijf stappen, één rode draad",
-    "web.home.steps.d":
-      "Alles bouwt verder op wat ervoor kwam. Je plan gebruikt wat Upnova over je bedrijf heeft geleerd, en je resultaten voeden het volgende plan.",
     "web.step.0.t": "Begrijpen",
     "web.step.0.d":
-      "Je geeft je website op. Nova leest die en zet op een rij wat het vond: wat je verkoopt, aan wie en waar. Jij bevestigt of verbetert elk punt.",
+      "Je geeft je website op. Nova zet op een rij wat je verkoopt, aan wie en waar. Jij bevestigt of verbetert.",
     "web.step.0.you": "Jij: kijkt de feiten na en vult aan wat ontbreekt.",
     "web.step.0.nova": "Nova: leest je site en je documenten.",
     "web.step.1.t": "Onderzoeken",
     "web.step.1.d":
-      "Nova bekijkt je markt, je doelgroep en je concurrenten, met een blik die bij je sector past. Bij elke bewering staat waar ze vandaan komt.",
+      "Nova bekijkt je markt, je doelgroep en je concurrenten. Bij elke bewering staat de bron.",
     "web.step.1.you": "Jij: stelt vragen in gewone woorden.",
     "web.step.1.nova": "Nova: antwoordt, en zegt wat een feit is en wat een gok.",
     "web.step.2.t": "Plannen",
     "web.step.2.d":
-      "Je kiest een doel en een budget. Nova stelt doelgroepen, kanalen en een plan voor 90 of 180 dagen voor. Elke regel kun je aanpassen.",
+      "Je kiest een doel en een budget. Nova stelt een plan voor 90 of 180 dagen voor.",
     "web.step.2.you": "Jij: kiest het doel en keurt het plan goed.",
     "web.step.2.nova": "Nova: maakt er concrete stappen van.",
     "web.step.3.t": "Uitvoeren",
-    "web.step.3.d":
-      "Campagnes, teksten en taken staan voor je klaar. Je keurt de exacte versie goed voordat er iets mee gebeurt.",
+    "web.step.3.d": "Campagnes, teksten en taken staan klaar. Jij keurt de exacte versie goed.",
     "web.step.3.you": "Jij: keurt goed, past aan of legt het even opzij.",
     "web.step.3.nova": "Nova: schrijft de eerste versies en houdt de takenlijst bij.",
     "web.step.4.t": "Meten",
     "web.step.4.d":
-      "Omzet, kosten en AI-credits staan naast elk doel. Echte cijfers en schattingen worden nooit door elkaar gehaald.",
+      "Omzet en kosten staan naast elk doel. Echte cijfers en schattingen blijven gescheiden.",
     "web.step.4.you": "Jij: ziet wat werkte en beslist wat volgt.",
     "web.step.4.nova": "Nova: wijst naar het bewijs, niet naar een buikgevoel.",
     "web.step.you": "Wat jij doet",
     "web.step.nova": "Wat Nova doet",
-
-    "web.home.feat.title": "Alles op één plek",
-    "web.home.feat.d": "Geen stapel losse tools. Eén werkplek die je bedrijf kent.",
-    "web.home.feat.link": "Bekijk alle functionaliteiten",
-    "web.home.who.title": "Gemaakt voor bedrijven zoals het jouwe",
-    "web.home.who.d":
-      "Of je nu een restaurant, een kapsalon, een webshop of een B2B-bedrijf hebt: de vragen die Nova stelt en het plan dat het voorstelt, passen bij je sector.",
-    "web.home.who.link": "Bekijk je sector",
-    "web.home.roi.title": "Wanneer verdient het zich terug?",
-    "web.home.roi.d":
-      "Vul je eigen cijfers in: de uren die je nu in marketing steekt en wat een nieuwe klant je oplevert. Je ziet meteen hoeveel extra klanten je abonnement dekken.",
+    "web.home.roi.title": "Hoeveel extra klanten dekken je abonnement?",
+    "web.home.roi.d": "Vul je eigen cijfers in en je ziet het meteen.",
     "web.home.roi.link": "Reken het na",
     "web.home.sec.title": "Jij beslist. Altijd.",
-    "web.home.sec.d":
-      "Nova bereidt voor, jij keurt goed. Dat is geen instelling, zo is het product gebouwd.",
-    "web.home.sec.0": "Er wordt niets gepubliceerd, verstuurd of uitgegeven zonder jouw akkoord.",
-    "web.home.sec.1": "Je gegevens staan gescheiden van die van elk ander bedrijf.",
-    "web.home.sec.2": "Koppelingen met je tools lezen alleen, en worden versleuteld bewaard.",
+    "web.home.sec.d": "Nova bereidt voor. Er gaat niets buiten zonder jouw akkoord.",
+    "web.home.sec.0": "Niets wordt gepubliceerd of uitgegeven zonder jou.",
+    "web.home.sec.1": "Je gegevens staan gescheiden van elk ander bedrijf.",
+    "web.home.sec.2": "Koppelingen lezen alleen en zijn versleuteld.",
     "web.home.sec.link": "Zo beschermen we je gegevens",
-    "web.home.price.title": "Duidelijke prijzen, geen verrassingen",
-    "web.home.price.d":
-      "Een vast bedrag per maand, je AI-credits inbegrepen. Alleen je eigen advertentiebudget komt erbovenop, en dat bepaal je zelf.",
-    "web.home.price.link": "Bekijk alle abonnementen",
+    "web.home.price.title": "Eén vaste prijs. Stoppen kan altijd.",
+    "web.home.price.d": "AI-credits inbegrepen. Alleen je eigen advertentiebudget komt erbij.",
+    "web.home.price.link": "Bekijk de formules",
     "web.home.price.from": "Vanaf",
     "web.home.faq.title": "Vragen die we vaak krijgen",
     "web.home.faq.0.q": "Moet ik iets van marketing kennen?",
     "web.home.faq.0.a":
-      "Nee. Je vertelt wat je bedrijf doet en wat je beter wilt. Nova stelt bijvragen in gewone taal en legt uit waarom het iets voorstelt.",
+      "Nee. Je zegt wat je bedrijf doet en wat je beter wilt. Nova vraagt door in gewone taal.",
     "web.home.faq.1.q": "Gaat Nova op eigen houtje posten of geld uitgeven?",
     "web.home.faq.1.a":
-      "Nee. Nova zet teksten, campagnes en taken klaar. Publiceren, versturen en adverteren blijven in jouw handen. De goedgekeurde tekst gebruik je in je eigen kanalen.",
+      "Nee. Nova zet alles klaar; publiceren en adverteren doe jij, in je eigen kanalen.",
     "web.home.faq.2.q": "Hoe snel heb ik er iets aan?",
     "web.home.faq.2.a":
-      "De websitescan duurt een paar minuten. Zodra je de feiten hebt bevestigd, stel je Nova je eerste vraag en maak je in dezelfde sessie een plan.",
+      "De websitescan duurt een paar minuten. In dezelfde sessie maak je je eerste plan.",
     "web.home.faq.3.q": "Vervangt dit mijn bureau of marketeer?",
     "web.home.faq.3.a":
-      "Dat kan, maar het hoeft niet. Veel bedrijven hebben niemand voor marketing; voor hen is Upnova de eerste structuur. Werk je wel met iemand samen, dan vertrekken jullie allebei van dezelfde feiten en hetzelfde plan.",
+      "Dat kan, maar het hoeft niet. Werk je met iemand samen, dan vertrekken jullie van dezelfde feiten en hetzelfde plan.",
     "web.home.faq.4.q": "Beloven jullie meer klanten?",
     "web.home.faq.4.a":
-      "Nee, en wees op je hoede voor wie dat wel doet. Resultaten hangen af van je bedrijf en je markt. Wat we wel beloven: een helder plan, werk dat op tijd klaarstaat en eerlijke cijfers over wat het opleverde.",
-    "web.home.close.title": "Begin met één doel.",
-    "web.home.close.d":
-      "Geef je website op en je ziet binnen enkele minuten wat Nova over je bedrijf heeft geleerd.",
-
-    "web.tour.label": "Interactieve rondleiding door het product",
-    "web.tour.play": "Rondleiding afspelen",
-    "web.tour.pause": "Rondleiding pauzeren",
-    "web.tour.restart": "Opnieuw beginnen",
-    "web.tour.chapters": "Hoofdstukken",
-    "web.tour.c.0.t": "Je website",
-    "web.tour.c.0.say":
-      "Je begint met één ding: je websiteadres. Nova leest je pagina's en noteert wat je bedrijf doet.",
-    "web.tour.c.1.t": "Bedrijfsbrein",
-    "web.tour.c.1.say":
-      "Jij bevestigt wat klopt en verbetert wat niet klopt. Vanaf nu werkt alles in Upnova met deze feiten.",
-    "web.tour.c.2.t": "Onderzoek",
-    "web.tour.c.2.say":
-      "Stel een vraag in je eigen woorden. Nova antwoordt, en duidt aan wat een feit, een schatting of een aanbeveling is.",
-    "web.tour.c.3.t": "Groeiplan",
-    "web.tour.c.3.say":
-      "Kies een doel en een budget. Je krijgt een plan voor 90 dagen dat je regel per regel kunt aanpassen.",
-    "web.tour.c.4.t": "Uitvoering",
-    "web.tour.c.4.say":
-      "Teksten en campagnes staan klaar. Jij keurt de exacte versie goed. Tot dan gaat er niets de deur uit.",
-    "web.tour.c.5.t": "Resultaten",
-    "web.tour.c.5.say":
-      "Je omzet en kosten staan naast elk doel. Zo zie je wat de moeite is om te herhalen.",
-    "web.tour.s.url": "Je website",
-    "web.tour.s.domain": "www.jouwbedrijf.be",
-    "web.tour.s.reading": "Nova leest je website…",
-    "web.tour.s.found": "Gevonden op je website",
-    "web.tour.s.f0": "Ambachtelijke bakkerij met winkel in Gent",
-    "web.tour.s.f1": "Brood, gebak en catering voor bedrijven",
-    "web.tour.s.f2": "Open van dinsdag tot zondag",
-    "web.tour.s.confirm": "Bevestigen",
-    "web.tour.s.confirmed": "Bevestigd",
-    "web.tour.s.fix": "Verbeteren",
-    "web.tour.s.doc": "Prijslijst 2026.pdf toegevoegd",
-    "web.tour.s.q": "Op welke klanten richt ik me het best eerst?",
-    "web.tour.s.fact": "Feit",
-    "web.tour.s.est": "Schatting",
-    "web.tour.s.rec": "Aanbeveling",
-    "web.tour.s.a0": "Je biedt al catering voor bedrijven aan.",
-    "web.tour.s.a1": "Kantoren in de buurt bestellen wellicht op weekdagen voor vergaderingen.",
-    "web.tour.s.a2": "Begin met een cateringpagina en een duidelijk bestelformulier.",
-    "web.tour.s.src": "Bron: je website",
-    "web.tour.s.goal": "Doel: meer cateringbestellingen van bedrijven",
-    "web.tour.s.m1": "Maand 1 · Cateringpagina en bestelformulier",
-    "web.tour.s.m2": "Maand 2 · Drie berichten voor bedrijven in de buurt",
-    "web.tour.s.m3": "Maand 3 · Bekijken wat binnenkwam en bijsturen",
-    "web.tour.s.editable": "Elke regel kun je aanpassen",
-    "web.tour.s.draft": "Concept · versie 2",
-    "web.tour.s.copy": "“Lunch voor je team? Bestel vóór 10 uur, wij leveren ’s middags vers.”",
-    "web.tour.s.waiting": "Wacht op jouw akkoord",
-    "web.tour.s.approved": "Door jou goedgekeurd",
-    "web.tour.s.res": "Per doel",
-    "web.tour.s.rev": "Omzet",
-    "web.tour.s.cost": "Kosten",
-    "web.tour.s.real": "Geregistreerd",
-    "web.tour.s.guess": "Schatting",
-    "web.tour.s.yours": "Hier komen je eigen cijfers, zodra je ze invoert of een bron koppelt.",
+      "Nee. Resultaten hangen af van je bedrijf en je markt. Wat we wel beloven: een helder plan, werk dat klaarstaat en eerlijke cijfers.",
+    "web.home.close.title": "Begin met je website.",
+    "web.home.close.d": "Binnen enkele minuten zie je wat Nova over je bedrijf heeft geleerd.",
 
     "web.feat.head.t": "Functionaliteiten",
     "web.feat.head.d":
       "Alles wat Upnova doet, van je bedrijf leren kennen tot meten wat je marketing oplevert. En, eerlijk, wat het nog niet doet.",
-    "web.feat.title": "Wat je met Upnova in huis haalt",
+    "web.feat.title": "Alles wat erin zit",
     "web.feat.intro":
-      "Zes onderdelen die samenwerken. Je hoeft ze niet allemaal op dag één te gebruiken. De meeste bedrijven beginnen met het bedrijfsbrein en één doel.",
+      "Zes onderdelen die samenwerken. Je begint met het bedrijfsbrein en één doel; de rest gebruik je wanneer je eraan toe bent.",
     "web.feat.tabs": "Onderdelen",
     "web.feat.g.brain.t": "Bedrijfsbrein",
     "web.feat.g.brain.d":
@@ -706,17 +535,15 @@ export const web = defineArea("web", {
     "web.how.head.t": "Hoe het werkt",
     "web.how.head.d":
       "Van je websiteadres tot een groeiplan en werk dat je kunt goedkeuren: zo werkt Upnova, stap voor stap, en dit doe je zelf.",
-    "web.how.title": "Van websiteadres tot werkend plan",
-    "web.how.intro":
-      "Geen kennismakingsgesprek, geen dikke handleiding. Je begint met je website en zet één stap tegelijk. Dit is wat er gebeurt.",
+    "web.how.title": "Van website tot plan, in vijf stappen",
+    "web.how.intro": "Je zet één stap tegelijk. Nova doet het voorwerk, jij beslist.",
     "web.how.steps": "Stap voor stap",
 
     "web.case.head.t": "Cases & ROI",
     "web.case.head.d":
       "Reken zelf uit wanneer Upnova zich terugverdient, zie hoe ROI in het product wordt bijgehouden en lees uitgewerkte voorbeelden per sector.",
     "web.case.title": "Wat levert het op? Reken het na.",
-    "web.case.intro":
-      "Geen beloftes met drie uitroeptekens. Hieronder vul je je eigen cijfers in en zie je wat er moet gebeuren opdat Upnova zijn geld waard is.",
+    "web.case.intro": "Vul je eigen cijfers in en zie wanneer Upnova zich terugverdient.",
     "web.case.honest.t": "Over klantverhalen",
     "web.case.honest.d":
       "Upnova is nieuw. Klantverhalen publiceren we zodra klanten hun cijfers willen delen, met hun naam erbij. Verzonnen succesverhalen of getuigenissen met een stockfoto vind je hier niet.",
@@ -785,9 +612,8 @@ export const web = defineArea("web", {
     "web.price.head.t": "Prijzen",
     "web.price.head.d":
       "Vaste maandprijzen met AI-credits inbegrepen. Zie wat elk abonnement bevat, wat credits kost en wat niet, en hoe opzeggen werkt.",
-    "web.price.title": "Duidelijke prijzen. Maandelijks opzegbaar.",
-    "web.price.sub":
-      "Elk abonnement begint met 14 dagen gratis en 200 AI-credits. Geen kaart nodig.",
+    "web.price.title": "Kies wat bij je past. Wissel wanneer je wil.",
+    "web.price.sub": "14 dagen gratis, 200 AI-credits, geen kaart nodig.",
     "web.price.monthly": "Per maand",
     "web.price.yearly": "Per jaar",
     "web.price.period": "Factuurperiode",
@@ -846,14 +672,14 @@ export const web = defineArea("web", {
       "Nog niet. Online betalen wordt ingeschakeld. Tot dan kun je alles uitproberen in de proefperiode en bevestigen we je abonnement met jou voordat er iets wordt aangerekend.",
     "web.price.faq.3.q": "Welk abonnement kies ik?",
     "web.price.faq.3.a":
-      "Eén bedrijf en tot drie mensen: Starter. Meerdere bedrijven of een groter team: Professional of Business. Beheer je klanten: Agency. Wisselen kan altijd.",
+      "Start je alleen: Essential. Een klein team dat groeit: Growth. Elke week met marketing bezig: Pro. Meerdere merken of vestigingen: Business. Wisselen kan altijd.",
 
     "web.sec.head.t": "Veiligheid & gegevensbescherming",
     "web.sec.head.d":
       "Zo beschermt Upnova je bedrijfsgegevens: gescheiden per bedrijf, goedkeuring vóór elke externe actie, versleutelde koppelingen en je privacyrechten.",
     "web.sec.title": "Je bedrijfsgegevens blijven van jou",
     "web.sec.intro":
-      "Je steekt veel in Upnova: je klanten, je cijfers, je plannen. Hier lees je in gewone woorden hoe we daarmee omgaan. Geen keurmerken voor de show, wel wat er echt gebouwd is.",
+      "Je klanten, je cijfers, je plannen: hier lees je in gewone woorden hoe we ze beschermen.",
     "web.sec.c.0.t": "Eerst jouw akkoord, dan pas actie",
     "web.sec.c.0.d":
       "Nova kan voorbereiden, nooit zelf handelen. Een akkoord geldt voor één exacte versie. Pas je de tekst aan, dan is er opnieuw je akkoord nodig.",
@@ -900,20 +726,40 @@ export const web = defineArea("web", {
     "web.sec.report.d":
       "Denk je een kwetsbaarheid te hebben gevonden? Mail ons. We lezen elke melding.",
 
-    "web.foot.tag": "Je marketing op orde, zonder extra team.",
+    "web.home.cta2": "Zo werkt het",
+    "web.home.start.title": "Drie stappen. Geen handleiding.",
+    "web.home.start.0.t": "Geef je website op",
+    "web.home.start.0.d": "Nova leest je pagina's en vat samen wat je verkoopt, aan wie en waar.",
+    "web.home.start.1.t": "Kies één doel",
+    "web.home.start.1.d":
+      "Meer aanvragen, meer bestellingen, een vollere agenda. Jij kiest, Nova maakt het plan.",
+    "web.home.start.2.t": "Keur goed en ga",
+    "web.home.start.2.d": "Je eerste campagne en teksten staan klaar. Jij leest na en keurt goed.",
+    "web.home.day.title": "Dit heb je na je eerste sessie",
+    "web.home.day.0": "Een helder beeld van je bedrijf, door jou bevestigd",
+    "web.home.day.1": "Je beste groeikansen op een rij, met de bron erbij",
+    "web.home.day.2": "Een plan voor 90 dagen dat je regel per regel aanpast",
+    "web.home.day.3": "Een eerste campagne met teksten, klaar om na te lezen",
+    "web.home.grow.title": "Begin klein. Breid uit wanneer je wil.",
+    "web.home.grow.d":
+      "Je hoeft niet alles te gebruiken. Start met één doel; de rest staat klaar voor later.",
+    "web.home.grow.start.label": "Hier begin je",
+    "web.home.grow.start.t": "Je bedrijf, één doel, één campagne",
+    "web.home.grow.start.d": "Genoeg om deze week je eerste actie klaar te hebben.",
+    "web.home.grow.later": "Voeg later toe",
+    "web.home.grow.research": "Volg je markt en je concurrenten",
+    "web.home.grow.work": "Meer campagnes, teksten en aanvraagformulieren",
+    "web.home.grow.results": "Omzet, kosten en ROI per doel",
+    "web.home.grow.team": "Collega's en meerdere bedrijven",
+    "web.foot.tag": "Van website naar groeiplan.",
     "web.foot.product": "Product",
     "web.foot.more": "Meer",
     "web.foot.legal": "Juridisch",
     "web.foot.signin": "Aanmelden",
   },
   fr: {
-    "web.video.label": "Upnova expliqué dans un court film sans son",
-    "web.video.title": "Découvrez Upnova de A à Z",
-    "web.video.note":
-      "Un court film sans son. Les écrans sont des exemples, pas des résultats clients.",
-    "web.video.error":
-      "La vidéo ne peut pas être chargée. La visite interactive reste disponible ci-dessous.",
-    "web.video.interactive": "Explorez la visite interactive",
+    "web.video.label": "Court film sans son : Upnova, du site web au plan de croissance",
+    "web.video.error": "La vidéo n'a pas pu se charger. Rechargez la page pour réessayer.",
     "web.nav.features": "Fonctionnalités",
     "web.nav.how": "Comment ça marche",
     "web.nav.cases": "Cas & ROI",
@@ -923,187 +769,91 @@ export const web = defineArea("web", {
     "web.nav.menu": "Ouvrir le menu",
     "web.nav.close": "Fermer le menu",
     "web.nav.try": "Essayer gratuitement",
-    "web.cta.trial": "Commencer l'essai gratuit",
+    "web.cta.trial": "Commencer gratuitement",
     "web.cta.note": "14 jours gratuits · 200 crédits IA · sans carte",
-    "web.cta.tour": "Voir la visite (2 min)",
     "web.more": "En savoir plus",
     "web.example": "Exemple à titre d'illustration. Aucune donnée client, aucun résultat mesuré.",
 
-    "web.home.head.t": "Votre marketing en ordre, sans équipe en plus",
+    "web.home.head.t": "Du site web au plan de croissance, dès aujourd'hui",
     "web.home.head.d":
-      "Upnova apprend à connaître votre entreprise, repère vos opportunités et prépare votre plan, vos campagnes et vos textes. Vous relisez et vous décidez. Essai gratuit de 14 jours.",
-    "web.home.kicker": "Pour les entrepreneurs qui préfèrent entreprendre",
-    "web.home.h1a": "Votre marketing en ordre.",
-    "web.home.h1b": "Sans équipe en plus.",
+      "Indiquez votre site. Nova découvre votre entreprise, repère vos meilleures pistes de croissance et prépare votre première campagne. Vous validez. 14 jours gratuits.",
+    "web.home.kicker": "14 jours gratuits · sans carte",
+    "web.home.h1a": "Indiquez votre site.",
+    "web.home.h1b": "Recevez votre plan aujourd'hui.",
     "web.home.intro":
-      "Upnova apprend à connaître votre entreprise, repère où se trouvent vos opportunités et prépare un plan, des campagnes et des textes. Nova, votre collègue numérique, fait le travail de préparation. Vous relisez, vous ajustez et vous décidez.",
+      "Nova lit votre site, cherche où gagner des clients et prépare votre première campagne. Vous validez. C'est tout ce qu'il faut savoir faire.",
     "web.hero.biz": "Exemple · une boulangerie à Gand",
-    "web.hero.greet": "Bonjour ! Trois choses vous attendent.",
+    "web.hero.greet": "Bonjour ! Votre première campagne est prête.",
     "web.hero.next": "Votre prochaine étape",
-    "web.hero.task": "Relire le texte de votre nouvelle page traiteur",
-    "web.hero.ready": "Prêt à relire",
-    "web.hero.item.0": "Publication : « Commandez vos pâtisseries du dimanche avant vendredi »",
-    "web.hero.item.1": "Plan pour les 90 prochains jours",
-    "web.hero.item.2": "Trois questions que posent souvent les clients du quartier",
+    "web.hero.task": "Relisez le texte de votre page traiteur",
     "web.hero.approve": "Approuver",
     "web.hero.edit": "Modifier",
-    "web.hero.nova": "Nova a préparé ceci. Rien ne sort tant que vous ne l'avez pas dit.",
-
-    "web.home.pain.title": "Ça vous parle ?",
-    "web.home.pain.0":
-      "Vous savez qu'il faut faire quelque chose en marketing. Mais par où commencer ?",
-    "web.home.pain.1": "Une agence coûte trop cher, et le faire vous-même vous prend vos soirées.",
-    "web.home.pain.2": "Vous publiez de temps en temps, sans jamais voir ce que ça rapporte.",
-    "web.home.pain.answer":
-      "C'est exactement là qu'Upnova commence : un seul endroit qui connaît votre entreprise, vous dit quelle est la prochaine étape et suit ce que cela rapporte.",
-
-    "web.home.tour.title": "Voyez en deux minutes comment ça se passe",
-    "web.home.tour.d":
-      "De l'adresse de votre site à un plan que vous pouvez appliquer. Appuyez sur lecture, ou cliquez sur un chapitre pour avancer.",
-
-    "web.home.steps.title": "Cinq étapes, un seul fil",
-    "web.home.steps.d":
-      "Chaque étape s'appuie sur la précédente. Votre plan utilise ce qu'Upnova a appris sur votre entreprise, et vos résultats nourrissent le plan suivant.",
     "web.step.0.t": "Comprendre",
     "web.step.0.d":
-      "Vous indiquez votre site web. Nova le lit et liste ce qu'il a trouvé : ce que vous vendez, à qui et où. Vous confirmez ou corrigez chaque point.",
+      "Vous indiquez votre site. Nova liste ce que vous vendez, à qui et où. Vous confirmez ou corrigez.",
     "web.step.0.you": "Vous : vérifiez les faits et complétez ce qui manque.",
     "web.step.0.nova": "Nova : lit votre site et vos documents.",
     "web.step.1.t": "Analyser",
     "web.step.1.d":
-      "Nova examine votre marché, votre public et vos concurrents, avec un regard adapté à votre secteur. Chaque affirmation indique d'où elle vient.",
+      "Nova étudie votre marché, votre public et vos concurrents. Chaque affirmation indique sa source.",
     "web.step.1.you": "Vous : posez vos questions avec vos mots.",
     "web.step.1.nova":
       "Nova : répond, et précise ce qui est un fait et ce qui est une supposition.",
     "web.step.2.t": "Planifier",
     "web.step.2.d":
-      "Vous choisissez un objectif et un budget. Nova propose des publics, des canaux et un plan sur 90 ou 180 jours. Chaque ligne reste modifiable.",
+      "Vous choisissez un objectif et un budget. Nova propose un plan sur 90 ou 180 jours.",
     "web.step.2.you": "Vous : choisissez l'objectif et approuvez le plan.",
     "web.step.2.nova": "Nova : le traduit en étapes concrètes.",
     "web.step.3.t": "Réaliser",
-    "web.step.3.d":
-      "Campagnes, textes et tâches sont prêts pour vous. Vous approuvez la version exacte avant qu'elle ne soit utilisée.",
+    "web.step.3.d": "Campagnes, textes et tâches sont prêts. Vous validez la version exacte.",
     "web.step.3.you": "Vous : approuvez, ajustez ou mettez de côté.",
     "web.step.3.nova": "Nova : rédige les premières versions et tient la liste des tâches à jour.",
     "web.step.4.t": "Mesurer",
     "web.step.4.d":
-      "Chiffre d'affaires, coûts et crédits IA figurent à côté de chaque objectif. Les chiffres réels et les estimations ne sont jamais mélangés.",
+      "Chiffre d'affaires et coûts figurent à côté de chaque objectif. Chiffres réels et estimations restent séparés.",
     "web.step.4.you": "Vous : voyez ce qui a marché et décidez de la suite.",
     "web.step.4.nova": "Nova : montre les preuves, pas une intuition.",
     "web.step.you": "Ce que vous faites",
     "web.step.nova": "Ce que fait Nova",
-
-    "web.home.feat.title": "Tout au même endroit",
-    "web.home.feat.d":
-      "Pas une pile d'outils séparés. Un espace de travail qui connaît votre entreprise.",
-    "web.home.feat.link": "Voir toutes les fonctionnalités",
-    "web.home.who.title": "Conçu pour des entreprises comme la vôtre",
-    "web.home.who.d":
-      "Restaurant, salon de coiffure, boutique en ligne ou société B2B : les questions de Nova et le plan qu'il propose sont adaptés à votre secteur.",
-    "web.home.who.link": "Voir votre secteur",
-    "web.home.roi.title": "Quand est-ce rentable ?",
-    "web.home.roi.d":
-      "Entrez vos propres chiffres : les heures que vous consacrez au marketing et ce que vous rapporte un nouveau client. Vous voyez tout de suite combien de clients en plus couvrent votre abonnement.",
+    "web.home.roi.title": "Combien de clients en plus couvrent votre abonnement ?",
+    "web.home.roi.d": "Entrez vos propres chiffres et vous le voyez tout de suite.",
     "web.home.roi.link": "Faire le calcul",
-    "web.home.sec.title": "C'est vous qui décidez. Toujours.",
-    "web.home.sec.d":
-      "Nova prépare, vous approuvez. Ce n'est pas un réglage, c'est la façon dont le produit est construit.",
-    "web.home.sec.0": "Rien n'est publié, envoyé ou dépensé sans votre accord.",
+    "web.home.sec.title": "Vous décidez. Toujours.",
+    "web.home.sec.d": "Nova prépare. Rien ne sort sans votre accord.",
+    "web.home.sec.0": "Rien n'est publié ni dépensé sans vous.",
     "web.home.sec.1": "Vos données sont séparées de celles de toute autre entreprise.",
-    "web.home.sec.2": "Les connexions à vos outils sont en lecture seule et stockées chiffrées.",
+    "web.home.sec.2": "Les connexions sont en lecture seule et chiffrées.",
     "web.home.sec.link": "Comment nous protégeons vos données",
-    "web.home.price.title": "Des prix clairs, sans surprise",
-    "web.home.price.d":
-      "Un montant fixe par mois, crédits IA compris. Seul votre budget publicitaire vient en plus, et c'est vous qui le fixez.",
-    "web.home.price.link": "Voir tous les abonnements",
+    "web.home.price.title": "Un prix fixe. Vous arrêtez quand vous voulez.",
+    "web.home.price.d": "Crédits IA compris. Seul votre budget publicitaire s'y ajoute.",
+    "web.home.price.link": "Voir les formules",
     "web.home.price.from": "À partir de",
     "web.home.faq.title": "Les questions qu'on nous pose souvent",
     "web.home.faq.0.q": "Faut-il s'y connaître en marketing ?",
     "web.home.faq.0.a":
-      "Non. Vous expliquez ce que fait votre entreprise et ce que vous voulez améliorer. Nova pose des questions simples et explique pourquoi il propose quelque chose.",
+      "Non. Vous dites ce que fait votre entreprise et ce que vous voulez améliorer. Nova pose ses questions en langage courant.",
     "web.home.faq.1.q": "Nova va-t-il publier ou dépenser de l'argent tout seul ?",
     "web.home.faq.1.a":
-      "Non. Nova prépare des textes, des campagnes et des tâches. Publier, envoyer et faire de la publicité restent entre vos mains. Vous utilisez le texte approuvé dans vos propres canaux.",
+      "Non. Nova prépare tout ; publier et faire de la publicité, c'est vous, dans vos propres canaux.",
     "web.home.faq.2.q": "En combien de temps est-ce utile ?",
     "web.home.faq.2.a":
-      "L'analyse du site prend quelques minutes. Une fois les faits confirmés, vous posez votre première question à Nova et vous établissez un plan dans la même session.",
+      "L'analyse du site prend quelques minutes. Dans la même session, vous faites votre premier plan.",
     "web.home.faq.3.q": "Est-ce que cela remplace mon agence ou mon responsable marketing ?",
     "web.home.faq.3.a":
-      "C'est possible, mais pas obligatoire. Beaucoup d'entreprises n'ont personne pour le marketing ; pour elles, Upnova est une première structure. Si vous travaillez avec quelqu'un, vous partez tous les deux des mêmes faits et du même plan.",
+      "C'est possible, pas obligatoire. Si vous travaillez avec quelqu'un, vous partez des mêmes faits et du même plan.",
     "web.home.faq.4.q": "Promettez-vous plus de clients ?",
     "web.home.faq.4.a":
-      "Non, et méfiez-vous de ceux qui le font. Les résultats dépendent de votre entreprise et de votre marché. Ce que nous promettons : un plan clair, un travail prêt à temps et des chiffres honnêtes sur ce qu'il a rapporté.",
-    "web.home.close.title": "Commencez par un seul objectif.",
+      "Non. Les résultats dépendent de votre entreprise et de votre marché. Ce que nous promettons : un plan clair, du travail prêt et des chiffres honnêtes.",
+    "web.home.close.title": "Commencez par votre site.",
     "web.home.close.d":
-      "Indiquez votre site web et, en quelques minutes, vous voyez ce que Nova a appris sur votre entreprise.",
-
-    "web.tour.label": "Visite interactive du produit",
-    "web.tour.play": "Lancer la visite",
-    "web.tour.pause": "Mettre la visite en pause",
-    "web.tour.restart": "Recommencer",
-    "web.tour.chapters": "Chapitres",
-    "web.tour.c.0.t": "Votre site",
-    "web.tour.c.0.say":
-      "Vous commencez par une seule chose : l'adresse de votre site. Nova lit vos pages et note ce que fait votre entreprise.",
-    "web.tour.c.1.t": "Cerveau d'entreprise",
-    "web.tour.c.1.say":
-      "Vous confirmez ce qui est juste et corrigez le reste. Désormais, tout dans Upnova s'appuie sur ces faits.",
-    "web.tour.c.2.t": "Analyse",
-    "web.tour.c.2.say":
-      "Posez une question avec vos mots. Nova répond et indique ce qui est un fait, une estimation ou une recommandation.",
-    "web.tour.c.3.t": "Plan de croissance",
-    "web.tour.c.3.say":
-      "Choisissez un objectif et un budget. Vous recevez un plan sur 90 jours, modifiable ligne par ligne.",
-    "web.tour.c.4.t": "Réalisation",
-    "web.tour.c.4.say":
-      "Les textes et les campagnes sont prêts. Vous approuvez la version exacte. D'ici là, rien ne sort.",
-    "web.tour.c.5.t": "Résultats",
-    "web.tour.c.5.say":
-      "Votre chiffre d'affaires et vos coûts figurent à côté de chaque objectif. Vous voyez ce qui vaut la peine d'être refait.",
-    "web.tour.s.url": "Votre site web",
-    "web.tour.s.domain": "www.votreentreprise.be",
-    "web.tour.s.reading": "Nova lit votre site…",
-    "web.tour.s.found": "Trouvé sur votre site",
-    "web.tour.s.f0": "Boulangerie artisanale avec magasin à Gand",
-    "web.tour.s.f1": "Pain, pâtisserie et service traiteur pour entreprises",
-    "web.tour.s.f2": "Ouvert du mardi au dimanche",
-    "web.tour.s.confirm": "Confirmer",
-    "web.tour.s.confirmed": "Confirmé",
-    "web.tour.s.fix": "Corriger",
-    "web.tour.s.doc": "Liste de prix 2026.pdf ajoutée",
-    "web.tour.s.q": "Sur quels clients me concentrer en premier ?",
-    "web.tour.s.fact": "Fait",
-    "web.tour.s.est": "Estimation",
-    "web.tour.s.rec": "Recommandation",
-    "web.tour.s.a0": "Vous proposez déjà un service traiteur pour entreprises.",
-    "web.tour.s.a1":
-      "Les bureaux du quartier commandent sans doute en semaine pour leurs réunions.",
-    "web.tour.s.a2": "Commencez par une page traiteur et un bon de commande clair.",
-    "web.tour.s.src": "Source : votre site",
-    "web.tour.s.goal": "Objectif : plus de commandes traiteur d'entreprises",
-    "web.tour.s.m1": "Mois 1 · Page traiteur et bon de commande",
-    "web.tour.s.m2": "Mois 2 · Trois publications pour les entreprises du quartier",
-    "web.tour.s.m3": "Mois 3 · Regarder ce qui est arrivé et ajuster",
-    "web.tour.s.editable": "Chaque ligne est modifiable",
-    "web.tour.s.draft": "Brouillon · version 2",
-    "web.tour.s.copy":
-      "« Un lunch pour votre équipe ? Commandez avant 10 h, nous livrons frais à midi. »",
-    "web.tour.s.waiting": "En attente de votre accord",
-    "web.tour.s.approved": "Approuvé par vous",
-    "web.tour.s.res": "Par objectif",
-    "web.tour.s.rev": "Chiffre d'affaires",
-    "web.tour.s.cost": "Coûts",
-    "web.tour.s.real": "Enregistré",
-    "web.tour.s.guess": "Estimation",
-    "web.tour.s.yours":
-      "Vos propres chiffres s'affichent ici dès que vous les saisissez ou connectez une source.",
+      "En quelques minutes, vous voyez ce que Nova a appris sur votre entreprise.",
 
     "web.feat.head.t": "Fonctionnalités",
     "web.feat.head.d":
       "Tout ce que fait Upnova, de la découverte de votre entreprise à la mesure de ce que rapporte votre marketing. Et, en toute honnêteté, ce qu'il ne fait pas encore.",
-    "web.feat.title": "Ce que vous obtenez avec Upnova",
+    "web.feat.title": "Tout ce qu'il y a dedans",
     "web.feat.intro":
-      "Six volets qui fonctionnent ensemble. Inutile de tous les utiliser dès le premier jour. La plupart des entreprises commencent par le cerveau d'entreprise et un seul objectif.",
+      "Six parties qui travaillent ensemble. Vous commencez par le cerveau d'entreprise et un objectif ; le reste, quand vous êtes prêt.",
     "web.feat.tabs": "Volets",
     "web.feat.g.brain.t": "Cerveau d'entreprise",
     "web.feat.g.brain.d":
@@ -1169,17 +919,15 @@ export const web = defineArea("web", {
     "web.how.head.t": "Comment ça marche",
     "web.how.head.d":
       "De l'adresse de votre site à un plan de croissance et un travail à approuver : voici comment fonctionne Upnova, étape par étape, et ce que vous faites vous-même.",
-    "web.how.title": "De l'adresse de votre site à un plan qui tourne",
-    "web.how.intro":
-      "Pas d'appel de démarrage, pas de gros manuel. Vous commencez par votre site et avancez une étape à la fois. Voici ce qui se passe.",
+    "web.how.title": "Du site web au plan, en cinq étapes",
+    "web.how.intro": "Une étape à la fois. Nova prépare, vous décidez.",
     "web.how.steps": "Étape par étape",
 
     "web.case.head.t": "Cas & ROI",
     "web.case.head.d":
       "Calculez vous-même quand Upnova devient rentable, voyez comment le ROI est suivi dans le produit et lisez des exemples détaillés par secteur.",
     "web.case.title": "Qu'est-ce que ça rapporte ? Faites le calcul.",
-    "web.case.intro":
-      "Pas de promesses à trois points d'exclamation. Ci-dessous, vous entrez vos propres chiffres et vous voyez ce qu'il faut pour qu'Upnova vaille son prix.",
+    "web.case.intro": "Entrez vos propres chiffres et voyez quand Upnova est rentabilisé.",
     "web.case.honest.t": "À propos des témoignages clients",
     "web.case.honest.d":
       "Upnova est nouveau. Nous publions des témoignages dès que des clients acceptent de partager leurs chiffres, avec leur nom. Vous ne trouverez ici ni histoires inventées ni témoignages illustrés par une photo de banque d'images.",
@@ -1248,9 +996,8 @@ export const web = defineArea("web", {
     "web.price.head.t": "Tarifs",
     "web.price.head.d":
       "Des prix mensuels fixes, crédits IA compris. Voyez ce que contient chaque abonnement, ce qui consomme des crédits ou non, et comment résilier.",
-    "web.price.title": "Des prix clairs. Résiliable chaque mois.",
-    "web.price.sub":
-      "Chaque abonnement commence par 14 jours gratuits et 200 crédits IA. Sans carte.",
+    "web.price.title": "Choisissez ce qui vous convient. Changez quand vous voulez.",
+    "web.price.sub": "14 jours gratuits, 200 crédits IA, sans carte.",
     "web.price.monthly": "Par mois",
     "web.price.yearly": "Par an",
     "web.price.period": "Période de facturation",
@@ -1309,14 +1056,14 @@ export const web = defineArea("web", {
       "Pas encore. Le paiement en ligne est en cours d'activation. D'ici là, vous pouvez tout essayer pendant l'essai et nous confirmons votre abonnement avec vous avant toute facturation.",
     "web.price.faq.3.q": "Quel abonnement choisir ?",
     "web.price.faq.3.a":
-      "Une entreprise et jusqu'à trois personnes : Starter. Plusieurs entreprises ou une plus grande équipe : Professional ou Business. Vous gérez des clients : Agency. Vous pouvez changer à tout moment.",
+      "Vous démarrez seul : Essential. Une petite équipe qui grandit : Growth. Du marketing chaque semaine : Pro. Plusieurs marques ou sites : Business. Vous changez quand vous voulez.",
 
     "web.sec.head.t": "Sécurité & protection des données",
     "web.sec.head.d":
       "Comment Upnova protège les données de votre entreprise : séparation par entreprise, approbation avant toute action externe, connexions chiffrées et vos droits en matière de vie privée.",
     "web.sec.title": "Les données de votre entreprise restent les vôtres",
     "web.sec.intro":
-      "Vous confiez beaucoup à Upnova : vos clients, vos chiffres, vos plans. Voici, en mots simples, comment nous les traitons. Pas de labels pour la vitrine, seulement ce qui est réellement construit.",
+      "Vos clients, vos chiffres, vos plans : voici, en mots simples, comment nous les protégeons.",
     "web.sec.c.0.t": "D'abord votre accord, ensuite l'action",
     "web.sec.c.0.d":
       "Nova peut préparer, jamais agir seul. Un accord vaut pour une version exacte. Si vous modifiez le texte, il faut de nouveau votre accord.",
@@ -1366,7 +1113,33 @@ export const web = defineArea("web", {
     "web.sec.report.d":
       "Vous pensez avoir trouvé une faille ? Écrivez-nous. Nous lisons chaque signalement.",
 
-    "web.foot.tag": "Votre marketing en ordre, sans équipe en plus.",
+    "web.home.cta2": "Comment ça marche",
+    "web.home.start.title": "Trois étapes. Pas de mode d'emploi.",
+    "web.home.start.0.t": "Indiquez votre site",
+    "web.home.start.0.d": "Nova lit vos pages et résume ce que vous vendez, à qui et où.",
+    "web.home.start.1.t": "Choisissez un objectif",
+    "web.home.start.1.d":
+      "Plus de demandes, plus de commandes, un agenda mieux rempli. Vous choisissez, Nova fait le plan.",
+    "web.home.start.2.t": "Validez et lancez-vous",
+    "web.home.start.2.d":
+      "Votre première campagne et vos textes sont prêts. Vous relisez et validez.",
+    "web.home.day.title": "Ce que vous avez après votre première session",
+    "web.home.day.0": "Une image claire de votre entreprise, confirmée par vous",
+    "web.home.day.1": "Vos meilleures pistes de croissance, avec la source",
+    "web.home.day.2": "Un plan sur 90 jours, modifiable ligne par ligne",
+    "web.home.day.3": "Une première campagne avec ses textes, prête à relire",
+    "web.home.grow.title": "Commencez petit. Élargissez quand vous voulez.",
+    "web.home.grow.d":
+      "Inutile de tout utiliser. Partez d'un seul objectif ; le reste vous attend.",
+    "web.home.grow.start.label": "Vous commencez ici",
+    "web.home.grow.start.t": "Votre entreprise, un objectif, une campagne",
+    "web.home.grow.start.d": "De quoi avoir votre première action prête cette semaine.",
+    "web.home.grow.later": "À ajouter plus tard",
+    "web.home.grow.research": "Suivez votre marché et vos concurrents",
+    "web.home.grow.work": "Plus de campagnes, de textes et de formulaires",
+    "web.home.grow.results": "Chiffre d'affaires, coûts et ROI par objectif",
+    "web.home.grow.team": "Collègues et plusieurs entreprises",
+    "web.foot.tag": "Du site web au plan de croissance.",
     "web.foot.product": "Produit",
     "web.foot.more": "Plus",
     "web.foot.legal": "Mentions légales",

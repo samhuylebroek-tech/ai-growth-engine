@@ -77,8 +77,19 @@ export const gx = defineArea("gx", {
     "gx.guide.6.text":
       "Only recorded figures count. Missing figures are shown as missing, never guessed.",
     "gx.guide.go": "Go",
-    "gx.more.show": "Show all figures",
-    "gx.more.hide": "Hide extra figures",
+    "gx.extend.title": "Ready for more?",
+    "gx.extend.text":
+      "Add what you need. Each part uses what Nova already knows about your business.",
+    "gx.extend.campaigns.t": "Campaigns",
+    "gx.extend.campaigns.d": "Let Nova prepare a campaign with its texts.",
+    "gx.extend.leads.t": "Enquiries",
+    "gx.extend.leads.d": "Collect enquiries from your website and follow them up.",
+    "gx.extend.results.t": "Results & ROI",
+    "gx.extend.results.d": "See what your marketing costs and brings in.",
+    "gx.extend.sources.t": "Data sources",
+    "gx.extend.sources.d": "Connect your figures so nothing has to be typed in.",
+    "gx.more.show": "Show everything",
+    "gx.more.hide": "Show less",
 
     "gx.u.title": "What we know about your business",
     "gx.u.intro":
@@ -184,8 +195,19 @@ export const gx = defineArea("gx", {
     "gx.guide.6.text":
       "Alleen geregistreerde cijfers tellen. Ontbrekende cijfers worden als ontbrekend getoond, nooit geraden.",
     "gx.guide.go": "Ga",
-    "gx.more.show": "Alle cijfers tonen",
-    "gx.more.hide": "Extra cijfers verbergen",
+    "gx.extend.title": "Klaar voor meer?",
+    "gx.extend.text":
+      "Voeg toe wat je nodig hebt. Elk onderdeel werkt met wat Nova al over je bedrijf weet.",
+    "gx.extend.campaigns.t": "Campagnes",
+    "gx.extend.campaigns.d": "Laat Nova een campagne met teksten voorbereiden.",
+    "gx.extend.leads.t": "Aanvragen",
+    "gx.extend.leads.d": "Vang aanvragen op via je website en volg ze op.",
+    "gx.extend.results.t": "Resultaten & ROI",
+    "gx.extend.results.d": "Zie wat je marketing kost en opbrengt.",
+    "gx.extend.sources.t": "Databronnen",
+    "gx.extend.sources.d": "Koppel je cijfers, zodat je niets hoeft over te typen.",
+    "gx.more.show": "Alles tonen",
+    "gx.more.hide": "Minder tonen",
 
     "gx.u.title": "Wat we over je bedrijf weten",
     "gx.u.intro":
@@ -297,8 +319,19 @@ export const gx = defineArea("gx", {
     "gx.guide.6.text":
       "Seuls les chiffres enregistrés comptent. Les chiffres manquants sont affichés comme manquants, jamais devinés.",
     "gx.guide.go": "Aller",
-    "gx.more.show": "Afficher tous les chiffres",
-    "gx.more.hide": "Masquer les chiffres détaillés",
+    "gx.extend.title": "Envie d'aller plus loin ?",
+    "gx.extend.text":
+      "Ajoutez ce qu'il vous faut. Chaque partie utilise ce que Nova sait déjà de votre entreprise.",
+    "gx.extend.campaigns.t": "Campagnes",
+    "gx.extend.campaigns.d": "Laissez Nova préparer une campagne et ses textes.",
+    "gx.extend.leads.t": "Demandes",
+    "gx.extend.leads.d": "Recevez les demandes de votre site et suivez-les.",
+    "gx.extend.results.t": "Résultats & ROI",
+    "gx.extend.results.d": "Voyez ce que votre marketing coûte et rapporte.",
+    "gx.extend.sources.t": "Sources de données",
+    "gx.extend.sources.d": "Connectez vos chiffres pour ne rien ressaisir.",
+    "gx.more.show": "Tout afficher",
+    "gx.more.hide": "Afficher moins",
 
     "gx.u.title": "Ce que nous savons de votre entreprise",
     "gx.u.intro":
