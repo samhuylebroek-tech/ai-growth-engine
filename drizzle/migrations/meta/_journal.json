@@ -806,6 +806,13 @@
       "when": 1797928403963,
       "tag": "0114_close_public_leads_for_suspended_orgs",
       "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1797935030483,
+      "tag": "0115_owner_only_platform_reads",
+      "breakpoints": true
     }
   ]
 }
