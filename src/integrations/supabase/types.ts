@@ -9635,6 +9635,7 @@ export type Database = {
       }
       verify_ai_accounting: { Args: { _proof: string }; Returns: undefined }
       verify_audit_chain: { Args: Record<PropertyKey, never>; Returns: Json }
+      website_host: { Args: { _raw: string }; Returns: string }
       ws_org: { Args: { _ws: string }; Returns: string }
     }
     Enums: {

@@ -25,4 +25,17 @@ describe("plainPreview", () => {
   it("leaves ordinary text unchanged", () => {
     expect(plainPreview("Business document")).toBe("Business document");
   });
+
+  it("drops table separator rows and list markers", () => {
+    expect(plainPreview("| a | b |\n| --- | --- |\n- one\n2. two")).toBe("a b one two");
+  });
+
+  it("stays fast on extremely long stored text", () => {
+    for (const hostile of [" ".repeat(300_000), "\n".repeat(300_000), `${"| ".repeat(150_000)}x`]) {
+      const started = performance.now();
+      const out = plainPreview(hostile, 220);
+      expect(performance.now() - started).toBeLessThan(500);
+      expect(out.length).toBeLessThanOrEqual(220);
+    }
+  });
 });

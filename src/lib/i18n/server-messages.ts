@@ -17,6 +17,10 @@ export const SERVER_MESSAGES: Record<string, readonly [nl: string, fr: string]> 
     "Deze formule is niet beschikbaar.",
     "Cette formule n’est pas disponible.",
   ],
+  "Only an administrator can change the registered website.": [
+    "Alleen een beheerder kan de geregistreerde website wijzigen.",
+    "Seul un administrateur peut modifier le site web enregistré.",
+  ],
   "Price not found": ["De prijs is niet gevonden.", "Le prix est introuvable."],
   "AI accounting is not configured.": [
     "De AI-verrekening is niet ingesteld.",

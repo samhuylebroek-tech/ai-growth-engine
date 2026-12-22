@@ -26,6 +26,20 @@ export function isSameSite(host: string, registered: string): boolean {
   return host === registered || host.endsWith(`.${registered}`);
 }
 
+/**
+ * A business has one registered website. Once it is set, fetching or saving a different site is an
+ * administrator's decision; an editor keeps working on the registered site and its subdomains.
+ */
+export function isDifferentSite(requestedUrl: string, registeredWebsite: string | null): boolean {
+  const registered = hostOf(registeredWebsite);
+  if (!registered) return false;
+  const requested = hostOf(requestedUrl);
+  return !(requested && isSameSite(requested, registered));
+}
+
+export const WEBSITE_CHANGE_NEEDS_ADMIN =
+  "Only an administrator can change the registered website.";
+
 export function decideWebsiteScope(i: {
   requestedUrl: string;
   registeredWebsite: string | null;

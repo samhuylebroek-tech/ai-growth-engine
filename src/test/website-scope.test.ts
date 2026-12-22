@@ -34,3 +34,20 @@ describe("website analysis scope", () => {
     expect(d({ ...base, requestedUrl: "localhost" }).ok).toBe(false);
   });
 });
+
+describe("isDifferentSite", () => {
+  it("lets the first website and the registered site through", async () => {
+    const { isDifferentSite } = await import("@/lib/website-scope");
+    expect(isDifferentSite("https://bakery.be", null)).toBe(false);
+    expect(isDifferentSite("https://www.bakery.be/about", "bakery.be")).toBe(false);
+    expect(isDifferentSite("https://shop.bakery.be", "https://bakery.be")).toBe(false);
+  });
+
+  it("treats another site, a look-alike or an unreadable address as a change", async () => {
+    const { isDifferentSite } = await import("@/lib/website-scope");
+    expect(isDifferentSite("https://other.example", "bakery.be")).toBe(true);
+    expect(isDifferentSite("https://notbakery.be", "bakery.be")).toBe(true);
+    expect(isDifferentSite("https://bakery.be@other.example", "bakery.be")).toBe(true);
+    expect(isDifferentSite("not a url", "bakery.be")).toBe(true);
+  });
+});

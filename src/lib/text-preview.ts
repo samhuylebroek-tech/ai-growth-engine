@@ -6,12 +6,18 @@
 const TAG = /\[(?:fact|calc|calculation|estimate|hypothesis|recommendation|missing)\]:?\s*/gi;
 const SOURCE = /\(\s*(?:source|sources|bron|bronnen|source[s]?)\s*:[^)]*\)/gi;
 
+/**
+ * Stored text can be far longer than any preview needs. Only this much of it is read, so one very long entry
+ * can never keep a list busy: every pattern below then works on a bounded amount of text.
+ */
+const MAX_INPUT = 8000;
+
 export function plainPreview(text: string, max = 280): string {
-  let s = text
+  let s = (text.length > MAX_INPUT ? text.slice(0, MAX_INPUT) : text)
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/^\s{0,3}#{1,6}\s+.*$/gm, " ")
-    .replace(/^\s*\|?\s*:?-{3,}.*$/gm, " ")
-    .replace(/^\s*(?:[-*+]|\d+[.)])\s+/gm, "")
+    .replace(/^[ \t]*(?:\|[ \t]*)?:?-{3,}.*$/gm, " ")
+    .replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+/gm, "")
     .replace(TAG, "")
     .replace(SOURCE, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
