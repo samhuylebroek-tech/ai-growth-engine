@@ -2,6 +2,7 @@
 
 ## Actueel — samenhangende website, instap en taal (22 dec 2026)
 
+- [x] Productfilm v3: drie stille taalversies van 59 seconden, met concrete Google Ads-/Meta Ads-voorbeelden, e-mail/SEO, menselijke goedkeuring en gelabelde voorbeeldresultaten; vervangt v2 op beide websitepagina’s. Geen echte koppeling, publicatie of klantresultaten gesimuleerd als bewijs.
 - [x] Website: nieuwe marketingbelofte en kanaalshowcase in NL/FR/EN; alle vijf keuzes en toetsenbordbediening op telefoon/computer gecontroleerd. Voorbeelden zijn geen externe uitvoering.
 - [x] Tool: vijf rustige hoofdbestemmingen met uitklapbare subpagina’s; bedrijf/doel → eerste plan, documenten/vragen/koppelingen optioneel. Bestaande routes en gegevens behouden. Vandaag, instap, plan, taken en koppelingen aangemeld op telefoon/computer nagekeken; geen nieuwe klantgegevens gemaakt.
 - [x] Taal: exact herkenbare SEO-taaktitels gedeeld vertaald op Vandaag, taaklijst, detail en campagnewerk; tests bewaren eigen teksten.
