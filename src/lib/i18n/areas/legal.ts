@@ -189,7 +189,7 @@ export const legal = defineArea("legal", {
     "legal.consent.necessary": "Necessary",
     "legal.consent.necessaryDesc":
       "Sign-in, security, hosting, language and saved preferences stay active.",
-    "legal.consent.analytics": "Analytics, provided by Lovable",
+    "legal.consent.analytics": "Visitor analytics",
     "legal.consent.analyticsDesc":
       "Measures visits and, when accepted, clicks. Basic visit statistics remain active.",
     "legal.consent.save": "Save choices",
@@ -385,7 +385,7 @@ export const legal = defineArea("legal", {
     "legal.consent.necessary": "Noodzakelijk",
     "legal.consent.necessaryDesc":
       "Aanmelden, beveiliging, hosting, taal en bewaarde voorkeuren blijven actief.",
-    "legal.consent.analytics": "Analyse, geleverd door Lovable",
+    "legal.consent.analytics": "Bezoekersanalyse",
     "legal.consent.analyticsDesc":
       "Meet bezoeken en, na acceptatie, klikken. Basisbezoekstatistieken blijven actief.",
     "legal.consent.save": "Keuzes bewaren",
@@ -581,7 +581,7 @@ export const legal = defineArea("legal", {
     "legal.consent.necessary": "Nécessaire",
     "legal.consent.necessaryDesc":
       "Connexion, sécurité, hébergement, langue et préférences enregistrées restent actifs.",
-    "legal.consent.analytics": "Analyse, fournie par Lovable",
+    "legal.consent.analytics": "Analyse des visites",
     "legal.consent.analyticsDesc":
       "Mesure les visites et, après acceptation, les clics. Les statistiques de base restent actives.",
     "legal.consent.save": "Enregistrer les choix",

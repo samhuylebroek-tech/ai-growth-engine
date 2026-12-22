@@ -1,5 +1,13 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — Upnova zonder platformbranding (22 dec 2026)
+
+- [x] Publicatiebadge uitgeschakeld; gewone cookie-instellingen en onderzoeksteksten gebruiken geen Lovable-merk in NL/FR/EN. Privacyverklaring blijft transparant over daadwerkelijke verwerkers.
+- [x] Domeincontrole: upnova.be is gekoppeld en primair; www verwijst ernaar. Previewadressen zijn uitgezonderd van de domeinredirect.
+- [x] Eigenaar behoudt Google/Microsoft-aanmelding expliciet, inclusief mogelijke platformadressen tijdens dat proces; aanmelding blijft ongewijzigd.
+- [x] Bestaande privacy- en vertaaltests: 8/8 groen; platformcodecontrole build OK. Browsercontrole niet uitgevoerd: geïnstalleerde Chromium-versie komt niet overeen met de Python Playwright-versie.
+- [ ] Gewijzigde teksten verschijnen op de publieke site pas na expliciete publicatie; previewadres en technische platformdiensten worden niet verborgen of onterecht als eigen infrastructuur voorgesteld.
+
 ## Actueel — finale test, inbraakpoging, betalingsreview en commandocentrum (21 dec 2026, nacht)
 
 - [x] Inbraakpoging op de live omgeving als onbekende en als aangemelde klant: 118 van 120 tabellen dicht (alleen publieke formules leesbaar), geen schrijfrechten, opslag dicht, alle beheer-, credit- en betaalfuncties geweigerd, vervalste betaalmelding en te grote aanvraag geweigerd, andere organisatie onzichtbaar. Op staging 70 terugrollende suites (69 groen; de ene fout was een telfout in de test zelf, hersteld).
