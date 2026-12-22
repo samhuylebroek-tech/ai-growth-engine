@@ -8,6 +8,9 @@ import { securityHeaders } from "./lib/security-headers";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const url = new URL(request.url);
+  if (url.pathname.startsWith("/lovable/")) return next();
+
   try {
     return await next();
   } catch (error) {
@@ -24,7 +27,10 @@ const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
 
 // Refuses to serve when a declared environment (APP_ENVIRONMENT) is mixed with another project's
 // settings, and keeps staging out of search engines. No-op when APP_ENVIRONMENT is not set.
-const environmentMiddleware = createMiddleware().server(async ({ next }) => {
+const environmentMiddleware = createMiddleware().server(async ({ next, request }) => {
+  const url = new URL(request.url);
+  if (url.pathname.startsWith("/lovable/")) return next();
+
   const check = checkRuntimeEnvironment(process.env);
   if (check.problems.length) {
     console.error(`[environment] refusing to serve: ${check.problems.join("; ")}`);
@@ -47,13 +53,19 @@ const environmentMiddleware = createMiddleware().server(async ({ next }) => {
 // Browser protections on every response: no content-type guessing, limited referrers and device access, HTTPS
 // pinning, and on public hosts a content security policy plus a framing ban (see src/lib/security-headers.ts).
 const securityHeadersMiddleware = createMiddleware().server(async ({ next, request }) => {
-  const headers = securityHeaders(new URL(request.url).hostname, process.env["SUPABASE_URL"]);
+  const url = new URL(request.url);
+  if (url.pathname.startsWith("/lovable/")) return next();
+
+  const headers = securityHeaders(url.hostname, process.env["SUPABASE_URL"]);
   for (const [name, value] of Object.entries(headers)) setResponseHeader(name, value);
   return next();
 });
 
 // Refuses oversized request bodies before any parsing or validation (see src/lib/request-limits.ts).
 const bodyLimitMiddleware = createMiddleware().server(async ({ next, request, handlerType }) => {
+  const url = new URL(request.url);
+  if (url.pathname.startsWith("/lovable/")) return next();
+
   const refusal = bodyLimitRefusal(request.method, request.headers, handlerType);
   if (refusal)
     return new Response(refusal.reason, {

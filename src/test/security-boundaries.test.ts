@@ -63,7 +63,12 @@ describe("security boundaries in app code", () => {
 
   it("reads server settings only in server-only modules", () => {
     const ok = (p: string) =>
-      generatedClient(p) || p === "start.ts" || /\.functions\.ts$|\.server\.ts$/.test(p);
+      generatedClient(p) ||
+      p === "start.ts" ||
+      // The managed-email scaffold's fixed server helper and authenticated server routes.
+      p === "lib/email-templates/send-email.ts" ||
+      p.startsWith("routes/lovable/") ||
+      /\.functions\.ts$|\.server\.ts$/.test(p);
     expect(using(/process\.env/).filter((p) => !ok(p))).toEqual([]);
   });
 

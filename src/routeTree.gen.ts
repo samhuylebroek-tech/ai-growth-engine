@@ -66,6 +66,7 @@ import { Route as AuthenticatedInviteTokenRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAppIntegrationsGoogleRouteImport } from './routes/_authenticated/app.integrations_.google'
 import { Route as AuthenticatedAppPerformanceMetricIdRouteImport } from './routes/_authenticated/app.performance_.$metricId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicIntegrationsGoogleReturnRouteImport } from './routes/api/public/integrations/google/return'
 import { Route as ApiPublicIntegrationsWebhookIdRouteImport } from './routes/api/public/integrations/webhook.$id'
 
@@ -379,6 +380,12 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicIntegrationsGoogleReturnRoute =
   ApiPublicIntegrationsGoogleReturnRouteImport.update({
     id: '/api/public/integrations/google/return',
@@ -449,6 +456,7 @@ export interface FileRoutesByFullPath {
   '/app/integrations/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/app/performance/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/integrations/google/return': typeof ApiPublicIntegrationsGoogleReturnRoute
   '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
 }
@@ -508,6 +516,7 @@ export interface FileRoutesByTo {
   '/app/integrations/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/app/performance/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/integrations/google/return': typeof ApiPublicIntegrationsGoogleReturnRoute
   '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
 }
@@ -570,6 +579,7 @@ export interface FileRoutesById {
   '/_authenticated/app/integrations_/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/_authenticated/app/performance_/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/integrations/google/return': typeof ApiPublicIntegrationsGoogleReturnRoute
   '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
 }
@@ -632,6 +642,7 @@ export interface FileRouteTypes {
     | '/app/integrations/google'
     | '/app/performance/$metricId'
     | '/api/public/payments/webhook'
+    | '/lovable/email/transactional/preview'
     | '/api/public/integrations/google/return'
     | '/api/public/integrations/webhook/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -691,6 +702,7 @@ export interface FileRouteTypes {
     | '/app/integrations/google'
     | '/app/performance/$metricId'
     | '/api/public/payments/webhook'
+    | '/lovable/email/transactional/preview'
     | '/api/public/integrations/google/return'
     | '/api/public/integrations/webhook/$id'
   id:
@@ -752,6 +764,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/integrations_/google'
     | '/_authenticated/app/performance_/$metricId'
     | '/api/public/payments/webhook'
+    | '/lovable/email/transactional/preview'
     | '/api/public/integrations/google/return'
     | '/api/public/integrations/webhook/$id'
   fileRoutesById: FileRoutesById
@@ -773,6 +786,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   EnquireFormKeyRoute: typeof EnquireFormKeyRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiPublicIntegrationsGoogleReturnRoute: typeof ApiPublicIntegrationsGoogleReturnRoute
   ApiPublicIntegrationsWebhookIdRoute: typeof ApiPublicIntegrationsWebhookIdRoute
 }
@@ -1178,6 +1192,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/integrations/google/return': {
       id: '/api/public/integrations/google/return'
       path: '/api/public/integrations/google/return'
@@ -1314,6 +1335,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   EnquireFormKeyRoute: EnquireFormKeyRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiPublicIntegrationsGoogleReturnRoute:
     ApiPublicIntegrationsGoogleReturnRoute,
   ApiPublicIntegrationsWebhookIdRoute: ApiPublicIntegrationsWebhookIdRoute,
