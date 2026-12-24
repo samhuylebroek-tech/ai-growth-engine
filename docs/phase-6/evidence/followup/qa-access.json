@@ -1,0 +1,65 @@
+{
+  "target": "isolated-staging",
+  "markerVerified": true,
+  "credentialFileAvailable": false,
+  "accounts": [
+    {
+      "qa_label": "qa-admin",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    },
+    {
+      "qa_label": "qa-fitness",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    },
+    {
+      "qa_label": "qa-member",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    },
+    {
+      "qa_label": "qa-outsider",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    },
+    {
+      "qa_label": "qa-owner",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    },
+    {
+      "qa_label": "qa-restaurant",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    },
+    {
+      "qa_label": "qa-saas",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    },
+    {
+      "qa_label": "qa-viewer",
+      "confirmed": true,
+      "has_password": true,
+      "marked_qa": true
+    }
+  ],
+  "authSettings": {
+    "signupDisabled": false,
+    "emailEnabled": true,
+    "emailAutoconfirm": false,
+    "phoneEnabled": false
+  },
+  "mailSinkConfiguredInSandbox": false,
+  "publicPolicyProbe": {
+    "status": 401
+  }
+}

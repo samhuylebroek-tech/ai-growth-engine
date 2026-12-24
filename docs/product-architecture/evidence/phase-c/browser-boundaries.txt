@@ -1,0 +1,29 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 1280: basics requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 1280: documents requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 1280: customers requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 1280: constraints requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 1280: summary requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 1280: plan requires sign-in; no horizontal overflow
+ERROR CAUSES []
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 390: basics requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 390: documents requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 390: customers requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 390: constraints requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 390: summary requires sign-in; no horizontal overflow
+KNOWN LOCALHOST CONSOLE: /cdn-cgi/trace returns 404 (existing consent lookup)
+PASS 390: plan requires sign-in; no horizontal overflow
+ERROR CAUSES []

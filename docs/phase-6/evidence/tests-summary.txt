@@ -1,0 +1,10 @@
+ ✓ src/test/outside-fetch-limits.test.ts (2 tests) 5ms
+ ✓ src/test/nova-guidance.test.ts (2 tests) 6ms
+ ✓ src/test/bi-context.test.ts (4 tests) 21ms
+ ✓ src/test/channels.test.ts (3 tests) 5ms
+
+ Test Files  166 passed (166)
+      Tests  1224 passed (1224)
+   Start at  12:52:10
+   Duration  263.21s (transform 10.60s, setup 54.38s, import 45.23s, tests 29.40s, environment 328.03s)
+
