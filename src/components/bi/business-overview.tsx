@@ -1,7 +1,7 @@
 // Business performance: executive overview, indicators, next best growth actions, comparisons and what the
 // Growth Officer knows. Every figure shows its source, period and data class; missing data says why.
 import { userErrorText } from "@/lib/server-error";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -176,9 +176,36 @@ function ExecutiveFigures({ d, v, model }: { d: BiData; v: View; model: Model })
   const sources = v.importedSources
     .map((s) => t(tk(`bi.source.${s.replace(/^sim\./, "sim_")}`)))
     .join(", ");
+  // Figures without data stay one tap away, so a new business is not met by a wall of "missing".
+  const [all, setAll] = useState(false);
+  const grid = useRef<HTMLDivElement>(null);
+  const [empty, setEmpty] = useState(0);
+  useEffect(() => {
+    setEmpty(grid.current?.querySelectorAll(':scope > [data-empty="true"]').length ?? 0);
+  });
   return (
     <Section title={t("bi.exec.title")} intro={t("bi.exec.intro")}>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {!d.revenue.length && (
+        <div className="mb-4 rounded-xl border border-border bg-card p-5">
+          <h3 className="text-base font-semibold">{t("bi.start.title")}</h3>
+          <p className="mt-1 max-w-xl text-sm text-muted-foreground">{t("bi.noRevenueYet")}</p>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <Button asChild>
+              <Link to="/app/integrations">{t("bi.start.connect")}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/app/revenue">{t("bi.openRevenue")}</Link>
+            </Button>
+          </div>
+        </div>
+      )}
+      <div
+        ref={grid}
+        className={cn(
+          "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4",
+          !all && "[&>[data-empty=true]]:hidden",
+        )}
+      >
         <Figure
           label={t("bi.fig.revenueImported")}
           value={per((x) => x.imported)}
@@ -298,13 +325,16 @@ function ExecutiveFigures({ d, v, model }: { d: BiData; v: View; model: Model })
         {kpiFigure("roi")}
         {kpiFigure("retention_rate")}
       </div>
-      {!d.revenue.length && (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {t("bi.noRevenueYet")}{" "}
-          <Link to="/app/revenue" className="text-primary hover:underline">
-            {t("bi.openRevenue")}
-          </Link>
-        </p>
+      {empty > 0 && (
+        <Button
+          variant="link"
+          size="sm"
+          className="mt-2 px-0"
+          aria-expanded={all}
+          onClick={() => setAll((v) => !v)}
+        >
+          {all ? t("bi.fig.hideEmpty") : t("bi.fig.showEmpty", { n: empty })}
+        </Button>
       )}
     </Section>
   );
@@ -359,6 +389,7 @@ function Indicators({ v }: { v: View }) {
           ? t("bi.kpis.models", { m: v.models.map((m) => t(tk(`bi.modelTag.${m}`))).join(", ") })
           : t("bi.kpis.noModel")
       }
+      foldable
     >
       <div className="grid gap-4 lg:grid-cols-2">
         {cats.map((c) => {
@@ -458,7 +489,6 @@ export function GrowthActions({
               >
                 {t(tk(`bi.catAct.${a.category}`))}
               </Badge>
-              <span className="text-xs font-semibold">{a.score}</span>
             </div>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -478,16 +508,21 @@ export function GrowthActions({
             ) : null}
           </div>
           {!compact && (
-            <p className="mt-1 text-2xs text-muted-foreground">
-              {t("bi.actions.why", {
-                v: a.components.value,
-                i: a.components.importance,
-                u: a.components.urgency,
-                c: a.components.confidence,
-                f: a.components.feasibility,
-                r: a.components.risk,
-              })}
-            </p>
+            <details className="mt-1 text-2xs text-muted-foreground">
+              <summary className="inline-flex min-h-6 cursor-pointer items-center">
+                {t("bi.actions.score", { s: a.score })}
+              </summary>
+              <p className="mt-1">
+                {t("bi.actions.why", {
+                  v: a.components.value,
+                  i: a.components.importance,
+                  u: a.components.urgency,
+                  c: a.components.confidence,
+                  f: a.components.feasibility,
+                  r: a.components.risk,
+                })}
+              </p>
+            </details>
           )}
           <p className="mt-1 text-2xs">
             {t("bi.actions.ifDelayed")} {t(tk(`bi.delay.${a.delay}`))}
@@ -583,6 +618,12 @@ export function GrowthActions({
   return (
     <Section title={t("bi.actions.title")} intro={t("bi.actions.intro")}>
       {body}
+      <details className="mt-3 text-2xs text-muted-foreground">
+        <summary className="inline-flex min-h-6 cursor-pointer items-center">
+          {t("bi.actions.howTitle")}
+        </summary>
+        <p className="mt-1 max-w-3xl">{t("bi.actions.how")}</p>
+      </details>
       {hiddenList}
     </Section>
   );
@@ -783,6 +824,7 @@ function Understanding({ v }: { v: View }) {
           {t("bi.und.open")}
         </Link>
       }
+      foldable
     >
       <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {AREAS.map((area) => {
@@ -889,7 +931,7 @@ function Units({ d }: { d: BiData }) {
     void qc.invalidateQueries({ queryKey: biKey(o.org?.id, o.workspace?.id) });
   }
   return (
-    <Section title={t("bi.units.title")} intro={t("bi.units.intro")}>
+    <Section title={t("bi.units.title")} intro={t("bi.units.intro")} foldable>
       {d.units.length ? (
         <ul className="flex flex-wrap gap-2">
           {d.units.map((u) => (

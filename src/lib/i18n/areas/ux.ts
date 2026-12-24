@@ -87,8 +87,11 @@ export const ux = defineArea("ux", {
     "ux.brain.legend":
       "Confirmed = checked by you. From sources = found on your website, documents or other sources, not yet checked. AI guess = assumed by AI, never used as fact until you confirm it.",
     "ux.brain.records": "{n} records",
-    "ux.brain.fix": "view or correct",
-    "ux.brain.add": "add",
+    "ux.brain.fix": "View",
+    "ux.brain.add": "Add",
+    "ux.brain.detailsHint": "For when you want to check every fact and its source.",
+    "ux.brain.details": "All details and facts",
+    "ux.brain.toCheck": "{n} to check",
     "ux.brain.state.known": "Known",
     "ux.brain.state.review": "Check needed",
     "ux.brain.state.missing": "Missing",
@@ -119,8 +122,7 @@ export const ux = defineArea("ux", {
     "ux.brain.s.facts": "All facts & sources",
     "ux.brain.s.factsBody": "Every fact, its source and whether you confirmed it.",
     "ux.brain.title": "Company brain",
-    "ux.brain.intro":
-      "Everything Upnova and Nova know about your business, in one place. Green is confirmed by you, amber still needs your check, grey is missing. Open a section to add or correct it.",
+    "ux.brain.intro": "What Upnova knows about your business. Tap a section to add or correct it.",
     "ux.brain.basics": "Business basics",
     "ux.brain.basicsBody": "What you sell, where and to whom.",
     "ux.brain.audience": "Target audience",
@@ -319,7 +321,7 @@ export const ux = defineArea("ux", {
     "ux.research.missing":
       "Nog geen bevestigd antwoord. Vul dit aan of controleer het voordat je erop vertrouwt.",
     "ux.research.pending": "{n} onbevestigde antwoorden — niet gebruikt als feiten.",
-    "ux.research.complete": "Bedrijfskennis aanvullen",
+    "ux.research.complete": "Bedrijfsbrein aanvullen",
     "ux.research.sources": "Feiten en bronnen controleren",
     "ux.research.ask": "Bespreek je markt met Nova",
     "ux.research.note":
@@ -362,8 +364,11 @@ export const ux = defineArea("ux", {
     "ux.brain.legend":
       "Bevestigd = door jou nagekeken. Uit bronnen = gevonden op je website, in documenten of andere bronnen, nog niet nagekeken. AI-inschatting = aangenomen door AI, nooit als feit gebruikt tot jij het bevestigt.",
     "ux.brain.records": "{n} items",
-    "ux.brain.fix": "bekijken of corrigeren",
-    "ux.brain.add": "aanvullen",
+    "ux.brain.fix": "Bekijken",
+    "ux.brain.add": "Aanvullen",
+    "ux.brain.detailsHint": "Voor als je elk feit en zijn bron wilt nakijken.",
+    "ux.brain.details": "Alle details en feiten",
+    "ux.brain.toCheck": "{n} nog na te kijken",
     "ux.brain.state.known": "Bekend",
     "ux.brain.state.review": "Nakijken",
     "ux.brain.state.missing": "Ontbreekt",
@@ -395,7 +400,7 @@ export const ux = defineArea("ux", {
     "ux.brain.s.factsBody": "Elk feit, zijn bron en of je het bevestigd hebt.",
     "ux.brain.title": "Bedrijfsbrein",
     "ux.brain.intro":
-      "Alles wat Upnova en Nova over je bedrijf weten, op één plek. Groen heb je bevestigd, oranje moet je nog nakijken, grijs ontbreekt. Open een onderdeel om aan te vullen of te corrigeren.",
+      "Wat Upnova over je bedrijf weet. Tik een onderdeel aan om het aan te vullen of te verbeteren.",
     "ux.brain.basics": "Basisgegevens",
     "ux.brain.basicsBody": "Wat je verkoopt, waar en aan wie.",
     "ux.brain.audience": "Doelpubliek",
@@ -640,8 +645,11 @@ export const ux = defineArea("ux", {
     "ux.brain.legend":
       "Confirmé = vérifié par vous. Issu de sources = trouvé sur votre site, dans vos documents ou d'autres sources, pas encore vérifié. Estimation IA = supposé par l'IA, jamais utilisé comme fait avant votre confirmation.",
     "ux.brain.records": "{n} éléments",
-    "ux.brain.fix": "voir ou corriger",
-    "ux.brain.add": "compléter",
+    "ux.brain.fix": "Voir",
+    "ux.brain.add": "Compléter",
+    "ux.brain.detailsHint": "Pour vérifier chaque fait et sa source.",
+    "ux.brain.details": "Tous les détails et faits",
+    "ux.brain.toCheck": "{n} à vérifier",
     "ux.brain.state.known": "Connu",
     "ux.brain.state.review": "À vérifier",
     "ux.brain.state.missing": "Manquant",
@@ -673,7 +681,7 @@ export const ux = defineArea("ux", {
     "ux.brain.s.factsBody": "Chaque fait, sa source et si vous l'avez confirmé.",
     "ux.brain.title": "Cerveau de l’entreprise",
     "ux.brain.intro":
-      "Tout ce qu'Upnova et Nova savent de votre entreprise, au même endroit. Vert : confirmé par vous, orange : à vérifier, gris : manquant. Ouvrez une rubrique pour compléter ou corriger.",
+      "Ce qu'Upnova sait de votre entreprise. Touchez une rubrique pour la compléter ou la corriger.",
     "ux.brain.basics": "Informations de base",
     "ux.brain.basicsBody": "Ce que vous vendez, où et à qui.",
     "ux.brain.audience": "Public cible",

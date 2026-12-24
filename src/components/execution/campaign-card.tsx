@@ -38,6 +38,7 @@ export function CampaignCard({
         .map(([code, total]) => currency(total.committed, code))
         .join(" · ") || currency(0)
     : t("ch.unavailable");
+  const hasReserved = !!money && Object.values(money.byCurrency).some((x) => x.committed > 0);
   return (
     <article className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-5">
       <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
@@ -62,23 +63,26 @@ export function CampaignCard({
           {item.title}
         </Button>
       </h2>
-      <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
-        {item.objective.trim() || t("ch.noObjective")}
-      </p>
-      <dl className="mt-4 space-y-2 text-sm">
-        <div>
-          <dt className="text-xs text-muted-foreground">{t("ch.audience")}</dt>
-          <dd className="mt-1 line-clamp-2 break-words">
-            {item.audience.trim() || t("ch.noAudience")}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-xs text-muted-foreground">{t("ch.channels")}</dt>
-          <dd className="mt-1 break-words">
-            {item.channels.length ? item.channels.join(" · ") : t("ch.noChannels")}
-          </dd>
-        </div>
-      </dl>
+      {/* Beginners see what is filled in; empty fields are completed inside the campaign. */}
+      {item.objective.trim() && (
+        <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{item.objective.trim()}</p>
+      )}
+      {(item.audience.trim() || item.channels.length > 0) && (
+        <dl className="mt-4 space-y-2 text-sm">
+          {item.audience.trim() && (
+            <div>
+              <dt className="text-xs text-muted-foreground">{t("ch.audience")}</dt>
+              <dd className="mt-1 line-clamp-2 break-words">{item.audience.trim()}</dd>
+            </div>
+          )}
+          {item.channels.length > 0 && (
+            <div>
+              <dt className="text-xs text-muted-foreground">{t("ch.channels")}</dt>
+              <dd className="mt-1 break-words">{item.channels.join(" · ")}</dd>
+            </div>
+          )}
+        </dl>
+      )}
       <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
         <div>
           <dt className="text-xs text-muted-foreground">{t("ch.budget")}</dt>
@@ -87,43 +91,48 @@ export function CampaignCard({
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-muted-foreground">{t("ch.available")}</dt>
-          <dd className="mt-1 font-medium">
-            {money?.remaining === null
-              ? t("ch.noBudget")
-              : money
-                ? currency(money.remaining ?? 0)
-                : t("ch.unavailable")}
-          </dd>
-        </div>
-        <div>
           <dt className="text-xs text-muted-foreground">{t("ch.spent")}</dt>
-          <dd className="mt-1 break-words">{actual}</dd>
+          <dd className="mt-1 break-words font-medium">{actual}</dd>
         </div>
-        <div>
-          <dt className="text-xs text-muted-foreground">{t("ch.reserved")}</dt>
-          <dd className="mt-1 break-words">{reserved}</dd>
-        </div>
-      </dl>
-      <div className="mt-5 border-t border-border pt-4 text-sm">
-        <p className="font-medium">{campaign.primary_kpi || t("ch.noKpi")}</p>
-        <p className="mt-1 text-muted-foreground">
-          {campaign.kpi_actual === null || campaign.kpi_actual === undefined
-            ? t("ch.noResult")
-            : `${t("ch.result")}: ${campaign.kpi_actual} ${campaign.kpi_unit ?? ""}`}
-        </p>
-        {campaign.kpi_target !== null && campaign.kpi_target !== undefined && (
-          <p className="mt-1 text-xs text-muted-foreground">
-            {t("ch.target", { n: campaign.kpi_target })}
-          </p>
+        {hasReserved && (
+          <>
+            <div>
+              <dt className="text-xs text-muted-foreground">{t("ch.available")}</dt>
+              <dd className="mt-1">
+                {money?.remaining === null ? t("ch.noBudget") : currency(money?.remaining ?? 0)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">{t("ch.reserved")}</dt>
+              <dd className="mt-1 break-words">{reserved}</dd>
+            </div>
+          </>
         )}
-      </div>
-      <p className="mt-4 text-xs text-muted-foreground">
-        {progress === null ? t("ch.noProgress") : `${t("ch.progress")}: ${progress}%`}
-      </p>
+      </dl>
+      {campaign.primary_kpi && (
+        <div className="mt-5 border-t border-border pt-4 text-sm">
+          <p className="font-medium">{campaign.primary_kpi}</p>
+          <p className="mt-1 text-muted-foreground">
+            {campaign.kpi_actual === null || campaign.kpi_actual === undefined
+              ? t("ch.noResult")
+              : `${t("ch.result")}: ${campaign.kpi_actual} ${campaign.kpi_unit ?? ""}`}
+          </p>
+          {campaign.kpi_target !== null && campaign.kpi_target !== undefined && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("ch.target", { n: campaign.kpi_target })}
+            </p>
+          )}
+        </div>
+      )}
+      {progress !== null && (
+        <p className="mt-4 text-xs text-muted-foreground">
+          {t("ch.progress")}: {progress}%
+        </p>
+      )}
+      <div className="min-h-5 flex-1" />
       <Button
         variant="outline"
-        className="mt-5 h-auto min-h-11 justify-between whitespace-normal text-left"
+        className="h-auto min-h-11 justify-between whitespace-normal text-left"
         onClick={onOpen}
       >
         {item.status === "awaiting_approval" ? t("ch.review") : t("ch.open")}

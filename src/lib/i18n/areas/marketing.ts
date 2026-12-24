@@ -529,7 +529,7 @@ export const marketing = defineArea("marketing", {
   nl: {
     "marketing.bridge.title": "Campagnecontent voorbereiden",
     "marketing.bridge.description":
-      "Controleer de campagnebriefing voordat je een nieuw contentconcept maakt. Deze stap gebruikt geen AI-tegoed.",
+      "Controleer de campagnebriefing voordat je een nieuw contentconcept maakt. Deze stap gebruikt geen AI-credits.",
     "marketing.bridge.proposal": "Campagnevoorstel · planning, geen bevestigde bedrijfsfeiten",
     "marketing.bridge.brief": "Aanpasbare campagnebriefing",
     "marketing.bridge.unapproved":
@@ -675,7 +675,7 @@ export const marketing = defineArea("marketing", {
     "marketing.seo.check": "Website controleren",
     "marketing.seo.memberNeeded": "Je hebt ledentoegang nodig om een controle te starten.",
     "marketing.seo.reads":
-      "Leest tot 15 publieke pagina's, robots.txt en de sitemap. Er wordt geen AI-tegoed gebruikt.",
+      "Leest tot 15 publieke pagina's, robots.txt en de sitemap. Er worden geen AI-credits gebruikt.",
     "marketing.seo.none": "Nog geen websitecontroles.",
     "marketing.seo.historyFailed": "Eerdere websitecontroles konden niet worden geladen.",
     "marketing.seo.taskFound": "Gevonden door de websitecontrole van {date}.",
@@ -931,13 +931,13 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.len.medium": "Gemiddeld",
     "marketing.cs.len.long": "Lang",
     "marketing.cs.objNeeded": "Beschrijf eerst het doel.",
-    "marketing.cs.draftReady": "Concept klaar · {n} AI-tegoed",
+    "marketing.cs.draftReady": "Concept klaar · {n} AI-credits",
     "marketing.cs.unconfirmed":
       "Het verzoek kon niet bevestigd worden. Kijk bij de bewaarde verzoeken voor je opnieuw probeert.",
     "marketing.cs.draftAi": "Opstellen met AI",
     "marketing.cs.close": "Sluiten",
     "marketing.cs.draftIntro":
-      "Gebruikt het kanaal, schrijfprofiel en de campagne van dit item en je bevestigde bedrijfsfeiten. Schrijfvoorbeelden worden alleen gebruikt als je ze toestond. Eén concept gebruikt AI-tegoed.",
+      "Gebruikt het kanaal, schrijfprofiel en de campagne van dit item en je bevestigde bedrijfsfeiten. Schrijfvoorbeelden worden alleen gebruikt als je ze toestond. Eén concept gebruikt AI-credits.",
     "marketing.cs.contentType": "Soort content",
     "marketing.cs.length": "Lengte",
     "marketing.cs.audience": "Doelgroep",
@@ -967,13 +967,13 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.cl.needs_review": "Na te kijken",
     "marketing.cs.chooseCheck": "Kies minstens één controle.",
     "marketing.cs.writeBeforeReview": "Schrijf iets voordat je een controle vraagt.",
-    "marketing.cs.reviewReady": "Controle klaar · {n} AI-tegoed",
+    "marketing.cs.reviewReady": "Controle klaar · {n} AI-credits",
     "marketing.cs.notMatch":
       "Voorstellen die niet meer bij de concepttekst passen en niet toegepast werden: {n}.",
     "marketing.cs.applied": "Toegepast op het werkconcept. Bewaar een versie om het te houden.",
     "marketing.cs.qualityReview": "Kwaliteitscontrole",
     "marketing.cs.reviewIntro":
-      "Kies alleen de controles die je nodig hebt — één controle gebruikt AI-tegoed. Scores zijn redactionele oordelen van de AI, geen objectieve metingen. Feiten tellen alleen als geverifieerd als ze overeenkomen met je bevestigde bedrijfsfeiten.",
+      "Kies alleen de controles die je nodig hebt — één controle gebruikt AI-credits. Scores zijn redactionele oordelen van de AI, geen objectieve metingen. Feiten tellen alleen als geverifieerd als ze overeenkomen met je bevestigde bedrijfsfeiten.",
     "marketing.cs.dim.factual": "Feitelijke juistheid",
     "marketing.cs.dimm.factual":
       "Of beweringen gestaafd zijn door je bevestigde bedrijfsfeiten; niet onderbouwde of tegenstrijdige beweringen worden gemarkeerd.",
@@ -1032,13 +1032,13 @@ export const marketing = defineArea("marketing", {
     "marketing.cs.act.readability": "Leesbaarheid",
     "marketing.cs.act.grammar": "Grammatica",
     "marketing.cs.pickChannel": "Kies minstens één kanaal.",
-    "marketing.cs.versionsReady": "Versies klaar: {n} · {c} AI-tegoed",
+    "marketing.cs.versionsReady": "Versies klaar: {n} · {c} AI-credits",
     "marketing.cs.pieceFailed": "Kon het stuk niet maken.",
     "marketing.cs.pieceAdded": "Nieuw concept voor {ch} toegevoegd aan de bibliotheek",
     "marketing.cs.repurpose": "Hergebruiken",
     "marketing.cs.repurposeTitle": "Hergebruiken voor andere kanalen",
     "marketing.cs.repurposeIntro":
-      "Past het huidige concept aan per kanaal en behoudt de feiten. Eén verzoek gebruikt AI-tegoed. Nieuwe stukken starten als concept zonder goedkeuring.",
+      "Past het huidige concept aan per kanaal en behoudt de feiten. Eén verzoek gebruikt AI-credits. Nieuwe stukken starten als concept zonder goedkeuring.",
     "marketing.cs.adapting": "Aanpassen…",
     "marketing.cs.createVersions": "Versies maken",
     "marketing.cs.added": "Toegevoegd",

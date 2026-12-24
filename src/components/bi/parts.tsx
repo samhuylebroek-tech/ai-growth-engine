@@ -90,7 +90,10 @@ export function Figure({
   note?: string | undefined;
 }) {
   return (
-    <div className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-3">
+    <div
+      data-empty={value === null}
+      className="flex min-w-0 flex-col rounded-lg border border-border bg-card p-3"
+    >
       <div className="flex items-start justify-between gap-2">
         <span className="text-2xs font-medium text-muted-foreground">{label}</span>
         {value !== null && <ClassBadge cls={cls ?? null} />}
@@ -133,9 +136,19 @@ export function FilterBar({
   ].sort();
   const plans = data.plans.filter((p) => p.status === "approved" || p.status === "superseded");
   const set = (k: keyof Filters, v: string) => onChange({ ...filters, [k]: v === "" ? null : v });
+  // The period is the one filter a beginner needs; the rest opens on request or when already in use.
+  const [more, setMore] = useState(
+    () =>
+      !!(filters.unit || filters.plan || filters.campaign || filters.channel) ||
+      (!!model && model !== "last_touch"),
+  );
   return (
     <div
-      className="grid gap-2 rounded-lg border border-border bg-card p-3 sm:grid-cols-3 lg:grid-cols-6"
+      className={cn(
+        "grid items-end gap-2 rounded-lg border border-border bg-card p-3",
+        more ? "sm:grid-cols-3 lg:grid-cols-6" : "grid-cols-[minmax(0,1fr)_auto] sm:max-w-md",
+        !more && "[&>label:not(:first-child)]:hidden",
+      )}
       role="group"
       aria-label={t("bi.filters")}
     >
@@ -227,6 +240,14 @@ export function FilterBar({
           </select>
         </label>
       )}
+      <button
+        type="button"
+        aria-expanded={more}
+        onClick={() => setMore((v) => !v)}
+        className="inline-flex min-h-11 items-center rounded-md px-2 text-xs font-medium text-primary hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {t(more ? "bi.f.less" : "bi.f.more")}
+      </button>
     </div>
   );
 }
@@ -274,7 +295,7 @@ export function Section({
               title
             )}
           </h2>
-          {intro && (
+          {intro && open && (
             <p className={cn("mt-0.5 max-w-3xl text-xs text-muted-foreground", foldable && "pl-6")}>
               {intro}
             </p>

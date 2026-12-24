@@ -223,7 +223,7 @@ export const home = defineArea("home", {
     "home.factsAvailable": "Bevestigde feiten beschikbaar voor een nieuwe analyse: {n}.",
     "home.confirmKnowledge":
       "Bevestig bedrijfskennis zodat aanbevelingen een betrouwbare basis hebben.",
-    "home.explore": "Bedrijfskennis bekijken",
+    "home.explore": "Bedrijfsbrein bekijken",
     "home.u.eyebrow": "Gepland, niet voorgesteld",
     "home.failedRuns": "Vragen aan Nova die niet gelukt zijn: {n}",
     "home.failedRunsBody": "Bekijk wat er misging voordat je het opnieuw probeert.",
@@ -348,9 +348,9 @@ export const home = defineArea("home", {
     "home.tiles.k.aiRuns": "AI-opdrachten",
     "home.tiles.d.aiRuns":
       "AI-opdrachten gestart in deze werkruimte deze maand, ongeacht de uitkomst.",
-    "home.tiles.k.aiCredits": "Gebruikt AI-tegoed",
+    "home.tiles.k.aiCredits": "Gebruikte AI-credits",
     "home.tiles.d.aiCredits":
-      "Tegoed aangerekend voor de AI-opdrachten van deze maand in deze werkruimte.",
+      "Credits aangerekend voor de AI-opdrachten van deze maand in deze werkruimte.",
     "home.tiles.show": "Bedrijfscijfers tonen",
   },
   fr: {

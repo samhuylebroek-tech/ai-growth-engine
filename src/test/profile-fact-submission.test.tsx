@@ -67,6 +67,8 @@ describe("business fact submission", () => {
     );
     const Component = Route.options.component!;
     render(<Component />);
+    // Facts sit behind the details disclosure for beginners.
+    fireEvent.click(screen.getByRole("button", { name: "ux.brain.details" }));
 
     fireEvent.change(screen.getByLabelText("account.profile.topicLabel"), {
       target: { value: "Average order value" },
@@ -91,6 +93,8 @@ describe("business fact submission", () => {
     db.insert.mockResolvedValue({ error: { message: "failed" } });
     const Component = Route.options.component!;
     render(<Component />);
+    // Facts sit behind the details disclosure for beginners.
+    fireEvent.click(screen.getByRole("button", { name: "ux.brain.details" }));
     fireEvent.change(screen.getByLabelText("account.profile.topicLabel"), {
       target: { value: "Average order value" },
     });
@@ -119,6 +123,8 @@ describe("business fact submission", () => {
     ];
     const Component = Route.options.component!;
     render(<Component />);
+    // Facts sit behind the details disclosure for beginners.
+    fireEvent.click(screen.getByRole("button", { name: "ux.brain.details" }));
     fireEvent.click(screen.getByLabelText("account.profile.editFact"));
     fireEvent.change(screen.getByLabelText("account.profile.editValue"), {
       target: { value: "Corrected wording" },

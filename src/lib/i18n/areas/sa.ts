@@ -213,7 +213,7 @@ export const sa = defineArea("sa", {
     "sa.m.verified_facts": "bevestigde bedrijfsfeiten",
     "sa.m.opportunities": "groeikansen",
     "sa.m.tasks": "taken",
-    "sa.m.metrics": "meetwaarden",
+    "sa.m.metrics": "maatstaven",
     "sa.m.measurements": "recente gemeten resultaten",
     "sa.m.revenue": "geregistreerde omzet in de laatste 30 dagen",
     "sa.m.purchase_costs": "inkoopkosten, dus de brutomarge kan niet berekend worden",

@@ -577,7 +577,7 @@ export const goals = defineArea("goals", {
     "goals.linkSelect": "Een project of campagne koppelen",
     "goals.linkSelectPh": "Een project of campagne koppelen…",
     "goals.status.rejected": "afgewezen",
-    "goals.s.ready": "Strategie klaar · {n} AI-tegoed",
+    "goals.s.ready": "Strategie klaar · {n} AI-credits",
     "goals.s.unconfirmed":
       "Het verzoek kon niet bevestigd worden. Bekijk bewaarde verzoeken voor je het opnieuw probeert.",
     "goals.s.saved": "Strategie bewaard",
@@ -594,7 +594,7 @@ export const goals = defineArea("goals", {
     "goals.s.title": "Groeistrategie",
     "goals.s.close": "Sluiten",
     "goals.s.intro":
-      "Gebruikt dit doel, het budget van deze maand en je bevestigde bedrijfsfeiten. Eén strategie gebruikt AI-tegoed. Het is een voorstel: jij beslist wat je bewaart en omzet naar werk.",
+      "Gebruikt dit doel, het budget van deze maand en je bevestigde bedrijfsfeiten. Eén strategie gebruikt AI-credits. Het is een voorstel: jij beslist wat je bewaart en omzet naar werk.",
     "goals.s.horizon": "Planningshorizon",
     "goals.s.weeks": "{n} weken",
     "goals.s.planning": "Plannen…",
@@ -766,7 +766,7 @@ export const goals = defineArea("goals", {
     "goals.chain.st.off": "Niet ingeschakeld",
     "goals.chain.of": "{n} van {total} klaar",
     "goals.chain.measured":
-      "{n} van {total} meetwaarden hebben een historisch vastgelegd resultaat; niet noodzakelijk voor de huidige periode",
+      "{n} van {total} maatstaven hebben een historisch vastgelegd resultaat; niet noodzakelijk voor de huidige periode",
     "goals.chain.next": "Volgende stap:",
     "goals.chain.n.strategy": "Plan hieronder een strategie voor dit doel.",
     "goals.chain.n.plan":

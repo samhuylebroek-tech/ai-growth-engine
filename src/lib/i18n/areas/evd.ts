@@ -155,7 +155,7 @@ export const evd = defineArea("evd", {
     "evd.type.goal": "Doel",
     "evd.type.initiative": "Initiatief",
     "evd.type.campaign": "Campagne",
-    "evd.type.metric": "Meetwaarde",
+    "evd.type.metric": "Maatstaf",
     "evd.s.linked":
       "Onderbouwd: dit rust op een gegeven van je bedrijf dat je hieronder kunt openen.",
     "evd.s.unconfirmed":

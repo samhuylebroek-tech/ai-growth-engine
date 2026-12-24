@@ -204,11 +204,11 @@ export const sx = defineArea("sx", {
       "Nova en rapporten blijven met twee versies van de waarheid werken.",
     "sx.initiative_outcome_missing.why":
       "Zonder gemeten resultaat weet niemand of dit werk iets heeft opgeleverd.",
-    "sx.initiative_outcome_missing.do": "Leg het resultaat vast of koppel een meetwaarde.",
+    "sx.initiative_outcome_missing.do": "Leg het resultaat vast of koppel een maatstaf.",
     "sx.initiative_outcome_missing.if":
       "Het initiatief blijft ‘klaar’ zonder bewijs dat het geholpen heeft.",
     "sx.goal_metric_conflict.why":
-      "Het doel en zijn meetwaarde tonen verschillende waarden, dus de voortgang is onduidelijk.",
+      "Het doel en zijn maatstaf tonen verschillende waarden, dus de voortgang is onduidelijk.",
     "sx.goal_metric_conflict.do": "Beslis welke waarde klopt en werk het doel of de meting bij.",
     "sx.goal_metric_conflict.if": "Voortgangsrapporten en adviezen kunnen elkaar tegenspreken.",
     "sx.metric_missing_month.why":
@@ -245,7 +245,7 @@ export const sx = defineArea("sx", {
     "sx.metric_ahead.if": "Een kans om sneller te groeien kan gemist worden.",
     "sx.no_measurement.why": "Zonder cijfer om te volgen weet niemand of een doel dichterbij komt.",
     "sx.no_measurement.do":
-      "Voeg per doel één eenvoudige meetwaarde toe, bijvoorbeeld het aantal nieuwe klanten per maand.",
+      "Voeg per doel één eenvoudige maatstaf toe, bijvoorbeeld het aantal nieuwe klanten per maand.",
     "sx.no_measurement.if": "Voortgang blijft een kwestie van mening.",
     "sx.tasks_overdue.why": "Taken over tijd vertragen alles wat ervan afhangt.",
     "sx.tasks_overdue.do": "Rond ze af, geef ze een nieuwe datum of schrap wat niet meer nodig is.",

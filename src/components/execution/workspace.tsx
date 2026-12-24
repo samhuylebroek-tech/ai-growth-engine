@@ -199,7 +199,7 @@ export function ExecutionWorkspace({
   const [channel, setChannel] = useState("all");
   // Tasks open calm: a few everyday filters and one list; the rest waits behind "More filters and views".
   const [advanced, setAdvanced] = useState(false);
-  const simple = kind === "tasks" && !advanced;
+  const simple = kind !== "projects" && !advanced;
   const lifecycle = useCampaignLifecycle(kind === "campaigns");
   const statusList = kind === "campaigns" ? campaignStatusList(lifecycle) : STATUSES[kind];
   const campaignSpend = useQuery({
@@ -372,7 +372,6 @@ export function ExecutionWorkspace({
   return (
     <>
       <PageHeader
-        eyebrow={tx("work.eyebrow", { ws: o.workspace?.name ?? "" })}
         title={tx(`work.kind.${kind}`)}
         description={tx(PURPOSE[kind])}
         actions={
@@ -418,7 +417,9 @@ export function ExecutionWorkspace({
                   ]),
             ]
           : kind === "campaigns"
-            ? CAMPAIGN_FILTERS
+            ? simple
+              ? (["all", "active", "preparing", "awaiting"] as const)
+              : CAMPAIGN_FILTERS
             : ["all", "today", "upcoming", "overdue"]
         ).map((f) => (
           <Button
@@ -451,7 +452,7 @@ export function ExecutionWorkspace({
                             : lbl(f)}
           </Button>
         ))}
-        {kind === "tasks" && (
+        {kind !== "projects" && (
           <Button
             variant="link"
             size="sm"
@@ -460,11 +461,20 @@ export function ExecutionWorkspace({
             onClick={() => {
               setAdvanced(!advanced);
               if (advanced) {
-                setView("list");
+                setView(kind === "campaigns" ? "cards" : "list");
                 setSearch("");
                 setStatus("all");
                 setPriority("all");
-                if (!["mine", "all", "today", "overdue"].includes(filter)) setFilter("all");
+                setGoal("all");
+                setChannel("all");
+                if (
+                  !(
+                    kind === "campaigns"
+                      ? ["all", "active", "preparing", "awaiting"]
+                      : ["mine", "all", "today", "overdue"]
+                  ).includes(filter)
+                )
+                  setFilter("all");
               }
             }}
           >
@@ -666,7 +676,7 @@ export function ExecutionWorkspace({
                   </div>
                   <span
                     className={cn(
-                      "text-xs capitalize",
+                      "text-xs",
                       due(x) &&
                         String(due(x)) < today &&
                         !["done", "completed", "cancelled"].includes(x.status)
@@ -706,7 +716,7 @@ export function ExecutionWorkspace({
               ))}
             </div>
           )}
-          {(view === "list" || view === "cards") && (
+          {(view === "list" || view === "cards") && paged.pages > 1 && (
             <div className="my-4 flex items-center justify-between gap-3">
               <p className="text-xs text-muted-foreground">
                 {tx("work.paging", { n: paged.total, p: paged.page, of: paged.pages })}

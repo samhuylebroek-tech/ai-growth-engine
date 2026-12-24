@@ -24,7 +24,7 @@ export const kp = defineArea("kp", {
     "kp.stale": "The latest result is {n} days old.",
   },
   nl: {
-    "kp.observed": "Gekoppelde meetwaarde: {b} ({bp}) vooraf, {a} ({ap}) achteraf — {o}",
+    "kp.observed": "Gekoppelde maatstaf: {b} ({bp}) vooraf, {a} ({ap}) achteraf — {o}",
     "kp.confLow":
       "laag vertrouwen: één vergelijkbaar paar, of een verandering binnen de eerdere normale schommeling ({f}%).",
     "kp.confMedium":

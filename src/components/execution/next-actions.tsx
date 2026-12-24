@@ -113,7 +113,7 @@ export function NextActions({
         {t("orch.nbaTitle")}
       </h2>
       <ol className="mt-2 grid gap-1.5">
-        {actions.map((a) => (
+        {actions.slice(0, 3).map((a) => (
           <li
             key={a.task.id}
             className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border p-2"

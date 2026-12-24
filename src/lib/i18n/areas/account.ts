@@ -76,11 +76,11 @@ export const account = defineArea("account", {
     "account.profile.correctionNote":
       "Saving adds a new correction for review. It does not overwrite the original fact or its source.",
     "account.profile.deleted": "Fact deleted",
-    "account.profile.title": "Business knowledge",
+    "account.profile.title": "Company brain",
     "account.workspace": "Workspace",
     "account.profile.edit": "Edit profile",
     "account.profile.loading": "Loading business knowledge…",
-    "account.profile.failed": "Business knowledge could not load.",
+    "account.profile.failed": "Company brain could not load.",
     "account.profile.hint":
       "Profile entries · confirm the sourced facts below before using them as trusted AI context.",
     "account.profile.currency": "Reporting currency",
@@ -304,11 +304,11 @@ export const account = defineArea("account", {
     "account.profile.correctionNote":
       "Bewaren voegt een nieuwe correctie toe voor beoordeling. Het oorspronkelijke feit en de bron worden niet overschreven.",
     "account.profile.deleted": "Feit verwijderd",
-    "account.profile.title": "Bedrijfskennis",
+    "account.profile.title": "Bedrijfsbrein",
     "account.workspace": "Werkruimte",
     "account.profile.edit": "Profiel bewerken",
-    "account.profile.loading": "Bedrijfskennis laden…",
-    "account.profile.failed": "Bedrijfskennis kon niet worden geladen.",
+    "account.profile.loading": "Bedrijfsbrein laden…",
+    "account.profile.failed": "Bedrijfsbrein kon niet worden geladen.",
     "account.profile.hint":
       "Profielgegevens · bevestig de onderstaande feiten uit bronnen voordat je ze als betrouwbare AI-context gebruikt.",
     "account.profile.currency": "Rapportagevaluta",
@@ -538,7 +538,7 @@ export const account = defineArea("account", {
     "account.profile.correctionNote":
       "L’enregistrement ajoute une correction à réviser. Le fait d’origine et sa source ne sont pas écrasés.",
     "account.profile.deleted": "Fait supprimé",
-    "account.profile.title": "Connaissances sur l’entreprise",
+    "account.profile.title": "Cerveau de l’entreprise",
     "account.workspace": "Espace de travail",
     "account.profile.edit": "Modifier le profil",
     "account.profile.loading": "Chargement des connaissances sur l’entreprise…",

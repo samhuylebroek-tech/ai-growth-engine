@@ -141,7 +141,7 @@ export const ci = defineArea("ci", {
   nl: {
     "ci.title": "Campagnediagnose",
     "ci.intro":
-      "Opgebouwd uit wat voor deze campagne geregistreerd is: uitgaven, gekoppelde meetwaarden, toegewezen omzet en taken. Ontbrekende cijfers worden als ontbrekend getoond, nooit als nul. Er worden geen credits gebruikt.",
+      "Opgebouwd uit wat voor deze campagne geregistreerd is: uitgaven, gekoppelde maatstaven, toegewezen omzet en taken. Ontbrekende cijfers worden als ontbrekend getoond, nooit als nul. Er worden geen credits gebruikt.",
     "ci.loading": "Campagnecijfers worden gelezen…",
     "ci.failed":
       "De diagnose kon niet opgebouwd worden omdat een vereiste lezing mislukte. Er wordt niets onvolledigs getoond.",
@@ -168,7 +168,7 @@ export const ci = defineArea("ci", {
     "ci.guide": "Deze verbetering voorbereiden met Nova",
     "ci.selectedCampaigns": "andere vastgelegde campagnes",
     "ci.guidePrompt":
-      "Beoordeel deze voorgestelde verbetering voor de expliciet geselecteerde campagne: {action} De regel signaleerde: {problem}. Lees de huidige gegevens opnieuw; behandel deze suggestie niet als geverifieerd bewijs of een bevestigde oorzaak. Adviseer één praktische volgende stap, benoem de specialist en benodigde interne voorbereiding, leg ontbrekende informatie, kosten en rechten uit en bepaal welke vastgelegde meetwaarde en vergelijkbare periode de voortgang moeten meten. Zeg het als de huidige gegevens de suggestie niet meer ondersteunen. Bereid alleen een voorstel voor; keur niets goed, publiceer, verstuur, besteed of voer niets uit.",
+      "Beoordeel deze voorgestelde verbetering voor de expliciet geselecteerde campagne: {action} De regel signaleerde: {problem}. Lees de huidige gegevens opnieuw; behandel deze suggestie niet als geverifieerd bewijs of een bevestigde oorzaak. Adviseer één praktische volgende stap, benoem de specialist en benodigde interne voorbereiding, leg ontbrekende informatie, kosten en rechten uit en bepaal welke vastgelegde maatstaf en vergelijkbare periode de voortgang moeten meten. Zeg het als de huidige gegevens de suggestie niet meer ondersteunen. Bereid alleen een voorstel voor; keur niets goed, publiceer, verstuur, besteed of voer niets uit.",
     "ci.attributionNote":
       "Omzet wordt lineair verdeeld over vastgelegde contactmomenten. Die verdeling bewijst niet dat de campagne de verkoop veroorzaakte. Uitgaven en toegewezen omzet zijn totalen over de hele looptijd; kosten per lead/acquisitie gebruiken alleen hun gemeten periodes. ROI op omzet is geen winst.",
     "ci.m.ambiguous_metric":
@@ -196,12 +196,12 @@ export const ci = defineArea("ci", {
     "ci.s.campaign": "campagnegegevens",
     "ci.s.tasks": "campagnetaken",
     "ci.s.spend_ledger": "uitgavenregister",
-    "ci.s.metric": "ingevoerde of geïmporteerde meetwaarden",
+    "ci.s.metric": "ingevoerde of geïmporteerde maatstaven",
     "ci.s.attribution": "vastgelegde omzet, gelijk verdeeld over de contacten vóór de verkoop",
     "ci.s.computed": "berekend",
     "ci.m.no_budget": "geen budget ingesteld",
     "ci.m.no_ledger": "uitgavenregistratie niet beschikbaar",
-    "ci.m.no_metric": "geen meetwaarde gekoppeld aan deze campagne",
+    "ci.m.no_metric": "geen maatstaf gekoppeld aan deze campagne",
     "ci.m.no_actuals": "nog geen gemeten resultaat",
     "ci.m.no_spend": "geen uitgaven geregistreerd",
     "ci.m.zero_base": "kan niet delen door nul",
@@ -230,7 +230,7 @@ export const ci = defineArea("ci", {
     "ci.p.overlap": "Overlapt met {list} (zelfde kanaal, zelfde periode)",
     "ci.advice": "Voorgestelde verbeteringen",
     "ci.a.define_kpis":
-      "Bepaal de KPI's voor deze campagne (bijvoorbeeld leads en conversies) en koppel ze als meetwaarden.",
+      "Bepaal de KPI's voor deze campagne (bijvoorbeeld leads en conversies) en koppel ze als maatstaven.",
     "ci.a.measure_results":
       "Registreer de resultaten van de campagne tot nu toe, of koppel een bron die ze rapporteert.",
     "ci.a.improve_conversion":

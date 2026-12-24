@@ -205,7 +205,7 @@ export const ev = defineArea("ev", {
     "ev.rec.unattributed":
       "{share}% van de geregistreerde {currency}-omzet heeft geen vastgelegd contactmoment",
     "ev.rec.experiment": "{title}: variant {variant} tegenover controle {control} (gecontroleerd)",
-    "ev.rec.goalNoMetric": "Doel ‘{goal}’ heeft geen meetwaarde, dus de voortgang is niet te meten",
+    "ev.rec.goalNoMetric": "Doel ‘{goal}’ heeft geen maatstaf, dus de voortgang is niet te meten",
     "ev.fr.current": "Actueel",
     "ev.fr.updated": "Recent bijgewerkt",
     "ev.fr.outdated": "Verouderd",

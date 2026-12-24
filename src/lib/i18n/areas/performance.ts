@@ -9,7 +9,7 @@ export const performance = defineArea("performance", {
     "performance.title": "KPIs & targets",
     "performance.allMetrics": "← All metrics",
     "performance.intro":
-      "Define the numbers that matter, then record plans, estimates and results per month. Values here are entered by your team; no analytics, ad or payment source is connected, so nothing is marked as verified. Corrections never overwrite history.",
+      "Pick the numbers that matter and enter your plan and result each month. Your team enters them, so nothing counts as verified.",
     "performance.onTrack": "On track",
     "performance.behind": "Behind plan",
     "performance.waiting": "Waiting for a result",
@@ -198,10 +198,10 @@ export const performance = defineArea("performance", {
     "performance.loading": "Laden…",
     "performance.chooseWs": "Kies een werkruimte om resultaten te volgen.",
     "performance.chooseWsShort": "Kies een werkruimte.",
-    "performance.title": "KPI's & doelwaarden",
+    "performance.title": "Maatstaven & doelwaarden",
     "performance.allMetrics": "← Alle maatstaven",
     "performance.intro":
-      "Bepaal de cijfers die ertoe doen en registreer per maand plannen, ramingen en resultaten. Je team vult deze waarden zelf in; er is geen analyse-, advertentie- of betaalbron gekoppeld, dus niets wordt als geverifieerd gemarkeerd. Correcties overschrijven nooit de geschiedenis.",
+      "Kies de cijfers die ertoe doen en vul per maand je plan en je resultaat in. Je team vult ze zelf in, dus niets geldt als geverifieerd.",
     "performance.onTrack": "Op schema",
     "performance.behind": "Achter op plan",
     "performance.waiting": "Wacht op een resultaat",
@@ -397,7 +397,7 @@ export const performance = defineArea("performance", {
     "performance.title": "KPI & objectifs",
     "performance.allMetrics": "← Tous les indicateurs",
     "performance.intro":
-      "Définissez les chiffres qui comptent, puis enregistrez chaque mois plans, estimations et résultats. Ces valeurs sont saisies par votre équipe ; aucune source d’analyse, de publicité ou de paiement n’est connectée, donc rien n’est marqué comme vérifié. Les corrections n’écrasent jamais l’historique.",
+      "Choisissez les chiffres qui comptent et saisissez chaque mois votre plan et votre résultat. Votre équipe les saisit, donc rien n’est considéré comme vérifié.",
     "performance.onTrack": "Dans les temps",
     "performance.behind": "En retard sur le plan",
     "performance.waiting": "En attente d’un résultat",

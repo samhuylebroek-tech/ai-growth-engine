@@ -74,10 +74,13 @@ export function BrainMap({
   profile,
   facts,
   complete,
+  onFacts,
 }: {
   profile: ProfileLike | null | undefined;
   facts: readonly FactRow[];
   complete: boolean;
+  /** Opens the full fact list when it sits behind a disclosure. */
+  onFacts?: () => void;
 }) {
   const { t } = useI18n();
   const o = useOrg();
@@ -92,18 +95,9 @@ export function BrainMap({
   const progress = brainProgress(sections);
   const pct = Math.round((progress.known / progress.total) * 100);
   return (
-    <section
-      aria-labelledby="brain-title"
-      className="mb-8 rounded-2xl border border-border bg-card p-5 md:p-6"
-    >
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-        <div className="min-w-0">
-          <h2 id="brain-title" className="font-display text-lg font-semibold">
-            {t("ux.brain.title")}
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("ux.brain.intro")}</p>
-        </div>
-        <div className="min-w-48">
+    <section aria-label={t("ux.brain.title")} className="mb-6">
+      <div>
+        <div className="max-w-sm">
           <p className="text-sm font-medium">
             {t("ux.brain.progress", { k: progress.known, n: progress.total })}
           </p>
@@ -119,7 +113,6 @@ export function BrainMap({
           </div>
         </div>
       </div>
-      <p className="mt-4 text-xs text-muted-foreground">{t("ux.brain.legend")}</p>
       <ul className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {sections.map((s) => {
           const d = DEST[s.key];
@@ -141,25 +134,36 @@ export function BrainMap({
               <span className="text-xs text-muted-foreground">
                 {t(`ux.brain.s.${s.key}Body` as MessageKey)}
               </span>
-              <span className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-1 text-xs text-muted-foreground">
-                <span>{t("ux.brain.prov.confirmed", { n: s.provenance.confirmed })}</span>
-                <span>{t("ux.brain.prov.external", { n: s.provenance.external })}</span>
-                <span>{t("ux.brain.prov.ai", { n: s.provenance.ai })}</span>
-                {s.records > 0 && <span>{t("ux.brain.records", { n: s.records })}</span>}
-              </span>
-              <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary">
+              {(s.provenance.confirmed > 0 || s.provenance.external + s.provenance.ai > 0) && (
+                <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                  {s.provenance.confirmed > 0 && (
+                    <span>{t("ux.brain.prov.confirmed", { n: s.provenance.confirmed })}</span>
+                  )}
+                  {s.provenance.external + s.provenance.ai > 0 && (
+                    <span>
+                      {t("ux.brain.toCheck", { n: s.provenance.external + s.provenance.ai })}
+                    </span>
+                  )}
+                </span>
+              )}
+              <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-primary">
                 {t(d.to === null || s.state === "known" ? "ux.brain.fix" : "ux.brain.add")}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </span>
             </>
           );
           const cls =
-            "flex h-full flex-col gap-2 rounded-xl border border-border bg-background p-4 transition-colors";
+            "flex h-full min-h-28 flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors";
           return (
             <li key={s.key}>
               {d.to === null ? (
                 <a
                   href="#facts"
+                  onClick={(e) => {
+                    if (!onFacts) return;
+                    e.preventDefault();
+                    onFacts();
+                  }}
                   className={cn(
                     cls,
                     "hover:border-primary/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",

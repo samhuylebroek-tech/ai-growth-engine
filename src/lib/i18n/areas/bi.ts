@@ -4,10 +4,10 @@ import { defineArea } from "../define";
 export const bi = defineArea("bi", {
   en: {
     "bi.hub.overview": "Overview",
-    "bi.hub.economics": "Profit & acquisition costs",
-    "bi.hub.metrics": "Marketing metrics",
-    "bi.hub.revenue": "Sales & attribution",
-    "bi.hub.costs": "Budget & spending",
+    "bi.hub.economics": "Profit",
+    "bi.hub.metrics": "Metrics",
+    "bi.hub.revenue": "Sales",
+    "bi.hub.costs": "Budget",
     "bi.hub.experiments": "Experiments",
     "bi.hub.reports": "Reports",
     "bi.hub.unitScope":
@@ -24,15 +24,21 @@ export const bi = defineArea("bi", {
     "bi.cancel": "Cancel",
     "bi.choose": "Choose…",
     "bi.filters": "Filters",
+    "bi.f.less": "Fewer filters",
+    "bi.f.more": "More filters",
     "bi.scopeNote":
       "Filters narrow attributed revenue, tracked metrics, budget and AI work. Total business revenue is only narrowed by brand or unit, because a sale belongs to the whole business.",
     "bi.noRevenueYet":
-      "No revenue is recorded yet. Record sales or connect a payment source to see revenue and attribution.",
-    "bi.openRevenue": "Open revenue & attribution",
+      "Connect a source or record your first sale. Then you will see here what your marketing delivers.",
+    "bi.openRevenue": "Record a sale",
+    "bi.fig.hideEmpty": "Hide what is missing",
+    "bi.fig.showEmpty": "Also show what is missing ({n})",
+    "bi.start.connect": "Connect your tools",
+    "bi.start.title": "No figures yet",
     "bi.openPerformance": "Track metrics",
-    "bi.page.business.title": "Business performance",
+    "bi.page.business.title": "Results",
     "bi.page.business.desc":
-      "Revenue, attribution, growth indicators, comparisons and the next best growth actions. Every figure shows its source, period and how reliable it is.",
+      "What your marketing delivers. Every figure shows where it comes from.",
     "bi.page.revenue.title": "Revenue & attribution",
     "bi.page.revenue.desc":
       "Record sales, refunds and corrections, link them to the campaigns and channels that preceded them, and compare attribution models without counting anything twice.",
@@ -77,9 +83,9 @@ export const bi = defineArea("bi", {
     "bi.model.direct": "Directly verified",
     "bi.modelHelp.direct":
       "Only touches the source system linked to the transaction count. Without such a link a sale stays unattributed.",
-    "bi.exec.title": "Executive overview",
+    "bi.exec.title": "Your figures",
     "bi.exec.intro":
-      "Each figure shows its source, period and data class. Currencies are never added together; estimates and pipeline are never counted as revenue.",
+      "Estimates and open deals never count as revenue. Currencies are never added together.",
     "bi.fig.revenueImported": "Revenue from connected sources",
     "bi.fig.revenueManual": "Revenue entered by the team",
     "bi.fig.revenueRecorded": "Recorded revenue (net)",
@@ -191,9 +197,12 @@ export const bi = defineArea("bi", {
     "bi.modelTag.licensing": "licensing",
     "bi.modelTag.transactions": "transactions",
     "bi.modelTag.events": "events",
-    "bi.actions.title": "Next best growth actions",
-    "bi.actions.intro":
+    "bi.actions.title": "What to do next",
+    "bi.actions.score": "Score {s}",
+    "bi.actions.howTitle": "How is this ranked?",
+    "bi.actions.how":
       "Ranked by a visible weighted score: value 30%, importance 20%, urgency 20%, confidence 15%, feasibility 15%, minus risk 10%. Budget, credits, workload and approvals lower feasibility.",
+    "bi.actions.intro": "Ordered by value, urgency and feasibility.",
     "bi.actions.none":
       "No growth actions right now: nothing in the recorded data needs attention, and there are no open proposals, experiments or opportunities.",
     "bi.actions.why":
@@ -664,10 +673,10 @@ export const bi = defineArea("bi", {
   },
   nl: {
     "bi.hub.overview": "Overzicht",
-    "bi.hub.economics": "Winst & acquisitiekosten",
-    "bi.hub.metrics": "Marketingmetingen",
-    "bi.hub.revenue": "Verkopen & toewijzing",
-    "bi.hub.costs": "Budget & uitgaven",
+    "bi.hub.economics": "Winst",
+    "bi.hub.metrics": "Maatstaven",
+    "bi.hub.revenue": "Verkopen",
+    "bi.hub.costs": "Budget",
     "bi.hub.experiments": "Experimenten",
     "bi.hub.reports": "Rapporten",
     "bi.hub.unitScope":
@@ -684,15 +693,21 @@ export const bi = defineArea("bi", {
     "bi.cancel": "Annuleren",
     "bi.choose": "Kies…",
     "bi.filters": "Filters",
+    "bi.f.less": "Minder filters",
+    "bi.f.more": "Meer filters",
     "bi.scopeNote":
-      "Filters beperken toegewezen omzet, gevolgde meetwaarden, budget en AI-werk. De totale omzet wordt alleen per merk of eenheid beperkt, omdat een verkoop bij het hele bedrijf hoort.",
+      "Filters beperken toegewezen omzet, gevolgde maatstaven, budget en AI-werk. De totale omzet wordt alleen per merk of eenheid beperkt, omdat een verkoop bij het hele bedrijf hoort.",
     "bi.noRevenueYet":
-      "Er is nog geen omzet geregistreerd. Registreer verkopen of koppel een betaalbron om omzet en toewijzing te zien.",
-    "bi.openRevenue": "Open omzet & toewijzing",
-    "bi.openPerformance": "Meetwaarden bijhouden",
-    "bi.page.business.title": "Bedrijfsprestaties",
+      "Koppel een bron of noteer je eerste verkoop. Daarna zie je hier wat je marketing oplevert.",
+    "bi.openRevenue": "Verkoop noteren",
+    "bi.fig.hideEmpty": "Verberg wat ontbreekt",
+    "bi.fig.showEmpty": "Toon ook wat nog ontbreekt ({n})",
+    "bi.start.connect": "Je tools koppelen",
+    "bi.start.title": "Nog geen cijfers",
+    "bi.openPerformance": "Maatstaven bijhouden",
+    "bi.page.business.title": "Resultaten",
     "bi.page.business.desc":
-      "Omzet, toewijzing, groei-indicatoren, vergelijkingen en de beste volgende groeiacties. Elk cijfer toont zijn bron, periode en betrouwbaarheid.",
+      "Wat je marketing oplevert. Bij elk cijfer staat waar het vandaan komt.",
     "bi.page.revenue.title": "Omzet & toewijzing",
     "bi.page.revenue.desc":
       "Registreer verkopen, terugbetalingen en correcties, koppel ze aan de campagnes en kanalen die eraan voorafgingen en vergelijk toewijzingsmodellen zonder iets dubbel te tellen.",
@@ -739,9 +754,9 @@ export const bi = defineArea("bi", {
     "bi.model.direct": "Rechtstreeks geverifieerd",
     "bi.modelHelp.direct":
       "Alleen contacten die het bronsysteem aan de transactie koppelde tellen. Zonder zo'n koppeling blijft een verkoop niet toegewezen.",
-    "bi.exec.title": "Overzicht voor de directie",
+    "bi.exec.title": "Je cijfers",
     "bi.exec.intro":
-      "Elk cijfer toont bron, periode en gegevenssoort. Valuta's worden nooit opgeteld; schattingen en pijplijn tellen nooit als omzet.",
+      "Schattingen en open deals tellen nooit als omzet. Valuta's worden nooit opgeteld.",
     "bi.fig.revenueImported": "Omzet uit gekoppelde bronnen",
     "bi.fig.revenueManual": "Omzet ingevoerd door het team",
     "bi.fig.revenueRecorded": "Geregistreerde omzet (netto)",
@@ -761,10 +776,10 @@ export const bi = defineArea("bi", {
     "bi.src.attribution": "Contactmomenten · {m}",
     "bi.src.pipeline": "Invoer in de verkooppijplijn",
     "bi.src.budget": "Budgetinvoer",
-    "bi.src.metric": "Gevolgde meetwaarde · {s}",
-    "bi.src.goals": "Doeldoelen",
+    "bi.src.metric": "Gevolgde maatstaf · {s}",
+    "bi.src.goals": "Doelwaarden",
     "bi.src.runs": "AI-taakuitvoeringen",
-    "bi.src.derived": "Berekend uit gevolgde meetwaarden",
+    "bi.src.derived": "Berekend uit gevolgde maatstaven",
     "bi.miss.noImported": "Geen omzet geïmporteerd uit een gekoppelde bron in deze periode.",
     "bi.miss.noManual": "Geen omzet ingevoerd in deze periode.",
     "bi.miss.noRevenue": "Geen omzet geregistreerd in deze periode.",
@@ -774,7 +789,7 @@ export const bi = defineArea("bi", {
     "bi.miss.noWon": "Geen deals gewonnen in deze periode.",
     "bi.miss.noPipeline": "Geen open deals.",
     "bi.miss.noSpend": "Geen werkelijke uitgaven ingevoerd op budgetregels in deze periode.",
-    "bi.miss.noLeads": "Geen leads gevolgd: voeg een meetwaarde 'leads' toe of registreer deals.",
+    "bi.miss.noLeads": "Geen leads gevolgd: voeg een maatstaf 'leads' toe of registreer deals.",
     "bi.miss.noGoalTargets": "Geen actief doel heeft een doelwaarde en een huidige waarde.",
     "bi.note.unattributed": "Niet toegewezen: {v}",
     "bi.note.estimated": "Telt niet als omzet.",
@@ -792,7 +807,7 @@ export const bi = defineArea("bi", {
     "bi.kpis.noModel":
       "Het bedrijfsmodel staat niet in de bedrijfskennis, dus alle indicatoren worden getoond. Bevestig het om alleen passende te zien.",
     "bi.kpis.how":
-      "Indicatoren gebruiken gevolgde meetwaarden met standaardsleutels (bijvoorbeeld ad_spend, clicks, leads, new_customers), deals en toegewezen omzet voor de gekozen periode.",
+      "Indicatoren gebruiken gevolgde maatstaven met standaardsleutels (bijvoorbeeld ad_spend, clicks, leads, new_customers), deals en toegewezen omzet voor de gekozen periode.",
     "bi.cat.marketing": "Marketing",
     "bi.cat.sales": "Verkoop",
     "bi.cat.retention": "Klantbehoud",
@@ -854,9 +869,12 @@ export const bi = defineArea("bi", {
     "bi.modelTag.licensing": "licenties",
     "bi.modelTag.transactions": "transacties",
     "bi.modelTag.events": "evenementen",
-    "bi.actions.title": "Beste volgende groeiacties",
-    "bi.actions.intro":
+    "bi.actions.title": "Wat je nu best doet",
+    "bi.actions.score": "Score {s}",
+    "bi.actions.howTitle": "Hoe is dit gerangschikt?",
+    "bi.actions.how":
       "Gerangschikt op een zichtbare gewogen score: waarde 30%, belang 20%, urgentie 20%, zekerheid 15%, haalbaarheid 15%, min risico 10%. Budget, credits, werklast en goedkeuringen verlagen de haalbaarheid.",
+    "bi.actions.intro": "Gerangschikt op waarde, urgentie en haalbaarheid.",
     "bi.actions.none":
       "Nu geen groeiacties: niets in de geregistreerde gegevens vraagt aandacht en er zijn geen open voorstellen, experimenten of kansen.",
     "bi.actions.why":
@@ -1020,15 +1038,15 @@ export const bi = defineArea("bi", {
     "bi.cand.roll_out_experiment.uncertainty":
       "Resultaten kunnen verschillen voor andere doelgroepen of seizoenen.",
     "bi.cand.roll_out_experiment.impact": "De geteste verbetering voor alle klanten.",
-    "bi.cand.roll_out_experiment.measure": "Dezelfde meetwaarde verbetert na de bredere uitrol.",
-    "bi.cand.goal_without_metric.title": "Doel zonder gevolgde meetwaarde: {goal}",
+    "bi.cand.roll_out_experiment.measure": "Dezelfde maatstaf verbetert na de bredere uitrol.",
+    "bi.cand.goal_without_metric.title": "Doel zonder gevolgde maatstaf: {goal}",
     "bi.cand.goal_without_metric.change":
-      "Definieer een meetwaarde voor dit doel en registreer elke maand plan en resultaat.",
+      "Definieer een maatstaf voor dit doel en registreer elke maand plan en resultaat.",
     "bi.cand.goal_without_metric.reason": "Voortgang op {goal} is nog niet uit gegevens te meten.",
     "bi.cand.goal_without_metric.uncertainty": "Geen: het gaat om ontbrekende gegevens.",
     "bi.cand.goal_without_metric.impact": "Voortgang wordt zichtbaar en vergelijkbaar.",
     "bi.cand.goal_without_metric.measure":
-      "Een meetwaarde gekoppeld aan {goal} heeft een plan en resultaat voor vorige maand.",
+      "Een maatstaf gekoppeld aan {goal} heeft een plan en resultaat voor vorige maand.",
     "bi.cmp.title":
       "Vergelijk strategieën, initiatieven, campagnes, kanalen, specialisten en periodes",
     "bi.cmp.intro":
@@ -1068,7 +1086,7 @@ export const bi = defineArea("bi", {
     "bi.why.stronger_evidence": "sterker bewijs ({a} tegenover {b})",
     "bi.why.more_done": "{a}% van taken klaar tegenover {b}%",
     "bi.assume.same_objective":
-      "Alleen rijen met hetzelfde doel en dezelfde doelmeetwaarde worden tegen elkaar gerangschikt.",
+      "Alleen rijen met hetzelfde doel en dezelfde doelmaatstaf worden tegen elkaar gerangschikt.",
     "bi.assume.similar_horizon":
       "Termijnen worden gegroepeerd (30, 90, 180 dagen, langer); verschillende termijnen worden niet samen gerangschikt.",
     "bi.assume.progress_first":
@@ -1083,7 +1101,7 @@ export const bi = defineArea("bi", {
     "bi.und.gaps":
       "{n} onderdelen ontbreken. Nova benoemt deze hiaten in plaats van aannames te maken.",
     "bi.und.complete": "Elk onderdeel heeft minstens een aanwijzing.",
-    "bi.und.open": "Bedrijfskennis aanvullen",
+    "bi.und.open": "Bedrijfsbrein aanvullen",
     "bi.und.verified": "Bevestigd",
     "bi.und.indicated": "Alleen aanwijzing",
     "bi.und.missing": "Ontbreekt",
@@ -1101,7 +1119,7 @@ export const bi = defineArea("bi", {
     "bi.area.constraints": "Groeibeperkingen",
     "bi.units.title": "Merken en bedrijfseenheden",
     "bi.units.intro":
-      "Deze werkruimte is één bedrijf. Met merken en eenheden kun je omzet, meetwaarden, experimenten en voorstellen fijner afbakenen; andere bedrijven zien ze nooit.",
+      "Deze werkruimte is één bedrijf. Met merken en eenheden kun je omzet, maatstaven, experimenten en voorstellen fijner afbakenen; andere bedrijven zien ze nooit.",
     "bi.units.none": "Nog geen merken of eenheden.",
     "bi.units.add": "Toevoegen",
     "bi.units.added": "Toegevoegd.",
@@ -1225,8 +1243,8 @@ export const bi = defineArea("bi", {
     "bi.imp.outcomeNote": "Wat werd waargenomen",
     "bi.imp.record": "Resultaat vastleggen",
     "bi.imp.observed":
-      "Gekoppelde meetwaarde ging van {b} naar {a}: {o}. Dit is een waarneming, geen bewijs van oorzaak.",
-    "bi.imp.observedNone": "Nog geen waarden voor en na voor een gekoppelde meetwaarde.",
+      "Gekoppelde maatstaf ging van {b} naar {a}: {o}. Dit is een waarneming, geen bewijs van oorzaak.",
+    "bi.imp.observedNone": "Nog geen waarden voor en na voor een gekoppelde maatstaf.",
     "bi.imp.notCause": "waargenomen, geen bewezen oorzaak",
     "bi.imp.f.open": "Open",
     "bi.imp.f.work": "In uitvoering",
@@ -1272,7 +1290,7 @@ export const bi = defineArea("bi", {
     "bi.exp.duration": "Duur (dagen)",
     "bi.exp.budget": "Budget",
     "bi.exp.goal": "Doel",
-    "bi.exp.metric": "Gevolgde meetwaarde",
+    "bi.exp.metric": "Gevolgde maatstaf",
     "bi.exp.risks": "Risico's",
     "bi.exp.submit": "Experiment voorstellen",
     "bi.exp.proposed": "Experiment voorgesteld.",
@@ -1339,10 +1357,10 @@ export const bi = defineArea("bi", {
   },
   fr: {
     "bi.hub.overview": "Vue d’ensemble",
-    "bi.hub.economics": "Bénéfice & coûts d’acquisition",
-    "bi.hub.metrics": "Mesures marketing",
-    "bi.hub.revenue": "Ventes & attribution",
-    "bi.hub.costs": "Budget & dépenses",
+    "bi.hub.economics": "Bénéfice",
+    "bi.hub.metrics": "Indicateurs",
+    "bi.hub.revenue": "Ventes",
+    "bi.hub.costs": "Budget",
     "bi.hub.experiments": "Expériences",
     "bi.hub.reports": "Rapports",
     "bi.hub.unitScope":
@@ -1359,15 +1377,21 @@ export const bi = defineArea("bi", {
     "bi.cancel": "Annuler",
     "bi.choose": "Choisir…",
     "bi.filters": "Filtres",
+    "bi.f.less": "Moins de filtres",
+    "bi.f.more": "Plus de filtres",
     "bi.scopeNote":
       "Les filtres restreignent le chiffre d'affaires attribué, les indicateurs suivis, le budget et le travail IA. Le chiffre d'affaires total n'est restreint que par marque ou unité, car une vente appartient à toute l'entreprise.",
     "bi.noRevenueYet":
-      "Aucun chiffre d'affaires n'est encore enregistré. Enregistrez des ventes ou connectez une source de paiement pour voir le chiffre d'affaires et l'attribution.",
-    "bi.openRevenue": "Ouvrir chiffre d'affaires & attribution",
+      "Connectez une source ou notez votre première vente. Vous verrez ensuite ici ce que rapporte votre marketing.",
+    "bi.openRevenue": "Noter une vente",
+    "bi.fig.hideEmpty": "Masquer ce qui manque",
+    "bi.fig.showEmpty": "Afficher aussi ce qui manque ({n})",
+    "bi.start.connect": "Connecter vos outils",
+    "bi.start.title": "Pas encore de chiffres",
     "bi.openPerformance": "Suivre des indicateurs",
-    "bi.page.business.title": "Performance de l’entreprise",
+    "bi.page.business.title": "Résultats",
     "bi.page.business.desc":
-      "Chiffre d'affaires, attribution, indicateurs de croissance, comparaisons et prochaines meilleures actions. Chaque chiffre indique sa source, sa période et sa fiabilité.",
+      "Ce que rapporte votre marketing. Chaque chiffre indique d’où il vient.",
     "bi.page.revenue.title": "Chiffre d’affaires et attribution",
     "bi.page.revenue.desc":
       "Enregistrez ventes, remboursements et corrections, reliez-les aux campagnes et canaux qui les ont précédés et comparez les modèles d'attribution sans rien compter deux fois.",
@@ -1412,9 +1436,9 @@ export const bi = defineArea("bi", {
     "bi.model.direct": "Directement vérifié",
     "bi.modelHelp.direct":
       "Seuls les contacts que le système source a liés à la transaction comptent. Sans ce lien, une vente reste non attribuée.",
-    "bi.exec.title": "Vue de direction",
+    "bi.exec.title": "Vos chiffres",
     "bi.exec.intro":
-      "Chaque chiffre indique sa source, sa période et son type de donnée. Les devises ne sont jamais additionnées ; estimations et pipeline ne comptent jamais comme chiffre d'affaires.",
+      "Les estimations et les affaires en cours ne comptent jamais comme chiffre d'affaires. Les devises ne sont jamais additionnées.",
     "bi.fig.revenueImported": "Chiffre d'affaires des sources connectées",
     "bi.fig.revenueManual": "Chiffre d'affaires saisi par l'équipe",
     "bi.fig.revenueRecorded": "Chiffre d'affaires enregistré (net)",
@@ -1530,9 +1554,12 @@ export const bi = defineArea("bi", {
     "bi.modelTag.licensing": "licences",
     "bi.modelTag.transactions": "transactions",
     "bi.modelTag.events": "événements",
-    "bi.actions.title": "Prochaines meilleures actions de croissance",
-    "bi.actions.intro":
+    "bi.actions.title": "Que faire ensuite",
+    "bi.actions.score": "Score {s}",
+    "bi.actions.howTitle": "Comment est-ce classé ?",
+    "bi.actions.how":
       "Classées selon un score pondéré visible : valeur 30 %, importance 20 %, urgence 20 %, confiance 15 %, faisabilité 15 %, moins risque 10 %. Budget, crédits, charge et approbations réduisent la faisabilité.",
+    "bi.actions.intro": "Classées par valeur, urgence et faisabilité.",
     "bi.actions.none":
       "Aucune action pour l'instant : rien dans les données enregistrées ne demande d'attention et il n'y a ni proposition, ni expérience, ni opportunité ouverte.",
     "bi.actions.why":

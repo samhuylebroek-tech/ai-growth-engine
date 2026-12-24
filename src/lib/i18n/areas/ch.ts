@@ -47,7 +47,7 @@ export const ch = defineArea("ch", {
     "ch.tab.advanced": "Team, files & history",
     "ch.guide.campaign": "How can we improve this campaign?",
     "ch.guide.overview": "Which campaign needs attention first?",
-    "ch.guide.cost": "Prepares an editable question. AI work starts only after you send it.",
+    "ch.guide.cost": "Nova prepares the question. Nothing runs until you send it.",
     "ch.guide.denied":
       "Your access is read-only; starting AI work requires a business member’s access.",
     "ch.guide.campaignPrompt":
@@ -117,8 +117,8 @@ export const ch = defineArea("ch", {
     "ch.noObjective": "Objective not recorded",
     "ch.progress": "Work completed",
     "ch.noProgress": "No work recorded yet",
-    "ch.budget": "Campaign budget",
-    "ch.spent": "Actual spending",
+    "ch.budget": "Budget",
+    "ch.spent": "Spent",
     "ch.reserved": "Reserved",
     "ch.available": "Available within this budget",
     "ch.noBudget": "Not set",
@@ -183,7 +183,7 @@ export const ch = defineArea("ch", {
     "ch.tab.advanced": "Team, bestanden & geschiedenis",
     "ch.guide.campaign": "Hoe verbeteren we deze campagne?",
     "ch.guide.overview": "Welke campagne verdient eerst aandacht?",
-    "ch.guide.cost": "Bereidt een bewerkbare vraag voor. AI-werk start pas nadat je die verstuurt.",
+    "ch.guide.cost": "Nova zet de vraag klaar. Er gebeurt niets tot jij ze verstuurt.",
     "ch.guide.denied":
       "Je toegang is alleen-lezen; AI-werk starten vereist toegang als bedrijfslid.",
     "ch.guide.campaignPrompt":
@@ -255,8 +255,8 @@ export const ch = defineArea("ch", {
     "ch.noObjective": "Doelstelling niet vastgelegd",
     "ch.progress": "Werk afgerond",
     "ch.noProgress": "Nog geen werk vastgelegd",
-    "ch.budget": "Campagnebudget",
-    "ch.spent": "Werkelijke uitgaven",
+    "ch.budget": "Budget",
+    "ch.spent": "Uitgegeven",
     "ch.reserved": "Gereserveerd",
     "ch.available": "Beschikbaar binnen dit budget",
     "ch.noBudget": "Niet ingesteld",
@@ -321,7 +321,7 @@ export const ch = defineArea("ch", {
     "ch.tab.advanced": "Équipe, fichiers et historique",
     "ch.guide.campaign": "Comment améliorer cette campagne ?",
     "ch.guide.overview": "Quelle campagne mérite notre attention ?",
-    "ch.guide.cost": "Prépare une question modifiable. Le travail IA commence après son envoi.",
+    "ch.guide.cost": "Nova prépare la question. Rien ne démarre avant votre envoi.",
     "ch.guide.denied":
       "Votre accès est en lecture seule ; lancer un travail IA exige les droits d’un membre.",
     "ch.guide.campaignPrompt":
@@ -392,8 +392,8 @@ export const ch = defineArea("ch", {
     "ch.noObjective": "Objectif non enregistré",
     "ch.progress": "Travail terminé",
     "ch.noProgress": "Aucun travail enregistré",
-    "ch.budget": "Budget de campagne",
-    "ch.spent": "Dépenses réelles",
+    "ch.budget": "Budget",
+    "ch.spent": "Dépensé",
     "ch.reserved": "Réservé",
     "ch.available": "Disponible dans ce budget",
     "ch.noBudget": "Non défini",
