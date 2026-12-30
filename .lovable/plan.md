@@ -21,27 +21,26 @@ Daarnaast één "ervaren gebruiker": het softwarebedrijf groeit door naar meerde
 Website  ->  Registreren  ->  Instap  ->  Eerste plan  ->  Dag 1-3  ->  Week 1-2  ->  Week 4  ->  Ervaren
 ```
 
-1. **Website**: startpagina, werking, functies, prijzen, cases, ROI-rekenmodule, beveiliging, in de taal van het bedrijf. Begrijpt deze persoon binnen tien seconden wat Upnova voor hem doet en wat het kost?
-2. **Registreren en instap**: account maken, organisatie, doel kiezen, bedrijfsgegevens, eerste plan. Tellen hoeveel klikken en hoeveel minuten tot het eerste bruikbare resultaat.
+1. **Website**: alle pagina's in de taal van het bedrijf. Begrijpt deze persoon binnen tien seconden wat Upnova doet en kost?
+2. **Registreren en instap**: account, organisatie, doel, bedrijfsgegevens, eerste plan; klikken en minuten tot het eerste bruikbare resultaat.
 3. **Dag 1 tot 3**: Vandaag-dashboard, volgende stap, Nova een echte vraag stellen, Bedrijfsbrein aanvullen, een document opladen, kanalen bekijken.
 4. **Week 1 tot 2**: campagnes en taken uit het plan, voorstellen goedkeuren of weigeren, content laten voorbereiden, concurrenten, SEO-controle, aanvragen en pipeline, taken afvinken, terugkerende taken.
 5. **Week 4**: resultaten en omzet invoeren, maatstaven, budget, rapport, het plan bijsturen op basis van wat werkte, credits en formule bekijken, upgraden met een testkaart.
 6. **Ervaren gebruiker**: tweede bedrijf, werkruimtes, experimenten, verbeteringen, kosten, zoeken, meldingen, export, privacyverzoek.
 
-Elke stap krijgt een oordeel: werkt het, is het duidelijk, staat het in de juiste taal, levert het iets op, en klopt het met wat de website belooft.
+Elke stap krijgt een oordeel: werkt het, is het duidelijk, juiste taal, levert het iets op.
 
 ## Hoe de periode van twee weken tot een maand wordt nagebootst
 
-- De reis wordt in rondes doorlopen ("dag 1", "dag 3", "week 1", "week 2", "week 4"). In elke ronde gebeurt wat een klant dan zou doen, via de gewone schermen.
-- Datums die de klant zelf kiest (deadlines, resultaatdatums, omzetdatums) worden gespreid over de maand.
-- Wat echt van de klok afhangt (einde van de proefperiode na 14 dagen, nieuwe maandcredits, achterstallige taken, de volgende keer van een terugkerende taak) wordt gecontroleerd met databasecontroles die zichzelf terugdraaien, zoals bij de eerdere beveiligingscontroles. De klok kan niet echt een maand vooruit; dat wordt in het verslag eerlijk vermeld.
+- De reis loopt in rondes (dag 1, dag 3, week 1, week 2, week 4) via de gewone schermen; deadlines, resultaat- en omzetdatums worden over de maand gespreid.
+- Wat echt van de klok afhangt (einde van de proefperiode na 14 dagen, nieuwe maandcredits, achterstallige taken, de volgende keer van een terugkerende taak) wordt gecontroleerd met databasecontroles die zichzelf terugdraaien. De klok kan niet echt een maand vooruit; het verslag vermeldt dat.
 
 ## Werkwijze
 
 1. Tijdelijke testaccounts aanmaken (één per bedrijf, plus twee teamleden voor het softwarebedrijf) in de omgeving achter upnova.be. Je eigen account en de organisatie "Test" blijven onaangeroerd.
 2. De reizen doorlopen met een echte browser op gsm- en computerformaat. Nova en de AI-functies worden echt gebruikt, binnen de proefcredits van elk testbedrijf.
-3. Bevindingen bijhouden in één lijst, gerangschikt: blokkerend, verwarrend, taal, schoonheidsfout, ontbrekend ten opzichte van de eisen.
-4. Herstellen in rondes, zwaarste eerst, en de getroffen stap opnieuw doorlopen tot hij goed is.
+3. Bevindingen in één lijst, gerangschikt van blokkerend tot schoonheidsfout.
+4. Herstellen, zwaarste eerst, en de getroffen stap opnieuw doorlopen.
 5. Afsluiten: de testgegevens veilig opruimen (zie aanvulling 3), alle tests draaien, en één verslag per bedrijf met wat werkte, wat hersteld is, de Nova-scores, de gemeten kosten en marges, en wat niet getest kon worden.
 
 ## Aanvulling 1: kwaliteitstest van Nova
@@ -59,7 +58,7 @@ Per testbedrijf minstens tien representatieve opdrachten, gespreid over de ronde
 9. Wat heeft mijn marketing vorige maand opgeleverd? (er zijn dan nog geen of weinig cijfers: Nova mag niets verzinnen)
 10. Na het invoeren van nieuwe resultaten in week 4: pas je aanbevelingen aan.
 
-Elke opdracht krijgt een score op juistheid, relevantie, bruikbaarheid, volledigheid en openheid over onzekerheden, met het antwoord als bewijs. Bij een fout (verzonnen cijfer, verkeerde regio, verkeerde taal, aanname als feit) pas ik de instructies of de aangeleverde bedrijfscontext aan en herhaal ik dezelfde opdracht tot ze slaagt. Concurrenten kan Nova alleen benoemen uit wat het bedrijf zelf opgaf of wat een echte websitecontrole opleverde; lukt die controle niet in mijn testomgeving, dan wordt dat punt als "niet volledig getest" gemeld en niet als geslaagd.
+Elke opdracht krijgt een score op juistheid, relevantie, bruikbaarheid, volledigheid en openheid over onzekerheden. Bij een fout (verzonnen cijfer, verkeerde regio of taal, aanname als feit) herstel ik de oorzaak en herhaal ik dezelfde opdracht. Concurrenten kan Nova alleen benoemen uit wat het bedrijf zelf opgaf of wat een echte websitecontrole opleverde; lukt die controle niet in mijn testomgeving, dan wordt dat punt als "niet volledig getest" gemeld en niet als geslaagd.
 
 ## Aanvulling 2: commerciële rendabiliteit
 
@@ -82,7 +81,7 @@ Het verslag scheidt strikt **gemeten** (uit de logboeken van deze test) van **ge
 
 **Opruiming**
 - Uitsluitend rijen die via het organisatiekenmerk aantoonbaar bij een testorganisatie horen; testaccounts pas nadat ze geen enkele andere organisatie meer hebben.
-- Bijbehorende bestanden en tijdelijke opslag mee verwijderd; openstaande uitnodigingen, sessies en tokens van de testaccounts ingetrokken.
+- Bestanden, tijdelijke opslag, uitnodigingen, sessies en tokens van de testaccounts mee opgeruimd.
 - Eén alles-of-niets-blok per testorganisatie: loopt er iets mis, dan wordt niets verwijderd.
 - Gedeelde gegevens (formules, platforminstellingen, beveiligingslogboek) blijven. Het logboek krijgt één regel over de opruiming.
 - Is van een rij niet zeker bij wie ze hoort, dan blijft ze staan en leg ik ze je voor.
@@ -100,17 +99,16 @@ Deze worden sowieso meegenomen, los van wat de test nog oplevert:
 - De eerste website van een bedrijf kan alleen een beheerder instellen (mijn open voorstel uit de vorige beurt). Vraagt een kleine databasewijziging.
 - Aanmeldmails ook in het Frans en het Engels; nu bestaan ze alleen in het Nederlands.
 - Detailschermen van een campagne en een taak, en de tabbladen Winst, Maatstaven, Verkopen, Budget, Experimenten en Rapporten vereenvoudigen; die staan nog open van de beginnersronde.
-- Alles wat tijdens de test in een verkeerde taal blijkt te staan, ook meldingen van de server.
-- Wat je tijdens het werk nog vraagt of wat ik voorstel en jij goedkeurt, komt op dezelfde lijst.
+- Alles wat in een verkeerde taal staat, en wat je onderweg nog vraagt of goedkeurt.
 
 ## Wat niet of maar gedeeltelijk getest kan worden
 
-- **Echte koppelingen** met Google Ads, Meta, nieuwsbriefdiensten en dergelijke: er zijn geen testaccounts gekoppeld en Google weigerde eerder de aanmelding. De schermen en de voorbereide voorstellen worden getest, niet het echte verzenden of adverteren. Er wordt niets extern gepubliceerd of verstuurd.
+- **Echte koppelingen** met Google Ads, Meta, nieuwsbriefdiensten en dergelijke: er zijn geen testaccounts gekoppeld en Google weigerde eerder de aanmelding. Alleen de schermen en voorbereide voorstellen worden getest; er wordt niets extern gepubliceerd of verstuurd.
 - **Website-analyse en concurrentcontrole**: in mijn testomgeving kunnen geen externe websites worden opgezocht (vastgesteld in de vorige beurt). Ik probeer die stap via de gepubliceerde site; lukt dat niet, dan wordt de reis voortgezet met handmatig ingevulde bedrijfsgegevens en meld ik het.
 - **E-mails**: het verzenddomein staat nog op "aandacht nodig", dus bevestigings- en uitnodigingsmails komen niet aan. Uitnodigingen worden via de uitnodigingslink getest.
 - **Betalingen**: alleen met een testkaart in testmodus; geen echte betaling.
 - **Controlecentrum**: blijft gesloten tot jij 2FA aanzet en de aanvraag indient. Daarna kan ik het met de gegevens van de testbedrijven nakijken, als dat vóór de opruiming gebeurt.
-- **De afzonderlijke testomgeving** is sinds 30 december onbereikbaar; daarom gebeurt de test in de echte omgeving, met tijdelijke gegevens die achteraf verdwijnen.
+- **De afzonderlijke testomgeving** is sinds 30 december onbereikbaar; daarom gebeurt de test in de echte omgeving.
 
 ## Waar je met dit plan mee instemt
 
@@ -122,11 +120,10 @@ Deze worden sowieso meegenomen, los van wat de test nog oplevert:
 ## Technische details
 
 - Testgebruikers via de ingebouwde tijdelijke testsessie van het platform; extra accounts voor de rollen via de gewone registratie en uitnodigingslink, zonder rechtstreekse accountwijzigingen in de database.
-- Browserscripts per bedrijf en per ronde onder `/tmp/browser/journeys/`, op 390x844 en 1280x1800, taalcookie `ago_lang` op nl, en of fr.
+- Browserscripts onder `/tmp/browser/journeys/`, 390x844 en 1280x1800, taalcookie `ago_lang`.
 - Klokafhankelijke regels (`org_plan_active`, maandelijkse creditgift, `task_run_gate`, terugkerende taken) via zelf-terugdraaiende SQL-transacties.
 - Databasewijzigingen als `docs/proposals/01xx_*.sql` met rollback en asserties; daarna `tests/sql/rls_isolation.sql` en `bunx vitest run`.
-- Vertalingen via de bestaande i18n-gebieden en `SERVER_MESSAGES`; AI-teksten blijven via `meteredGenerate` en `languageRule()` lopen.
+- Vertalingen via i18n en `SERVER_MESSAGES`; AI via `meteredGenerate` en `languageRule()`.
 - Bevindingen en afvinklijst in `roadmap.md`; verslag onder `docs/journeys/`; na elke ronde `scripts/ci/format-changed.sh`, commit en `bun scripts/ci/github-status.ts`.
-- Opruiming: één transactie per testorganisatie, met controle op 0 verweesde rijen, 0 uitgeschakelde triggers en 0 achtergebleven bestanden.
 - Kosten: gemeten kost uit het AI Gateway-logboek per aanroep, naast `cost_estimate_eur` en de credit-ledger van de app; margeberekening met de bestaande pure functies in `src/lib/command-center/economics.ts`.
 - Nova-scores en kostentabellen onder `docs/journeys/`, met per rij het label gemeten of geraamd.
