@@ -57,6 +57,8 @@ begin
   begin insert into public.credit_ledger(org_id, delta, reason) values (ob, 99999, 'adjustment'); fail:=fail+1; failures:=failures||' B_ledger_insert'; exception when others then if sqlstate in ('P0001','42501','23514','23505','23503') then pass:=pass+1; else fail:=fail+1; failures:=failures||' unexpected:'||sqlstate||':'||left(sqlerrm,60); end if; end;
   begin insert into public.platform_roles(user_id, role) values (ub, 'platform_owner'); fail:=fail+1; failures:=failures||' B_self_platform_owner'; exception when others then if sqlstate in ('P0001','42501','23514','23505','23503') then pass:=pass+1; else fail:=fail+1; failures:=failures||' unexpected:'||sqlstate||':'||left(sqlerrm,60); end if; end;
   update public.subscriptions set plan_key = 'enterprise' where org_id = ob; get diagnostics n = row_count; if n = 0 then pass:=pass+1; else fail:=fail+1; failures:=failures||' B_upgrades_self'; end if;
+  -- A signed-in customer cannot run the payment reversal (0118).
+  begin perform public.apply_stripe_payment_reversal('evt_rls','sandbox','charge.refunded','cus_rls','ch_rls',1900,1900); fail:=fail+1; failures:=failures||' B_runs_reversal'; exception when others then if sqlstate in ('P0001','42501','23514','23505','23503') then pass:=pass+1; else fail:=fail+1; failures:=failures||' unexpected:'||sqlstate||':'||left(sqlerrm,60); end if; end;
   execute 'reset role';
 
   -- viewer in A: can read, cannot write, cannot approve
@@ -89,7 +91,8 @@ begin
   -- anon sees plans only
   perform set_config('request.jwt.claims', '{"role":"anon"}', true);
   execute 'set local role anon';
-  select count(*) into n from public.plans; if n >= 6 then pass:=pass+1; else fail:=fail+1; failures:=failures||' anon_plans'; end if;
+  -- Since the fixed plans (0110) only the plans on sale and the trial are public; retired plans stay hidden.
+  select count(*) into n from public.plans; if n >= 4 and not exists (select 1 from public.plans where key in ('starter','professional','agency','enterprise')) then pass:=pass+1; else fail:=fail+1; failures:=failures||' anon_plans'; end if;
   begin select count(*) into n from public.organizations; if n = 0 then pass:=pass+1; else fail:=fail+1; failures:=failures||' anon_orgs'; end if; exception when others then if sqlstate in ('P0001','42501','23514','23505','23503') then pass:=pass+1; else fail:=fail+1; failures:=failures||' unexpected:'||sqlstate||':'||left(sqlerrm,60); end if; end;
   execute 'reset role';
 

@@ -3,6 +3,7 @@
 ## Actueel — samenhangende website, instap en taal (22 dec 2026)
 
 - [x] Terugbetaling (30 dec, drizzle 0118): een terugbetaalde of betwiste betaling haalt het terugbetaalde deel van één maand betaalde credits terug (proefcredits blijven, saldo nooit onder nul, nooit dubbel). Teruggedraaide controle op live: 14/14. Testmodus ontvangt nu ook terugbetaal- en betwistingsmeldingen; niet met een echte testterugbetaling doorlopen.
+- [x] Vaste controle op gegevensscheiding (30 dec, live, teruggedraaid): 39 van 40 groen; de ene afwijking was een verouderde verwachting (zes openbare formules, sinds 0110 zijn het er vijf) en is in de controle rechtgezet.
 - [ ] Bij het live zetten van betalingen: ook de live-melding voor `charge.refunded` en `charge.dispute.created` aanzetten.
 - [x] Schone start (30 dec): beide oude accounts, 3 organisaties en 6 testbestanden definitief gewist; beveiligingslogboek behouden.
 - [x] 2FA (drizzle 0116/0117): bij elke aanmelding gevraagd en afgedwongen in de database; controlecentrum om de 15 minuten. Getest met teruggedraaide controles (12/12 en 4/4) en 1.576 tests; het codescherm zelf is niet met een echte authenticator doorlopen.
