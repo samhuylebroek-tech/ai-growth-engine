@@ -8233,6 +8233,18 @@ export type Database = {
         Args: { _on: boolean; _org: string; _scope: string }
         Returns: number
       }
+      apply_stripe_payment_reversal: {
+        Args: {
+          _charge: string
+          _charge_amount: number
+          _customer: string
+          _env: string
+          _event_id: string
+          _event_type: string
+          _reversed_amount: number
+        }
+        Returns: string
+      }
       apply_stripe_subscription: {
         Args: {
           _cancel_at_end: boolean
