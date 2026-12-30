@@ -1163,3 +1163,4 @@ MFA, SSO/SCIM, account deletion, agency client orgs, growth modules (SEO, social
 - [ ] Volledig overzicht: functies (werkt/niet), te bouwen, integraties, commercieel, klantreis, campagnes
 
 - [x] Order 2 Bedrijfsbrein: overzicht van 11 kennisonderdelen met herkomst (bevestigd / bronnen / AI) op /app/profile. Open: ingelogde praktijkcontrole (QA-toegang).
+- [x] Naam "Clever Sprout Growth Platform" overal vervangen door Upnova (projectnaam + voorbeeldweergave van de aanmeldmails).

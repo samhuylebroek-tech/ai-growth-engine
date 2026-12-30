@@ -20,7 +20,7 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 };
 
 // Configuration
-const SITE_NAME = "Clever Sprout Growth Platform";
+const SITE_NAME = "Upnova";
 const ROOT_DOMAIN = "upnova.be";
 
 // Sample data for preview mode ONLY (not used in actual email sending).
@@ -28,7 +28,7 @@ const ROOT_DOMAIN = "upnova.be";
 // The sample email uses a fixed placeholder (RFC 6761 .test TLD) so the Go backend
 // can always find-and-replace it with the actual recipient when sending test emails,
 // even if the project's domain has changed since the template was scaffolded.
-const SAMPLE_PROJECT_URL = "https://clever-sprout-growth-platform.lovable.app";
+const SAMPLE_PROJECT_URL = "https://upnova.be";
 const SAMPLE_EMAIL = "user@example.test";
 const SAMPLE_DATA: Record<string, object> = {
   signup: {
