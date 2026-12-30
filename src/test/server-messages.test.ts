@@ -8,9 +8,11 @@ const thrown = new Set<string>();
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".functions.ts"))) {
   const source = readFileSync(join(dir, file), "utf8");
   for (const m of source.matchAll(/throw new Error\(\s*"((?:[^"\\]|\\.)*)"/g)) thrown.add(m[1]!);
+  // Refusals returned as `{ ok: false, error: "…" }` reach the screen the same way as thrown ones.
+  for (const m of source.matchAll(/\berror:\s*"((?:[^"\\]|\\.)*)"/g)) thrown.add(m[1]!);
 }
 // Internal codes: the calling screen maps these to its own translated sentence.
-const isCode = (s: string) => /^[a-z]+(_[a-z]+)+$/.test(s);
+const isCode = (s: string) => /^[a-z]+([_:][a-z_]+)*$/.test(s);
 
 describe("server sentences in every language", () => {
   it("every sentence a server function can return has a Dutch and a French version", () => {

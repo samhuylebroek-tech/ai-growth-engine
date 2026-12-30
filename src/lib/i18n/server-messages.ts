@@ -25,6 +25,39 @@ export const SERVER_MESSAGES: Record<string, readonly [nl: string, fr: string]> 
     "Alleen een beheerder kan de website van het bedrijf kiezen of wijzigen.",
     "Seul un administrateur peut choisir ou modifier le site web de l’entreprise.",
   ],
+  "The registered websites could not be read.": [
+    "De geregistreerde websites konden niet worden gelezen.",
+    "Les sites web enregistrés n’ont pas pu être lus.",
+  ],
+  "You need editor access to run an SEO check.": [
+    "Je hebt bewerkrechten nodig om een SEO-controle te starten.",
+    "Vous devez avoir des droits de modification pour lancer une vérification SEO.",
+  ],
+  "Only workspace administrators can connect data sources.": [
+    "Alleen beheerders van dit bedrijf kunnen databronnen koppelen.",
+    "Seuls les administrateurs de cette entreprise peuvent connecter des sources de données.",
+  ],
+  "No online subscription found for this organization.": [
+    "Er is geen online abonnement gevonden voor deze organisatie.",
+    "Aucun abonnement en ligne n’a été trouvé pour cette organisation.",
+  ],
+  "This organization already has a subscription. Use Manage subscription to change plans.": [
+    "Deze organisatie heeft al een abonnement. Gebruik ‘Abonnement beheren’ om van formule te wisselen.",
+    "Cette organisation a déjà un abonnement. Utilisez « Gérer l’abonnement » pour changer de formule.",
+  ],
+  "This action has not been executed.": [
+    "Deze actie is niet uitgevoerd.",
+    "Cette action n’a pas été exécutée.",
+  ],
+  "Simulated: no data imported": [
+    "Gesimuleerd: geen gegevens geïmporteerd",
+    "Simulation : aucune donnée importée",
+  ],
+  "The analysis stopped, but closing its reservations failed. Check history before any new request.":
+    [
+      "De analyse is gestopt, maar de reserveringen konden niet worden afgesloten. Bekijk de geschiedenis voordat je een nieuwe aanvraag doet.",
+      "L’analyse s’est arrêtée, mais la clôture de ses réservations a échoué. Consultez l’historique avant toute nouvelle demande.",
+    ],
   "The website could not be reached.": [
     "De website was niet bereikbaar.",
     "Le site web n’a pas pu être atteint.",

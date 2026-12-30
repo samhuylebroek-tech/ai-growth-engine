@@ -33,6 +33,7 @@ export function CompetitorsWorkspace() {
       wsId={o.workspace.id}
       userId={o.userId}
       canEdit={hasRole(o.workspaceRole, "member")}
+      canSetWebsite={hasRole(o.workspaceRole, "admin")}
     />
   );
 }
@@ -58,11 +59,13 @@ function Competitors({
   wsId,
   userId,
   canEdit,
+  canSetWebsite,
 }: {
   orgId: string;
   wsId: string;
   userId: string;
   canEdit: boolean;
+  canSetWebsite: boolean;
 }) {
   const qc = useQueryClient();
   const check = useServerFn(checkCompetitor);
@@ -155,8 +158,14 @@ function Competitors({
                 aria-label={tx(`marketing.comp.f.${k}`)}
                 value={form[k]}
                 maxLength={k === "website" ? 500 : 200}
+                disabled={k === "website" && !canSetWebsite}
                 onChange={(e) => setForm({ ...form, [k]: e.target.value })}
               />
+              {k === "website" && !canSetWebsite && (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {tx("marketing.comp.websiteAdminHint")}
+                </p>
+              )}
             </Field>
           ))}
           <Field label={tx("marketing.comp.f.notes")} className="sm:col-span-2">

@@ -1,5 +1,5 @@
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
-import { caughtErrorText } from "@/lib/server-error";
+import { caughtErrorText, serverErrorText } from "@/lib/server-error";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -367,7 +367,7 @@ function BasicsFlow() {
       const url = /^https?:\/\//i.test(website) ? website : `https://${website}`;
       const result = await discover({ data: { workspaceId: o.workspace.id, url } });
       if (!result.ok) {
-        setError(result.error);
+        setError(serverErrorText(result.error));
         return;
       }
       setWebsite(url);
