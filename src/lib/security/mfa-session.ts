@@ -1,7 +1,8 @@
-// How fresh a two-step confirmation must be for the control center. Mirrors the database (migration 0116): 900 s in
-// session_mfa_verified(). Customers are asked at every sign-in only (0117, mfa_satisfied()). The database enforces;
-// this decides when to ask.
-export const OWNER_MFA_MAX_AGE_S = 15 * 60;
+// How long one authenticator confirmation counts. Mirrors the database (migration 0119): 2,592,000 s in
+// session_mfa_verified() and mfa_satisfied(). Owner decision: the code is asked at sign-in and again after 30 days,
+// for customers and the control center alike. The database enforces; this decides when to ask.
+export const MFA_MAX_AGE_S = 30 * 24 * 60 * 60;
+export const OWNER_MFA_MAX_AGE_S = MFA_MAX_AGE_S;
 
 /** True when the session of these claims was confirmed with a second step at this sign-in. */
 export function sessionHasSecondStep(claims: unknown): boolean {

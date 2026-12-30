@@ -18,7 +18,7 @@ export function sessionAal(claims: unknown): "aal1" | "aal2" | null {
 export type OwnerGate = "ok" | "forbidden" | "mfa_required";
 
 /**
- * Platform Owner operations need the exact role AND a session confirmed with the authenticator in the last 15 minutes. The token claims come
+ * Platform Owner operations need the exact role AND a session confirmed with the authenticator in the last 30 days. The token claims come
  * from the server-verified access token (requireSupabaseAuth), never from the browser. A refusal is recorded as a
  * security event attributed to the caller (best effort; the database bounds it per user).
  */

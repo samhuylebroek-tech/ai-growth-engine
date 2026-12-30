@@ -11,9 +11,12 @@ export const own = defineArea("own", {
     "own.setup.desc":
       "No main administrator has been appointed yet. Request it for the account you are signed in with ({email}). The request is confirmed by hand outside the app, once; after that this option disappears for everyone.",
     "own.setup.request": "Request main administrator access",
+    "own.setup.need2fa":
+      "Turn on two-step verification below first. After that you can send the request here.",
     "own.setup.requested":
       "Request received for {email}. It still has to be confirmed by hand; after that, reload this page.",
-    "own.setup.failed": "The request could not be registered. Confirm your email address first.",
+    "own.setup.failed":
+      "The request could not be registered. Confirm your email address and turn on two-step verification first.",
     "own.title": "Owner control center",
     "own.desc":
       "Platform-wide commercial overview. Revenue figures are configured plan prices, not collected payments — billing is not live.",
@@ -101,9 +104,12 @@ export const own = defineArea("own", {
     "own.setup.desc":
       "Er is nog geen hoofdbeheerder aangesteld. Vraag het aan voor het account waarmee je nu bent aangemeld ({email}). De aanvraag wordt één keer handmatig bevestigd, buiten de app; daarna verdwijnt deze mogelijkheid voor iedereen.",
     "own.setup.request": "Toegang als hoofdbeheerder aanvragen",
+    "own.setup.need2fa":
+      "Zet hieronder eerst tweestapsverificatie aan. Daarna kun je hier de aanvraag versturen.",
     "own.setup.requested":
       "Aanvraag ontvangen voor {email}. Ze moet nog handmatig bevestigd worden; herlaad daarna deze pagina.",
-    "own.setup.failed": "De aanvraag kon niet worden geregistreerd. Bevestig eerst je e-mailadres.",
+    "own.setup.failed":
+      "De aanvraag kon niet worden geregistreerd. Bevestig eerst je e-mailadres en zet tweestapsverificatie aan.",
     "own.title": "Eigenaarscentrum",
     "own.desc":
       "Commercieel overzicht van het hele platform. Omzetcijfers zijn ingestelde abonnementsprijzen, geen ontvangen betalingen — facturatie staat nog niet aan.",
@@ -195,10 +201,12 @@ export const own = defineArea("own", {
     "own.setup.desc":
       "Aucun administrateur principal n’a encore été désigné. Demandez-le pour le compte avec lequel vous êtes connecté ({email}). La demande est confirmée une seule fois, manuellement, en dehors de l’application ; ensuite cette option disparaît pour tout le monde.",
     "own.setup.request": "Demander l’accès d’administrateur principal",
+    "own.setup.need2fa":
+      "Activez d’abord la validation en deux étapes ci-dessous. Vous pourrez ensuite envoyer la demande ici.",
     "own.setup.requested":
       "Demande reçue pour {email}. Elle doit encore être confirmée manuellement ; rechargez ensuite cette page.",
     "own.setup.failed":
-      "La demande n’a pas pu être enregistrée. Confirmez d’abord votre adresse e-mail.",
+      "La demande n’a pas pu être enregistrée. Confirmez d’abord votre adresse e-mail et activez la validation en deux étapes.",
     "own.title": "Centre du propriétaire",
     "own.desc":
       "Vue commerciale de toute la plateforme. Les montants sont les prix d'abonnement configurés, pas des paiements encaissés — la facturation n'est pas active.",

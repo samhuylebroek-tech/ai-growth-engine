@@ -1,4 +1,9 @@
-import { OWNER_MFA_MAX_AGE_S, mfaFresh, sessionHasSecondStep } from "@/lib/security/mfa-session";
+import {
+  MFA_MAX_AGE_S,
+  OWNER_MFA_MAX_AGE_S,
+  mfaFresh,
+  sessionHasSecondStep,
+} from "@/lib/security/mfa-session";
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -75,30 +80,31 @@ describe("Platform Owner operations require the role and a second factor", () =>
     );
     expect(events).toEqual(["owner_mfa_required"]);
   });
-  it("asks again when the authenticator code is older than 15 minutes or its time is unknown", async () => {
+  it("asks again when the authenticator code is older than 30 days or its time is unknown", async () => {
     const events: string[] = [];
-    expect(await platformOwnerGate(client(true, events), fresh(16 * 60), "owner_center")).toBe(
-      "mfa_required",
-    );
+    expect(
+      await platformOwnerGate(client(true, events), fresh(31 * 24 * 3600), "owner_center"),
+    ).toBe("mfa_required");
     expect(await platformOwnerGate(client(true, events), { aal: "aal2" }, "owner_center")).toBe(
       "mfa_required",
     );
   });
-  it("asks customers with two-step verification at every sign-in only, the control center every 15 minutes", () => {
+  it("asks for the code again only after 30 days, for customers and the control center", () => {
     const now = 1_800_000_000;
-    const old = { aal: "aal2", amr: [{ method: "totp", timestamp: now - 13 * 3600 }] };
-    expect(sessionHasSecondStep(old)).toBe(true);
-    expect(sessionHasSecondStep({ ...old, aal: "aal1" })).toBe(false);
-    expect(sessionHasSecondStep(null)).toBe(false);
-    expect(mfaFresh(old, OWNER_MFA_MAX_AGE_S, now)).toBe(false);
+    const at = (days: number) => ({
+      aal: "aal2",
+      amr: [{ method: "totp", timestamp: now - days * 86400 }],
+    });
+    expect(mfaFresh(at(29), MFA_MAX_AGE_S, now)).toBe(true);
+    expect(mfaFresh(at(31), MFA_MAX_AGE_S, now)).toBe(false);
+    expect(mfaFresh({ ...at(1), aal: "aal1" }, MFA_MAX_AGE_S, now)).toBe(false);
     expect(
-      mfaFresh(
-        { aal: "aal2", amr: [{ method: "password", timestamp: now }] },
-        OWNER_MFA_MAX_AGE_S,
-        now,
-      ),
+      mfaFresh({ aal: "aal2", amr: [{ method: "password", timestamp: now }] }, MFA_MAX_AGE_S, now),
     ).toBe(false);
-    expect(OWNER_MFA_MAX_AGE_S).toBe(900);
+    expect(sessionHasSecondStep(at(31))).toBe(true);
+    expect(sessionHasSecondStep(null)).toBe(false);
+    expect(MFA_MAX_AGE_S).toBe(2_592_000);
+    expect(OWNER_MFA_MAX_AGE_S).toBe(MFA_MAX_AGE_S);
   });
   it("allows the Platform Owner with a verified second factor", async () => {
     const events: string[] = [];

@@ -22,7 +22,7 @@ export const sec = defineArea("sec", {
     "sec.org.failed": "The stop could not be changed. Only organization admins can do this.",
     "sec.acc.title": "Two-step verification",
     "sec.acc.desc":
-      "Protect your account with a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password). Once it is on, we ask for the code every time you sign in.",
+      "Protect your account with a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password). Once it is on, we ask for the code when you sign in and again only after 30 days.",
     "sec.acc.loadFailed": "Your sign-in methods could not be loaded.",
     "sec.acc.level2": "This session is confirmed with your authenticator app.",
     "sec.acc.level1":
@@ -54,10 +54,9 @@ export const sec = defineArea("sec", {
     "sec.acc.confirmOthers": "Sign out on all other devices?",
     "sec.acc.signedOutOthers": "Other devices are signed out.",
     "sec.mfa.title": "Confirm with your authenticator app",
-    "sec.mfa.desc":
-      "The control center asks for a fresh code every 15 minutes, so nobody else can use an open session.",
+    "sec.mfa.desc": "The control center asks for a code when you sign in and again after 30 days.",
     "sec.mfa.appDesc":
-      "Enter the 6-digit code from your authenticator app. We ask for it at every sign-in.",
+      "Enter the 6-digit code from your authenticator app. While you stay signed in, we ask again only after 30 days.",
     "sec.mfa.signOut": "Sign out",
     "sec.mfa.continue": "Continue",
     "sec.mfa.noFactor":
@@ -131,7 +130,7 @@ export const sec = defineArea("sec", {
     "sec.org.failed": "De stop kon niet worden gewijzigd. Alleen organisatiebeheerders kunnen dit.",
     "sec.acc.title": "Tweestapsverificatie",
     "sec.acc.desc":
-      "Bescherm je account met een code uit een authenticator-app (bijvoorbeeld Google Authenticator, Microsoft Authenticator of 1Password). Staat het aan, dan vragen we de code bij elke aanmelding.",
+      "Bescherm je account met een code uit een authenticator-app (bijvoorbeeld Google Authenticator, Microsoft Authenticator of 1Password). Staat het aan, dan vragen we de code bij het aanmelden en daarna pas na 30 dagen opnieuw.",
     "sec.acc.loadFailed": "Je aanmeldmethoden konden niet worden geladen.",
     "sec.acc.level2": "Deze sessie is bevestigd met je authenticator-app.",
     "sec.acc.level1":
@@ -164,9 +163,9 @@ export const sec = defineArea("sec", {
     "sec.acc.signedOutOthers": "Andere apparaten zijn afgemeld.",
     "sec.mfa.title": "Bevestig met je authenticator-app",
     "sec.mfa.desc":
-      "Het controlecentrum vraagt om de 15 minuten een nieuwe code, zodat niemand anders een open sessie kan gebruiken.",
+      "Het controlecentrum vraagt een code bij het aanmelden en daarna pas na 30 dagen opnieuw.",
     "sec.mfa.appDesc":
-      "Vul de 6-cijferige code uit je authenticator-app in. We vragen ze bij elke aanmelding.",
+      "Vul de 6-cijferige code uit je authenticator-app in. Zolang je aangemeld blijft, vragen we ze pas na 30 dagen opnieuw.",
     "sec.mfa.signOut": "Afmelden",
     "sec.mfa.continue": "Verdergaan",
     "sec.mfa.noFactor":
@@ -243,7 +242,7 @@ export const sec = defineArea("sec", {
       "L’arrêt n’a pas pu être modifié. Seuls les administrateurs de l’organisation peuvent le faire.",
     "sec.acc.title": "Validation en deux étapes",
     "sec.acc.desc":
-      "Protégez votre compte avec un code d’une application d’authentification (par exemple Google Authenticator, Microsoft Authenticator ou 1Password). Une fois activée, nous demandons le code à chaque connexion.",
+      "Protégez votre compte avec un code d’une application d’authentification (par exemple Google Authenticator, Microsoft Authenticator ou 1Password). Une fois activée, nous demandons le code à la connexion, puis seulement après 30 jours.",
     "sec.acc.loadFailed": "Vos méthodes de connexion n’ont pas pu être chargées.",
     "sec.acc.level2": "Cette session est confirmée par votre application d’authentification.",
     "sec.acc.level1":
@@ -276,9 +275,9 @@ export const sec = defineArea("sec", {
     "sec.acc.signedOutOthers": "Les autres appareils sont déconnectés.",
     "sec.mfa.title": "Confirmez avec votre application d’authentification",
     "sec.mfa.desc":
-      "Le centre de contrôle demande un nouveau code toutes les 15 minutes, afin que personne d’autre ne puisse utiliser une session ouverte.",
+      "Le centre de contrôle demande un code à la connexion, puis seulement après 30 jours.",
     "sec.mfa.appDesc":
-      "Saisissez le code à 6 chiffres de votre application d’authentification. Nous le demandons à chaque connexion.",
+      "Saisissez le code à 6 chiffres de votre application d’authentification. Tant que vous restez connecté, nous ne le redemandons qu’après 30 jours.",
     "sec.mfa.signOut": "Se déconnecter",
     "sec.mfa.continue": "Continuer",
     "sec.mfa.noFactor":

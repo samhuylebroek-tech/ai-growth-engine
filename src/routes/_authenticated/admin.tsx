@@ -1,5 +1,6 @@
 import { localHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AccountSecurity } from "@/components/security/account-security";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft } from "lucide-react";
@@ -67,16 +68,28 @@ function OwnerSetup() {
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["owner-setup"],
+    // While the named account is switching two-step verification on in the card below, notice it without a reload.
+    refetchInterval: (query) =>
+      query.state.data?.eligible && !query.state.data.twoStep && !query.state.data.initialized
+        ? 4000
+        : false,
     queryFn: async () => {
       const [state, user] = await Promise.all([
         supabase.rpc("platform_owner_setup_state"),
         supabase.auth.getUser(),
       ]);
       if (state.error) throw state.error;
-      const s = state.data as { initialized?: boolean; requested?: boolean } | null;
+      const s = state.data as {
+        initialized?: boolean;
+        requested?: boolean;
+        eligible?: boolean;
+        two_step?: boolean;
+      } | null;
       return {
         initialized: s?.initialized !== false,
         requested: s?.requested === true,
+        eligible: s?.eligible === true,
+        twoStep: s?.two_step === true,
         email: user.data.user?.email ?? "",
       };
     },
@@ -89,7 +102,19 @@ function OwnerSetup() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["owner-setup"] }),
   });
   if (q.isLoading) return null;
-  if (!q.data || q.data.initialized) return <p className="text-sm">{t("own.denied")}</p>;
+  // Only the one named account ever sees the request; the database refuses everyone else as well.
+  if (!q.data || q.data.initialized || !q.data.eligible)
+    return <p className="text-sm">{t("own.denied")}</p>;
+  if (!q.data.twoStep)
+    return (
+      <div className="rounded-lg border border-border bg-card p-5">
+        <h1 className="text-lg font-semibold">{t("own.setup.title")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("own.setup.need2fa")}</p>
+        <div className="mt-4">
+          <AccountSecurity />
+        </div>
+      </div>
+    );
   return (
     <div className="rounded-lg border border-border bg-card p-5">
       <h1 className="text-lg font-semibold">{t("own.setup.title")}</h1>

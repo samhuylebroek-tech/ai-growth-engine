@@ -8954,6 +8954,10 @@ export type Database = {
         }
         Returns: Json
       }
+      platform_owner_email: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       platform_owner_setup_state: {
         Args: Record<PropertyKey, never>
         Returns: Json

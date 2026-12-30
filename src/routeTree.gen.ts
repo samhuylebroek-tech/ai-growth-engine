@@ -66,6 +66,8 @@ import { Route as AuthenticatedInviteTokenRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAppIntegrationsGoogleRouteImport } from './routes/_authenticated/app.integrations_.google'
 import { Route as AuthenticatedAppPerformanceMetricIdRouteImport } from './routes/_authenticated/app.performance_.$metricId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicIntegrationsGoogleReturnRouteImport } from './routes/api/public/integrations/google/return'
 import { Route as ApiPublicIntegrationsWebhookIdRouteImport } from './routes/api/public/integrations/webhook.$id'
@@ -380,6 +382,16 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -456,6 +468,8 @@ export interface FileRoutesByFullPath {
   '/app/integrations/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/app/performance/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/integrations/google/return': typeof ApiPublicIntegrationsGoogleReturnRoute
   '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
@@ -516,6 +530,8 @@ export interface FileRoutesByTo {
   '/app/integrations/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/app/performance/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/integrations/google/return': typeof ApiPublicIntegrationsGoogleReturnRoute
   '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
@@ -579,6 +595,8 @@ export interface FileRoutesById {
   '/_authenticated/app/integrations_/google': typeof AuthenticatedAppIntegrationsGoogleRoute
   '/_authenticated/app/performance_/$metricId': typeof AuthenticatedAppPerformanceMetricIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/integrations/google/return': typeof ApiPublicIntegrationsGoogleReturnRoute
   '/api/public/integrations/webhook/$id': typeof ApiPublicIntegrationsWebhookIdRoute
@@ -642,6 +660,8 @@ export interface FileRouteTypes {
     | '/app/integrations/google'
     | '/app/performance/$metricId'
     | '/api/public/payments/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/api/public/integrations/google/return'
     | '/api/public/integrations/webhook/$id'
@@ -702,6 +722,8 @@ export interface FileRouteTypes {
     | '/app/integrations/google'
     | '/app/performance/$metricId'
     | '/api/public/payments/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/api/public/integrations/google/return'
     | '/api/public/integrations/webhook/$id'
@@ -764,6 +786,8 @@ export interface FileRouteTypes {
     | '/_authenticated/app/integrations_/google'
     | '/_authenticated/app/performance_/$metricId'
     | '/api/public/payments/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
     | '/api/public/integrations/google/return'
     | '/api/public/integrations/webhook/$id'
@@ -786,6 +810,8 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   EnquireFormKeyRoute: typeof EnquireFormKeyRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiPublicIntegrationsGoogleReturnRoute: typeof ApiPublicIntegrationsGoogleReturnRoute
   ApiPublicIntegrationsWebhookIdRoute: typeof ApiPublicIntegrationsWebhookIdRoute
@@ -1192,6 +1218,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -1335,6 +1375,8 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   EnquireFormKeyRoute: EnquireFormKeyRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiPublicIntegrationsGoogleReturnRoute:
     ApiPublicIntegrationsGoogleReturnRoute,

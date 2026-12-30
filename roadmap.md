@@ -2,6 +2,12 @@
 
 ## Actueel — samenhangende website, instap en taal (22 dec 2026)
 
+- [x] 2FA-code bij aanmelden en daarna pas na 30 dagen opnieuw, ook voor het controlecentrum (drizzle 0119, eigenaar bevestigde 19:09 UTC). Na afmelden of op een ander toestel wordt de code opnieuw gevraagd.
+- [x] Hoofdbeheerder afgesloten (drizzle 0119): alleen info@upnova.be kan aanvragen, 2FA moet eerst aanstaan, toekennen blijft één keer handmatig. Teruggedraaide controle op live: 15/15.
+- [x] Aanmeldmails (bevestiging, uitnodiging, aanmeldlink, wachtwoord, e-mailwijziging, code) in het Nederlands, afzender Upnova <info@upnova.be>. Nog geen mail verzonden: het verzenddomein slaagt niet voor de DNS-controle.
+- [ ] Verzenddomein notify.upnova.be: wacht op de eigenaar (records nakijken onder More → Emails); daarna opnieuw registreren en de bevestigingsmail testen.
+- [ ] Aanmeldmails bestaan alleen in het Nederlands; FR/EN-klanten krijgen ze nu ook in het Nederlands.
+- [x] Bevestigingsmail info@upnova.be: niet vertrokken, geen verzending in het logboek; verzenddomein staat op 'needs attention'.
 - [x] Terugbetaling (30 dec, drizzle 0118): een terugbetaalde of betwiste betaling haalt het terugbetaalde deel van één maand betaalde credits terug (proefcredits blijven, saldo nooit onder nul, nooit dubbel). Teruggedraaide controle op live: 14/14. Testmodus ontvangt nu ook terugbetaal- en betwistingsmeldingen; niet met een echte testterugbetaling doorlopen.
 - [x] Vaste controle op gegevensscheiding (30 dec, live, teruggedraaid): 39 van 40 groen; de ene afwijking was een verouderde verwachting (zes openbare formules, sinds 0110 zijn het er vijf) en is in de controle rechtgezet.
 - [ ] Bij het live zetten van betalingen: ook de live-melding voor `charge.refunded` en `charge.dispute.created` aanzetten.
