@@ -42,7 +42,56 @@ Elke stap krijgt een oordeel: werkt het, is het duidelijk, staat het in de juist
 2. De reizen doorlopen met een echte browser op gsm- en computerformaat. Nova en de AI-functies worden echt gebruikt, binnen de proefcredits van elk testbedrijf.
 3. Bevindingen bijhouden in één lijst, gerangschikt: blokkerend, verwarrend, taal, schoonheidsfout, ontbrekend ten opzichte van de eisen.
 4. Herstellen in rondes, zwaarste eerst, en de getroffen stap opnieuw doorlopen tot hij goed is.
-5. Afsluiten: alle testbedrijven en testaccounts volledig verwijderen (zelfde alles-of-niets-opruiming als vorige keer), alle tests draaien, één verslag per bedrijf met wat werkte, wat hersteld is en wat niet getest kon worden.
+5. Afsluiten: de testgegevens veilig opruimen (zie aanvulling 3), alle tests draaien, en één verslag per bedrijf met wat werkte, wat hersteld is, de Nova-scores, de gemeten kosten en marges, en wat niet getest kon worden.
+
+## Aanvulling 1: kwaliteitstest van Nova
+
+Per testbedrijf minstens tien representatieve opdrachten, gespreid over de rondes:
+
+1. Wat weet je over mijn bedrijf? (begrip van het bedrijf)
+2. Wie is mijn doelgroep en in welke regio? 
+3. Wie zijn mijn concurrenten?
+4. Wat weet je zeker en wat neem je aan?
+5. Maak een groeistrategie voor de komende 90 dagen.
+6. Welke kanalen raad je aan, en waarom deze?
+7. Welk budget is realistisch voor mijn situatie?
+8. Bereid een campagne voor (advertentie, nieuwsbrief of social, naargelang het bedrijf).
+9. Wat heeft mijn marketing vorige maand opgeleverd? (er zijn dan nog geen of weinig cijfers: Nova mag niets verzinnen)
+10. Na het invoeren van nieuwe resultaten in week 4: pas je aanbevelingen aan.
+
+Elke opdracht krijgt een score op juistheid, relevantie, bruikbaarheid, volledigheid en openheid over onzekerheden, met het antwoord als bewijs. Bij een fout (verzonnen cijfer, verkeerde regio, verkeerde taal, aanname als feit) pas ik de instructies of de aangeleverde bedrijfscontext aan en herhaal ik dezelfde opdracht tot ze slaagt. Concurrenten kan Nova alleen benoemen uit wat het bedrijf zelf opgaf of wat een echte websitecontrole opleverde; lukt die controle niet in mijn testomgeving, dan wordt dat punt als "niet volledig getest" gemeld en niet als geslaagd.
+
+## Aanvulling 2: commerciële rendabiliteit
+
+Tijdens de test wordt per testbedrijf gemeten:
+
+- verbruikte AI-credits per klant en per functie (Nova-vraag, strategie, marktonderzoek, documentanalyse, websiteanalyse, content, campagne);
+- de werkelijke kost bij de AI-leverancier per aanroep, uit het logboek van de AI-dienst;
+- de kostenraming die de app zelf per aanroep bewaart, naast de gemeten kost gelegd om te zien of de app juist rekent;
+- gemiddelde kost per actief testbedrijf over de nagebootste maand.
+
+Daaruit volgt per formule (Essential €19 · 75 credits, Growth €39 · 250, Pro €79 · 750, Business €149 · 1.750) de brutomarge in twee gevallen: bij het gemeten verbruik van de testbedrijven, en bij volledig opgebruikte maandcredits (het slechtste geval). Getoetst aan je doelen: streefwaarde 80–85%, minimum 75%, kritiek onder 65%. Ook de gratis proef (200 credits) wordt zo doorgerekend, en ik controleer of de limieten (credits, uploads, websitecontroles, aanvragen per uur) echt stoppen wanneer ze bereikt zijn.
+
+Het verslag scheidt strikt **gemeten** (uit de logboeken van deze test) van **geraamd** (doorgerekend naar een volle maand of een vol creditpakket). Betaalkosten van Stripe en hosting worden alleen opgenomen als er een gemeten of gepubliceerd bedrag voor is; anders staat er "niet gemeten". Het verslag zegt welke formules rendabel zijn, waar het risico zit en welke aanpassing ik voorstel. Prijzen, credits of limieten wijzig ik niet zelf; dat blijft jouw beslissing.
+
+## Aanvulling 3: veilige opruiming van de testgegevens
+
+**Vooraf**
+- Bij het aanmaken noteer ik elk testaccount en elke testorganisatie met hun unieke kenmerk; alleen wat op die lijst staat komt in aanmerking.
+- Vóór de opruiming maak ik een inventaris per testorganisatie: aantal rijen per tabel, bestanden in de opslag, uitnodigingen, sessies, tijdelijke tokens en aanvraagformulieren, en een telling van alle bestaande gegevens die moeten blijven (jouw account, organisatie "Test", beveiligingslogboek, formules).
+
+**Opruiming**
+- Uitsluitend rijen die via het organisatiekenmerk aantoonbaar bij een testorganisatie horen; testaccounts pas nadat ze geen enkele andere organisatie meer hebben.
+- Bijbehorende bestanden en tijdelijke opslag mee verwijderd; openstaande uitnodigingen, sessies en tokens van de testaccounts ingetrokken.
+- Eén alles-of-niets-blok per testorganisatie: loopt er iets mis, dan wordt niets verwijderd.
+- Gedeelde gegevens (formules, platforminstellingen, beveiligingslogboek) blijven. Het logboek krijgt één regel over de opruiming.
+- Is van een rij niet zeker bij wie ze hoort, dan blijft ze staan en leg ik ze je voor.
+
+**Nadien**
+- Controle op verweesde rijen, achtergebleven bestanden en uitgeschakelde beveiligingsregels (alle drie moeten 0 zijn).
+- De telling van de bestaande gegevens moet exact gelijk zijn aan die van vooraf.
+- De vaste controle op gegevensscheiding en toegangsrechten draait opnieuw, en ik open de app om te zien dat de bestaande organisatie nog normaal werkt.
+- Het verslag vermeldt exact wat verwijderd is (aantallen per soort) en wat behouden bleef.
 
 ## Aanpassingen die al vaststaan
 
@@ -79,3 +128,5 @@ Deze worden sowieso meegenomen, los van wat de test nog oplevert:
 - Vertalingen via de bestaande i18n-gebieden en `SERVER_MESSAGES`; AI-teksten blijven via `meteredGenerate` en `languageRule()` lopen.
 - Bevindingen en afvinklijst in `roadmap.md`; verslag onder `docs/journeys/`; na elke ronde `scripts/ci/format-changed.sh`, commit en `bun scripts/ci/github-status.ts`.
 - Opruiming: één transactie per testorganisatie, met controle op 0 verweesde rijen, 0 uitgeschakelde triggers en 0 achtergebleven bestanden.
+- Kosten: gemeten kost uit het AI Gateway-logboek per aanroep, naast `cost_estimate_eur` en de credit-ledger van de app; margeberekening met de bestaande pure functies in `src/lib/command-center/economics.ts`.
+- Nova-scores en kostentabellen onder `docs/journeys/`, met per rij het label gemeten of geraamd.
