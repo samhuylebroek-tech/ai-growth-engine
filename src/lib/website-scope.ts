@@ -43,7 +43,7 @@ export function siteNeedsAdmin(requestedUrl: string, registeredWebsite: string |
 }
 
 export const WEBSITE_CHANGE_NEEDS_ADMIN =
-  "Only an administrator can change the registered website.";
+  "Only an administrator can choose or change the registered website.";
 
 export function decideWebsiteScope(i: {
   requestedUrl: string;

@@ -21,6 +21,35 @@ export const SERVER_MESSAGES: Record<string, readonly [nl: string, fr: string]> 
     "Alleen een beheerder kan de geregistreerde website wijzigen.",
     "Seul un administrateur peut modifier le site web enregistré.",
   ],
+  "Only an administrator can choose or change the registered website.": [
+    "Alleen een beheerder kan de website van het bedrijf kiezen of wijzigen.",
+    "Seul un administrateur peut choisir ou modifier le site web de l’entreprise.",
+  ],
+  "The website could not be reached.": [
+    "De website was niet bereikbaar.",
+    "Le site web n’a pas pu être atteint.",
+  ],
+  "Competitor not found.": ["Concurrent niet gevonden.", "Concurrent introuvable."],
+  "This competitor is archived.": [
+    "Deze concurrent is gearchiveerd.",
+    "Ce concurrent est archivé.",
+  ],
+  "You need editor access to check a competitor.": [
+    "Je hebt bewerkrechten nodig om een concurrent te controleren.",
+    "Vous devez avoir des droits de modification pour vérifier un concurrent.",
+  ],
+  "Add the competitor's website first.": [
+    "Voeg eerst de website van de concurrent toe.",
+    "Ajoutez d’abord le site web du concurrent.",
+  ],
+  "The check finished but could not be saved.": [
+    "De controle is afgerond, maar kon niet worden bewaard.",
+    "La vérification est terminée, mais n’a pas pu être enregistrée.",
+  ],
+  "Page snapshot saved, but observations could not be saved.": [
+    "De pagina’s zijn bewaard, maar de observaties niet.",
+    "Les pages sont enregistrées, mais pas les observations.",
+  ],
   "Price not found": ["De prijs is niet gevonden.", "Le prix est introuvable."],
   "AI accounting is not configured.": [
     "De AI-verrekening is niet ingesteld.",
