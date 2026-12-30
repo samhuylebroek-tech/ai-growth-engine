@@ -2,6 +2,10 @@ import { defineArea } from "../define";
 
 export const account = defineArea("account", {
   en: {
+    "account.discovery.websiteAdmin": "Only an administrator or the owner chooses which website Upnova reads. You can fill in the details yourself below.",
+    "account.discovery.unreachable": "We could not read that website just now. Check the address, or fill in your details yourself below.",
+    "account.discovery.tellTitle": "Tell us about your business",
+    "account.discovery.tellHint": "Fill in what you know. One sentence per box is enough, and you can add more later.",
     "account.checkout.choose": "Choose {plan}",
     "account.checkout.monthly": "Monthly",
     "account.checkout.yearly": "Yearly (2 months free)",
@@ -227,6 +231,10 @@ export const account = defineArea("account", {
     "account.billing.reason.other": "other change",
   },
   nl: {
+    "account.discovery.websiteAdmin": "Alleen een beheerder of de eigenaar kiest welke website Upnova leest. Je kan de gegevens hieronder zelf invullen.",
+    "account.discovery.unreachable": "We konden die website nu niet lezen. Kijk het adres na, of vul je gegevens hieronder zelf in.",
+    "account.discovery.tellTitle": "Vertel kort over je bedrijf",
+    "account.discovery.tellHint": "Vul in wat je weet. Eén zin per vakje is genoeg, aanvullen kan later.",
     "account.checkout.choose": "Kies {plan}",
     "account.checkout.monthly": "Maandelijks",
     "account.checkout.yearly": "Jaarlijks (2 maanden gratis)",
@@ -459,6 +467,10 @@ export const account = defineArea("account", {
     "account.billing.reason.other": "andere wijziging",
   },
   fr: {
+    "account.discovery.websiteAdmin": "Seul un administrateur ou le propriétaire choisit le site qu’Upnova lit. Vous pouvez saisir les informations vous-même ci-dessous.",
+    "account.discovery.unreachable": "Nous n’avons pas pu lire ce site pour l’instant. Vérifiez l’adresse ou saisissez vos informations vous-même ci-dessous.",
+    "account.discovery.tellTitle": "Parlez-nous de votre entreprise",
+    "account.discovery.tellHint": "Indiquez ce que vous savez. Une phrase par case suffit, vous pourrez compléter plus tard.",
     "account.checkout.choose": "Choisir {plan}",
     "account.checkout.monthly": "Mensuel",
     "account.checkout.yearly": "Annuel (2 mois offerts)",

@@ -175,3 +175,40 @@ describe("one clear next step", () => {
     ).toBe("decide_urgent");
   });
 });
+
+describe("first plan before more questions", () => {
+  const started: NextStepInput = {
+    ...admin,
+    understanding: { answered: 0, total: 14 },
+  };
+  it("sends a newcomer with a goal to the first plan, not to more questions", () => {
+    const r = nextSteps({ ...started, plan: { strategies: 0, drafts: 0, approved: 0, unstarted: 0 } });
+    expect(r.primary.code).toBe("make_plan");
+    expect(r.primary.plan).toBe(true);
+  });
+  it("asks an approver to approve a waiting plan", () => {
+    const r = nextSteps({ ...started, plan: { strategies: 1, drafts: 1, approved: 0, unstarted: 0 } });
+    expect(r.primary.code).toBe("approve_plan");
+  });
+  it("never sends someone who cannot approve to the approval", () => {
+    const r = nextSteps({
+      ...started,
+      canDecide: false,
+      plan: { strategies: 1, drafts: 1, approved: 0, unstarted: 0 },
+    });
+    expect(r.primary.code).not.toBe("approve_plan");
+  });
+  it("points at the first open task once the plan runs", () => {
+    const r = nextSteps({
+      ...started,
+      plan: { strategies: 1, drafts: 0, approved: 1, unstarted: 0 },
+      firstTask: { title: "Update your Google Business Profile" },
+    });
+    expect(r.primary.code).toBe("do_task");
+    expect(r.primary.vars["title"]).toBe("Update your Google Business Profile");
+  });
+  it("treats an unknown plan state as unknown, not as no plan", () => {
+    const r = nextSteps({ ...started, plan: null });
+    expect(r.primary.code).toBe("tell_more");
+  });
+});

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { serverErrorText } from "@/lib/server-error";
 import { evidenceQuality, fromClassified } from "@/lib/evidence";
 import { QualityBadge } from "@/components/bi/evidence";
@@ -8,7 +8,7 @@ import type { MessageKey } from "@/lib/i18n/messages";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Compass } from "lucide-react";
+import { ArrowRight, Compass, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { planGrowthStrategy } from "@/lib/ai.functions";
 import { strategySchema, type Strategy } from "@/lib/growth-strategy";
@@ -32,6 +32,10 @@ export function StrategyPanel({
   userId,
   initialOpen = false,
   analysisMessageId,
+  simple = false,
+  autoStart = false,
+  canApprove = false,
+  onStarted,
 }: {
   orgId: string;
   wsId: string;
@@ -40,6 +44,12 @@ export function StrategyPanel({
   userId: string;
   initialOpen?: boolean;
   analysisMessageId?: string;
+  /** First-plan view: a short summary, the first steps and one button; everything else stays behind "details". */
+  simple?: boolean;
+  /** Start one strategy request right away; only set after the person clicked "make my plan". */
+  autoStart?: boolean;
+  canApprove?: boolean;
+  onStarted?: () => void;
 }) {
   const run = useServerFn(planGrowthStrategy);
   const qc = useQueryClient();
@@ -265,6 +275,69 @@ export function StrategyPanel({
     }
   };
 
+  // One click by someone who may approve: the same draft, recorded approval and work RPCs as the detailed screen,
+  // run in order. Each is idempotent, so a retry only finishes what is still missing.
+  const startPlan = async () => {
+    if (!result?.saved || result.edited || !strategyId || creating || busy) return;
+    setCreating(true);
+    try {
+      const draft = await supabase.rpc("create_growth_plan_draft", { _strategy: strategyId });
+      if (draft.error) throw draft.error;
+      const receipt = draft.data as { plan_id?: string; status?: string } | null;
+      if (!receipt?.plan_id) throw new Error("The Growth Plan receipt is incomplete.");
+      if (receipt.status === "draft") {
+        let decided = await supabase.rpc("decide_growth_plan", {
+          _plan: receipt.plan_id,
+          _decision: "approved",
+          _note: "",
+        });
+        if (decided.error && isNotInstalled(decided.error))
+          decided = await supabase.rpc("approve_growth_plan", { _plan: receipt.plan_id });
+        if (decided.error) throw decided.error;
+      } else if (receipt.status !== "approved") throw new Error("The plan cannot be started.");
+      const steps = await supabase
+        .from("growth_initiatives")
+        .select("id,project_id,status")
+        .eq("org_id", orgId)
+        .eq("workspace_id", wsId)
+        .eq("plan_version_id", receipt.plan_id)
+        .order("sort_order");
+      if (steps.error) throw steps.error;
+      let failed = 0;
+      for (const step of steps.data ?? []) {
+        if (step.project_id || ["completed", "cancelled"].includes(step.status)) continue;
+        const work = await supabase.rpc("create_growth_initiative_work", { _initiative: step.id });
+        if (work.error) failed++;
+      }
+      setPlanDraftCreated(true);
+      await qc.invalidateQueries();
+      if (failed) toast.error(tr("mp.startPartly", { n: failed }));
+      else {
+        toast.success(tr("mp.started"));
+        onStarted?.();
+      }
+    } catch {
+      toast.error(tr("mp.startFailed"));
+    } finally {
+      setCreating(false);
+    }
+  };
+  // The click on "make my plan" is the request; a reload never sends a second paid request for the same goal.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!autoStart || autoStarted.current || !recoveryReady || busy) return;
+    if (result || latest || recovered) return;
+    const mark = `upnova.plan.autostart.${goalId}`;
+    try {
+      if (sessionStorage.getItem(mark)) return;
+      sessionStorage.setItem(mark, "1");
+    } catch {
+      // Private browsing without storage: fall back to the in-memory guard only.
+    }
+    autoStarted.current = true;
+    void generate();
+  }, [autoStart, recoveryReady, busy, result, latest, recovered, goalId]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!open)
     return (
       <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
@@ -273,7 +346,7 @@ export function StrategyPanel({
       </Button>
     );
   const view = result?.strategy;
-  return (
+  const advanced = (
     <div className="space-y-3 rounded-md border bg-muted/30 p-3">
       <div className="flex items-center justify-between">
         <h3 className="flex items-center gap-1 text-sm font-semibold">
@@ -535,6 +608,85 @@ export function StrategyPanel({
       )}
       {/* An interrupted or refused request can block the next one; it is closed or recovered here, never replayed. */}
       <SingleAIRecovery pendingOnly />
+    </div>
+  );
+  if (!simple) return advanced;
+  const firstSteps = view?.actions.slice(0, 3) ?? [];
+  return (
+    <div className="space-y-5">
+      {!view && busy && (
+        <div role="status" className="rounded-xl border border-primary/30 bg-card p-6 text-center">
+          <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" aria-hidden />
+          <p className="mt-4 text-lg font-semibold">{tr("mp.writing")}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{tr("mp.writingBody")}</p>
+        </div>
+      )}
+      {!view && !busy && (
+        <div className="rounded-xl border bg-card p-5">
+          <p className="text-sm text-muted-foreground">{tr("mp.ready")}</p>
+          <Button className="mt-4 min-h-11 w-full sm:w-auto" disabled={!recoveryReady} onClick={generate}>
+            {tr("mp.generate")}
+          </Button>
+          <p className="mt-2 text-xs text-muted-foreground">{tr("mp.costNote")}</p>
+        </div>
+      )}
+      {view && (
+        <section className="rounded-xl border border-primary/30 bg-card p-5 sm:p-6" aria-labelledby="plan-short">
+          <h2 id="plan-short" className="text-lg font-semibold">
+            {tr("mp.short")}
+          </h2>
+          <p className="mt-2 leading-relaxed">{view.summary}</p>
+          <h3 className="mt-5 text-sm font-semibold">{tr("mp.firstSteps")}</h3>
+          <ol className="mt-2 space-y-2">
+            {firstSteps.map((a, i) => (
+              <li key={i} className="flex gap-3 rounded-lg border bg-background p-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                  {i + 1}
+                </span>
+                <span className="min-w-0">
+                  <span className="block break-words font-medium">{a.title}</span>
+                  <span className="text-xs text-muted-foreground">{tr("mp.week", { n: a.week })}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          {view.actions.length > firstSteps.length && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {tr("mp.moreSteps", { n: view.actions.length - firstSteps.length })}
+            </p>
+          )}
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            {canApprove ? (
+              <Button
+                className="min-h-11 w-full sm:w-auto"
+                disabled={!result?.saved || !!result?.edited || !strategyId || busy || creating}
+                onClick={startPlan}
+              >
+                {creating ? tr("mp.starting") : tr("mp.start")} <ArrowRight />
+              </Button>
+            ) : (
+              <Button
+                className="min-h-11 w-full sm:w-auto"
+                disabled={
+                  !result?.saved || !!result?.edited || !strategyId || busy || creating || planDraftCreated
+                }
+                onClick={createPlanDraft}
+              >
+                {planDraftCreated ? tr("goals.s.draftCreated") : tr("mp.send")}
+              </Button>
+            )}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            {tr(canApprove ? "mp.startNote" : "mp.sendNote")}
+          </p>
+        </section>
+      )}
+      {view && (
+        <details className="rounded-xl border bg-card p-4">
+          <summary className="cursor-pointer text-sm font-medium">{tr("mp.fullPlan")}</summary>
+          <div className="mt-4 min-w-0 overflow-x-auto">{advanced}</div>
+        </details>
+      )}
     </div>
   );
 }

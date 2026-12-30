@@ -261,8 +261,7 @@ export const goals = defineArea("goals", {
     "goals.p.goalFallback": "Growth goal",
     "goals.p.checking": "Checking approved growth initiatives…",
     "goals.p.failed": "Initiative status could not be loaded.",
-    "goals.p.summary":
-      "{plans} approved Growth Plan(s) · {open} open initiative(s): {progress} in progress, {planned} planned",
+    "goals.p.summary": "Approved plans: {plans} · Open steps: {open} ({progress} in progress, {planned} planned)",
     "goals.p.paused": ", {n} paused",
     "goals.p.none":
       "No approved initiative currently needs follow-up. Active initiatives will appear here when a deadline, blocker, owner or measurement needs attention.",
@@ -275,7 +274,7 @@ export const goals = defineArea("goals", {
     "goals.p.kind.measurement": "Needs measurement",
     "goals.p.reason.overdue": "Deadline was {date}",
     "goals.p.reason.due_soon": "Deadline {date}",
-    "goals.p.reason.unassigned": "This initiative is underway but has no owner",
+    "goals.p.reason.unassigned": "This step is running, but nobody is responsible for it yet",
     "goals.p.reason.measurement": "Add a success metric, baseline, target and current result",
     "goals.p.prepare": "Prepare a contextual Nova question",
     "goals.p.memberRequired": "Workspace member access is required",
@@ -652,8 +651,7 @@ export const goals = defineArea("goals", {
     "goals.p.goalFallback": "Groeidoel",
     "goals.p.checking": "Goedgekeurde groei-initiatieven controleren…",
     "goals.p.failed": "Status van initiatieven kon niet laden.",
-    "goals.p.summary":
-      "{plans} goedgekeurd(e) groeiplan(nen) · {open} open initiatief/initiatieven: {progress} bezig, {planned} gepland",
+    "goals.p.summary": "Goedgekeurde plannen: {plans} · Open stappen: {open} ({progress} bezig, {planned} gepland)",
     "goals.p.paused": ", {n} gepauzeerd",
     "goals.p.none":
       "Geen enkel goedgekeurd initiatief vraagt nu opvolging. Actieve initiatieven verschijnen hier zodra een deadline, blokkade, verantwoordelijke of meting aandacht vraagt.",
@@ -666,7 +664,7 @@ export const goals = defineArea("goals", {
     "goals.p.kind.measurement": "Meting nodig",
     "goals.p.reason.overdue": "Deadline was {date}",
     "goals.p.reason.due_soon": "Deadline {date}",
-    "goals.p.reason.unassigned": "Dit initiatief loopt, maar heeft geen verantwoordelijke",
+    "goals.p.reason.unassigned": "Deze stap loopt, maar nog niemand is ervoor verantwoordelijk",
     "goals.p.reason.measurement": "Voeg een maatstaf, vertrekpunt, doel en huidig resultaat toe",
     "goals.p.prepare": "Een vraag met context voor Nova voorbereiden",
     "goals.p.memberRequired": "Ledentoegang tot de werkruimte is nodig",
@@ -1045,8 +1043,7 @@ export const goals = defineArea("goals", {
     "goals.p.goalFallback": "Objectif de croissance",
     "goals.p.checking": "Vérification des initiatives validées…",
     "goals.p.failed": "Le statut des initiatives n’a pas pu être chargé.",
-    "goals.p.summary":
-      "{plans} plan(s) validé(s) · {open} initiative(s) ouverte(s) : {progress} en cours, {planned} prévue(s)",
+    "goals.p.summary": "Plans approuvés : {plans} · Étapes ouvertes : {open} ({progress} en cours, {planned} prévues)",
     "goals.p.paused": ", {n} en pause",
     "goals.p.none":
       "Aucune initiative validée ne demande de suivi pour l’instant. Les initiatives actives apparaîtront ici dès qu’une échéance, un blocage, un responsable ou une mesure demande de l’attention.",
@@ -1059,7 +1056,7 @@ export const goals = defineArea("goals", {
     "goals.p.kind.measurement": "Mesure requise",
     "goals.p.reason.overdue": "L’échéance était le {date}",
     "goals.p.reason.due_soon": "Échéance le {date}",
-    "goals.p.reason.unassigned": "Cette initiative est en cours mais sans responsable",
+    "goals.p.reason.unassigned": "Cette étape est en cours, mais personne n’en est encore responsable",
     "goals.p.reason.measurement":
       "Ajoutez un indicateur, un point de départ, une cible et un résultat actuel",
     "goals.p.prepare": "Préparer une question contextuelle pour Nova",

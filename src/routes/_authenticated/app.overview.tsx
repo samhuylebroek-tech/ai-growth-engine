@@ -172,6 +172,8 @@ function Overview() {
       );
   }, [ready, prefKey, order, hidden, compact, numbers, details, expanded]);
   const d = q.data;
+  // Before the business is set up there is nothing to count yet: show the one next step, not empty panels.
+  const fresh = !!d && !d.profile?.onboarding_completed_at;
   const w = work.data;
   const confirmed = d?.facts.filter((f) => f.verified) ?? [];
   const unconfirmed = (d?.facts.length ?? 0) - confirmed.length;
@@ -533,11 +535,11 @@ function Overview() {
       {d && (
         <>
           <p className="mb-6 max-w-2xl text-sm text-muted-foreground sm:text-base">
-            {t("home.dashboard.intro")}
+            {t(fresh ? "home.dashboard.introFresh" : "home.dashboard.intro")}
           </p>
           <section
             aria-label={t("home.dashboard.overview")}
-            className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4"
+            className={cn("mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4", fresh && "hidden")}
           >
             {(
               [
@@ -616,7 +618,10 @@ function Overview() {
           </div>
           <section
             aria-labelledby="home-tasks-title"
-            className="mb-6 rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6"
+            className={cn(
+              "mb-6 rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6",
+              fresh && "hidden",
+            )}
           >
             <h2 id="home-tasks-title" className="text-lg font-semibold">
               {t("home.dashboard.tasks")}
@@ -624,7 +629,7 @@ function Overview() {
             <p className="mt-1 text-sm text-muted-foreground">{t("home.dashboard.tasksBody")}</p>
             <HomeWork section="todo" />
           </section>
-          <div className="grid items-start gap-6 xl:grid-cols-2">
+          <div className={cn("grid items-start gap-6 xl:grid-cols-2", fresh && "hidden")}>
             <div className="min-w-0 space-y-6 xl:contents">
               <section className="rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
                 <SectionHeading

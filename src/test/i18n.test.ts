@@ -34,7 +34,7 @@ describe("interface languages", () => {
     expect(resolveLocale("de", "de-DE")).toBe("en");
   });
   it("fills placeholders and falls back to the key text", () => {
-    expect(translate("nl", "home.attentionCount", { n: 3 })).toBe("3 punten om op te volgen");
+    expect(translate("nl", "home.attentionCount", { n: 3 })).toBe("Op te volgen: 3");
     expect(translate("fr", "status.expired")).toBe("Accès expiré");
   });
 });

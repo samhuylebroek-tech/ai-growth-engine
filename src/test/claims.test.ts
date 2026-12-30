@@ -137,3 +137,18 @@ describe("evidence per statement", () => {
     expect(markClaims(md)).toContain("⟦missing:1⟧");
   });
 });
+
+describe("readable answer text", () => {
+  it("leaves record references out of the sentence but keeps formulas and bases", async () => {
+    const { hideSources } = await import("@/lib/claims");
+    expect(hideSources("[fact] You are in Ghent. (source: #F-1a2b3c4d, 2026-12-30)")).toBe(
+      "[fact] You are in Ghent.",
+    );
+    expect(hideSources("[calc] 4 of 10. (formula: a ÷ b, Dec 2026; source: #K-1a2b3c4d)")).toBe(
+      "[calc] 4 of 10. (formula: a ÷ b, Dec 2026)",
+    );
+    expect(hideSources("[estimate] About 5. (basis: last month; uncertainty: high)")).toBe(
+      "[estimate] About 5. (basis: last month; uncertainty: high)",
+    );
+  });
+});

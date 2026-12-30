@@ -2,6 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Compass } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { growthDb } from "@/lib/pending-schema";
+import { taskDisplayTitle } from "@/lib/task-display";
 import { useOrg } from "@/lib/org-context";
 import { can } from "@/lib/permissions";
 import { useI18n } from "@/lib/i18n";
@@ -66,7 +68,66 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
       );
     },
   });
-  if (signals.isLoading || goal.isLoading)
+  const plan = useQuery({
+    queryKey: ["next-step-plan", o.org?.id, o.workspace?.id],
+    enabled: !!o.org && !!o.workspace && counts.onboardingDone,
+    queryFn: async () => {
+      const [versions, strategies] = await Promise.all([
+        growthDb
+          .from("growth_plan_versions")
+          .select("id,status")
+          .eq("org_id", o.org!.id)
+          .eq("workspace_id", o.workspace!.id)
+          .in("status", ["draft", "approved"])
+          .limit(50),
+        growthDb
+          .from("growth_strategies")
+          .select("id", { count: "exact", head: true })
+          .eq("org_id", o.org!.id)
+          .eq("workspace_id", o.workspace!.id),
+      ]);
+      if (versions.error) throw versions.error;
+      if (strategies.error) throw strategies.error;
+      const approved = (versions.data ?? []).filter((v) => v.status === "approved").map((v) => v.id);
+      let unstarted = 0;
+      if (approved.length) {
+        const open = await growthDb
+          .from("growth_initiatives")
+          .select("id", { count: "exact", head: true })
+          .eq("org_id", o.org!.id)
+          .eq("workspace_id", o.workspace!.id)
+          .in("plan_version_id", approved)
+          .is("project_id", null)
+          .not("status", "in", "(completed,cancelled)");
+        if (open.error) throw open.error;
+        unstarted = open.count ?? 0;
+      }
+      return {
+        strategies: strategies.count ?? 0,
+        drafts: (versions.data ?? []).filter((v) => v.status === "draft").length,
+        approved: approved.length,
+        unstarted,
+      };
+    },
+  });
+  const firstTask = useQuery({
+    queryKey: ["next-step-task", o.org?.id, o.workspace?.id],
+    enabled: !!o.org && !!o.workspace && counts.onboardingDone,
+    queryFn: async () => {
+      const r = await supabase
+        .from("tasks")
+        .select("id,title")
+        .eq("org_id", o.org!.id)
+        .eq("workspace_id", o.workspace!.id)
+        .not("status", "in", "(done,cancelled)")
+        .order("due_date", { ascending: true, nullsFirst: false })
+        .order("id")
+        .limit(1);
+      if (r.error) throw r.error;
+      return r.data?.[0] ?? null;
+    },
+  });
+  if (signals.isLoading || goal.isLoading || plan.isLoading || firstTask.isLoading)
     return (
       <p
         role="status"
@@ -84,6 +145,11 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
     // A failed read is unknown, never "no goal" or "no warnings".
     hasActiveGoal: goal.isSuccess ? goal.data : null,
     understanding: answers.isSuccess ? answers.data : null,
+    // Unknown stays unknown: a failed read never turns into "no plan" or "no tasks".
+    plan: plan.isSuccess ? plan.data : null,
+    ...(firstTask.isSuccess
+      ? { firstTask: firstTask.data ? { title: taskDisplayTitle({ title: firstTask.data.title }, t) } : null }
+      : {}),
     signals: (signals.data ?? []).filter((s) => !HOME_DUPLICATES.has(s.code)),
   });
   const title = (s: Step) =>
@@ -129,9 +195,15 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button className="min-h-11" asChild>
-              <Link to={primary.to}>
-                {cta(primary)} <ArrowRight />
-              </Link>
+              {primary.plan ? (
+                <Link to="/app/onboarding" search={{ section: "plan" }}>
+                  {cta(primary)} <ArrowRight />
+                </Link>
+              ) : (
+                <Link to={primary.to}>
+                  {cta(primary)} <ArrowRight />
+                </Link>
+              )}
             </Button>
             <Button variant="outline" className="min-h-11" asChild>
               <Link to="/app/growth-officer">{t("gx.next.ask")}</Link>

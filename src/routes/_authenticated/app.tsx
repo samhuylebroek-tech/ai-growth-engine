@@ -236,7 +236,11 @@ function Shell() {
         activeGroup={group?.group}
         isAt={isAt}
         org={o}
-        roleText={`${o.role ? roleLabel(o.role) : ""} · ${o.workspaceRole ? roleLabel(o.workspaceRole) : t("pages.sh.noWsAccess")}`}
+        roleText={
+          o.role && o.role === o.workspaceRole
+            ? roleLabel(o.role)
+            : `${o.role ? roleLabel(o.role) : ""} · ${o.workspaceRole ? roleLabel(o.workspaceRole) : t("pages.sh.noWsAccess")}`
+        }
         onClose={() => setOpen(false)}
         onToggleCollapsed={() =>
           setCollapsed((c) => {
@@ -443,23 +447,27 @@ function CreateOrganization() {
               maxLength={120}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Acme Inc."
+              placeholder={t("pages.co.orgPh")}
+              className="h-12 text-base"
             />
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="ws">
-              {t("pages.co.ws")}{" "}
-              <span className="text-muted-foreground">{t("pages.co.optional")}</span>
-            </Label>
-            <Input
-              id="ws"
-              maxLength={120}
-              value={ws}
-              onChange={(e) => setWs(e.target.value)}
-              placeholder={t("pages.co.wsPh")}
-            />
-          </div>
-          <Button className="w-full" disabled={busy}>
+          <details className="text-sm">
+            <summary className="cursor-pointer text-muted-foreground">{t("pages.co.more")}</summary>
+            <div className="mt-3 space-y-1.5">
+              <Label htmlFor="ws">
+                {t("pages.co.ws")}{" "}
+                <span className="text-muted-foreground">{t("pages.co.optional")}</span>
+              </Label>
+              <Input
+                id="ws"
+                maxLength={120}
+                value={ws}
+                onChange={(e) => setWs(e.target.value)}
+                placeholder={t("pages.co.wsPh")}
+              />
+            </div>
+          </details>
+          <Button className="min-h-12 w-full text-base" disabled={busy}>
             {busy ? t("pages.co.creating") : t("pages.co.continue")}
           </Button>
         </div>

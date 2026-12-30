@@ -266,7 +266,7 @@ export function ExecutionWorkspace({
     );
   };
   const channels = kind === "campaigns" ? [...new Set(items.flatMap(campaignChannels))].sort() : [];
-  const filtered = items.filter(
+  const unsorted = items.filter(
     (x) =>
       `${taskDisplayTitle(x, tx)} ${taskDisplayTitle(x, tx)} ${x.description} ${"labels" in x ? x.labels.join(" ") : ""}`
         .toLowerCase()
@@ -300,6 +300,17 @@ export function ExecutionWorkspace({
           String(due(x)) < today &&
           !["done", "cancelled", "completed", "archived"].includes(x.status))),
   );
+  // Tasks read like a to-do list: open work first, the earliest deadline on top, undated work last.
+  const closed = (x: WorkItem) => (["done", "cancelled"].includes(x.status) ? 1 : 0);
+  const filtered =
+    kind === "tasks"
+      ? [...unsorted].sort(
+          (a, b) =>
+            closed(a) - closed(b) ||
+            (due(a) ?? "9999-12-31").localeCompare(due(b) ?? "9999-12-31") ||
+            a.id.localeCompare(b.id),
+        )
+      : unsorted;
   // "My tasks" is empty only because nothing is assigned to this person (no other filter narrows it): say so, and
   // offer the team's work, instead of the generic "try another filter".
   const onlyMineEmpty =
@@ -1417,6 +1428,7 @@ function WorkDetails({
   const qc = useQueryClient();
   const q = useQuery(executionOptions(o.org?.id, o.workspace?.id, o.userId));
   const [tab, setTab] = useState(kind === "campaigns" ? "timeline" : "overview");
+  const [novaStart, setNovaStart] = useState(false);
   const { t: tx, tag } = useI18n();
   const lbl = (s: string) =>
     `work.l.${s}` in MESSAGES.en ? tx(`work.l.${s}` as MessageKey) : label(s);
@@ -1574,8 +1586,20 @@ function WorkDetails({
             : lbl(value);
   return (
     <>
+      {kind === "tasks" && !["done", "cancelled"].includes(item.status) && tab !== "ai" && (
+        <Button
+          className="min-h-11 w-full sm:w-auto"
+          onClick={() => {
+            setNovaStart(true);
+            setTab("ai");
+          }}
+        >
+          <Sparkles />
+          {tx("run.quick.open")}
+        </Button>
+      )}
       <div className="flex flex-wrap gap-1" role="group" aria-label={tx("work.kind.campaigns")}>
-        {tabs.map((t) => (
+        {(kind === "tasks" ? ["overview", "ai"] : tabs).map((t) => (
           <Button
             key={t}
             size="sm"
@@ -1587,6 +1611,28 @@ function WorkDetails({
           </Button>
         ))}
       </div>
+      {kind === "tasks" && (
+        <details className="border-b border-border py-2" open={!["overview", "ai"].includes(tab)}>
+          <summary className="cursor-pointer text-sm text-muted-foreground">
+            {tx("run.quick.more")}
+          </summary>
+          <div className="mt-3 flex flex-wrap gap-1">
+            {tabs
+              .filter((value) => !["overview", "ai"].includes(value))
+              .map((value) => (
+                <Button
+                  key={value}
+                  variant={tab === value ? "secondary" : "ghost"}
+                  size="sm"
+                  aria-pressed={tab === value}
+                  onClick={() => setTab(value)}
+                >
+                  {tabLabel(value)}
+                </Button>
+              ))}
+          </div>
+        </details>
+      )}
       {kind === "campaigns" && (
         <details className="border-b border-border py-3">
           <summary className="cursor-pointer text-sm text-muted-foreground">
@@ -1745,6 +1791,7 @@ function WorkDetails({
         <TaskAIWork
           task={item as { id: string; title: string; description: string; status: string }}
           blocked={blockedTasks(q.data?.notes ?? [], q.data?.tasks ?? []).has(item.id)}
+          autoStart={novaStart}
         />
       )}
       {tab === "tasks" && (

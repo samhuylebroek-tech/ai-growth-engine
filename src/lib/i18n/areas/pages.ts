@@ -3,6 +3,8 @@ import { defineArea } from "../define";
 // Interface texts for the "pages" area. Keys start with "pages.".
 export const pages = defineArea("pages", {
   en: {
+    "pages.co.orgPh": "e.g. Bakery Janssens",
+    "pages.co.more": "Do you run several brands?",
     "pages.int.title": "Connect your tools",
     "pages.int.desc":
       "Connect the places where customers see you. Nothing is posted, sent or paid without your approval.",
@@ -231,17 +233,19 @@ export const pages = defineArea("pages", {
     "pages.sh.kind.conversations": "Conversation",
     "pages.sh.noAssignment":
       "No workspace access has been assigned. Ask your organization owner to assign access.",
-    "pages.co.kicker": "Your growth workspace",
-    "pages.co.title": "Create your organization",
+    "pages.co.kicker": "Welcome to Upnova",
+    "pages.co.title": "What is your business called?",
     "pages.co.sub": "You'll start on a 14-day free trial with 200 AI credits. No card needed.",
-    "pages.co.org": "Organization name",
-    "pages.co.ws": "First brand or workspace",
+    "pages.co.org": "Name of your business",
+    "pages.co.ws": "Name of a first brand",
     "pages.co.optional": "(optional)",
-    "pages.co.wsPh": "Same as organization",
+    "pages.co.wsPh": "Same as your business",
     "pages.co.creating": "Creating…",
     "pages.co.continue": "Continue",
   },
   nl: {
+    "pages.co.orgPh": "bv. Bakkerij Janssens",
+    "pages.co.more": "Heb je meerdere merken?",
     "pages.int.title": "Je tools koppelen",
     "pages.int.desc":
       "Koppel de plekken waar klanten je zien. Zonder jouw akkoord wordt niets geplaatst, verstuurd of betaald.",
@@ -477,17 +481,19 @@ export const pages = defineArea("pages", {
     "pages.sh.kind.conversations": "Gesprek",
     "pages.sh.noAssignment":
       "Je hebt nog geen toegang tot een werkruimte. Vraag de eigenaar van je organisatie om toegang.",
-    "pages.co.kicker": "Je groeiwerkruimte",
-    "pages.co.title": "Maak je organisatie",
+    "pages.co.kicker": "Welkom bij Upnova",
+    "pages.co.title": "Hoe heet je bedrijf?",
     "pages.co.sub": "Je start met 14 dagen gratis proberen en 200 AI-credits. Geen kaart nodig.",
-    "pages.co.org": "Naam van de organisatie",
-    "pages.co.ws": "Eerste merk of werkruimte",
+    "pages.co.org": "Naam van je bedrijf",
+    "pages.co.ws": "Naam van een eerste merk",
     "pages.co.optional": "(optioneel)",
-    "pages.co.wsPh": "Zelfde als organisatie",
+    "pages.co.wsPh": "Zelfde als je bedrijf",
     "pages.co.creating": "Aanmaken…",
     "pages.co.continue": "Verder",
   },
   fr: {
+    "pages.co.orgPh": "p. ex. Boulangerie Dupont",
+    "pages.co.more": "Vous gérez plusieurs marques ?",
     "pages.int.title": "Connecter vos outils",
     "pages.int.desc":
       "Connectez les endroits où vos clients vous voient. Rien n’est publié, envoyé ou payé sans votre accord.",
@@ -726,14 +732,14 @@ export const pages = defineArea("pages", {
     "pages.sh.kind.conversations": "Conversation",
     "pages.sh.noAssignment":
       "Aucun accès à un espace ne vous a été attribué. Demandez-le au propriétaire de votre organisation.",
-    "pages.co.kicker": "Votre espace de croissance",
-    "pages.co.title": "Créez votre organisation",
+    "pages.co.kicker": "Bienvenue chez Upnova",
+    "pages.co.title": "Comment s’appelle votre entreprise ?",
     "pages.co.sub":
       "Vous commencez par un essai gratuit de 14 jours avec 200 crédits IA. Sans carte.",
-    "pages.co.org": "Nom de l’organisation",
-    "pages.co.ws": "Première marque ou espace",
+    "pages.co.org": "Nom de votre entreprise",
+    "pages.co.ws": "Nom d’une première marque",
     "pages.co.optional": "(facultatif)",
-    "pages.co.wsPh": "Identique à l’organisation",
+    "pages.co.wsPh": "Identique à votre entreprise",
     "pages.co.creating": "Création…",
     "pages.co.continue": "Continuer",
   },

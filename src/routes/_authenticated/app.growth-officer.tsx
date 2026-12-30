@@ -1,4 +1,5 @@
 import { requestAttemptKey } from "@/lib/single-ai-request";
+import type { MessageKey } from "@/lib/i18n/messages";
 import { factKeyLabel } from "@/lib/fact-label";
 import { serverErrorText } from "@/lib/server-error";
 import { PageHeader } from "@/components/app/status";
@@ -53,7 +54,15 @@ export const Route = createFileRoute("/_authenticated/app/growth-officer")({
 });
 
 /** Stored titles start with the internal agent key ("growth_officer: …"); people only need the question. */
-const conversationTitle = (title: string) => title.replace(/^[a-z_]+:\s*/, "");
+// Titles written by the server start with a fixed English prefix; show it in the person's language.
+const conversationTitle = (title: string, t?: (key: MessageKey) => string) => {
+  const plain = title.replace(/^[a-z_]+:\s*/, "");
+  if (!t) return plain;
+  if (plain.startsWith("Growth strategy: "))
+    return `${t("officer.title.plan")}: ${plain.slice("Growth strategy: ".length)}`;
+  if (plain.startsWith("Task: ")) return `${t("officer.title.task")}: ${plain.slice("Task: ".length)}`;
+  return plain;
+};
 
 const STARTERS = [
   "officer.starter.opportunities",
@@ -304,7 +313,7 @@ export function GrowthOfficer() {
   const list = msgs.data ?? [];
   const verified = context.data?.filter((f) => f.verified) ?? [];
   const rawTitle = convs.data?.find((c) => c.id === conv)?.title;
-  const title = rawTitle ? conversationTitle(rawTitle) : undefined;
+  const title = rawTitle ? conversationTitle(rawTitle, t) : undefined;
   async function exportConversation() {
     if (!list.length) return;
     const text = list
@@ -376,7 +385,7 @@ export function GrowthOfficer() {
                   conv === c.id && "bg-secondary text-foreground",
                 )}
               >
-                <span className="line-clamp-3">{conversationTitle(c.title)}</span>
+                <span className="line-clamp-3">{conversationTitle(c.title, t)}</span>
               </Button>
             ))}
           </div>
@@ -401,7 +410,7 @@ export function GrowthOfficer() {
               <option value="">{t("officer.newConversation")}</option>
               {convs.data?.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {conversationTitle(c.title)}
+                  {conversationTitle(c.title, t)}
                 </option>
               ))}
             </select>

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,8 +8,9 @@ import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { StrategyPanel } from "@/components/growth/strategy-panel";
 
-export function PlanLaunch({ goalId }: { goalId?: string }) {
+export function PlanLaunch({ goalId, autoStart = false }: { goalId?: string; autoStart?: boolean }) {
   const o = useOrg();
+  const navigate = useNavigate();
   const { t } = useI18n();
   const goals = useQuery({
     queryKey: ["setup-plan-goal", o.org?.id, o.workspace?.id, goalId ?? "main"],
@@ -49,7 +50,7 @@ export function PlanLaunch({ goalId }: { goalId?: string }) {
     <div className="mx-auto max-w-3xl space-y-6">
       <header>
         <h1 className="text-3xl font-semibold">{t("mp.title")}</h1>
-        <p className="mt-3 text-muted-foreground">{t("mp.intro")}</p>
+        <p className="mt-3 text-muted-foreground">{t("mp.introShort")}</p>
       </header>
       {goals.data && o.org && o.workspace && can(o.workspaceRole, "ai.use") ? (
         <>
@@ -65,6 +66,10 @@ export function PlanLaunch({ goalId }: { goalId?: string }) {
             goalTitle={goals.data.title}
             userId={o.userId}
             initialOpen
+            simple
+            autoStart={autoStart}
+            canApprove={can(o.workspaceRole, "approvals.decide")}
+            onStarted={() => void navigate({ to: "/app/overview" })}
           />
         </>
       ) : (

@@ -3,6 +3,7 @@ import { defineArea } from "../define";
 // Interface texts for the "home" area. Keys start with "home.".
 export const home = defineArea("home", {
   en: {
+    "home.dashboard.introFresh": "Welcome. Start with one step: tell Upnova about your business. It takes a few minutes.",
     "home.dashboard.noTasks": "No open tasks yet. Choose your next step above or add a task.",
     "home.dashboard.intro": "Your marketing day, at a glance. Pick one action and get going.",
     "home.dashboard.today": "Tasks due today",
@@ -192,6 +193,7 @@ export const home = defineArea("home", {
     "home.tiles.show": "Show business numbers",
   },
   nl: {
+    "home.dashboard.introFresh": "Welkom. Begin met één stap: vertel Upnova over je bedrijf. Het duurt een paar minuten.",
     "home.dashboard.noTasks":
       "Nog geen openstaande taken. Kies je volgende stap hierboven of voeg een taak toe.",
     "home.dashboard.intro": "Je marketingdag in één oogopslag. Kies één actie en ga aan de slag.",
@@ -383,6 +385,7 @@ export const home = defineArea("home", {
     "home.tiles.show": "Bedrijfscijfers tonen",
   },
   fr: {
+    "home.dashboard.introFresh": "Bienvenue. Commencez par une étape : présentez votre entreprise à Upnova. Cela prend quelques minutes.",
     "home.dashboard.noTasks":
       "Aucune tâche ouverte. Choisissez votre prochaine étape ci-dessus ou ajoutez une tâche.",
     "home.dashboard.intro":

@@ -11,8 +11,7 @@ import {
   claimStatements,
   markClaims,
   readMarker,
-  type ClaimKind,
-} from "@/lib/claims";
+  type ClaimKind, hideSources, } from "@/lib/claims";
 import {
   CLAIM_TONE,
   EvidenceLabel,
@@ -110,7 +109,7 @@ export function AiMarkdown({
         },
       }}
     >
-      {text}
+      {hideSources(text)}
     </ReactMarkdown>
   );
   const supportId = useId();

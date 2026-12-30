@@ -1,5 +1,22 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — praktijktest A–Z met vier bedrijven (30 dec 2026, plan goedgekeurd 20:3x UTC)
+
+Plan: `.lovable/plan/praktijktest-van-a-tot-z-met-vier-soorten-bedrijven-en-alles-2026-12-30.md`. Verslag komt onder `docs/journeys/`.
+
+- [ ] Inventaris vooraf (bestaande gegevens die moeten blijven) en lijst van aangemaakte testaccounts/-organisaties.
+- [ ] Website doorlopen in NL/FR/EN op gsm en computer.
+- [ ] Reis osteopathiepraktijk (NL, gsm): instap → eerste plan → dag 1–3 → week 1–2 → week 4.
+- [ ] Reis eventfreelancer (NL, gsm + computer).
+- [ ] Reis B2B-softwarebedrijf (EN, computer) met rollen beheerder/bewerker/kijker en ervaren gebruiker (meerdere bedrijven).
+- [ ] Reis restaurant (FR, gsm + computer).
+- [ ] Aanvulling 1: per bedrijf tien Nova-opdrachten gescoord (juistheid, relevantie, bruikbaarheid, volledigheid, openheid); fouten hersteld en herhaald.
+- [ ] Aanvulling 2: gemeten AI-credits en -kosten per bedrijf en per functie; brutomarge per formule (gemeten vs. geraamd); limieten gecontroleerd.
+- [ ] Klokafhankelijke regels via zelf-terugdraaiende controles (proefeinde, maandcredits, achterstallig, terugkerend).
+- [ ] Vaststaande aanpassingen: eerste website alleen door beheerder; aanmeldmails FR/EN; detailschermen en resultaattabbladen vereenvoudigen; taal.
+- [ ] Bevindingen herstellen en getroffen stappen opnieuw doorlopen.
+- [ ] Aanvulling 3: veilige opruiming met inventaris, alles-of-niets per testorganisatie en nacontrole; verslag van wat verwijderd en behouden is.
+
 ## Actueel — toegang hoofdbeheerder (30 dec 2026)
 
 - [x] Oorzaak nagekeken: info@upnova.be is bevestigd, maar heeft 0 geverifieerde 2FA-factoren, geen aanvraag en geen platformrol.

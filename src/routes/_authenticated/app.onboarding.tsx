@@ -1,5 +1,7 @@
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
 import { caughtErrorText, serverErrorText } from "@/lib/server-error";
+import { SERVER_MESSAGES } from "@/lib/i18n/server-messages";
+import { parseRateLimit } from "@/lib/rate-limit";
 import { readLocale, useI18n } from "@/lib/i18n";
 import { translate } from "@/lib/i18n/messages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -50,7 +52,12 @@ import {
 type Step = "basics" | "documents" | SectionId | "summary" | "plan";
 const STEPS: readonly string[] = ["basics", "documents", ...SECTIONS, "summary", "plan"];
 export const Route = createFileRoute("/_authenticated/app/onboarding")({
-  validateSearch: (s: Record<string, unknown>): { section?: Step; goal?: string } => ({
+  validateSearch: (s: Record<string, unknown>): {
+    section?: Step;
+    goal?: string;
+    start?: "1";
+  } => ({
+    ...(s["start"] === "1" || s["start"] === 1 ? { start: "1" as const } : {}),
     ...(typeof s["section"] === "string" && STEPS.includes(s["section"])
       ? { section: s["section"] as Step }
       : {}),
@@ -102,7 +109,7 @@ function Onboarding() {
 function OnboardingContent() {
   const { t } = useI18n();
   const o = useOrg();
-  const { section, goal } = Route.useSearch();
+  const { section, goal, start } = Route.useSearch();
   const data = useGuidedData();
   const scope = `${o.org?.id ?? ""}:${o.workspace?.id ?? ""}`;
   if (section === "basics") return <BasicsFlow key={scope} />;
@@ -126,7 +133,13 @@ function OnboardingContent() {
       </div>
     );
   if (section === "plan")
-    return <PlanLaunch key={`${scope}:${goal ?? "main"}`} {...(goal ? { goalId: goal } : {})} />;
+    return (
+      <PlanLaunch
+        key={`${scope}:${goal ?? "main"}`}
+        {...(goal ? { goalId: goal } : {})}
+        autoStart={start === "1"}
+      />
+    );
   if (data.isPending)
     return (
       <p role="status" className="mx-auto max-w-3xl py-10 text-sm text-muted-foreground">
@@ -367,7 +380,13 @@ function BasicsFlow() {
       const url = /^https?:\/\//i.test(website) ? website : `https://${website}`;
       const result = await discover({ data: { workspaceId: o.workspace.id, url } });
       if (!result.ok) {
-        setError(serverErrorText(result.error));
+        // Known refusals are shown in the person's language; anything else is technical and stays in the console.
+        if (result.error in SERVER_MESSAGES || parseRateLimit(result.error))
+          setError(serverErrorText(result.error));
+        else {
+          console.error(`[discovery] ${result.error}`);
+          setError(t("account.discovery.unreachable"));
+        }
         return;
       }
       setWebsite(url);
@@ -575,7 +594,7 @@ function BasicsFlow() {
       );
       navigate({
         to: "/app/onboarding",
-        search: { section: "plan", ...(goalId ? { goal: goalId } : {}) },
+        search: { section: "plan", ...(goalId ? { goal: goalId, start: "1" as const } : {}) },
       });
     } catch (e) {
       setError(caughtErrorText(e, t("account.discovery.saveFailed")));
@@ -650,6 +669,11 @@ function BasicsFlow() {
           <Globe2 className="mb-6 h-10 w-10 text-primary" />
           <h1 className="text-3xl font-semibold">{t("account.discovery.start")}</h1>
           <p className="mt-3 max-w-lg text-muted-foreground">{t("account.discovery.intro")}</p>
+          {!can(o.workspaceRole, "approvals.decide") && (
+            <p className="mt-4 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
+              {t("account.discovery.websiteAdmin")}
+            </p>
+          )}
           <form onSubmit={analyze} className="mt-8 space-y-3">
             <Label htmlFor="business-website">{t("account.discovery.website")}</Label>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -663,9 +687,16 @@ function BasicsFlow() {
                 required
                 maxLength={500}
                 className="min-h-12 flex-1"
+                disabled={!can(o.workspaceRole, "approvals.decide")}
               />
               <Button
-                disabled={busy || !editable || !draft.loaded || draft.status === "conflict"}
+                disabled={
+                  busy ||
+                  !editable ||
+                  !draft.loaded ||
+                  draft.status === "conflict" ||
+                  !can(o.workspaceRole, "approvals.decide")
+                }
                 className="min-h-12"
               >
                 {busy ? <Loader2 className="animate-spin" /> : <Sparkles />}
@@ -695,8 +726,12 @@ function BasicsFlow() {
         </div>
       ) : step === "review" ? (
         <>
-          <h1 className="text-3xl font-semibold">{t("account.discovery.confirmTitle")}</h1>
-          <p className="mt-3 text-muted-foreground">{t("account.discovery.reviewHint")}</p>
+          <h1 className="text-3xl font-semibold">
+            {t(facts.some((f) => f.source) ? "account.discovery.confirmTitle" : "account.discovery.tellTitle")}
+          </h1>
+          <p className="mt-3 text-muted-foreground">
+            {t(facts.some((f) => f.source) ? "account.discovery.reviewHint" : "account.discovery.tellHint")}
+          </p>
           <div className="mt-8 divide-y divide-border border-y border-border">
             {DISCOVERY_FIELDS.filter(
               (field) =>
@@ -739,7 +774,7 @@ function BasicsFlow() {
                           ]);
                       }}
                     />
-                    {fact?.value && (
+                    {fact?.value && fact.source && (
                       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                           <StatusChip status={fact.accepted ? "approved" : "pending"}>

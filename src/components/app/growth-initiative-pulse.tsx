@@ -124,6 +124,19 @@ export function GrowthInitiativePulse({
     },
   });
 
+  const solo = useQuery({
+    queryKey: ["org-solo", o.org?.id],
+    enabled: !!o.org?.id,
+    staleTime: 300_000,
+    queryFn: async () => {
+      const r = await supabase
+        .from("organization_members")
+        .select("user_id", { count: "exact", head: true })
+        .eq("org_id", o.org!.id);
+      if (r.error) throw r.error;
+      return (r.count ?? 0) <= 1;
+    },
+  });
   const rankedIssues = useMemo(() => {
     const today = localISODate();
     const rows: Issue[] = [];
@@ -146,6 +159,8 @@ export function GrowthInitiativePulse({
         today,
       );
       if (!classification) continue;
+      // Someone working alone owns everything: "no owner" and "not measurable yet" are not news on their home screen.
+      if (solo.data && ["unassigned", "measurement"].includes(classification.kind)) continue;
       rows.push({
         id: item.id,
         title: item.title,
@@ -165,7 +180,7 @@ export function GrowthInitiativePulse({
       });
     }
     return sortInitiativeAttention(rows);
-  }, [initiatives.data, operations.data, plans.data, goals.data, t]);
+  }, [initiatives.data, operations.data, plans.data, goals.data, solo.data, t]);
   const reasonText = (issue: Issue) =>
     issue.kind === "blocked"
       ? issue.reason

@@ -8,6 +8,11 @@ export type StepCode =
   | "setup_business"
   | "setup_waiting"
   | "tell_more"
+  | "make_plan"
+  | "open_plan"
+  | "approve_plan"
+  | "start_plan"
+  | "do_task"
   | "decide_urgent"
   | "signal"
   | "overdue_tasks"
@@ -30,6 +35,8 @@ export type NextStep = {
   code: StepCode;
   to: StepDestination;
   vars: Record<string, string | number>;
+  /** Opens the first-plan screen instead of the general setup. */
+  plan?: true;
   /** Present when the step comes from a Command Center warning; its texts are the warning's own explanation. */
   signal?: Signal;
   urgent: boolean;
@@ -49,6 +56,10 @@ export type NextStepInput = {
   understanding?: { answered: number; total: number } | null;
   /** null while unknown (not read yet or failed): never treated as "no goal". */
   hasActiveGoal: boolean | null;
+  /** Growth plan state; null or absent while unknown (never treated as "no plan"). */
+  plan?: { strategies: number; drafts: number; approved: number; unstarted: number } | null;
+  /** The open task with the earliest deadline; null when there is none, absent while unknown. */
+  firstTask?: { title: string } | null;
   signals: readonly Signal[];
 };
 
@@ -87,6 +98,23 @@ export function candidateSteps(i: NextStepInput): NextStep[] {
       vars: { n: i.overdueTasks },
       urgent: true,
     });
+  // The first plan comes before more questions: a newcomer sees a result first and adds detail afterwards.
+  if (i.onboardingDone && i.plan) {
+    if (i.canDecide && i.plan.drafts > 0 && i.plan.approved === 0)
+      out.push({ code: "approve_plan", to: "/app/goals", vars: {}, urgent: false });
+    else if (i.canEdit && i.plan.unstarted > 0)
+      out.push({ code: "start_plan", to: "/app/goals", vars: { n: i.plan.unstarted }, urgent: false });
+    else if (i.plan.drafts === 0 && i.plan.approved === 0 && i.canUseAi && i.hasActiveGoal)
+      out.push({
+        code: i.plan.strategies > 0 ? "open_plan" : "make_plan",
+        to: "/app/onboarding",
+        plan: true,
+        vars: {},
+        urgent: false,
+      });
+  }
+  if (i.canEdit && i.firstTask && i.overdueTasks === 0)
+    out.push({ code: "do_task", to: "/app/tasks", vars: { title: i.firstTask.title }, urgent: false });
   // Knowing customers, sales, challenges, time and boundaries makes every later step fit; only editors can answer.
   if (
     i.onboardingDone &&

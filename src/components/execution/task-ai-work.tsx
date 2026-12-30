@@ -53,9 +53,12 @@ import { cn } from "@/lib/utils";
 export function TaskAIWork({
   task,
   blocked,
+  autoStart = false,
 }: {
   task: { id: string; title: string; description: string; status: string };
   blocked: boolean;
+  /** The person clicked "let Nova prepare this": assign the suggested specialist and start one run. */
+  autoStart?: boolean;
 }) {
   const o = useOrg();
   const { t, tag } = useI18n();
@@ -200,6 +203,31 @@ export function TaskAIWork({
       await refresh();
     }
   }
+  // One click for newcomers: the suggested specialist is assigned through the same RPC, then one run is queued.
+  async function quickStart() {
+    if (busy || !o.org || !o.workspace) return;
+    if (!profile) {
+      setBusy(true);
+      const r = await growthDb.rpc("assign_task_specialist", {
+        _task: task.id,
+        _specialist: suggestion.specialist,
+        _type: defaultTaskType(suggestion.specialist),
+        _requires_approval: false,
+      });
+      setBusy(false);
+      if (r.error) return void toast.error(explain(r.error));
+      await refresh();
+    }
+    await run();
+  }
+  const quickStarted = useRef(false);
+  const canQuickStart =
+    role !== "viewer" && !latest && !blocked && !["done", "cancelled"].includes(task.status);
+  useEffect(() => {
+    if (!autoStart || quickStarted.current || !canQuickStart) return;
+    quickStarted.current = true;
+    void quickStart();
+  }, [autoStart, canQuickStart]); // eslint-disable-line react-hooks/exhaustive-deps
   const button = (a: RunAction) => {
     const runId = latest?.id;
     if (!runId && a !== "run" && a !== "retry") return null;
@@ -350,6 +378,23 @@ export function TaskAIWork({
 
   return (
     <div className="space-y-4">
+      {canQuickStart && !profile && (
+        <section className="rounded-lg border border-primary/30 bg-primary/5 p-4" aria-label={t("run.quick.title")}>
+          <h3 className="flex items-center gap-2 font-semibold">
+            <Sparkles className="h-4 w-4 text-primary" aria-hidden />
+            {t("run.quick.title")}
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">{t("run.quick.body")}</p>
+          <Button className="mt-3 min-h-11 w-full sm:w-auto" disabled={busy} onClick={() => void quickStart()}>
+            {busy ? t("run.quick.busy") : t("run.quick.cta", { n: RUN_ESTIMATE })}
+          </Button>
+        </section>
+      )}
+      {busy && !latest && profile && (
+        <p role="status" className="rounded-lg border p-3 text-sm text-muted-foreground">
+          {t("run.quick.busy")}
+        </p>
+      )}
       <section className="space-y-2 rounded-lg border p-3" aria-label={t("run.assignTitle")}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-2 text-sm font-semibold">

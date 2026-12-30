@@ -238,3 +238,13 @@ export function claimStatements(
   }
   return out;
 }
+
+/**
+ * The readable text of an answer: record references and section names in "(source: …)" are for the evidence
+ * view behind each label, not for the sentence itself, so they are left out of the visible text.
+ */
+export function hideSources(text: string): string {
+  return text
+    .replace(/[ \t]*\((?:source|bron|sources?)\s*:[^()\n]*\)/gi, "")
+    .replace(/;\s*(?:source|bron)\s*:[^()\n]*\)/gi, ")");
+}
