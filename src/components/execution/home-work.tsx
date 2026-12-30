@@ -1,4 +1,4 @@
-import { taskDisplayTitle } from "@/lib/task-display";
+import { dashboardTasks, taskDisplayTitle } from "@/lib/task-display";
 import { Link } from "@tanstack/react-router";
 import { userErrorText } from "@/lib/server-error";
 import { useI18n } from "@/lib/i18n";
@@ -36,7 +36,7 @@ import { growthDb as supabase, retryUnlessNotInstalled } from "@/lib/pending-sch
 export function HomeWork({
   section,
 }: {
-  section: "priorities" | "attention" | "active" | "upcoming";
+  section: "priorities" | "todo" | "attention" | "active" | "upcoming";
 }) {
   const o = useOrg();
   const qc = useQueryClient();
@@ -130,13 +130,15 @@ export function HomeWork({
   if (!q.data) return null;
   const d = executionSummary(q.data.tasks, q.data.projects, q.data.campaigns, o.userId);
   const tasks =
-    section === "attention"
-      ? [...new Map([...d.overdue, ...d.review].map((t) => [t.id, t])).values()]
-      : section === "upcoming"
-        ? d.upcoming
-        : section === "priorities"
-          ? d.today
-          : q.data.tasks.filter((t) => t.status === "in_progress");
+    section === "todo"
+      ? dashboardTasks(q.data.tasks)
+      : section === "attention"
+        ? [...new Map([...d.overdue, ...d.review].map((t) => [t.id, t])).values()]
+        : section === "upcoming"
+          ? d.upcoming
+          : section === "priorities"
+            ? d.today
+            : q.data.tasks.filter((t) => t.status === "in_progress");
   async function complete(t: Task) {
     if (!o.org || !o.workspace) return;
     const r = await supabase
@@ -211,7 +213,7 @@ export function HomeWork({
             <Button
               variant="ghost"
               size="icon"
-              className="h-6 w-6 shrink-0"
+              className="h-11 w-11 shrink-0 rounded-lg border border-border hover:border-primary"
               aria-label={tr("work.complete", { t: taskDisplayTitle(t, tr) })}
               onClick={() => complete(t)}
             >
@@ -235,11 +237,13 @@ export function HomeWork({
       ))}
       {!tasks.length && section !== "attention" && !(section === "active" && d.active.length) && (
         <p className="py-3 text-xs text-muted-foreground">
-          {section === "priorities"
-            ? tr("work.noToday")
-            : section === "upcoming"
-              ? tr("work.noUpcoming")
-              : tr("work.noActive")}
+          {section === "todo"
+            ? tr("home.dashboard.noTasks")
+            : section === "priorities"
+              ? tr("work.noToday")
+              : section === "upcoming"
+                ? tr("work.noUpcoming")
+                : tr("work.noActive")}
         </p>
       )}
       {section === "upcoming" &&

@@ -21,3 +21,16 @@ export function taskDisplayTitle(task: { title: string; labels?: string[] }, t: 
   const originalAlt = code === "img_alt" && /^\d+ image\(s\) have no alt text\.$/.test(message);
   return matches || originalAlt ? `SEO: ${t(key, values)}` : task.title;
 }
+
+/** Daily dashboard: keep undated work visible, with the earliest deadlines first. */
+export function dashboardTasks<T extends { id: string; status: string; due_date: string | null }>(
+  tasks: readonly T[],
+): T[] {
+  return tasks
+    .filter((task) => !["done", "cancelled"].includes(task.status))
+    .sort(
+      (a, b) =>
+        (a.due_date ?? "9999-12-31").localeCompare(b.due_date ?? "9999-12-31") ||
+        a.id.localeCompare(b.id),
+    );
+}

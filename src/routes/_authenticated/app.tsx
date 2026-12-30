@@ -53,8 +53,6 @@ import { searchWorkspace, type WorkspaceSearchHit } from "@/lib/workspace-search
 import { useI18n } from "@/lib/i18n";
 import { LOCALES, LOCALE_NAME, MESSAGES, isLocale, type MessageKey } from "@/lib/i18n/messages";
 import { browserEnvironment } from "@/lib/environment";
-import { useGuidedData } from "@/components/onboarding/guided";
-import { needsFirstSetup } from "@/lib/onboarding/entry";
 import { can } from "@/lib/permissions";
 import { Brand } from "@/components/app/brand";
 import { NovaPanel } from "@/components/app/nova-panel";
@@ -84,17 +82,6 @@ function Shell() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const setup = useGuidedData();
-  const firstSetup = needsFirstSetup({
-    path,
-    loaded: setup.isSuccess,
-    complete: setup.data?.complete ?? false,
-    completedAt: setup.data?.profile?.onboarding_completed_at,
-    canConfirm: can(o.workspaceRole, "profile.confirm"),
-  });
-  useEffect(() => {
-    if (firstSetup) void navigate({ to: "/app/onboarding", replace: true });
-  }, [firstSetup, navigate]);
   // Detail pages (e.g. /app/performance/<id>) belong to their parent destination.
   const isAt = (to: string) => to === path || (to !== "/app" && path.startsWith(`${to}/`));
   const group =
@@ -232,15 +219,6 @@ function Shell() {
   // The main administrator has no customer organization: straight to the control center.
   if (!o.memberships.length && o.isPlatformStaff) return <Navigate to="/admin" replace />;
   if (!o.memberships.length) return <CreateOrganization />;
-  if (
-    firstSetup ||
-    (o.workspace && (path === "/app" || path === "/app/overview") && setup.isPending)
-  )
-    return (
-      <p role="status" className="p-8 text-sm text-muted-foreground">
-        {t("ob.loading")}
-      </p>
-    );
   return (
     <div className="flex min-h-screen bg-background">
       <a

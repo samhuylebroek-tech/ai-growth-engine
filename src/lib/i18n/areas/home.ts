@@ -3,6 +3,20 @@ import { defineArea } from "../define";
 // Interface texts for the "home" area. Keys start with "home.".
 export const home = defineArea("home", {
   en: {
+    "home.dashboard.noTasks": "No open tasks yet. Choose your next step above or add a task.",
+    "home.dashboard.intro": "Your marketing day, at a glance. Pick one action and get going.",
+    "home.dashboard.today": "Tasks due today",
+    "home.dashboard.overdue": "Overdue tasks",
+    "home.dashboard.approvals": "Waiting for a decision",
+    "home.dashboard.active": "Projects & campaigns in progress",
+    "home.dashboard.tasks": "Your to-do list",
+    "home.dashboard.tasksBody":
+      "Your open tasks, earliest deadlines first. Open a task or mark it done.",
+    "home.dashboard.overview": "Your day at a glance",
+    "home.dashboard.next": "Start here",
+    "home.dashboard.nova": "A hand from Nova",
+    "home.dashboard.unknown": "Unavailable",
+
     "home.sec.activity": "Activity stream",
     "home.sec.results": "Recent results",
     "home.sec.opportunities": "Strategy recommendations",
@@ -178,6 +192,21 @@ export const home = defineArea("home", {
     "home.tiles.show": "Show business numbers",
   },
   nl: {
+    "home.dashboard.noTasks":
+      "Nog geen openstaande taken. Kies je volgende stap hierboven of voeg een taak toe.",
+    "home.dashboard.intro": "Je marketingdag in één oogopslag. Kies één actie en ga aan de slag.",
+    "home.dashboard.today": "Taken voor vandaag",
+    "home.dashboard.overdue": "Taken over de deadline",
+    "home.dashboard.approvals": "Wachten op je beslissing",
+    "home.dashboard.active": "Lopende projecten & campagnes",
+    "home.dashboard.tasks": "Jouw to-do’s",
+    "home.dashboard.tasksBody":
+      "Je openstaande taken, de eerste deadline bovenaan. Open een taak of vink ze af.",
+    "home.dashboard.overview": "Je dag in één oogopslag",
+    "home.dashboard.next": "Begin hiermee",
+    "home.dashboard.nova": "Even sparren met Nova",
+    "home.dashboard.unknown": "Niet beschikbaar",
+
     "home.sec.activity": "Activiteiten",
     "home.sec.results": "Recente resultaten",
     "home.sec.opportunities": "Strategische aanbevelingen",
@@ -354,6 +383,22 @@ export const home = defineArea("home", {
     "home.tiles.show": "Bedrijfscijfers tonen",
   },
   fr: {
+    "home.dashboard.noTasks":
+      "Aucune tâche ouverte. Choisissez votre prochaine étape ci-dessus ou ajoutez une tâche.",
+    "home.dashboard.intro":
+      "Votre journée marketing en un coup d’œil. Choisissez une action et lancez-vous.",
+    "home.dashboard.today": "Tâches du jour",
+    "home.dashboard.overdue": "Tâches en retard",
+    "home.dashboard.approvals": "En attente de décision",
+    "home.dashboard.active": "Projets et campagnes en cours",
+    "home.dashboard.tasks": "Vos tâches à faire",
+    "home.dashboard.tasksBody":
+      "Vos tâches ouvertes, les premières échéances en tête. Ouvrez une tâche ou terminez-la.",
+    "home.dashboard.overview": "Votre journée en un coup d’œil",
+    "home.dashboard.next": "Commencez ici",
+    "home.dashboard.nova": "Un coup de main de Nova",
+    "home.dashboard.unknown": "Indisponible",
+
     "home.sec.activity": "Flux d’activité",
     "home.sec.results": "Résultats récents",
     "home.sec.opportunities": "Recommandations stratégiques",

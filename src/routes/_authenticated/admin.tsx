@@ -101,7 +101,21 @@ function OwnerSetup() {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["owner-setup"] }),
   });
-  if (q.isLoading) return null;
+  if (q.isLoading)
+    return (
+      <p role="status" className="text-sm">
+        {t("own.loading")}
+      </p>
+    );
+  if (q.isError)
+    return (
+      <div role="alert">
+        <p className="text-sm">{t("own.loadFailed")}</p>
+        <Button variant="outline" className="mt-3" onClick={() => q.refetch()}>
+          {t("pg.retry")}
+        </Button>
+      </div>
+    );
   // Only the one named account ever sees the request; the database refuses everyone else as well.
   if (!q.data || q.data.initialized || !q.data.eligible)
     return <p className="text-sm">{t("own.denied")}</p>;
@@ -110,6 +124,11 @@ function OwnerSetup() {
       <div className="rounded-lg border border-border bg-card p-5">
         <h1 className="text-lg font-semibold">{t("own.setup.title")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t("own.setup.need2fa")}</p>
+        <ol className="mt-4 space-y-2 text-sm">
+          <li>1. {t("own.setup.step1")}</li>
+          <li>2. {t("own.setup.step2")}</li>
+          <li>3. {t("own.setup.step3")}</li>
+        </ol>
         <div className="mt-4">
           <AccountSecurity />
         </div>

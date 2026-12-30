@@ -3,6 +3,10 @@ import { defineArea } from "../define";
 // Owner control center (Platform Owner only). Keys start with "own.".
 export const own = defineArea("own", {
   en: {
+    "own.setup.step1": "Set up your authenticator below and confirm the code.",
+    "own.setup.step2": "Then request main administrator access.",
+    "own.setup.step3": "After secure manual confirmation, the full control center opens here.",
+
     "own.loading": "Loading…",
     "own.denied": "This area requires Platform Owner access.",
     "own.loadFailed": "The owner overview could not be loaded. Nothing was changed.",
@@ -96,6 +100,11 @@ export const own = defineArea("own", {
     "own.cp.err.not_installed": "Credit pricing is not installed in this environment.",
   },
   nl: {
+    "own.setup.step1": "Stel hieronder je authenticator in en bevestig de code.",
+    "own.setup.step2": "Vraag daarna toegang als hoofdbeheerder aan.",
+    "own.setup.step3":
+      "Na de beveiligde, handmatige bevestiging opent hier het volledige controlecentrum.",
+
     "own.loading": "Laden…",
     "own.denied": "Voor dit onderdeel is Platform Owner-toegang nodig.",
     "own.loadFailed": "Het eigenaarsoverzicht kon niet worden geladen. Er is niets gewijzigd.",
@@ -193,6 +202,12 @@ export const own = defineArea("own", {
     "own.cp.err.not_installed": "Creditprijzen zijn niet geïnstalleerd in deze omgeving.",
   },
   fr: {
+    "own.setup.step1":
+      "Configurez votre application d’authentification ci-dessous et confirmez le code.",
+    "own.setup.step2": "Demandez ensuite l’accès administrateur principal.",
+    "own.setup.step3":
+      "Après confirmation manuelle sécurisée, le centre de contrôle complet s’ouvre ici.",
+
     "own.loading": "Chargement…",
     "own.denied": "Cette section nécessite l'accès Platform Owner.",
     "own.loadFailed": "La vue propriétaire n’a pas pu être chargée. Rien n’a été modifié.",

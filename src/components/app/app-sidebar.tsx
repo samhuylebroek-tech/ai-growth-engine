@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@tanstack/react-router";
 import { useState, type RefObject } from "react";
 import {
@@ -59,6 +61,17 @@ const ITEM =
 /** The one app menu: full (logo + name + pages) or collapsed to logo and icons. */
 export function AppSidebar(p: Props) {
   const { t, locale, setLocale } = useI18n();
+  // This only exposes the setup link; /admin and every server read still enforce owner access.
+  const ownerSetup = useQuery({
+    queryKey: ["owner-setup-navigation", p.org.userId],
+    enabled: !!p.org.userId && !p.org.isPlatformStaff,
+    staleTime: 60000,
+    queryFn: async () => {
+      const result = await supabase.rpc("platform_owner_setup_state");
+      if (result.error) throw result.error;
+      return (result.data as { eligible?: boolean } | null)?.eligible === true;
+    },
+  });
   const mini = p.collapsed && p.desktop;
   const [expanded, setExpanded] = useState<string | null>(null);
   const close = () => {
@@ -346,7 +359,7 @@ export function AppSidebar(p: Props) {
                 <Wrench className="size-4" /> {t("ux.expert")}
               </Link>
             </DropdownMenuItem>
-            {p.org.isPlatformStaff && (
+            {(p.org.isPlatformStaff || ownerSetup.data === true) && (
               <DropdownMenuItem asChild>
                 <Link to="/admin">
                   <Shield className="size-4" /> {t("shell.ownerCenter")}
@@ -357,7 +370,7 @@ export function AppSidebar(p: Props) {
             <DropdownMenuItem
               onSelect={() => {
                 const dark = document.documentElement.classList.toggle("dark");
-                localStorage.setItem("ago.theme", dark ? "dark" : "light");
+                localStorage.setItem("ago.theme.v2", dark ? "dark" : "light");
               }}
             >
               <Sun className="hidden size-4 dark:block" />

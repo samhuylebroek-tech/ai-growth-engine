@@ -532,28 +532,101 @@ function Overview() {
       )}
       {d && (
         <>
-          <NextStep
-            counts={{
-              onboardingDone: !!d.profile?.onboarding_completed_at,
-              confirmedFacts: confirmed.length,
-              unconfirmedFacts: unconfirmed,
-              pendingApprovals: d.approvalCount,
-              highRiskApprovals: approvals.filter((a) => a.risk === "high").length,
-              overdueTasks: es?.overdue.length ?? 0,
-            }}
-          />
-          <section aria-label={t("home.officer")} className="mb-8 max-w-3xl">
-            <GrowthQuestion compact />
-          </section>
-          <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
-            <div className="min-w-0 space-y-8">
-              <section
-                className={cn(
-                  "border-l-2 border-primary pl-4",
-                  // With nothing to follow up the block is hidden, but stays mounted: its parts report their own counts.
-                  !attention && execution.isSuccess && work.isSuccess && "hidden",
-                )}
+          <p className="mb-6 max-w-2xl text-sm text-muted-foreground sm:text-base">
+            {t("home.dashboard.intro")}
+          </p>
+          <section
+            aria-label={t("home.dashboard.overview")}
+            className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4"
+          >
+            {(
+              [
+                {
+                  key: "today",
+                  value: es?.today.length,
+                  loaded: execution.isSuccess,
+                  failed: execution.isError,
+                  to: "/app/tasks",
+                  Icon: CheckSquare,
+                },
+                {
+                  key: "overdue",
+                  value: es?.overdue.length,
+                  loaded: execution.isSuccess,
+                  failed: execution.isError,
+                  to: "/app/tasks",
+                  Icon: Clock,
+                },
+                {
+                  key: "approvals",
+                  value: d.approvalCount,
+                  loaded: q.isSuccess,
+                  failed: q.isError,
+                  to: "/app/approvals",
+                  Icon: CircleAlert,
+                },
+                {
+                  key: "active",
+                  value: es?.active.length,
+                  loaded: execution.isSuccess,
+                  failed: execution.isError,
+                  to: "/app/campaigns",
+                  Icon: Target,
+                },
+              ] as const
+            ).map(({ key, value, loaded, failed, to, Icon }) => (
+              <Link
+                key={key}
+                to={to}
+                className="group min-w-0 rounded-xl border border-border bg-card p-4 shadow-panel transition-colors hover:border-primary/50 sm:p-5"
               >
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  <ArrowUpRight
+                    className="size-4 text-muted-foreground group-hover:text-primary"
+                    aria-hidden
+                  />
+                </div>
+                <p className="text-3xl font-semibold tracking-tight">{loaded ? value : "—"}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{t(`home.dashboard.${key}`)}</p>
+                {failed && (
+                  <p className="mt-1 text-xs text-destructive">{t("home.dashboard.unknown")}</p>
+                )}
+              </Link>
+            ))}
+          </section>
+          <div className="mb-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
+            <div className="min-w-0 [&>section]:mb-0">
+              <NextStep
+                counts={{
+                  onboardingDone: !!d.profile?.onboarding_completed_at,
+                  confirmedFacts: confirmed.length,
+                  unconfirmedFacts: unconfirmed,
+                  pendingApprovals: d.approvalCount,
+                  highRiskApprovals: approvals.filter((a) => a.risk === "high").length,
+                  overdueTasks: es?.overdue.length ?? 0,
+                }}
+              />
+            </div>
+            <section aria-label={t("home.dashboard.nova")} className="min-w-0">
+              <GrowthQuestion compact />
+            </section>
+          </div>
+          <section
+            aria-labelledby="home-tasks-title"
+            className="mb-6 rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6"
+          >
+            <h2 id="home-tasks-title" className="text-lg font-semibold">
+              {t("home.dashboard.tasks")}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("home.dashboard.tasksBody")}</p>
+            <HomeWork section="todo" />
+          </section>
+          <div className="grid items-start gap-6 xl:grid-cols-2">
+            <div className="min-w-0 space-y-6 xl:contents">
+              <section className="rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
                 <SectionHeading
                   eyebrow={
                     attention ? t("home.attentionCount", { n: attention }) : t("home.noFollowUp")
@@ -647,7 +720,7 @@ function Overview() {
               </section>
               {details && <HomeThisWeek />}
               {details && <PrimaryGrowthFocus />}
-              <section className={details ? undefined : "hidden"}>
+              <section className="rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
                 <SectionHeading
                   eyebrow={t("home.underway")}
                   title={t("home.activeWork")}
@@ -762,7 +835,7 @@ function Overview() {
                   })}
             </div>
             {details && (
-              <aside className="min-w-0 space-y-7 border-t border-border pt-7 xl:sticky xl:top-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0">
+              <aside className="min-w-0 space-y-7 rounded-xl border border-border bg-card p-5">
                 <section>
                   <SectionHeading title={t("home.quick")} />
                   <div className="space-y-1">

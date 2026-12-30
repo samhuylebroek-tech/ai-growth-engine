@@ -116,9 +116,8 @@ function RootComponent() {
   const { queryClient, locale } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
-    const theme =
-      localStorage.getItem("ago.theme") ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    // The redesigned app starts light; a new explicit choice can still enable dark mode.
+    const theme = localStorage.getItem("ago.theme.v2") ?? "light";
     document.documentElement.classList.toggle("dark", theme === "dark");
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
     const { data } = supabase.auth.onAuthStateChange((event) => {

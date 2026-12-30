@@ -1,5 +1,17 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
+## Actueel — toegang hoofdbeheerder (30 dec 2026)
+
+- [x] Oorzaak nagekeken: info@upnova.be is bevestigd, maar heeft 0 geverifieerde 2FA-factoren, geen aanvraag en geen platformrol.
+- [x] Ingang naar /admin in het accountmenu zichtbaar voor het door Cloud als geschikt aangeduide account; drie toegangsstappen, fouten apart van weigering. Op telefoon/computer gecontroleerd: zonder 2FA geen aanvraag of klantgegevens. Geen rol toegekend.
+- [ ] Eigenaar schakelt zelf 2FA in en dient de aanvraag in; handmatige toekenning wacht op die beveiligde aanvraag.
+
+## Actueel — lichte app en dagelijks dashboard (30 dec 2026)
+
+- [x] App standaard licht, ook met een donker toestelthema; witte zijbalk, donkere modus blijft een bewuste keuze (ook na herladen getest).
+- [x] Vandaag als dashboard: echte dagtaken, achterstallige taken, beslissingen en lopend werk; één volgende stap en Nova. Open taken inclusief zonder deadline, vroegste deadline eerst; bestaande afvinkactie met grotere knoppen. Nieuwe gebruiker blijft op het dashboard en start instap via de volgende stap.
+- [x] Dashboard aangemeld als info@upnova.be gecontroleerd op telefoon/computer in NL/FR/EN: vier kaarten, instap, takenlink, extra inhoud, geen zijwaartse overloop. 244 testsuites / 1.577 tests groen; codecontrole schoon. Geen bestaande taak afgevinkt; het account heeft geen taken. GitHub-status wordt na commit opgevraagd.
+
 ## Actueel — samenhangende website, instap en taal (22 dec 2026)
 
 - [x] 2FA-code bij aanmelden en daarna pas na 30 dagen opnieuw, ook voor het controlecentrum (drizzle 0119, eigenaar bevestigde 19:09 UTC). Na afmelden of op een ander toestel wordt de code opnieuw gevraagd.
