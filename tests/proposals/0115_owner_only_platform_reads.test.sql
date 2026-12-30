@@ -21,7 +21,7 @@ begin
 
   -- 1-6. Support staff with two-step verification sees none of the customer's records.
   insert into public.platform_roles(user_id,role) values(s,'support');
-  perform set_config('request.jwt.claims', json_build_object('sub',s,'role','authenticated','aal','aal2')::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub',s,'role','authenticated','aal','aal2','amr',json_build_array(json_build_object('method','totp','timestamp',extract(epoch from now())::bigint)))::text, true);
   execute 'set local role authenticated';
   foreach t in array tabs loop
     execute format('select count(*) from public.%I where %I=$1', t, case when t='organizations' then 'id' else 'org_id' end) into n using o;
@@ -43,7 +43,7 @@ begin
   execute 'reset role';
 
   -- 13-18. The verified Platform Owner still sees them (the owner screens keep working).
-  perform set_config('request.jwt.claims', json_build_object('sub',s,'role','authenticated','aal','aal2')::text, true);
+  perform set_config('request.jwt.claims', json_build_object('sub',s,'role','authenticated','aal','aal2','amr',json_build_array(json_build_object('method','totp','timestamp',extract(epoch from now())::bigint)))::text, true);
   execute 'set local role authenticated';
   foreach t in array tabs loop
     execute format('select count(*) from public.%I where %I=$1', t, case when t='organizations' then 'id' else 'org_id' end) into n using o;

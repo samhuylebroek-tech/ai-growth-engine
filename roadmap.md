@@ -2,6 +2,10 @@
 
 ## Actueel — samenhangende website, instap en taal (22 dec 2026)
 
+- [x] Schone start (30 dec): beide oude accounts, 3 organisaties en 6 testbestanden definitief gewist; beveiligingslogboek behouden.
+- [x] 2FA (drizzle 0116/0117): bij elke aanmelding gevraagd en afgedwongen in de database; controlecentrum om de 15 minuten. Getest met teruggedraaide controles (12/12 en 4/4) en 1.576 tests; het codescherm zelf is niet met een echte authenticator doorlopen.
+- [ ] Hoofdbeheerder info@upnova.be: wacht op de eigenaar (registreren, e-mail bevestigen, op /admin aanvragen); daarna de aanvraag handmatig bevestigen.
+- [ ] Testomgeving (staging) is onbereikbaar sinds 30 dec; wacht op de eigenaar om ze te hervatten.
 - [x] Vier schermen voor beginners (24 dec): Bedrijfsbrein toont alleen de kaart met onderdelen, alle feiten achter "Alle details en feiten"; Campagnes en Taken met vier filters en "Meer filters", campagnekaart zonder lege regels; Resultaten met startkaart, alleen cijfers met een waarde, één periodefilter en ingeklapte analyses. Eén woord per begrip in het Nederlands (Bedrijfsbrein, credits, maatstaf). Aangemeld doorgeklikt in NL/FR/EN op 390 en 1280 px; 1.574 tests groen.
 - [ ] Detailschermen van een campagne of taak, en de tabbladen Winst, Maatstaven, Verkopen, Budget, Experimenten en Rapporten zijn inhoudelijk niet vereenvoudigd.
 - [x] Eenvoudronde tool (22 dec, 11:00 UTC): fout "{answered} van {total}" op Vandaag hersteld; instap met één voortgangsbalk, aanklikbare doelen ("Meer nieuwe klanten" …), gewone taal in de controlestap, volle-breedteknop "Maak mijn plan" op telefoon; Nova zonder 11-stappenlijst en met geavanceerde keuzes achter "Meer opties"; doelen standaard ingeklapt; koppelscherm met één inleiding; cookie-instellingen in het accountmenu in plaats van een zwevende knop; bedrijfsnaam niet meer dubbel; "Gratis proefperiode" vertaald. Aangemeld doorlopen op 390 en 1280 px; 1.574 tests groen.

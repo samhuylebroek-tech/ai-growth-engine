@@ -1,15 +1,21 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { ShieldAlert } from "lucide-react";
+import { LogOut, ShieldAlert } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useI18n } from "@/lib/i18n";
+import { AccountSecurity } from "@/components/security/account-security";
 
 /** Asks for the authenticator code so the session becomes two-step verified (aal2); the server re-checks every request. */
-export function MfaChallenge({ onVerified }: { onVerified: () => void }) {
+export function MfaChallenge({
+  onVerified,
+  reason = "owner",
+}: {
+  onVerified: () => void | Promise<void>;
+  reason?: "owner" | "app";
+}) {
   const { t } = useI18n();
   const f = useQuery({
     queryKey: ["mfa-factors-challenge"],
@@ -34,7 +40,12 @@ export function MfaChallenge({ onVerified }: { onVerified: () => void }) {
       setBad(true);
       return;
     }
-    onVerified();
+    setCode("");
+    await onVerified();
+  }
+  async function signOut() {
+    await supabase.auth.signOut();
+    window.location.assign("/auth");
   }
   return (
     <div className="mx-auto max-w-md px-6 py-16">
@@ -42,13 +53,14 @@ export function MfaChallenge({ onVerified }: { onVerified: () => void }) {
         <ShieldAlert className="h-5 w-5" />
         {t("sec.mfa.title")}
       </h1>
-      <p className="mt-2 text-sm text-muted-foreground">{t("sec.mfa.desc")}</p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {t(reason === "app" ? "sec.mfa.appDesc" : "sec.mfa.desc")}
+      </p>
       {f.isLoading ? null : !factor ? (
         <div className="mt-6 space-y-3">
           <p className="text-sm">{t("sec.mfa.noFactor")}</p>
-          <Button asChild variant="outline">
-            <Link to="/app/settings">{t("sec.mfa.goSetup")}</Link>
-          </Button>
+          <AccountSecurity />
+          <Button onClick={() => void onVerified()}>{t("sec.mfa.continue")}</Button>
         </div>
       ) : (
         <form onSubmit={submit} className="mt-6 space-y-3">
@@ -59,6 +71,8 @@ export function MfaChallenge({ onVerified }: { onVerified: () => void }) {
               inputMode="numeric"
               autoComplete="one-time-code"
               maxLength={6}
+              autoFocus
+              className="h-12 text-center text-lg tracking-widest"
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
             />
@@ -73,6 +87,9 @@ export function MfaChallenge({ onVerified }: { onVerified: () => void }) {
           </Button>
         </form>
       )}
+      <Button variant="ghost" size="sm" className="mt-8 text-muted-foreground" onClick={signOut}>
+        <LogOut /> {t("sec.mfa.signOut")}
+      </Button>
     </div>
   );
 }

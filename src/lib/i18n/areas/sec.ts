@@ -22,7 +22,7 @@ export const sec = defineArea("sec", {
     "sec.org.failed": "The stop could not be changed. Only organization admins can do this.",
     "sec.acc.title": "Two-step verification",
     "sec.acc.desc":
-      "Protect your account with a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password). Platform administration always requires it.",
+      "Protect your account with a code from an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password). Once it is on, we ask for the code every time you sign in.",
     "sec.acc.loadFailed": "Your sign-in methods could not be loaded.",
     "sec.acc.level2": "This session is confirmed with your authenticator app.",
     "sec.acc.level1":
@@ -55,9 +55,13 @@ export const sec = defineArea("sec", {
     "sec.acc.signedOutOthers": "Other devices are signed out.",
     "sec.mfa.title": "Confirm with your authenticator app",
     "sec.mfa.desc":
-      "Platform administration needs a session confirmed with a second step, even for the Platform Owner.",
+      "The control center asks for a fresh code every 15 minutes, so nobody else can use an open session.",
+    "sec.mfa.appDesc":
+      "Enter the 6-digit code from your authenticator app. We ask for it at every sign-in.",
+    "sec.mfa.signOut": "Sign out",
+    "sec.mfa.continue": "Continue",
     "sec.mfa.noFactor":
-      "Your account has no authenticator app yet. Add one under Settings → Sign-in, then come back.",
+      "The control center needs two-step verification. Set it up here first, then continue.",
     "sec.mfa.goSetup": "Open settings",
     "sec.mfa.code": "6-digit code",
     "sec.mfa.verify": "Confirm",
@@ -127,7 +131,7 @@ export const sec = defineArea("sec", {
     "sec.org.failed": "De stop kon niet worden gewijzigd. Alleen organisatiebeheerders kunnen dit.",
     "sec.acc.title": "Tweestapsverificatie",
     "sec.acc.desc":
-      "Bescherm je account met een code uit een authenticator-app (bijvoorbeeld Google Authenticator, Microsoft Authenticator of 1Password). Voor platformbeheer is dit altijd verplicht.",
+      "Bescherm je account met een code uit een authenticator-app (bijvoorbeeld Google Authenticator, Microsoft Authenticator of 1Password). Staat het aan, dan vragen we de code bij elke aanmelding.",
     "sec.acc.loadFailed": "Je aanmeldmethoden konden niet worden geladen.",
     "sec.acc.level2": "Deze sessie is bevestigd met je authenticator-app.",
     "sec.acc.level1":
@@ -160,9 +164,13 @@ export const sec = defineArea("sec", {
     "sec.acc.signedOutOthers": "Andere apparaten zijn afgemeld.",
     "sec.mfa.title": "Bevestig met je authenticator-app",
     "sec.mfa.desc":
-      "Platformbeheer vraagt een sessie die met een tweede stap is bevestigd, ook voor de Platform Owner.",
+      "Het controlecentrum vraagt om de 15 minuten een nieuwe code, zodat niemand anders een open sessie kan gebruiken.",
+    "sec.mfa.appDesc":
+      "Vul de 6-cijferige code uit je authenticator-app in. We vragen ze bij elke aanmelding.",
+    "sec.mfa.signOut": "Afmelden",
+    "sec.mfa.continue": "Verdergaan",
     "sec.mfa.noFactor":
-      "Je account heeft nog geen authenticator-app. Voeg er een toe via Instellingen → Aanmelden en kom dan terug.",
+      "Het controlecentrum vraagt tweestapsverificatie. Stel ze eerst hier in en ga dan verder.",
     "sec.mfa.goSetup": "Instellingen openen",
     "sec.mfa.code": "6-cijferige code",
     "sec.mfa.verify": "Bevestigen",
@@ -235,7 +243,7 @@ export const sec = defineArea("sec", {
       "L’arrêt n’a pas pu être modifié. Seuls les administrateurs de l’organisation peuvent le faire.",
     "sec.acc.title": "Validation en deux étapes",
     "sec.acc.desc":
-      "Protégez votre compte avec un code d’une application d’authentification (par exemple Google Authenticator, Microsoft Authenticator ou 1Password). L’administration de la plateforme l’exige toujours.",
+      "Protégez votre compte avec un code d’une application d’authentification (par exemple Google Authenticator, Microsoft Authenticator ou 1Password). Une fois activée, nous demandons le code à chaque connexion.",
     "sec.acc.loadFailed": "Vos méthodes de connexion n’ont pas pu être chargées.",
     "sec.acc.level2": "Cette session est confirmée par votre application d’authentification.",
     "sec.acc.level1":
@@ -268,9 +276,13 @@ export const sec = defineArea("sec", {
     "sec.acc.signedOutOthers": "Les autres appareils sont déconnectés.",
     "sec.mfa.title": "Confirmez avec votre application d’authentification",
     "sec.mfa.desc":
-      "L’administration de la plateforme exige une session confirmée par une deuxième étape, même pour le Platform Owner.",
+      "Le centre de contrôle demande un nouveau code toutes les 15 minutes, afin que personne d’autre ne puisse utiliser une session ouverte.",
+    "sec.mfa.appDesc":
+      "Saisissez le code à 6 chiffres de votre application d’authentification. Nous le demandons à chaque connexion.",
+    "sec.mfa.signOut": "Se déconnecter",
+    "sec.mfa.continue": "Continuer",
     "sec.mfa.noFactor":
-      "Votre compte n’a pas encore d’application d’authentification. Ajoutez-en une dans Paramètres → Connexion, puis revenez.",
+      "Le centre de contrôle exige la validation en deux étapes. Configurez-la d’abord ici, puis continuez.",
     "sec.mfa.goSetup": "Ouvrir les paramètres",
     "sec.mfa.code": "Code à 6 chiffres",
     "sec.mfa.verify": "Confirmer",

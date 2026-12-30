@@ -8903,6 +8903,7 @@ export type Database = {
         Returns: string
       }
       mark_stalled_external_action: { Args: { _action: string }; Returns: Json }
+      mfa_satisfied: { Args: Record<PropertyKey, never>; Returns: boolean }
       move_budget: {
         Args: {
           _amount: number
@@ -8939,6 +8940,10 @@ export type Database = {
           _trigger: string
           _workspace: string
         }
+        Returns: Json
+      }
+      platform_owner_setup_state: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       prepare_lead_followup: {
@@ -9347,6 +9352,7 @@ export type Database = {
         Returns: string
       }
       security_overview: { Args: { _days?: number }; Returns: Json }
+      session_mfa_age_ok: { Args: { _max_seconds: number }; Returns: boolean }
       session_mfa_verified: {
         Args: Record<PropertyKey, never>
         Returns: boolean

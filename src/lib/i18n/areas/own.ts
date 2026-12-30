@@ -7,6 +7,13 @@ export const own = defineArea("own", {
     "own.denied": "This area requires Platform Owner access.",
     "own.loadFailed": "The owner overview could not be loaded. Nothing was changed.",
     "own.back": "Back to app",
+    "own.setup.title": "Become the main administrator",
+    "own.setup.desc":
+      "No main administrator has been appointed yet. Request it for the account you are signed in with ({email}). The request is confirmed by hand outside the app, once; after that this option disappears for everyone.",
+    "own.setup.request": "Request main administrator access",
+    "own.setup.requested":
+      "Request received for {email}. It still has to be confirmed by hand; after that, reload this page.",
+    "own.setup.failed": "The request could not be registered. Confirm your email address first.",
     "own.title": "Owner control center",
     "own.desc":
       "Platform-wide commercial overview. Revenue figures are configured plan prices, not collected payments — billing is not live.",
@@ -90,6 +97,13 @@ export const own = defineArea("own", {
     "own.denied": "Voor dit onderdeel is Platform Owner-toegang nodig.",
     "own.loadFailed": "Het eigenaarsoverzicht kon niet worden geladen. Er is niets gewijzigd.",
     "own.back": "Terug naar de app",
+    "own.setup.title": "Hoofdbeheerder worden",
+    "own.setup.desc":
+      "Er is nog geen hoofdbeheerder aangesteld. Vraag het aan voor het account waarmee je nu bent aangemeld ({email}). De aanvraag wordt één keer handmatig bevestigd, buiten de app; daarna verdwijnt deze mogelijkheid voor iedereen.",
+    "own.setup.request": "Toegang als hoofdbeheerder aanvragen",
+    "own.setup.requested":
+      "Aanvraag ontvangen voor {email}. Ze moet nog handmatig bevestigd worden; herlaad daarna deze pagina.",
+    "own.setup.failed": "De aanvraag kon niet worden geregistreerd. Bevestig eerst je e-mailadres.",
     "own.title": "Eigenaarscentrum",
     "own.desc":
       "Commercieel overzicht van het hele platform. Omzetcijfers zijn ingestelde abonnementsprijzen, geen ontvangen betalingen — facturatie staat nog niet aan.",
@@ -177,6 +191,14 @@ export const own = defineArea("own", {
     "own.denied": "Cette section nécessite l'accès Platform Owner.",
     "own.loadFailed": "La vue propriétaire n’a pas pu être chargée. Rien n’a été modifié.",
     "own.back": "Retour à l'application",
+    "own.setup.title": "Devenir administrateur principal",
+    "own.setup.desc":
+      "Aucun administrateur principal n’a encore été désigné. Demandez-le pour le compte avec lequel vous êtes connecté ({email}). La demande est confirmée une seule fois, manuellement, en dehors de l’application ; ensuite cette option disparaît pour tout le monde.",
+    "own.setup.request": "Demander l’accès d’administrateur principal",
+    "own.setup.requested":
+      "Demande reçue pour {email}. Elle doit encore être confirmée manuellement ; rechargez ensuite cette page.",
+    "own.setup.failed":
+      "La demande n’a pas pu être enregistrée. Confirmez d’abord votre adresse e-mail.",
     "own.title": "Centre du propriétaire",
     "own.desc":
       "Vue commerciale de toute la plateforme. Les montants sont les prix d'abonnement configurés, pas des paiements encaissés — la facturation n'est pas active.",

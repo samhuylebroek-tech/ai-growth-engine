@@ -1,3 +1,4 @@
+import { OWNER_MFA_MAX_AGE_S, mfaFresh, sessionHasSecondStep } from "@/lib/security/mfa-session";
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -49,6 +50,11 @@ function client(isOwner: boolean, events: string[]) {
   } as unknown as SupabaseClient<Database>;
 }
 
+const fresh = (ageSeconds = 0) => ({
+  aal: "aal2",
+  amr: [{ method: "totp", timestamp: Math.floor(Date.now() / 1000) - ageSeconds }],
+});
+
 describe("Platform Owner operations require the role and a second factor", () => {
   it("reads the assurance level only from verified token claims", () => {
     expect(sessionAal({ aal: "aal2" })).toBe("aal2");
@@ -57,7 +63,7 @@ describe("Platform Owner operations require the role and a second factor", () =>
   });
   it("refuses an organization admin even with a second factor, and records it", async () => {
     const events: string[] = [];
-    expect(await platformOwnerGate(client(false, events), { aal: "aal2" }, "owner_center")).toBe(
+    expect(await platformOwnerGate(client(false, events), fresh(), "owner_center")).toBe(
       "forbidden",
     );
     expect(events).toEqual(["owner_access_denied"]);
@@ -69,11 +75,34 @@ describe("Platform Owner operations require the role and a second factor", () =>
     );
     expect(events).toEqual(["owner_mfa_required"]);
   });
+  it("asks again when the authenticator code is older than 15 minutes or its time is unknown", async () => {
+    const events: string[] = [];
+    expect(await platformOwnerGate(client(true, events), fresh(16 * 60), "owner_center")).toBe(
+      "mfa_required",
+    );
+    expect(await platformOwnerGate(client(true, events), { aal: "aal2" }, "owner_center")).toBe(
+      "mfa_required",
+    );
+  });
+  it("asks customers with two-step verification at every sign-in only, the control center every 15 minutes", () => {
+    const now = 1_800_000_000;
+    const old = { aal: "aal2", amr: [{ method: "totp", timestamp: now - 13 * 3600 }] };
+    expect(sessionHasSecondStep(old)).toBe(true);
+    expect(sessionHasSecondStep({ ...old, aal: "aal1" })).toBe(false);
+    expect(sessionHasSecondStep(null)).toBe(false);
+    expect(mfaFresh(old, OWNER_MFA_MAX_AGE_S, now)).toBe(false);
+    expect(
+      mfaFresh(
+        { aal: "aal2", amr: [{ method: "password", timestamp: now }] },
+        OWNER_MFA_MAX_AGE_S,
+        now,
+      ),
+    ).toBe(false);
+    expect(OWNER_MFA_MAX_AGE_S).toBe(900);
+  });
   it("allows the Platform Owner with a verified second factor", async () => {
     const events: string[] = [];
-    expect(await platformOwnerGate(client(true, events), { aal: "aal2" }, "owner_center")).toBe(
-      "ok",
-    );
+    expect(await platformOwnerGate(client(true, events), fresh(), "owner_center")).toBe("ok");
     expect(events).toEqual([]);
   });
 });

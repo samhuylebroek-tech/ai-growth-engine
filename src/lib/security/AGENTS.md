@@ -1,4 +1,5 @@
 # Security helpers
+
 - Selected Nova strategy sources are exact assistant message IDs refetched under caller RLS; their parent must match organization, workspace and requester, and the bounded excerpt remains untrusted AI advice so a URL cannot import another user's research or upgrade it to fact.
 - A shortened selected analysis keeps the bounded server-owned public source register as untrusted prior research, so its provenance is not silently dropped when forwarding to strategy.
 
@@ -8,3 +9,5 @@
 - Platform Owner operations pass `platformOwnerGate` (exact role + verified `aal2` claim) in server functions and `session_mfa_verified()` in SQL, so a stolen password or an organization role alone never reaches platform administration.
 - Outbound website fetches started by users must target a host registered for the business (`outbound.ts`), on top of `fetchPublic`'s public-host checks, so members cannot point the server at arbitrary sites.
 - Discovery/profile analysis allow editor-selected public websites for website-first setup; shared `fetch-public.ts` caps bytes and redirects, refuses IP literals, cross-host redirects and HTTPS downgrades, and never forwards caller credentials. Every hop first resolves the host via `dns-guard.ts` (DNS-over-HTTPS) and refuses any private address; a record flipping between that lookup and the fetch remains a residual risk only network egress isolation closes.
+- Two-step verification (0116/0117): once an account has a verified authenticator, `has_org_role` (the one check behind organization policies and functions) refuses sessions not confirmed with it at this sign-in, and the control center needs a code at most 15 minutes old (`session_mfa_verified`, mirrored by `OWNER_MFA_MAX_AGE_S`); `MfaGate` only asks, so a stolen password alone reaches no organization data.
+- The first main administrator asks from `/admin` (`request_platform_owner_initialization`); only controlled administration completes it, so no screen can grant the role.

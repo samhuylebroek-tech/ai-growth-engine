@@ -5,7 +5,7 @@ declare
   o uuid; w uuid; w2 uuid; j jsonb; n int; b boolean; s text; hid bigint;
   pass int := 0; fail int := 0; failures text := '';
 begin
-  execute $t$CREATE FUNCTION pg_temp.su(_u uuid, _aal text DEFAULT 'aal1') RETURNS void LANGUAGE plpgsql AS $b$ BEGIN RESET ROLE; PERFORM set_config('request.jwt.claims', json_build_object('sub',_u,'role','authenticated','aal',_aal)::text, true); SET LOCAL ROLE authenticated; END $b$ $t$;
+  execute $t$CREATE FUNCTION pg_temp.su(_u uuid, _aal text DEFAULT 'aal1') RETURNS void LANGUAGE plpgsql AS $b$ BEGIN RESET ROLE; PERFORM set_config('request.jwt.claims', json_build_object('sub',_u,'role','authenticated','aal',_aal,'amr',json_build_array(json_build_object('method','totp','timestamp',extract(epoch from now())::bigint)))::text, true); SET LOCAL ROLE authenticated; END $b$ $t$;
   execute $t$CREATE FUNCTION pg_temp.root() RETURNS void LANGUAGE plpgsql AS $b$ BEGIN RESET ROLE; END $b$ $t$;
   insert into auth.users(id,email,aud,role,instance_id) values
     (uo,'sec-owner@test.local','authenticated','authenticated','00000000-0000-0000-0000-000000000000'),

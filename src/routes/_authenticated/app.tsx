@@ -1,5 +1,12 @@
 import { PlanNotice } from "@/components/app/plan-notice";
-import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Navigate,
+  Outlet,
+  useNavigate,
+  useRouterState,
+} from "@tanstack/react-router";
 import { userErrorText } from "@/lib/server-error";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -222,6 +229,8 @@ function Shell() {
         <Button onClick={() => o.refresh()}>{t("pages.sh.retry")}</Button>
       </div>
     );
+  // The main administrator has no customer organization: straight to the control center.
+  if (!o.memberships.length && o.isPlatformStaff) return <Navigate to="/admin" replace />;
   if (!o.memberships.length) return <CreateOrganization />;
   if (
     firstSetup ||

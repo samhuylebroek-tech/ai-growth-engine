@@ -1,6 +1,6 @@
 import { localHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft } from "lucide-react";
 import { getOwnerOverview } from "@/lib/admin.functions";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { CommandCenter } from "@/components/admin/command-center";
 import { MfaChallenge } from "@/components/security/mfa-challenge";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -39,9 +40,9 @@ function Admin() {
     );
   if (!q.data?.ok)
     return (
-      <div className="p-10">
-        <p className="text-sm">{t("own.denied")}</p>
-        <Link to="/app" className="text-sm text-primary">
+      <div className="mx-auto max-w-xl p-6 sm:p-10">
+        <OwnerSetup />
+        <Link to="/app" className="mt-6 inline-block text-sm text-primary">
           {t("own.back")}
         </Link>
       </div>
@@ -56,6 +57,61 @@ function Admin() {
       </Link>
       <PageHeader title={t("cc.title")} description={t("cc.desc")} />
       <CommandCenter data={q.data} onRefresh={() => q.refetch()} />
+    </div>
+  );
+}
+
+/** Before the one-time appointment: lets the signed-in account ask for it. Granting happens outside the app. */
+function OwnerSetup() {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const q = useQuery({
+    queryKey: ["owner-setup"],
+    queryFn: async () => {
+      const [state, user] = await Promise.all([
+        supabase.rpc("platform_owner_setup_state"),
+        supabase.auth.getUser(),
+      ]);
+      if (state.error) throw state.error;
+      const s = state.data as { initialized?: boolean; requested?: boolean } | null;
+      return {
+        initialized: s?.initialized !== false,
+        requested: s?.requested === true,
+        email: user.data.user?.email ?? "",
+      };
+    },
+  });
+  const request = useMutation({
+    mutationFn: async () => {
+      const r = await supabase.rpc("request_platform_owner_initialization");
+      if (r.error) throw r.error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["owner-setup"] }),
+  });
+  if (q.isLoading) return null;
+  if (!q.data || q.data.initialized) return <p className="text-sm">{t("own.denied")}</p>;
+  return (
+    <div className="rounded-lg border border-border bg-card p-5">
+      <h1 className="text-lg font-semibold">{t("own.setup.title")}</h1>
+      {q.data.requested ? (
+        <p className="mt-2 text-sm" role="status">
+          {t("own.setup.requested", { email: q.data.email })}
+        </p>
+      ) : (
+        <>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {t("own.setup.desc", { email: q.data.email })}
+          </p>
+          <Button className="mt-4" disabled={request.isPending} onClick={() => request.mutate()}>
+            {t("own.setup.request")}
+          </Button>
+          {request.isError && (
+            <p role="alert" className="mt-3 text-sm text-destructive">
+              {t("own.setup.failed")}
+            </p>
+          )}
+        </>
+      )}
     </div>
   );
 }

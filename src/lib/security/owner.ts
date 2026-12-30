@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import type { PendingDatabase } from "@/lib/pending-schema";
+import { mfaFresh, OWNER_MFA_MAX_AGE_S } from "@/lib/security/mfa-session";
 
 export async function requirePlatformOwner(sb: SupabaseClient<Database>) {
   const result = await sb.rpc("has_platform_role", { _role: "platform_owner" });
@@ -17,7 +18,7 @@ export function sessionAal(claims: unknown): "aal1" | "aal2" | null {
 export type OwnerGate = "ok" | "forbidden" | "mfa_required";
 
 /**
- * Platform Owner operations need the exact role AND a session verified with a second factor. The token claims come
+ * Platform Owner operations need the exact role AND a session confirmed with the authenticator in the last 15 minutes. The token claims come
  * from the server-verified access token (requireSupabaseAuth), never from the browser. A refusal is recorded as a
  * security event attributed to the caller (best effort; the database bounds it per user).
  */
@@ -42,7 +43,7 @@ export async function platformOwnerGate(
     await record("owner_access_denied");
     return "forbidden";
   }
-  if (sessionAal(claims) !== "aal2") {
+  if (!mfaFresh(claims, OWNER_MFA_MAX_AGE_S, Date.now() / 1000)) {
     await record("owner_mfa_required");
     return "mfa_required";
   }
