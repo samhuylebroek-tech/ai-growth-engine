@@ -11,7 +11,10 @@ begin
   execute 'set local role authenticated';
   oa := public.create_organization('CI A','WS A'); select id into wa from public.workspaces where org_id=oa;
   insert into public.competitors(org_id,workspace_id,name,website) values(oa,wa,'Rival','https://rival.test') returning id into ca;
-  insert into public.competitor_snapshots(org_id,workspace_id,competitor_id,site_url) values(oa,wa,ca,'https://rival.test/') returning id into snap;
+  -- snapshots are stored by the server only (0120): the fixture row is inserted outside the app session
+  execute 'reset role';
+  insert into public.competitor_snapshots(org_id,workspace_id,competitor_id,site_url,created_by) values(oa,wa,ca,'https://rival.test/',ua) returning id into snap;
+  execute 'set local role authenticated';
   insert into public.competitor_observations(org_id,workspace_id,competitor_id,snapshot_id,kind,category,statement,source_url) values(oa,wa,ca,snap,'verified_fact','positioning','Title x','https://rival.test/') returning id into obs;
   insert into public.growth_goals(org_id,workspace_id,title) values(oa,wa,'Goal A') returning id into ga;
   update public.competitor_observations set review_status='relevant', goal_id=ga where id=obs; pass:=pass+1;

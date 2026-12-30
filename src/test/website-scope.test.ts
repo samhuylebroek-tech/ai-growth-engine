@@ -35,6 +35,16 @@ describe("website analysis scope", () => {
   });
 });
 
+describe("siteNeedsAdmin", () => {
+  it("asks an administrator for the first website and for every different one", async () => {
+    const { siteNeedsAdmin } = await import("@/lib/website-scope");
+    expect(siteNeedsAdmin("https://bakery.be", null)).toBe(true);
+    expect(siteNeedsAdmin("https://bakery.be", "")).toBe(true);
+    expect(siteNeedsAdmin("https://other.example", "bakery.be")).toBe(true);
+    expect(siteNeedsAdmin("https://shop.bakery.be/about", "bakery.be")).toBe(false);
+  });
+});
+
 describe("isDifferentSite", () => {
   it("lets the first website and the registered site through", async () => {
     const { isDifferentSite } = await import("@/lib/website-scope");

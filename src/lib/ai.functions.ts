@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import {
   decideWebsiteScope,
   hostOf,
-  isDifferentSite,
+  siteNeedsAdmin,
   isSameSite,
   WEBSITE_CHANGE_NEEDS_ADMIN,
   WEBSITE_SCOPE_MESSAGES,
@@ -991,14 +991,14 @@ export const discoverBusiness = createServerFn({ method: "POST" })
         // Discovery fetches a not-yet-registered website and proposes profile facts: editors only (they confirm facts).
         if (!(await hasEditorAccess(sb, ws.id)))
           throw new Error("You need editor access to this business to discover it from a website.");
-        // Once a business has a registered website, only an administrator points the app at a different one.
+        // Only an administrator chooses the website the app visits: the first one and every later change.
         const { data: prof, error: profError } = await sb
           .from("business_profiles")
           .select("website")
           .eq("workspace_id", ws.id)
           .maybeSingle();
         if (profError) throw new Error("Could not read the business profile.");
-        if (isDifferentSite(data.url, prof?.website ?? null)) {
+        if (siteNeedsAdmin(data.url, prof?.website ?? null)) {
           const admin = await sb.rpc("has_workspace_role", { _workspace: ws.id, _min: "admin" });
           if (admin.error || admin.data !== true) throw new Error(WEBSITE_CHANGE_NEEDS_ADMIN);
         }

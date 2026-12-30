@@ -272,11 +272,10 @@ export function strategyLines(
   p: Period,
   today: string,
 ): StrategyLine[] {
-  const archived = new Set(i.goals.filter((g) => g.status === "archived").map((g) => g.id));
+  // Viewers cannot read archived goals (0120), so a version only counts when its goal is known and not archived.
+  const live = new Set(i.goals.filter((g) => g.status !== "archived").map((g) => g.id));
   return i.plans
-    .filter(
-      (v) => (v.status === "approved" || v.status === "superseded") && !archived.has(v.goal_id),
-    )
+    .filter((v) => (v.status === "approved" || v.status === "superseded") && live.has(v.goal_id))
     .sort((a, b) => a.goal_id.localeCompare(b.goal_id) || b.version - a.version)
     .map((v) => {
       const inits = i.initiatives.filter((n) => n.plan_version_id === v.id);

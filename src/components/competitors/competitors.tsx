@@ -108,7 +108,14 @@ function Competitors({
           .select("id")
           .single();
     setBusy(false);
-    if (r.error) return void toast.error(tx("marketing.comp.saveFailed"));
+    if (r.error)
+      return void toast.error(
+        tx(
+          /competitor_website_needs_admin/.test(r.error.message)
+            ? "marketing.comp.websiteNeedsAdmin"
+            : "marketing.comp.saveFailed",
+        ),
+      );
     setSel(r.data.id);
     setForm(null);
     setEditId(null);

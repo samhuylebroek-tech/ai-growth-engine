@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Json } from "@/integrations/supabase/types";
 import { validatePublicUrl } from "@/lib/security/url";
 import { fetchPublic } from "@/lib/seo.functions";
 import { takeLimit } from "@/lib/rate-limit-server";
@@ -64,18 +65,19 @@ export const checkCompetitor = createServerFn({ method: "POST" })
           .order("created_at", { ascending: false })
           .limit(1)
           .maybeSingle();
-        const snap = await sb
-          .from("competitor_snapshots")
-          .insert({
-            org_id: c.data.org_id,
-            workspace_id: c.data.workspace_id,
-            competitor_id: c.data.id,
-            site_url: new URL(home.url).origin,
-            pages,
-          })
-          .select("id,created_at")
-          .single();
-        if (snap.error) return { ok: false, error: "The check finished but could not be saved." };
+        // Only the server stores a check result (0120): the browser cannot insert snapshots, so history is what was fetched.
+        const proof = process.env["AI_ACCOUNTING_SECRET"];
+        if (!proof) return { ok: false, error: "The check finished but could not be saved." };
+        const saved = await sb.rpc("record_competitor_snapshot_verified", {
+          _competitor: c.data.id,
+          _site_url: new URL(home.url).origin,
+          _pages: pages as unknown as Json,
+          _proof: proof,
+        });
+        const row = saved.data as { id?: string; created_at?: string } | null;
+        if (saved.error || !row?.id || !row.created_at)
+          return { ok: false, error: "The check finished but could not be saved." };
+        const snap = { data: { id: row.id, created_at: row.created_at } };
         const changes = prev.data
           ? changeObservations(prev.data.pages as CompetitorPage[], pages)
           : [];

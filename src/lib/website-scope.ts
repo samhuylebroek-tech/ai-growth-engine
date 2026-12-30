@@ -37,6 +37,11 @@ export function isDifferentSite(requestedUrl: string, registeredWebsite: string 
   return !(requested && isSameSite(requested, registered));
 }
 
+/** Choosing the site the app will visit is an administrator's decision: the first one and every later change. */
+export function siteNeedsAdmin(requestedUrl: string, registeredWebsite: string | null): boolean {
+  return !hostOf(registeredWebsite) || isDifferentSite(requestedUrl, registeredWebsite);
+}
+
 export const WEBSITE_CHANGE_NEEDS_ADMIN =
   "Only an administrator can change the registered website.";
 

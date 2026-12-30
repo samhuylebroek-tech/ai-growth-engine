@@ -9081,6 +9081,15 @@ export type Database = {
         }
         Returns: Json
       }
+      record_competitor_snapshot_verified: {
+        Args: {
+          _competitor: string
+          _pages: Json
+          _proof: string
+          _site_url: string
+        }
+        Returns: Json
+      }
       record_evidence: {
         Args: { _p: Json; _request: string; _workspace: string }
         Returns: Json

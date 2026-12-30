@@ -204,6 +204,8 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.rv.relevant": "Relevant",
     "marketing.comp.rv.irrelevant": "Irrelevant",
     "marketing.comp.saveFailed": "Could not save the competitor.",
+    "marketing.comp.websiteNeedsAdmin":
+      "Only an administrator can add or change a competitor's website. Save without the website, or ask an administrator.",
     "marketing.comp.badWebsite":
       "Enter a valid web address, such as https://example.com, or leave the field empty.",
     "marketing.comp.saved": "Competitor saved",
@@ -731,6 +733,8 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.rv.relevant": "Relevant",
     "marketing.comp.rv.irrelevant": "Niet relevant",
     "marketing.comp.saveFailed": "Kon de concurrent niet bewaren.",
+    "marketing.comp.websiteNeedsAdmin":
+      "Alleen een beheerder kan de website van een concurrent toevoegen of wijzigen. Bewaar zonder website of vraag het een beheerder.",
     "marketing.comp.badWebsite":
       "Vul een geldig webadres in, zoals https://voorbeeld.be, of laat het veld leeg.",
     "marketing.comp.saved": "Concurrent bewaard",
@@ -1262,6 +1266,8 @@ export const marketing = defineArea("marketing", {
     "marketing.comp.rv.relevant": "Pertinent",
     "marketing.comp.rv.irrelevant": "Non pertinent",
     "marketing.comp.saveFailed": "Impossible d’enregistrer le concurrent.",
+    "marketing.comp.websiteNeedsAdmin":
+      "Seul un administrateur peut ajouter ou modifier le site d’un concurrent. Enregistrez sans site ou demandez à un administrateur.",
     "marketing.comp.badWebsite":
       "Saisissez une adresse web valide, comme https://exemple.be, ou laissez le champ vide.",
     "marketing.comp.saved": "Concurrent enregistré",
