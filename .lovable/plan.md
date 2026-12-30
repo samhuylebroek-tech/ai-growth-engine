@@ -13,7 +13,7 @@ De tool testen zoals echte klanten ze gebruiken: van de website, over de eerste 
 | B2B-softwarebedrijf (SaaS) | team: beheerder, bewerker, kijker | Engels, computer | rollen en rechten, uitnodigingen, pipeline, campagnes, budget, rapporten |
 | Restaurant | eigenaar met één medewerker | Frans, gsm en computer | volledig Frans, reserveringen als doel, nieuwsbrief, seizoensacties |
 
-Daarnaast één "ervaren gebruiker": het softwarebedrijf groeit door naar meerdere bedrijven in één organisatie en gebruikt alle geavanceerde schermen.
+Daarnaast één ervaren gebruiker: het softwarebedrijf groeit door naar meerdere bedrijven en gebruikt alle geavanceerde schermen.
 
 ## De reis per bedrijf
 
@@ -33,7 +33,7 @@ Elke stap krijgt een oordeel: werkt het, is het duidelijk, juiste taal, levert h
 ## Hoe de periode van twee weken tot een maand wordt nagebootst
 
 - De reis loopt in rondes (dag 1, dag 3, week 1, week 2, week 4) via de gewone schermen; deadlines, resultaat- en omzetdatums worden over de maand gespreid.
-- Wat echt van de klok afhangt (einde van de proefperiode na 14 dagen, nieuwe maandcredits, achterstallige taken, de volgende keer van een terugkerende taak) wordt gecontroleerd met databasecontroles die zichzelf terugdraaien. De klok kan niet echt een maand vooruit; het verslag vermeldt dat.
+- Wat van de klok afhangt (einde proefperiode, nieuwe maandcredits, achterstallige en terugkerende taken) wordt gecontroleerd met databasecontroles die zichzelf terugdraaien. De klok kan niet echt een maand vooruit; het verslag vermeldt dat.
 
 ## Werkwijze
 
@@ -103,19 +103,19 @@ Deze worden sowieso meegenomen, los van wat de test nog oplevert:
 
 ## Wat niet of maar gedeeltelijk getest kan worden
 
-- **Echte koppelingen** met Google Ads, Meta, nieuwsbriefdiensten en dergelijke: er zijn geen testaccounts gekoppeld en Google weigerde eerder de aanmelding. Alleen de schermen en voorbereide voorstellen worden getest; er wordt niets extern gepubliceerd of verstuurd.
-- **Website-analyse en concurrentcontrole**: in mijn testomgeving kunnen geen externe websites worden opgezocht (vastgesteld in de vorige beurt). Ik probeer die stap via de gepubliceerde site; lukt dat niet, dan wordt de reis voortgezet met handmatig ingevulde bedrijfsgegevens en meld ik het.
-- **E-mails**: het verzenddomein staat nog op "aandacht nodig", dus bevestigings- en uitnodigingsmails komen niet aan. Uitnodigingen worden via de uitnodigingslink getest.
-- **Betalingen**: alleen met een testkaart in testmodus; geen echte betaling.
-- **Controlecentrum**: blijft gesloten tot jij 2FA aanzet en de aanvraag indient. Daarna kan ik het met de gegevens van de testbedrijven nakijken, als dat vóór de opruiming gebeurt.
-- **De afzonderlijke testomgeving** is sinds 30 december onbereikbaar; daarom gebeurt de test in de echte omgeving.
+- **Echte koppelingen** (Google Ads, Meta, nieuwsbriefdiensten): geen testaccounts gekoppeld. Alleen schermen en voorbereide voorstellen; niets wordt extern gepubliceerd of verstuurd.
+- **Website-analyse en concurrentcontrole**: mijn testomgeving kan geen externe websites opzoeken (vorige beurt vastgesteld). Ik probeer het via de gepubliceerde site; anders gaat de reis verder met handmatig ingevulde gegevens.
+- **E-mails**: het verzenddomein staat nog op "aandacht nodig"; uitnodigingen worden via de link getest.
+- **Betalingen**: alleen met een testkaart in testmodus.
+- **Controlecentrum**: gesloten tot jij 2FA aanzet en de aanvraag indient.
+- **De afzonderlijke testomgeving** is onbereikbaar; de test gebeurt daarom in de echte omgeving.
 
 ## Waar je met dit plan mee instemt
 
-- Tijdelijke testaccounts en testbedrijven in de echte omgeving, die na afloop volledig worden gewist.
+- Tijdelijke testaccounts en testbedrijven in de echte omgeving, na afloop gewist volgens aanvulling 3.
 - Echte AI-vragen binnen de gratis proefcredits van die testbedrijven.
-- Kleine databasewijzigingen die uit de bevindingen volgen worden zoals altijd eerst als voorstel met terugdraaiscript getest. Wijzigingen die gegevens verwijderen of iets voor bestaande klanten breken, leg ik je apart voor.
-- Publiceren naar upnova.be gebeurt pas na je uitdrukkelijke vraag.
+- Kleine databasewijzigingen uit de bevindingen, eerst getest als voorstel met terugdraaiscript. Wat gegevens verwijdert of bestaande klanten raakt, leg ik apart voor.
+- Publiceren naar upnova.be pas op je uitdrukkelijke vraag.
 
 ## Technische details
 
