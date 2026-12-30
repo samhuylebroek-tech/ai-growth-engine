@@ -86,7 +86,7 @@ use the editor.
 - Plan steps of kind campaign become linked draft campaigns (0096), one chain without publishing.
 - Paid features require `org_plan_active` (proposal 0094); inactive plans are refused in SQL.
 - Setup and planning rules live in `src/lib/AGENTS.md`.
-- Payments (0095): test mode; only the signed webhook uses service role, solely for `apply_stripe_subscription`, so browsers cannot change billing.
+- Payments (0095): test mode; only the signed webhook uses service role, solely for `apply_stripe_subscription` and `apply_stripe_payment_reversal` (0118: a refund or dispute takes back the credits its payment added), so browsers cannot change billing; a new webhook event type must also be added with `edit_webhook` per environment.
 - Masterplan phases: docs under `docs/phase-<n>/`, status atop `roadmap.md`; one report per phase.
 
 - Onboarding draft rules: see src/lib/onboarding/AGENTS.md.

@@ -107,3 +107,39 @@ describe("subscriptionSyncArgs", () => {
     expect(subscriptionSyncArgs(sub({ metadata: { orgId: "x" } }), "sandbox")).toBeNull();
   });
 });
+
+import { paymentReversalArgs, reversalChargeId } from "@/lib/billing-sync";
+describe("paymentReversalArgs", () => {
+  const charge = { id: "ch_1", amount: 1900, amount_refunded: 633, customer: "cus_1" };
+  const ev = (type: string, object: object) => ({
+    id: "evt_9",
+    type,
+    created: 1,
+    data: { object },
+  });
+  it("reports the refunded part of a charge", () => {
+    const e = ev("charge.refunded", charge);
+    expect(reversalChargeId(e)).toBe("ch_1");
+    expect(paymentReversalArgs(e, "sandbox", charge)).toEqual({
+      _event_id: "evt_9",
+      _env: "sandbox",
+      _event_type: "charge.refunded",
+      _customer: "cus_1",
+      _charge: "ch_1",
+      _charge_amount: 1900,
+      _reversed_amount: 633,
+    });
+  });
+  it("counts a dispute on top of earlier refunds, never above the charge", () => {
+    const e = ev("charge.dispute.created", { id: "du_1", charge: "ch_1", amount: 1900 });
+    expect(reversalChargeId(e)).toBe("ch_1");
+    expect(paymentReversalArgs(e, "live", charge)?._reversed_amount).toBe(1900);
+  });
+  it("refuses other events and charges without a customer or amount", () => {
+    expect(paymentReversalArgs(ev("invoice.paid", charge), "sandbox", charge)).toBeNull();
+    const e = ev("charge.refunded", charge);
+    expect(paymentReversalArgs(e, "sandbox", { ...charge, customer: null })).toBeNull();
+    expect(paymentReversalArgs(e, "sandbox", { ...charge, amount: 0 })).toBeNull();
+    expect(paymentReversalArgs(e, "sandbox", { ...charge, amount_refunded: -5 })).toBeNull();
+  });
+});

@@ -10,7 +10,6 @@ begin
  exception when insufficient_privilege then p:=p+1; end;
  execute 'reset role';
  perform set_config('request.jwt.claims','{"role":"service_role"}',true);
- select monthly_credits into credits from public.plans where key='essential';
  -- 2. Unknown customer: nothing happens.
  if public.apply_stripe_payment_reversal('evt_r1','sandbox','charge.refunded','cus_rev','ch_1',1900,1900)='unknown_customer' then p:=p+1; else raise exception 'unknown customer handled'; end if;
  perform public.apply_stripe_subscription('evt_s1','sandbox','customer.subscription.created',now(),o,'essential','monthly','active','cus_rev','sub_rev',now(),now()+interval '1 month',null,false);
