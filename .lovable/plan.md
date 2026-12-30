@@ -47,16 +47,16 @@ Elke stap krijgt een oordeel: werkt het, is het duidelijk, juiste taal, levert h
 
 Per testbedrijf minstens tien representatieve opdrachten, gespreid over de rondes:
 
-1. Wat weet je over mijn bedrijf? (begrip van het bedrijf)
-2. Wie is mijn doelgroep en in welke regio? 
+1. Wat weet je over mijn bedrijf?
+2. Wie is mijn doelgroep en in welke regio?
 3. Wie zijn mijn concurrenten?
 4. Wat weet je zeker en wat neem je aan?
-5. Maak een groeistrategie voor de komende 90 dagen.
-6. Welke kanalen raad je aan, en waarom deze?
-7. Welk budget is realistisch voor mijn situatie?
-8. Bereid een campagne voor (advertentie, nieuwsbrief of social, naargelang het bedrijf).
-9. Wat heeft mijn marketing vorige maand opgeleverd? (er zijn dan nog geen of weinig cijfers: Nova mag niets verzinnen)
-10. Na het invoeren van nieuwe resultaten in week 4: pas je aanbevelingen aan.
+5. Maak een groeistrategie voor 90 dagen.
+6. Welke kanalen raad je aan en waarom?
+7. Welk budget is realistisch?
+8. Bereid een campagne voor (advertentie, nieuwsbrief of social).
+9. Wat leverde mijn marketing vorige maand op? (zonder cijfers mag Nova niets verzinnen)
+10. Na nieuwe resultaten in week 4: pas je aanbevelingen aan.
 
 Elke opdracht krijgt een score op juistheid, relevantie, bruikbaarheid, volledigheid en openheid over onzekerheden. Bij een fout (verzonnen cijfer, verkeerde regio of taal, aanname als feit) herstel ik de oorzaak en herhaal ik dezelfde opdracht. Concurrenten kan Nova alleen benoemen uit wat het bedrijf zelf opgaf of wat een echte websitecontrole opleverde; lukt die controle niet in mijn testomgeving, dan wordt dat punt als "niet volledig getest" gemeld en niet als geslaagd.
 
@@ -71,7 +71,7 @@ Tijdens de test wordt per testbedrijf gemeten:
 
 Daaruit volgt per formule (Essential €19 · 75 credits, Growth €39 · 250, Pro €79 · 750, Business €149 · 1.750) de brutomarge in twee gevallen: bij het gemeten verbruik van de testbedrijven, en bij volledig opgebruikte maandcredits (het slechtste geval). Getoetst aan je doelen: streefwaarde 80–85%, minimum 75%, kritiek onder 65%. Ook de gratis proef (200 credits) wordt zo doorgerekend, en ik controleer of de limieten (credits, uploads, websitecontroles, aanvragen per uur) echt stoppen wanneer ze bereikt zijn.
 
-Het verslag scheidt strikt **gemeten** (uit de logboeken van deze test) van **geraamd** (doorgerekend naar een volle maand of een vol creditpakket). Betaalkosten van Stripe en hosting worden alleen opgenomen als er een gemeten of gepubliceerd bedrag voor is; anders staat er "niet gemeten". Het verslag zegt welke formules rendabel zijn, waar het risico zit en welke aanpassing ik voorstel. Prijzen, credits of limieten wijzig ik niet zelf; dat blijft jouw beslissing.
+Het verslag scheidt strikt **gemeten** (logboeken van deze test) van **geraamd** (doorgerekend naar een volle maand of vol creditpakket); wat geen gemeten bedrag heeft, staat als "niet gemeten". Het zegt welke formules rendabel zijn, waar het risico zit en welke aanpassing ik voorstel. Prijzen, credits of limieten wijzig ik niet zelf; dat blijft jouw beslissing.
 
 ## Aanvulling 3: veilige opruiming van de testgegevens
 
@@ -119,11 +119,9 @@ Deze worden sowieso meegenomen, los van wat de test nog oplevert:
 
 ## Technische details
 
-- Testgebruikers via de ingebouwde tijdelijke testsessie van het platform; extra accounts voor de rollen via de gewone registratie en uitnodigingslink, zonder rechtstreekse accountwijzigingen in de database.
+- Testgebruikers via de tijdelijke testsessie van het platform; rolaccounts via gewone registratie en uitnodigingslink, zonder rechtstreekse accountwijzigingen.
 - Browserscripts onder `/tmp/browser/journeys/`, 390x844 en 1280x1800, taalcookie `ago_lang`.
-- Klokafhankelijke regels (`org_plan_active`, maandelijkse creditgift, `task_run_gate`, terugkerende taken) via zelf-terugdraaiende SQL-transacties.
+- Klokregels (`org_plan_active`, maandcredits, `task_run_gate`, terugkerende taken) via zelf-terugdraaiende SQL.
 - Databasewijzigingen als `docs/proposals/01xx_*.sql` met rollback en asserties; daarna `tests/sql/rls_isolation.sql` en `bunx vitest run`.
-- Vertalingen via i18n en `SERVER_MESSAGES`; AI via `meteredGenerate` en `languageRule()`.
-- Bevindingen en afvinklijst in `roadmap.md`; verslag onder `docs/journeys/`; na elke ronde `scripts/ci/format-changed.sh`, commit en `bun scripts/ci/github-status.ts`.
-- Kosten: gemeten kost uit het AI Gateway-logboek per aanroep, naast `cost_estimate_eur` en de credit-ledger van de app; margeberekening met de bestaande pure functies in `src/lib/command-center/economics.ts`.
-- Nova-scores en kostentabellen onder `docs/journeys/`, met per rij het label gemeten of geraamd.
+- Kosten: AI Gateway-logboek per aanroep naast `cost_estimate_eur` en de credit-ledger; marge met `src/lib/command-center/economics.ts`.
+- Verslag, Nova-scores en kostentabellen (gemeten of geraamd per rij) onder `docs/journeys/`; lijst in `roadmap.md`; per ronde format, commit en `bun scripts/ci/github-status.ts`.
