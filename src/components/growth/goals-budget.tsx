@@ -455,26 +455,28 @@ function Planner({
                     <Badge variant="secondary">{tr(statusKey(x.status))}</Badge>
                   )}
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  {tr("goals.goalLine", {
-                    metric: x.metric || tr("goals.noMetric"),
-                    baseline: x.baseline ?? "—",
-                    target: x.target ?? "—",
-                  })}
-                  {x.due_date
-                    ? tr("goals.by", {
-                        date: new Date(`${x.due_date}T00:00:00`).toLocaleDateString(tag),
-                      })
-                    : ""}
-                </p>
+                {(x.metric || x.baseline != null || x.target != null) && (
+                  <p className="text-sm text-muted-foreground">
+                    {tr("goals.goalLine", {
+                      metric: x.metric || tr("goals.noMetric"),
+                      baseline: x.baseline ?? "—",
+                      target: x.target ?? "—",
+                    })}
+                    {x.due_date
+                      ? tr("goals.by", {
+                          date: new Date(`${x.due_date}T00:00:00`).toLocaleDateString(tag),
+                        })
+                      : ""}
+                  </p>
+                )}
                 {p != null ? (
                   <div className="space-y-1">
                     <Progress value={p} />
                     <p className="text-xs text-muted-foreground">{tr("goals.progress", { p })}</p>
                   </div>
-                ) : (
+                ) : x.metric && x.baseline != null && x.target != null ? (
                   <p className="text-xs text-muted-foreground">{tr("goals.noProgress")}</p>
-                )}
+                ) : null}
                 <GoalMeasurementLine goal={x} />
                 {(() => {
                   const open =
@@ -1542,13 +1544,20 @@ function GrowthPlanPanel({
                         {tr(`goals.effort.${item.effort}` as MessageKey)}
                       </Badge>
                     </div>
-                    {item.detail && (
-                      <p className="mt-1 text-xs text-muted-foreground">{item.detail}</p>
-                    )}
-                    {item.channel && (
-                      <p className="text-xs text-muted-foreground">
-                        {tr("goals.channelX", { c: item.channel })}
-                      </p>
+                    {(item.detail || item.channel) && (
+                      <details className="mt-1">
+                        <summary className="flex min-h-9 cursor-pointer select-none items-center text-xs font-medium text-primary">
+                          {tr("goals.stepMore")}
+                        </summary>
+                        {item.detail && (
+                          <p className="mt-1 text-xs text-muted-foreground">{item.detail}</p>
+                        )}
+                        {item.channel && (
+                          <p className="text-xs text-muted-foreground">
+                            {tr("goals.channelX", { c: item.channel })}
+                          </p>
+                        )}
+                      </details>
                     )}
                     {item.project_id ? (
                       <Button size="sm" variant="link" className="h-auto px-0 text-xs" asChild>

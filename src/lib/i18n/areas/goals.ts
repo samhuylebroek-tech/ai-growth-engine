@@ -69,10 +69,10 @@ export const goals = defineArea("goals", {
     "goals.noProgress":
       "Enter a measured baseline, a target and the current value to track progress.",
     "goals.m.measurable": "Measurable: metric, measured baseline and target are set.",
-    "goals.m.notMeasurable": "Not measurable yet. Missing: {list}.",
-    "goals.m.missing.metric": "which figure to measure",
-    "goals.m.missing.baseline": "the measured starting value (it is never assumed)",
-    "goals.m.missing.target": "the target value",
+    "goals.m.notMeasurable": "You can't follow progress yet. Still to fill in: {list}.",
+    "goals.m.missing.metric": "which number you want to track",
+    "goals.m.missing.baseline": "where you stand today",
+    "goals.m.missing.target": "where you want to get to",
     "goals.m.missing.current": "a current value",
     "goals.m.missing.deadline": "a deadline",
     "goals.m.gap": "Still {gap} to go",
@@ -261,7 +261,8 @@ export const goals = defineArea("goals", {
     "goals.p.goalFallback": "Growth goal",
     "goals.p.checking": "Checking approved growth initiatives…",
     "goals.p.failed": "Initiative status could not be loaded.",
-    "goals.p.summary": "Approved plans: {plans} · Open steps: {open} ({progress} in progress, {planned} planned)",
+    "goals.p.summary":
+      "Approved plans: {plans} · Open steps: {open} ({progress} in progress, {planned} planned)",
     "goals.p.paused": ", {n} paused",
     "goals.p.none":
       "No approved initiative currently needs follow-up. Active initiatives will appear here when a deadline, blocker, owner or measurement needs attention.",
@@ -324,6 +325,7 @@ export const goals = defineArea("goals", {
     "goals.pd.estimates": "Estimates",
     "goals.pd.hypotheses": "Hypotheses to test",
     "goals.pd.details": "Show full plan",
+    "goals.stepMore": "What does this step involve?",
     "goals.pd.hideDetails": "Hide full plan",
     "goals.pd.reject": "Reject",
     "goals.pd.requestChanges": "Request changes",
@@ -456,10 +458,10 @@ export const goals = defineArea("goals", {
     "goals.noProgress":
       "Vul een gemeten vertrekpunt, een doel en de huidige waarde in om de voortgang te volgen.",
     "goals.m.measurable": "Meetbaar: maatstaf, gemeten vertrekpunt en doel zijn ingevuld.",
-    "goals.m.notMeasurable": "Nog niet meetbaar. Ontbreekt: {list}.",
-    "goals.m.missing.metric": "de maatstaf (welk cijfer gemeten wordt)",
-    "goals.m.missing.baseline": "het gemeten vertrekpunt (dat wordt nooit aangenomen)",
-    "goals.m.missing.target": "het doel",
+    "goals.m.notMeasurable": "Je kunt de voortgang nog niet volgen. Vul nog in: {list}.",
+    "goals.m.missing.metric": "welk cijfer je wilt volgen",
+    "goals.m.missing.baseline": "waar je vandaag staat",
+    "goals.m.missing.target": "waar je naartoe wilt",
     "goals.m.missing.current": "een huidige waarde",
     "goals.m.missing.deadline": "een deadline",
     "goals.m.gap": "Nog {gap} te gaan",
@@ -651,7 +653,8 @@ export const goals = defineArea("goals", {
     "goals.p.goalFallback": "Groeidoel",
     "goals.p.checking": "Goedgekeurde groei-initiatieven controleren…",
     "goals.p.failed": "Status van initiatieven kon niet laden.",
-    "goals.p.summary": "Goedgekeurde plannen: {plans} · Open stappen: {open} ({progress} bezig, {planned} gepland)",
+    "goals.p.summary":
+      "Goedgekeurde plannen: {plans} · Open stappen: {open} ({progress} bezig, {planned} gepland)",
     "goals.p.paused": ", {n} gepauzeerd",
     "goals.p.none":
       "Geen enkel goedgekeurd initiatief vraagt nu opvolging. Actieve initiatieven verschijnen hier zodra een deadline, blokkade, verantwoordelijke of meting aandacht vraagt.",
@@ -714,6 +717,7 @@ export const goals = defineArea("goals", {
     "goals.pd.estimates": "Schattingen",
     "goals.pd.hypotheses": "Te toetsen hypotheses",
     "goals.pd.details": "Volledig plan tonen",
+    "goals.stepMore": "Wat houdt deze stap in?",
     "goals.pd.hideDetails": "Volledig plan verbergen",
     "goals.pd.reject": "Afwijzen",
     "goals.pd.requestChanges": "Wijzigingen vragen",
@@ -848,10 +852,11 @@ export const goals = defineArea("goals", {
     "goals.noProgress":
       "Saisissez une valeur de départ mesurée, une cible et la valeur actuelle pour suivre la progression.",
     "goals.m.measurable": "Mesurable : indicateur, valeur de départ mesurée et cible sont définis.",
-    "goals.m.notMeasurable": "Pas encore mesurable. Il manque : {list}.",
-    "goals.m.missing.metric": "l'indicateur à mesurer",
-    "goals.m.missing.baseline": "la valeur de départ mesurée (jamais supposée)",
-    "goals.m.missing.target": "la valeur cible",
+    "goals.m.notMeasurable":
+      "Vous ne pouvez pas encore suivre la progression. À compléter : {list}.",
+    "goals.m.missing.metric": "le chiffre à suivre",
+    "goals.m.missing.baseline": "où vous en êtes aujourd’hui",
+    "goals.m.missing.target": "où vous voulez arriver",
     "goals.m.missing.current": "une valeur actuelle",
     "goals.m.missing.deadline": "une échéance",
     "goals.m.gap": "Encore {gap} à parcourir",
@@ -1043,7 +1048,8 @@ export const goals = defineArea("goals", {
     "goals.p.goalFallback": "Objectif de croissance",
     "goals.p.checking": "Vérification des initiatives validées…",
     "goals.p.failed": "Le statut des initiatives n’a pas pu être chargé.",
-    "goals.p.summary": "Plans approuvés : {plans} · Étapes ouvertes : {open} ({progress} en cours, {planned} prévues)",
+    "goals.p.summary":
+      "Plans approuvés : {plans} · Étapes ouvertes : {open} ({progress} en cours, {planned} prévues)",
     "goals.p.paused": ", {n} en pause",
     "goals.p.none":
       "Aucune initiative validée ne demande de suivi pour l’instant. Les initiatives actives apparaîtront ici dès qu’une échéance, un blocage, un responsable ou une mesure demande de l’attention.",
@@ -1056,7 +1062,8 @@ export const goals = defineArea("goals", {
     "goals.p.kind.measurement": "Mesure requise",
     "goals.p.reason.overdue": "L’échéance était le {date}",
     "goals.p.reason.due_soon": "Échéance le {date}",
-    "goals.p.reason.unassigned": "Cette étape est en cours, mais personne n’en est encore responsable",
+    "goals.p.reason.unassigned":
+      "Cette étape est en cours, mais personne n’en est encore responsable",
     "goals.p.reason.measurement":
       "Ajoutez un indicateur, un point de départ, une cible et un résultat actuel",
     "goals.p.prepare": "Préparer une question contextuelle pour Nova",
@@ -1107,6 +1114,7 @@ export const goals = defineArea("goals", {
     "goals.pd.estimates": "Estimations",
     "goals.pd.hypotheses": "Hypothèses à vérifier",
     "goals.pd.details": "Afficher le plan complet",
+    "goals.stepMore": "En quoi consiste cette étape ?",
     "goals.pd.hideDetails": "Masquer le plan complet",
     "goals.pd.reject": "Refuser",
     "goals.pd.requestChanges": "Demander des modifications",

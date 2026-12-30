@@ -142,6 +142,42 @@ export function Integrations() {
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
+  // The real (read-only) connection of a source: shown in "Connect for real" above the channel list.
+  const realBody = (c: (typeof CONNECTORS)[number]) =>
+    connections.isLoading || connections.isError ? null : connections.data?.installed &&
+      o.workspace &&
+      o.org ? (
+      <ReadOnlyConnection
+        connector={c.key as ReadOnlyConnector}
+        name={nameOf(c)}
+        orgId={o.org.id}
+        workspaceId={o.workspace.id}
+        connection={connections.data.rows.get(c.key) ?? null}
+        runs={(runs.data ?? []).filter((r) => r.connector_key === c.key)}
+        trackedKeys={tracked.data ?? new Set()}
+        canManage={manage}
+        canImport={importer}
+        metricsReady={tracked.data !== undefined && !tracked.isError}
+        googleReady={google.data?.google === true}
+        googleUnknown={!google.isSuccess}
+      />
+    ) : (
+      <div className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
+        <p className="font-medium text-foreground">{tx("pages.int.readOnlyWould")}</p>
+        <p className="mt-1">
+          {READ_ONLY_METRICS[c.key as ReadOnlyConnector]
+            .map((m) => opt(`pages.int.m.${m.key}`, m.label))
+            .join(" · ")}
+        </p>
+        <p className="mt-1">
+          {tx("pages.int.nothingChanged", { name: nameOf(c), req: c.requires ?? "" })}
+        </p>
+        {connections.data && !connections.data.installed && (
+          <p className="mt-1">{tx("pages.int.notInstalled")}</p>
+        )}
+      </div>
+    );
+
   return (
     <>
       <PageHeader title={tx("pages.int.title")} description={tx("pages.int.desc")} />
@@ -167,6 +203,28 @@ export function Integrations() {
           />
         </>
       )}
+      <section
+        id="integration-real"
+        className="mb-8 scroll-mt-24"
+        aria-labelledby="integration-real-title"
+      >
+        <h2 id="integration-real-title" className="text-base font-semibold">
+          {tx("kh.real.title")}
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{tx("kh.real.desc")}</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {CONNECTORS.filter((c) => c.key in READ_ONLY_METRICS).map((c) => (
+            <article key={c.key} className="rounded-xl border border-border bg-card p-5">
+              <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                <h3 className="min-w-0 text-sm font-semibold">{nameOf(c)}</h3>
+                <StatusChip status={statusOf(c.key, false)} />
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">{descOf(c)}</p>
+              {realBody(c)}
+            </article>
+          ))}
+        </div>
+      </section>
       <ChannelHub
         connectionsLoading={connections.isLoading}
         connectionsError={connections.isError}
@@ -250,64 +308,32 @@ export function Integrations() {
           </p>
         )}
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {items.map((c) => (
-            <article key={c.key} className="rounded-lg border border-border bg-card p-5">
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <Plug className="h-5 w-5 text-muted-foreground" />
-                <StatusChip status={statusOf(c.key, c.status === "implemented")} />
-              </div>
-              <h3 className="text-sm font-semibold">{nameOf(c)}</h3>
-              <p className="mt-1 text-2xs text-muted-foreground">{catLabel(c.category)}</p>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{descOf(c)}</p>
-              {c.key in READ_ONLY_METRICS &&
-                (connections.isLoading || connections.isError ? null : connections.data
-                    ?.installed &&
-                  o.workspace &&
-                  o.org ? (
-                  <ReadOnlyConnection
-                    connector={c.key as ReadOnlyConnector}
-                    name={nameOf(c)}
-                    orgId={o.org.id}
-                    workspaceId={o.workspace.id}
-                    connection={connections.data.rows.get(c.key) ?? null}
-                    runs={(runs.data ?? []).filter((r) => r.connector_key === c.key)}
-                    trackedKeys={tracked.data ?? new Set()}
-                    canManage={manage}
-                    canImport={importer}
-                    metricsReady={tracked.data !== undefined && !tracked.isError}
-                    googleReady={google.data?.google === true}
-                    googleUnknown={!google.isSuccess}
-                  />
-                ) : (
-                  <div className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
-                    <p className="font-medium text-foreground">{tx("pages.int.readOnlyWould")}</p>
-                    <p className="mt-1">
-                      {READ_ONLY_METRICS[c.key as ReadOnlyConnector]
-                        .map((m) => opt(`pages.int.m.${m.key}`, m.label))
-                        .join(" · ")}
-                    </p>
-                    <p className="mt-1">
-                      {tx("pages.int.nothingChanged", { name: nameOf(c), req: c.requires ?? "" })}
-                    </p>
-                    {connections.data && !connections.data.installed && (
-                      <p className="mt-1">{tx("pages.int.notInstalled")}</p>
-                    )}
-                  </div>
-                ))}
-              {c.status === "planned" && !(c.key in READ_ONLY_METRICS) && (
-                <p className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
-                  {tx("pages.int.notAvailable")}
-                </p>
-              )}
-              {c.status === "implemented" && (
-                <Button variant="link" size="sm" className="mt-3 px-0" asChild>
-                  <Link to={c.key === "website" ? "/app/onboarding" : "/app/documents"}>
-                    {tx("pages.int.openSource")} <ArrowUpRight />
-                  </Link>
-                </Button>
-              )}
-            </article>
-          ))}
+          {items
+            .filter((c) => !(c.key in READ_ONLY_METRICS))
+            .map((c) => (
+              <article key={c.key} className="rounded-lg border border-border bg-card p-5">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <Plug className="h-5 w-5 text-muted-foreground" />
+                  <StatusChip status={statusOf(c.key, c.status === "implemented")} />
+                </div>
+                <h3 className="text-sm font-semibold">{nameOf(c)}</h3>
+                <p className="mt-1 text-2xs text-muted-foreground">{catLabel(c.category)}</p>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{descOf(c)}</p>
+                {c.key in READ_ONLY_METRICS && realBody(c)}
+                {c.status === "planned" && !(c.key in READ_ONLY_METRICS) && (
+                  <p className="mt-4 border-t border-border pt-3 text-2xs text-muted-foreground">
+                    {tx("pages.int.notAvailable")}
+                  </p>
+                )}
+                {c.status === "implemented" && (
+                  <Button variant="link" size="sm" className="mt-3 px-0" asChild>
+                    <Link to={c.key === "website" ? "/app/onboarding" : "/app/documents"}>
+                      {tx("pages.int.openSource")} <ArrowUpRight />
+                    </Link>
+                  </Button>
+                )}
+              </article>
+            ))}
         </div>
       </details>
     </>

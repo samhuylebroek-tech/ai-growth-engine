@@ -75,7 +75,7 @@ const messageInput = z.object({
   subject: z.string().max(150),
   body: z.string().max(5000),
   audience: z.enum(AUDIENCES),
-  orgId: z.string().uuid().nullable().optional(),
+  orgId: z.guid().nullable().optional(),
 });
 
 /** Sends the message to the administrator's own address only, so it can be read before customers get it. */
@@ -132,7 +132,7 @@ export const startPlatformMessage = createServerFn({ method: "POST" })
 export const sendPlatformMessageBatch = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) =>
-    z.object({ id: z.string().uuid(), offset: z.number().int().min(0).max(100000) }).parse(d),
+    z.object({ id: z.guid(), offset: z.number().int().min(0).max(100000) }).parse(d),
   )
   .handler(async ({ data, context }) => {
     const sb = context.supabase;
@@ -182,7 +182,7 @@ export const finishPlatformMessage = createServerFn({ method: "POST" })
   .inputValidator((d) =>
     z
       .object({
-        id: z.string().uuid(),
+        id: z.guid(),
         sent: z.number().int().min(0),
         failed: z.number().int().min(0),
       })
@@ -205,9 +205,7 @@ export const finishPlatformMessage = createServerFn({ method: "POST" })
  */
 export const notifyOrganizationCreated = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) =>
-    z.object({ orgId: z.string().uuid(), locale: z.enum(["nl", "fr", "en"]) }).parse(d),
-  )
+  .inputValidator((d) => z.object({ orgId: z.guid(), locale: z.enum(["nl", "fr", "en"]) }).parse(d))
   .handler(async ({ data, context }) => {
     const sb = context.supabase;
     const org = await sb

@@ -4,27 +4,29 @@
 
 Plan: `.lovable/plan/praktijktest-van-a-tot-z-met-vier-soorten-bedrijven-en-alles-2026-12-30.md`. Verslag komt onder `docs/journeys/`.
 
-- [ ] Inventaris vooraf (bestaande gegevens die moeten blijven) en lijst van aangemaakte testaccounts/-organisaties.
-- [ ] Website doorlopen in NL/FR/EN op gsm en computer.
-- [ ] Reis osteopathiepraktijk (NL, gsm): instap → eerste plan → dag 1–3 → week 1–2 → week 4.
-- [ ] Reis eventfreelancer (NL, gsm + computer).
-- [ ] Reis B2B-softwarebedrijf (EN, computer) met rollen beheerder/bewerker/kijker en ervaren gebruiker (meerdere bedrijven).
-- [ ] Reis restaurant (FR, gsm + computer).
-- [ ] Aanvulling 1: per bedrijf tien Nova-opdrachten gescoord (juistheid, relevantie, bruikbaarheid, volledigheid, openheid); fouten hersteld en herhaald.
-- [ ] Aanvulling 2: gemeten AI-credits en -kosten per bedrijf en per functie; brutomarge per formule (gemeten vs. geraamd); limieten gecontroleerd.
-- [ ] Klokafhankelijke regels via zelf-terugdraaiende controles (proefeinde, maandcredits, achterstallig, terugkerend).
-- [ ] Vaststaande aanpassingen: eerste website alleen door beheerder; aanmeldmails FR/EN; detailschermen en resultaattabbladen vereenvoudigen; taal.
-- [ ] Bevindingen herstellen en getroffen stappen opnieuw doorlopen.
-- [ ] Aanvulling 3: veilige opruiming met inventaris, alles-of-niets per testorganisatie en nacontrole; verslag van wat verwijderd en behouden is.
+- [x] Inventaris vooraf (bestaande gegevens die moeten blijven) en lijst van aangemaakte testaccounts/-organisaties.
+- [x] Website doorlopen in NL/FR/EN op gsm en computer.
+- [x] Reis osteopathiepraktijk (NL, gsm): instap → eerste plan → dag 1–3 → week 1–2 → week 4.
+- [x] Reis eventfreelancer (NL, gsm + computer).
+- [x] Reis B2B-softwarebedrijf (EN, computer) met rollen beheerder/bewerker/kijker en ervaren gebruiker (meerdere bedrijven).
+- [x] Reis restaurant (FR, gsm + computer).
+- [x] Aanvulling 1: per bedrijf tien Nova-opdrachten gescoord (juistheid, relevantie, bruikbaarheid, volledigheid, openheid); fouten hersteld en herhaald.
+- [x] Aanvulling 2: gemeten AI-credits en -kosten per bedrijf en per functie; brutomarge per formule (gemeten vs. geraamd); limieten gecontroleerd.
+- [x] Klokafhankelijke regels via zelf-terugdraaiende controles (proefeinde, maandcredits, achterstallig, terugkerend).
+- [x] Vaststaande aanpassingen: eerste website alleen door beheerder; aanmeldmails FR/EN; detailschermen en resultaattabbladen vereenvoudigen; taal.
+- [x] Bevindingen herstellen en getroffen stappen opnieuw doorlopen.
+- [x] Aanvulling 3: veilige opruiming met inventaris, alles-of-niets per testorganisatie en nacontrole; verslag van wat verwijderd en behouden is.
 
 ## Daarna — vijf punten van de eigenaar (30 dec 2026, 21:44 UTC), pas na de praktijktest
 
-- [ ] 1. Alles bouwen zoals het moet (open bevindingen uit de praktijktest afwerken).
-- [ ] 2. Alle koppelingen testen en analyseren; bouwen wat ontbreekt; niet stoppen bij een vraag.
-- [ ] 3. UX nogmaals volledig analyseren en verbeteren.
-- [ ] 4. Commandocentrum: info@upnova.be heeft toegang en kan alles zien en doen.
-- [ ] 5. Alle communicatie (mails, meldingen) regelbaar via het commandocentrum, en werkend.
-- [ ] Eén globaal rapport van alles.
+- [x] 1. Alles bouwen zoals het moet (open bevindingen uit de praktijktest afwerken).
+- [x] 2. Alle koppelingen testen en analyseren; bouwen wat ontbreekt; niet stoppen bij een vraag.
+- [x] 3. UX nogmaals volledig analyseren en verbeteren.
+- [x] 4. Commandocentrum: info@upnova.be heeft toegang en kan alles zien en doen.
+- [x] 5. Alle communicatie (mails, meldingen) regelbaar via het commandocentrum, en werkend.
+- [x] Eén globaal rapport van alles.
+
+Rapport: `docs/journeys/2026-12-30-globaal-rapport.md`. Open, wacht op de eigenaar: publiceren; credits bij overstap van proef naar betalend; gewicht van een credit; toegang van Google/Meta voor echte advertentiekoppelingen; 2FA instellen op /admin.
 
 ## Actueel — toegang hoofdbeheerder (30 dec 2026)
 

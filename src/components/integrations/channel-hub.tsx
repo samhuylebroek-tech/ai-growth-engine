@@ -177,7 +177,9 @@ export function ChannelHub({
                         )}
                       >
                         <Icon className="h-3 w-3" aria-hidden />
-                        {t(`kh.s.${state}` as MessageKey)}
+                        {ch.readOnly && state !== "connected"
+                          ? t("kh.s.real")
+                          : t(`kh.s.${state}` as MessageKey)}
                       </span>
                     </div>
                     <p className="text-2xs text-muted-foreground">
@@ -197,6 +199,11 @@ export function ChannelHub({
                         ) : (
                           <p className="text-2xs text-muted-foreground">{t("kh.noRights")}</p>
                         ))}
+                      {ch.readOnly && state !== "connected" && (
+                        <Button size="sm" className="mb-2 mr-2" asChild>
+                          <a href="#integration-real">{t("kh.connectReal")}</a>
+                        </Button>
+                      )}
                       {state === "test" && (
                         <Button size="sm" variant="outline" asChild>
                           <a href="#integration-tech" onClick={onTech}>
