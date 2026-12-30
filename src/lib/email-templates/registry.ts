@@ -1,4 +1,7 @@
 import type { ComponentType } from "react";
+import { template as welcome } from "./welcome";
+import { template as ownerNewCustomer } from "./owner-new-customer";
+import { template as platformMessage } from "./platform-message";
 
 export interface TemplateEntry {
   component: ComponentType<object>;
@@ -18,6 +21,7 @@ export interface TemplateEntry {
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
-  // Add templates here as they are created, e.g.:
-  // 'welcome': welcomeTemplate,
+  welcome,
+  "owner-new-customer": ownerNewCustomer,
+  "platform-message": platformMessage,
 };

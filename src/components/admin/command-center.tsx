@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/dialog";
 import { CreditPrices } from "@/components/admin/credit-prices";
 import { SecurityPanel } from "@/components/admin/security-panel";
+import { CommCenter } from "@/components/admin/comm-center";
 
 type Overview = Extract<Awaited<ReturnType<typeof getOwnerOverview>>, { ok: true }>;
 type Row = Overview["rows"][number];
@@ -224,6 +225,7 @@ export function CommandCenter({ data, onRefresh }: { data: Overview; onRefresh: 
               "margin",
               "payments",
               "reports",
+              "comm",
               "log",
             ] as const
           ).map((k) => (
@@ -598,6 +600,10 @@ export function CommandCenter({ data, onRefresh }: { data: Overview; onRefresh: 
             onDownload={() => downloadCsv(`upnova-margin-per-plan-${stamp(now)}.csv`, plansCsv())}
           />
           <AuditReport stamp={stamp(now)} nameOf={nameOf} />
+        </TabsContent>
+
+        <TabsContent value="comm" className="mt-6">
+          <CommCenter orgs={rows.map((r) => ({ id: r.id, name: r.name }))} />
         </TabsContent>
 
         <TabsContent value="log" className="mt-6 space-y-8">

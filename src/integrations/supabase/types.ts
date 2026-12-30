@@ -6306,6 +6306,74 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_comm_settings: {
+        Row: {
+          enabled: boolean
+          key: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          enabled?: boolean
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      platform_messages: {
+        Row: {
+          audience: string
+          body: string
+          created_at: string
+          created_by: string
+          failed_count: number
+          finished_at: string | null
+          id: string
+          org_id: string | null
+          recipient_count: number
+          sent_count: number
+          status: string
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience: string
+          body: string
+          created_at?: string
+          created_by: string
+          failed_count?: number
+          finished_at?: string | null
+          id?: string
+          org_id?: string | null
+          recipient_count: number
+          sent_count?: number
+          status?: string
+          subject: string
+        }
+        Update: {
+          audience?: string
+          body?: string
+          created_at?: string
+          created_by?: string
+          failed_count?: number
+          finished_at?: string | null
+          id?: string
+          org_id?: string | null
+          recipient_count?: number
+          sent_count?: number
+          status?: string
+          subject?: string
+        }
+        Relationships: []
+      }
       platform_owner_initialization: {
         Row: {
           audit_id: number
@@ -6341,6 +6409,34 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      platform_owner_preconfirmations: {
+        Row: {
+          confirmed_at: string
+          email: string
+          expires_at: string
+          note: string
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          confirmed_at?: string
+          email: string
+          expires_at: string
+          note: string
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          confirmed_at?: string
+          email?: string
+          expires_at?: string
+          note?: string
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       platform_owner_requests: {
         Row: {
@@ -8412,6 +8508,7 @@ export type Database = {
         Args: { _id: string; _proof: string }
         Returns: string
       }
+      comm_setting_enabled: { Args: { _key: string }; Returns: boolean }
       complete_platform_owner_initialization: {
         Args: {
           _confirm_email: string
@@ -8787,6 +8884,10 @@ export type Database = {
         Args: { _id: string; _proof: string; _reply: string; _strategy: Json }
         Returns: Json
       }
+      finish_platform_message: {
+        Args: { _failed: number; _id: string; _sent: number }
+        Returns: undefined
+      }
       finish_single_ai_request_verified: {
         Args: { _id: string; _proof: string; _reply: string }
         Returns: Json
@@ -8953,6 +9054,14 @@ export type Database = {
           _workspace: string
         }
         Returns: Json
+      }
+      platform_message_recipients: {
+        Args: { _audience: string; _org: string }
+        Returns: {
+          email: string
+          org_id: string
+          org_name: string
+        }[]
       }
       platform_owner_email: {
         Args: Record<PropertyKey, never>
@@ -9484,6 +9593,10 @@ export type Database = {
         Args: { _id: string; _note: string; _status: string }
         Returns: Json
       }
+      set_platform_comm_setting: {
+        Args: { _enabled: boolean; _key: string; _reason: string }
+        Returns: undefined
+      }
       set_platform_execution_stop: {
         Args: { _reason?: string; _stop: boolean }
         Returns: Json
@@ -9560,6 +9673,15 @@ export type Database = {
         Returns: string[]
       }
       specialist_review_required: { Args: { _run: string }; Returns: boolean }
+      start_platform_message: {
+        Args: {
+          _audience: string
+          _body: string
+          _org: string
+          _subject: string
+        }
+        Returns: string
+      }
       start_task_run_verified: {
         Args: { _proof: string; _run: string }
         Returns: Json

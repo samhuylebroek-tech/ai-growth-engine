@@ -1,3 +1,5 @@
+import { notifyOrganizationCreated } from "@/lib/comm.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { PlanNotice } from "@/components/app/plan-notice";
 import {
   createFileRoute,
@@ -410,7 +412,8 @@ function Shell() {
 function CreateOrganization() {
   const o = useOrg();
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const notifyCreated = useServerFn(notifyOrganizationCreated);
   const [name, setName] = useState("");
   const [ws, setWs] = useState("");
   const [busy, setBusy] = useState(false);
@@ -426,6 +429,8 @@ function CreateOrganization() {
       toast.error(userErrorText(error.message));
       return;
     }
+    // Welcome e-mail and the notice to Upnova; never blocks the customer when it fails.
+    void notifyCreated({ data: { orgId: data as string, locale } }).catch(() => undefined);
     o.setOrgId(data as string);
     await o.refresh();
     navigate({ to: "/app/onboarding" });

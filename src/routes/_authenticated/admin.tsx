@@ -98,8 +98,13 @@ function OwnerSetup() {
     mutationFn: async () => {
       const r = await supabase.rpc("request_platform_owner_initialization");
       if (r.error) throw r.error;
+      return (r.data as { completed?: boolean } | null)?.completed === true;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["owner-setup"] }),
+    onSuccess: (completed) => {
+      // Confirmed in advance: the role is active now, so load the control center itself.
+      if (completed) window.location.reload();
+      else void qc.invalidateQueries({ queryKey: ["owner-setup"] });
+    },
   });
   if (q.isLoading)
     return (
