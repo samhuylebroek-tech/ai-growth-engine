@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Compass } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { growthDb } from "@/lib/pending-schema";
-import { taskDisplayTitle } from "@/lib/task-display";
+import { sameDayOrder, taskDisplayTitle } from "@/lib/task-display";
 import { useOrg } from "@/lib/org-context";
 import { can } from "@/lib/permissions";
 import { useI18n } from "@/lib/i18n";
@@ -88,7 +88,9 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
       ]);
       if (versions.error) throw versions.error;
       if (strategies.error) throw strategies.error;
-      const approved = (versions.data ?? []).filter((v) => v.status === "approved").map((v) => v.id);
+      const approved = (versions.data ?? [])
+        .filter((v) => v.status === "approved")
+        .map((v) => v.id);
       let unstarted = 0;
       if (approved.length) {
         const open = await growthDb
@@ -116,15 +118,19 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
     queryFn: async () => {
       const r = await supabase
         .from("tasks")
-        .select("id,title")
+        .select("id,title,due_date,priority,created_at")
         .eq("org_id", o.org!.id)
         .eq("workspace_id", o.workspace!.id)
         .not("status", "in", "(done,cancelled)")
         .order("due_date", { ascending: true, nullsFirst: false })
+        .order("created_at")
         .order("id")
-        .limit(1);
+        .limit(25);
       if (r.error) throw r.error;
-      return r.data?.[0] ?? null;
+      const first = r.data?.[0];
+      if (!first) return null;
+      // Among the tasks due on the earliest day, the same order as the task list.
+      return r.data.filter((x) => x.due_date === first.due_date).sort(sameDayOrder)[0] ?? first;
     },
   });
   if (signals.isLoading || goal.isLoading || plan.isLoading || firstTask.isLoading)
@@ -148,7 +154,11 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
     // Unknown stays unknown: a failed read never turns into "no plan" or "no tasks".
     plan: plan.isSuccess ? plan.data : null,
     ...(firstTask.isSuccess
-      ? { firstTask: firstTask.data ? { title: taskDisplayTitle({ title: firstTask.data.title }, t) } : null }
+      ? {
+          firstTask: firstTask.data
+            ? { title: taskDisplayTitle({ title: firstTask.data.title }, t) }
+            : null,
+        }
       : {}),
     signals: (signals.data ?? []).filter((s) => !HOME_DUPLICATES.has(s.code)),
   });

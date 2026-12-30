@@ -544,8 +544,8 @@ function Overview() {
             {(
               [
                 {
-                  key: "today",
-                  value: es?.today.length,
+                  key: "open",
+                  value: es?.open.length,
                   loaded: execution.isSuccess,
                   failed: execution.isError,
                   to: "/app/tasks",

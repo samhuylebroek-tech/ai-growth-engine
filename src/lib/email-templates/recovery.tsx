@@ -11,35 +11,37 @@ import {
   Text,
 } from "@react-email/components";
 
+import { RECOVERY_COPY, type MailLocale } from "./auth-copy";
+
 interface RecoveryEmailProps {
+  locale?: MailLocale;
   siteName: string;
   confirmationUrl: string;
 }
 
-export const RecoveryEmail = ({ siteName, confirmationUrl }: RecoveryEmailProps) => (
-  <Html lang="nl" dir="ltr">
-    <Head>
-      <style>{darkModeCss}</style>
-    </Head>
-    <Preview>Kies een nieuw wachtwoord voor {siteName}</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Heading style={h1}>Kies een nieuw wachtwoord</Heading>
-        <Text style={text}>
-          We kregen een aanvraag om je wachtwoord voor {siteName} te wijzigen. Kies een nieuw
-          wachtwoord met de knop hieronder.
-        </Text>
-        <Button className="dm-btn" style={button} href={confirmationUrl}>
-          Nieuw wachtwoord kiezen
-        </Button>
-        <Text style={footer}>
-          Heb je dit niet aangevraagd? Dan mag je deze e-mail negeren. Je wachtwoord blijft
-          ongewijzigd.
-        </Text>
-      </Container>
-    </Body>
-  </Html>
-);
+export const RecoveryEmail = ({ siteName, confirmationUrl, locale = "nl" }: RecoveryEmailProps) => {
+  const c = RECOVERY_COPY[locale];
+  return (
+    <Html lang={locale} dir="ltr">
+      <Head>
+        <style>{darkModeCss}</style>
+      </Head>
+      <Preview>
+        {c.title} · {siteName}
+      </Preview>
+      <Body style={main}>
+        <Container style={container}>
+          <Heading style={h1}>{c.title}</Heading>
+          <Text style={text}>{c.body(siteName)}</Text>
+          <Button className="dm-btn" style={button} href={confirmationUrl}>
+            {c.cta}
+          </Button>
+          <Text style={footer}>{c.footer}</Text>
+        </Container>
+      </Body>
+    </Html>
+  );
+};
 
 export default RecoveryEmail;
 

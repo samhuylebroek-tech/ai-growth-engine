@@ -141,6 +141,7 @@ export function executionSummary(
 ) {
   const open = tasks.filter((t) => !["done", "cancelled"].includes(t.status));
   return {
+    open,
     overdue: open.filter((t) => t.due_date && t.due_date < today),
     today: open.filter((t) => t.due_date === today),
     upcoming: open

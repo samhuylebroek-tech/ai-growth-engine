@@ -189,11 +189,11 @@ export const ge = defineArea("ge", {
     "ge.fix.cost_period_outside_report":
       "A recorded cost covers months outside this period. Choose a period that contains the whole cost period.",
     "ge.fix.customer_ref":
-      "CAC and revenue per customer count customers, so every sale needs a customer reference. Add it when recording sales under Revenue & attribution, or include it in an import.",
+      "CAC and revenue per customer count customers, so every sale needs a customer reference. Add it when recording sales under Sales & revenue, or include it in an import.",
     "ge.fix.acquisition_spend":
       "CAC needs actual acquisition spending: record real campaign spending on the campaign, or marketing costs outside campaigns under Business costs. Simulated amounts never count.",
     "ge.fix.attribution":
-      "ROAS uses only revenue credited to a campaign. Record which campaign touched each sale under Revenue & attribution; sales without a touch stay unattributed.",
+      "ROAS uses only revenue credited to a campaign. Record which campaign touched each sale under Sales & revenue; sales without a touch stay unattributed.",
     "ge.formulas": "How each figure is calculated",
     "ge.f.net":
       "Net revenue = recorded sales − refunds and corrections in the period (estimated sales excluded).",
@@ -398,11 +398,11 @@ export const ge = defineArea("ge", {
     "ge.fix.cost_period_outside_report":
       "Een geregistreerde kost loopt over maanden buiten deze periode. Kies een periode die de hele kostperiode bevat.",
     "ge.fix.customer_ref":
-      "CAC en omzet per klant tellen klanten, dus elke verkoop heeft een klantreferentie nodig. Voeg die toe bij het registreren van verkopen onder Omzet & toewijzing, of neem ze op in een import.",
+      "CAC en omzet per klant tellen klanten, dus elke verkoop heeft een klantreferentie nodig. Voeg die toe bij het registreren van verkopen onder Verkopen & omzet, of neem ze op in een import.",
     "ge.fix.acquisition_spend":
       "CAC vraagt werkelijke wervingsuitgaven: registreer echte campagne-uitgaven op de campagne, of marketingkosten buiten campagnes onder Bedrijfskosten. Gesimuleerde bedragen tellen nooit.",
     "ge.fix.attribution":
-      "ROAS gebruikt alleen omzet die aan een campagne is toegewezen. Registreer welke campagne elke verkoop raakte onder Omzet & toewijzing; verkopen zonder contactmoment blijven niet toegewezen.",
+      "ROAS gebruikt alleen omzet die aan een campagne is toegewezen. Registreer welke campagne elke verkoop raakte onder Verkopen & omzet; verkopen zonder contactmoment blijven niet toegewezen.",
     "ge.formulas": "Hoe elk cijfer wordt berekend",
     "ge.f.net":
       "Netto-omzet = geregistreerde verkopen − terugbetalingen en correcties in de periode (geschatte verkopen uitgesloten).",
@@ -610,11 +610,11 @@ export const ge = defineArea("ge", {
     "ge.fix.cost_period_outside_report":
       "Un coût enregistré couvre des mois hors période. Choisissez une période qui contient toute la période du coût.",
     "ge.fix.customer_ref":
-      "Le CAC et le CA par client comptent des clients : chaque vente doit avoir une référence client. Ajoutez-la sous Chiffre d’affaires et attribution, ou dans un import.",
+      "Le CAC et le CA par client comptent des clients : chaque vente doit avoir une référence client. Ajoutez-la sous Ventes et chiffre d’affaires, ou dans un import.",
     "ge.fix.acquisition_spend":
       "Le CAC nécessite des dépenses d'acquisition réelles : enregistrez les dépenses de campagne sur la campagne, ou le marketing hors campagnes sous Coûts de l'entreprise. Les montants simulés ne comptent jamais.",
     "ge.fix.attribution":
-      "Le ROAS n'utilise que le CA attribué à une campagne. Indiquez quelle campagne a touché chaque vente sous Chiffre d’affaires et attribution ; les ventes sans contact restent non attribuées.",
+      "Le ROAS n'utilise que le CA attribué à une campagne. Indiquez quelle campagne a touché chaque vente sous Ventes et chiffre d’affaires ; les ventes sans contact restent non attribuées.",
     "ge.formulas": "Comment chaque chiffre est calculé",
     "ge.f.net":
       "CA net = ventes enregistrées − remboursements et corrections sur la période (ventes estimées exclues).",

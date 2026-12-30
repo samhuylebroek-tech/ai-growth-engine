@@ -85,7 +85,7 @@ export const head = defineArea("head", {
     "head.reports.t": "Business reports",
     "head.reports.d":
       "Weekly, monthly, financial, campaign, AI execution and experiment reports from recorded data, with the previous period and what is missing.",
-    "head.revenue.t": "Revenue & attribution",
+    "head.revenue.t": "Sales & revenue",
     "head.revenue.d":
       "Record sales, refunds and corrections, link them to campaigns and channels, and compare attribution models without double counting.",
     "head.integrations.t": "Data sources",

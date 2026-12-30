@@ -1,3 +1,4 @@
+import { withMailLocale } from "@/lib/email-templates/auth-copy";
 import { localHead } from "@/lib/page-head";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { redirect, mode: entryMode } = Route.useSearch();
   const navigate = useNavigate();
-  const { t: tx } = useI18n();
+  const { t: tx, locale } = useI18n();
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">(entryMode ?? "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -69,7 +70,7 @@ function AuthPage() {
             email,
             password,
             options: {
-              emailRedirectTo: window.location.origin + target,
+              emailRedirectTo: withMailLocale(window.location.origin + target, locale),
               data: { full_name: name },
             },
           }),
@@ -80,7 +81,7 @@ function AuthPage() {
       } else {
         const { error } = await withAuthTimeout(
           supabase.auth.resetPasswordForEmail(email, {
-            redirectTo: `${window.location.origin}/reset-password`,
+            redirectTo: withMailLocale(`${window.location.origin}/reset-password`, locale),
           }),
           tx("pages.au.timeout"),
         );

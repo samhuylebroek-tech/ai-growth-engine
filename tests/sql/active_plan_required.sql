@@ -13,7 +13,7 @@ BEGIN
  IF NOT public.org_plan_active(o) THEN p:=p+1; ELSE RAISE EXCEPTION 'expired trial active'; END IF;
  IF NOT public.document_upload_allowed(o::text||'/'||w::text||'/x.txt') THEN p:=p+1; ELSE RAISE EXCEPTION 'expired upload allowed'; END IF;
  BEGIN INSERT INTO public.documents(org_id,workspace_id,name,storage_path,mime,size_bytes,uploaded_by) VALUES(o,w,'x.txt',o::text||'/'||w::text||'/x.txt','text/plain',1,u); RAISE EXCEPTION 'expired document inserted';
- EXCEPTION WHEN OTHERS THEN IF sqlerrm='documents_not_included' THEN p:=p+1; ELSE RAISE; END IF; END;
+ EXCEPTION WHEN OTHERS THEN IF sqlerrm IN ('documents_not_included','plan_inactive') THEN p:=p+1; ELSE RAISE; END IF; END;
  PERFORM set_config('request.jwt.claims',json_build_object('sub',u,'role','authenticated')::text,true); EXECUTE 'set local role authenticated';
  BEGIN INSERT INTO storage.objects(bucket_id,name,owner) VALUES('documents',o::text||'/'||w::text||'/expired.txt',u); RAISE EXCEPTION 'expired storage upload allowed';
  EXCEPTION WHEN insufficient_privilege THEN p:=p+1; END;

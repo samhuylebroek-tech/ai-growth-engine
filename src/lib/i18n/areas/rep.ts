@@ -47,7 +47,7 @@ export const rep = defineArea("rep", {
       "The report could not be built because a required read failed. Nothing partial is shown.",
     "rep.missingTitle": "Missing for a complete report",
     "rep.m.revenue":
-      "No revenue recorded in this period. Record sales and refunds under Revenue & attribution.",
+      "No revenue recorded in this period. Record sales and refunds under Sales & revenue.",
     "rep.m.spend": "No campaign spending recorded in this period.",
     "rep.m.spend_unavailable":
       "Campaign spending tracking is not available here, so costs are not included.",

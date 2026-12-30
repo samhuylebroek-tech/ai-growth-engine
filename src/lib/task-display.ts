@@ -23,14 +23,33 @@ export function taskDisplayTitle(task: { title: string; labels?: string[] }, t: 
 }
 
 /** Daily dashboard: keep undated work visible, with the earliest deadlines first. */
-export function dashboardTasks<T extends { id: string; status: string; due_date: string | null }>(
-  tasks: readonly T[],
-): T[] {
+const PRIORITY_RANK: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3 };
+/** Same-day order shared by Today, the task list and the next step: most important first, then the plan's own order. */
+export function sameDayOrder(
+  a: { id: string; priority?: string | null; created_at?: string | null },
+  b: { id: string; priority?: string | null; created_at?: string | null },
+): number {
+  return (
+    (PRIORITY_RANK[a.priority ?? ""] ?? 2) - (PRIORITY_RANK[b.priority ?? ""] ?? 2) ||
+    (a.created_at ?? "").localeCompare(b.created_at ?? "") ||
+    a.id.localeCompare(b.id)
+  );
+}
+
+export function dashboardTasks<
+  T extends {
+    id: string;
+    status: string;
+    due_date: string | null;
+    priority?: string | null;
+    created_at?: string | null;
+  },
+>(tasks: readonly T[]): T[] {
   return tasks
     .filter((task) => !["done", "cancelled"].includes(task.status))
     .sort(
       (a, b) =>
         (a.due_date ?? "9999-12-31").localeCompare(b.due_date ?? "9999-12-31") ||
-        a.id.localeCompare(b.id),
+        sameDayOrder(a, b),
     );
 }

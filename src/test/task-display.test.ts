@@ -57,4 +57,24 @@ describe("daily dashboard tasks", () => {
       ]).map((t) => t.id),
     ).toEqual(["overdue", "a", "b", "future", "undated"]);
   });
+  it("keeps the plan's own order for steps that fall on the same day", () => {
+    const step = (id: string, created_at: string) => ({
+      id,
+      created_at,
+      due_date: "2027-01-06",
+      status: "todo",
+    });
+    expect(
+      dashboardTasks([
+        step("a-second", "2026-12-30T21:00:02Z"),
+        step("z-first", "2026-12-30T21:00:01Z"),
+      ]).map((t) => t.id),
+    ).toEqual(["z-first", "a-second"]);
+    expect(
+      dashboardTasks([
+        { ...step("plan-step-1", "2026-12-30T21:00:01Z"), priority: "low" },
+        { ...step("plan-step-2", "2026-12-30T21:00:02Z"), priority: "medium" },
+      ]).map((t) => t.id),
+    ).toEqual(["plan-step-2", "plan-step-1"]);
+  });
 });

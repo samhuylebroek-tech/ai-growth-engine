@@ -160,7 +160,7 @@ export const org = defineArea("org", {
       "No setting yet: the specialist is available at normal priority without its own limit.",
     "org.rates.title": "Exchange rates",
     "org.rates.off": "Exchange rates are not switched on for this organization yet.",
-    "org.rates.revenueLink": "Revenue per business is recorded under Revenue & attribution.",
+    "org.rates.revenueLink": "Revenue per business is recorded under Sales & revenue.",
     "org.rates.history": "Import last 90 days",
     "org.rates.historyDone": "{n} rates added for {days} ECB publication days ({first} – {last}).",
     "org.rates.historyNone": "The ECB history ({first} – {last}) was already stored.",

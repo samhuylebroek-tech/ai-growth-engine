@@ -184,7 +184,6 @@ function Billing() {
               ))}
           </div>
           <h2 className="mb-3 mt-10 font-semibold">{t("account.billing.change")}</h2>
-          <p className="mb-3 text-xs text-muted-foreground">{t("account.billing.indicative")}</p>
           <PaymentModeNote />
           {new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get(
             "checkout",

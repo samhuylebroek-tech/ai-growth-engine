@@ -17,6 +17,15 @@ Plan: `.lovable/plan/praktijktest-van-a-tot-z-met-vier-soorten-bedrijven-en-alle
 - [ ] Bevindingen herstellen en getroffen stappen opnieuw doorlopen.
 - [ ] Aanvulling 3: veilige opruiming met inventaris, alles-of-niets per testorganisatie en nacontrole; verslag van wat verwijderd en behouden is.
 
+## Daarna — vijf punten van de eigenaar (30 dec 2026, 21:44 UTC), pas na de praktijktest
+
+- [ ] 1. Alles bouwen zoals het moet (open bevindingen uit de praktijktest afwerken).
+- [ ] 2. Alle koppelingen testen en analyseren; bouwen wat ontbreekt; niet stoppen bij een vraag.
+- [ ] 3. UX nogmaals volledig analyseren en verbeteren.
+- [ ] 4. Commandocentrum: info@upnova.be heeft toegang en kan alles zien en doen.
+- [ ] 5. Alle communicatie (mails, meldingen) regelbaar via het commandocentrum, en werkend.
+- [ ] Eén globaal rapport van alles.
+
 ## Actueel — toegang hoofdbeheerder (30 dec 2026)
 
 - [x] Oorzaak nagekeken: info@upnova.be is bevestigd, maar heeft 0 geverifieerde 2FA-factoren, geen aanvraag en geen platformrol.

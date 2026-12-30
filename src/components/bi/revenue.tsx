@@ -1,4 +1,4 @@
-// Revenue & attribution: the permanent revenue ledger, refunds and corrections, touchpoints and attribution models.
+// Sales & revenue: the permanent revenue ledger, refunds and corrections, touchpoints and attribution models.
 import { userErrorText } from "@/lib/server-error";
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -50,9 +50,6 @@ function Body({ d }: { d: BiData }) {
   );
   return (
     <>
-      <p className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
-        {t("bi.rev.rules")}
-      </p>
       <RecordRevenue d={d} />
       <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:max-w-xl">
         <label className="text-2xs">
@@ -250,17 +247,7 @@ function RecordRevenue({ d }: { d: BiData }) {
     >
       <h2 className="text-sm font-semibold">{t("bi.rev.record")}</h2>
       <p className="mt-1 text-xs text-muted-foreground">{t("bi.rev.recordIntro")}</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-2xs">
-          <span className="mb-1 block font-medium">{t("bi.rev.kind")}</span>
-          <select className={sel} value={kind} onChange={(e) => setKind(e.target.value)}>
-            {["sale", "refund", "cancellation", "correction"].map((k) => (
-              <option key={k} value={k}>
-                {t(tk(`bi.kind.${k}`))}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 sm:max-w-md">
         <label className="text-2xs">
           <span className="mb-1 block font-medium">
             {kind === "correction" ? t("bi.rev.amountCorrection") : t("bi.rev.amount")}
@@ -273,14 +260,6 @@ function RecordRevenue({ d }: { d: BiData }) {
           />
         </label>
         <label className="text-2xs">
-          <span className="mb-1 block font-medium">{t("bi.rev.currency")}</span>
-          <select className={sel} value={currency} onChange={(e) => setCurrency(e.target.value)}>
-            {["EUR", "USD", "GBP", "CHF"].map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
-        <label className="text-2xs">
           <span className="mb-1 block font-medium">{t("bi.rev.date")}</span>
           <Input
             type="date"
@@ -290,78 +269,104 @@ function RecordRevenue({ d }: { d: BiData }) {
             required
           />
         </label>
-        <label className="text-2xs">
-          <span className="mb-1 block font-medium">{t("bi.rev.class")}</span>
-          <select
-            className={sel}
-            value={cls}
-            onChange={(e) => {
-              setCls(e.target.value);
-              setRelates("");
-            }}
-          >
-            <option value="manual">{t("bi.class.manual")}</option>
-            <option value="estimated">{t("bi.class.estimated")}</option>
-          </select>
-        </label>
-        {kind !== "sale" && (
-          <label className="text-2xs lg:col-span-2">
-            <span className="mb-1 block font-medium">{t("bi.rev.relates")}</span>
-            <select
-              className={sel}
-              value={relates}
-              onChange={(e) => setRelates(e.target.value)}
-              required
-            >
-              <option value="">{t("bi.choose")}</option>
-              {sales
-                .filter((n) => n.sale.currency === currency)
-                .map((n) => (
-                  <option key={n.sale.id} value={n.sale.id}>
-                    {n.sale.occurred_at.slice(0, 10)} · {n.sale.currency} {n.net}
-                    {n.sale.source_ref ? ` · ${n.sale.source_ref}` : ""}
-                  </option>
-                ))}
-            </select>
-          </label>
-        )}
-        <label className="text-2xs">
-          <span className="mb-1 block font-medium">{t("bi.rev.ref")}</span>
-          <Input
-            value={ref}
-            maxLength={200}
-            onChange={(e) => setRef(e.target.value)}
-            placeholder={t("bi.rev.refHint")}
-          />
-        </label>
-        <label className="text-2xs">
-          <span className="mb-1 block font-medium">{t("bi.rev.customer")}</span>
-          <Input
-            value={customer}
-            maxLength={120}
-            onChange={(e) => setCustomer(e.target.value)}
-            placeholder={t("bi.rev.customerHint")}
-          />
-        </label>
-        {kind === "sale" && d.units.length > 0 && (
+      </div>
+      <details className="mt-3" open={kind !== "sale" || undefined}>
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-primary">
+          {t("bi.rev.more")}
+        </summary>
+        <p className="mb-3 text-xs text-muted-foreground">{t("bi.rev.rules")}</p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="text-2xs">
-            <span className="mb-1 block font-medium">{t("bi.f.unit")}</span>
-            <select className={sel} value={unit} onChange={(e) => setUnit(e.target.value)}>
-              <option value="">{t("bi.f.wholeBusiness")}</option>
-              {d.units.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.name}
+            <span className="mb-1 block font-medium">{t("bi.rev.kind")}</span>
+            <select className={sel} value={kind} onChange={(e) => setKind(e.target.value)}>
+              {["sale", "refund", "cancellation", "correction"].map((k) => (
+                <option key={k} value={k}>
+                  {t(tk(`bi.kind.${k}`))}
                 </option>
               ))}
             </select>
           </label>
-        )}
-        <label className="text-2xs sm:col-span-2">
-          <span className="mb-1 block font-medium">{t("bi.rev.note")}</span>
-          <Input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} />
-        </label>
-      </div>
-      <Button type="submit" size="sm" className="mt-3" disabled={busy}>
+          <label className="text-2xs">
+            <span className="mb-1 block font-medium">{t("bi.rev.currency")}</span>
+            <select className={sel} value={currency} onChange={(e) => setCurrency(e.target.value)}>
+              {["EUR", "USD", "GBP", "CHF"].map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-2xs">
+            <span className="mb-1 block font-medium">{t("bi.rev.class")}</span>
+            <select
+              className={sel}
+              value={cls}
+              onChange={(e) => {
+                setCls(e.target.value);
+                setRelates("");
+              }}
+            >
+              <option value="manual">{t("bi.class.manual")}</option>
+              <option value="estimated">{t("bi.class.estimated")}</option>
+            </select>
+          </label>
+          {kind !== "sale" && (
+            <label className="text-2xs lg:col-span-2">
+              <span className="mb-1 block font-medium">{t("bi.rev.relates")}</span>
+              <select
+                className={sel}
+                value={relates}
+                onChange={(e) => setRelates(e.target.value)}
+                required
+              >
+                <option value="">{t("bi.choose")}</option>
+                {sales
+                  .filter((n) => n.sale.currency === currency)
+                  .map((n) => (
+                    <option key={n.sale.id} value={n.sale.id}>
+                      {n.sale.occurred_at.slice(0, 10)} · {n.sale.currency} {n.net}
+                      {n.sale.source_ref ? ` · ${n.sale.source_ref}` : ""}
+                    </option>
+                  ))}
+              </select>
+            </label>
+          )}
+          <label className="text-2xs">
+            <span className="mb-1 block font-medium">{t("bi.rev.ref")}</span>
+            <Input
+              value={ref}
+              maxLength={200}
+              onChange={(e) => setRef(e.target.value)}
+              placeholder={t("bi.rev.refHint")}
+            />
+          </label>
+          <label className="text-2xs">
+            <span className="mb-1 block font-medium">{t("bi.rev.customer")}</span>
+            <Input
+              value={customer}
+              maxLength={120}
+              onChange={(e) => setCustomer(e.target.value)}
+              placeholder={t("bi.rev.customerHint")}
+            />
+          </label>
+          {kind === "sale" && d.units.length > 0 && (
+            <label className="text-2xs">
+              <span className="mb-1 block font-medium">{t("bi.f.unit")}</span>
+              <select className={sel} value={unit} onChange={(e) => setUnit(e.target.value)}>
+                <option value="">{t("bi.f.wholeBusiness")}</option>
+                {d.units.map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className="text-2xs sm:col-span-2">
+            <span className="mb-1 block font-medium">{t("bi.rev.note")}</span>
+            <Input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} />
+          </label>
+        </div>
+      </details>
+      <Button type="submit" className="mt-3 min-h-11" disabled={busy}>
         {t("bi.rev.save")}
       </Button>
     </form>

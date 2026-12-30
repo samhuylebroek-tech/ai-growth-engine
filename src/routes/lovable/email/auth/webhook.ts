@@ -6,6 +6,7 @@ import { InviteEmail } from "@/lib/email-templates/invite";
 import { MagicLinkEmail } from "@/lib/email-templates/magic-link";
 import { RecoveryEmail } from "@/lib/email-templates/recovery";
 import { EmailChangeEmail } from "@/lib/email-templates/email-change";
+import { RECOVERY_COPY, SIGNUP_COPY, mailLocaleFromUrl } from "@/lib/email-templates/auth-copy";
 import { ReauthenticationEmail } from "@/lib/email-templates/reauthentication";
 
 // Configuration
@@ -27,15 +28,18 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
           senderDomain: SENDER_DOMAIN,
           sendUrl: process.env["LOVABLE_SEND_URL"],
           emails: {
-            signup: {
-              subject: "Bevestig je e-mailadres",
-              render: (data) =>
-                React.createElement(SignupEmail, {
+            signup: (data) => {
+              const locale = mailLocaleFromUrl(data.url);
+              return {
+                subject: SIGNUP_COPY[locale].subject,
+                element: React.createElement(SignupEmail, {
                   siteName: SITE_NAME,
                   siteUrl: SITE_URL,
                   recipient: data.email,
                   confirmationUrl: data.url,
+                  locale,
                 }),
+              };
             },
             invite: {
               subject: "Je bent uitgenodigd voor Upnova",
@@ -54,13 +58,16 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   confirmationUrl: data.url,
                 }),
             },
-            recovery: {
-              subject: "Kies een nieuw wachtwoord",
-              render: (data) =>
-                React.createElement(RecoveryEmail, {
+            recovery: (data) => {
+              const locale = mailLocaleFromUrl(data.url);
+              return {
+                subject: RECOVERY_COPY[locale].subject,
+                element: React.createElement(RecoveryEmail, {
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
+                  locale,
                 }),
+              };
             },
             email_change: {
               subject: "Bevestig je nieuwe e-mailadres",

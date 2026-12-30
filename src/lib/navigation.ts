@@ -82,7 +82,7 @@ export const NAVIGATION = [
     items: [
       { to: "/app/business", label: "Business performance", icon: BarChart3 },
       { to: "/app/performance", label: "Performance", icon: LineChart },
-      { to: "/app/revenue", label: "Revenue & attribution", icon: Banknote },
+      { to: "/app/revenue", label: "Sales & revenue", icon: Banknote },
       { to: "/app/costs", label: "Costs & ROI", icon: Wallet },
       { to: "/app/reports", label: "Business reports", icon: ClipboardList },
     ],

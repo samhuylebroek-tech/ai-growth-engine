@@ -39,7 +39,7 @@ export const bi = defineArea("bi", {
     "bi.page.business.title": "Results",
     "bi.page.business.desc":
       "What your marketing delivers. Every figure shows where it comes from.",
-    "bi.page.revenue.title": "Revenue & attribution",
+    "bi.page.revenue.title": "Sales & revenue",
     "bi.page.revenue.desc":
       "Record sales, refunds and corrections, link them to the campaigns and channels that preceded them, and compare attribution models without counting anything twice.",
     "bi.page.improvements.title": "Improvements",
@@ -449,9 +449,9 @@ export const bi = defineArea("bi", {
     "bi.home.open": "Open business performance",
     "bi.rev.rules":
       "Revenue is a permanent ledger: entries are never edited or deleted, refunds and corrections are new entries against their sale, a refund can never exceed its sale, a source reference counts once, and estimates are kept apart from actual revenue. Customer references must not be names or e-mail addresses.",
-    "bi.rev.record": "Record revenue",
-    "bi.rev.recordIntro":
-      "Team entries are labelled as entered by the team. Imported revenue only comes from a connected source.",
+    "bi.rev.record": "Add a sale",
+    "bi.rev.more": "More options: refund, currency, customer and reference",
+    "bi.rev.recordIntro": "Enter the amount and the date. Everything else is optional.",
     "bi.rev.kind": "Type",
     "bi.rev.amount": "Amount",
     "bi.rev.amountCorrection": "Correction amount (positive)",
@@ -464,7 +464,7 @@ export const bi = defineArea("bi", {
     "bi.rev.customer": "Customer reference",
     "bi.rev.customerHint": "Customer number, not a name",
     "bi.rev.note": "Note",
-    "bi.rev.save": "Save to ledger",
+    "bi.rev.save": "Save sale",
     "bi.rev.saved": "Saved to the revenue ledger.",
     "bi.rev.badAmount": "Enter an amount with at most two decimals.",
     "bi.rev.noEmail": "Use a customer number, not an e-mail address.",
@@ -708,7 +708,7 @@ export const bi = defineArea("bi", {
     "bi.page.business.title": "Resultaten",
     "bi.page.business.desc":
       "Wat je marketing oplevert. Bij elk cijfer staat waar het vandaan komt.",
-    "bi.page.revenue.title": "Omzet & toewijzing",
+    "bi.page.revenue.title": "Verkopen & omzet",
     "bi.page.revenue.desc":
       "Registreer verkopen, terugbetalingen en correcties, koppel ze aan de campagnes en kanalen die eraan voorafgingen en vergelijk toewijzingsmodellen zonder iets dubbel te tellen.",
     "bi.page.improvements.title": "Verbeteringen",
@@ -1132,9 +1132,9 @@ export const bi = defineArea("bi", {
     "bi.home.open": "Open bedrijfsprestaties",
     "bi.rev.rules":
       "Omzet is een blijvend register: invoer wordt nooit gewijzigd of verwijderd, terugbetalingen en correcties zijn nieuwe regels tegen hun verkoop, een terugbetaling kan nooit hoger zijn dan de verkoop, een bronverwijzing telt één keer en schattingen blijven gescheiden van werkelijke omzet. Klantverwijzingen mogen geen namen of e-mailadressen zijn.",
-    "bi.rev.record": "Omzet registreren",
-    "bi.rev.recordIntro":
-      "Teaminvoer krijgt het label ingevoerd door het team. Geïmporteerde omzet komt alleen uit een gekoppelde bron.",
+    "bi.rev.record": "Verkoop toevoegen",
+    "bi.rev.more": "Meer opties: terugbetaling, munt, klant en referentie",
+    "bi.rev.recordIntro": "Vul het bedrag en de datum in. Al de rest is optioneel.",
     "bi.rev.kind": "Soort",
     "bi.rev.amount": "Bedrag",
     "bi.rev.amountCorrection": "Correctiebedrag (positief)",
@@ -1147,7 +1147,7 @@ export const bi = defineArea("bi", {
     "bi.rev.customer": "Klantverwijzing",
     "bi.rev.customerHint": "Klantnummer, geen naam",
     "bi.rev.note": "Notitie",
-    "bi.rev.save": "Opslaan in register",
+    "bi.rev.save": "Verkoop opslaan",
     "bi.rev.saved": "Opgeslagen in het omzetregister.",
     "bi.rev.badAmount": "Vul een bedrag in met hoogstens twee decimalen.",
     "bi.rev.noEmail": "Gebruik een klantnummer, geen e-mailadres.",
@@ -1392,7 +1392,7 @@ export const bi = defineArea("bi", {
     "bi.page.business.title": "Résultats",
     "bi.page.business.desc":
       "Ce que rapporte votre marketing. Chaque chiffre indique d’où il vient.",
-    "bi.page.revenue.title": "Chiffre d’affaires et attribution",
+    "bi.page.revenue.title": "Ventes et chiffre d’affaires",
     "bi.page.revenue.desc":
       "Enregistrez ventes, remboursements et corrections, reliez-les aux campagnes et canaux qui les ont précédés et comparez les modèles d'attribution sans rien compter deux fois.",
     "bi.page.improvements.title": "Améliorations",
@@ -1816,9 +1816,9 @@ export const bi = defineArea("bi", {
     "bi.home.open": "Ouvrir la performance de l'entreprise",
     "bi.rev.rules":
       "Le chiffre d'affaires est un registre permanent : les saisies ne sont jamais modifiées ni supprimées, remboursements et corrections sont de nouvelles lignes liées à leur vente, un remboursement ne peut jamais dépasser la vente, une référence source ne compte qu'une fois et les estimations restent séparées du réel. Les références client ne doivent pas être des noms ni des adresses e-mail.",
-    "bi.rev.record": "Enregistrer un revenu",
-    "bi.rev.recordIntro":
-      "Les saisies de l'équipe sont étiquetées comme telles. Le revenu importé ne vient que d'une source connectée.",
+    "bi.rev.record": "Ajouter une vente",
+    "bi.rev.more": "Plus d’options : remboursement, devise, client et référence",
+    "bi.rev.recordIntro": "Indiquez le montant et la date. Le reste est facultatif.",
     "bi.rev.kind": "Type",
     "bi.rev.amount": "Montant",
     "bi.rev.amountCorrection": "Montant de correction (positif)",
@@ -1831,7 +1831,7 @@ export const bi = defineArea("bi", {
     "bi.rev.customer": "Référence client",
     "bi.rev.customerHint": "N° client, pas un nom",
     "bi.rev.note": "Note",
-    "bi.rev.save": "Enregistrer dans le registre",
+    "bi.rev.save": "Enregistrer la vente",
     "bi.rev.saved": "Enregistré dans le registre des revenus.",
     "bi.rev.badAmount": "Saisissez un montant avec au plus deux décimales.",
     "bi.rev.noEmail": "Utilisez un numéro client, pas une adresse e-mail.",

@@ -1,4 +1,4 @@
-import { taskDisplayTitle } from "@/lib/task-display";
+import { sameDayOrder, taskDisplayTitle } from "@/lib/task-display";
 import { campaignHealth } from "@/lib/campaign-health";
 import { caughtErrorText, userErrorText } from "@/lib/server-error";
 import { refreshGrowthJourney } from "@/lib/growth-refresh";
@@ -308,7 +308,10 @@ export function ExecutionWorkspace({
           (a, b) =>
             closed(a) - closed(b) ||
             (due(a) ?? "9999-12-31").localeCompare(due(b) ?? "9999-12-31") ||
-            a.id.localeCompare(b.id),
+            sameDayOrder(
+              a as { id: string; priority?: string; created_at?: string },
+              b as { id: string; priority?: string; created_at?: string },
+            ),
         )
       : unsorted;
   // "My tasks" is empty only because nothing is assigned to this person (no other filter narrows it): say so, and

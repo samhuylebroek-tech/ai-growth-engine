@@ -52,12 +52,16 @@ import {
 type Step = "basics" | "documents" | SectionId | "summary" | "plan";
 const STEPS: readonly string[] = ["basics", "documents", ...SECTIONS, "summary", "plan"];
 export const Route = createFileRoute("/_authenticated/app/onboarding")({
-  validateSearch: (s: Record<string, unknown>): {
+  validateSearch: (
+    s: Record<string, unknown>,
+  ): {
     section?: Step;
     goal?: string;
-    start?: "1";
+    start?: true;
   } => ({
-    ...(s["start"] === "1" || s["start"] === 1 ? { start: "1" as const } : {}),
+    ...(s["start"] === true || s["start"] === "1" || s["start"] === 1
+      ? { start: true as const }
+      : {}),
     ...(typeof s["section"] === "string" && STEPS.includes(s["section"])
       ? { section: s["section"] as Step }
       : {}),
@@ -137,7 +141,7 @@ function OnboardingContent() {
       <PlanLaunch
         key={`${scope}:${goal ?? "main"}`}
         {...(goal ? { goalId: goal } : {})}
-        autoStart={start === "1"}
+        autoStart={start === true}
       />
     );
   if (data.isPending)
@@ -594,7 +598,7 @@ function BasicsFlow() {
       );
       navigate({
         to: "/app/onboarding",
-        search: { section: "plan", ...(goalId ? { goal: goalId, start: "1" as const } : {}) },
+        search: { section: "plan", ...(goalId ? { goal: goalId, start: true as const } : {}) },
       });
     } catch (e) {
       setError(caughtErrorText(e, t("account.discovery.saveFailed")));
@@ -727,10 +731,18 @@ function BasicsFlow() {
       ) : step === "review" ? (
         <>
           <h1 className="text-3xl font-semibold">
-            {t(facts.some((f) => f.source) ? "account.discovery.confirmTitle" : "account.discovery.tellTitle")}
+            {t(
+              facts.some((f) => f.source)
+                ? "account.discovery.confirmTitle"
+                : "account.discovery.tellTitle",
+            )}
           </h1>
           <p className="mt-3 text-muted-foreground">
-            {t(facts.some((f) => f.source) ? "account.discovery.reviewHint" : "account.discovery.tellHint")}
+            {t(
+              facts.some((f) => f.source)
+                ? "account.discovery.reviewHint"
+                : "account.discovery.tellHint",
+            )}
           </p>
           <div className="mt-8 divide-y divide-border border-y border-border">
             {DISCOVERY_FIELDS.filter(
