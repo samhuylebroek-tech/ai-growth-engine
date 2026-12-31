@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /dev-server
+
+ ✓ src/test/consent-head.test.ts (10 tests) 14ms
+ ✓ src/test/privacy-panel.test.tsx (6 tests) 777ms
+     ✓ shows the same unavailable-section warning as the downloaded JSON completeness  382ms
+ ✓ src/test/consent.test.ts (4 tests) 30ms
+ ✓ src/test/security-boundaries.test.ts (11 tests) 40ms
+ ✓ src/test/privacy-rights.test.ts (9 tests) 57ms
+ ✓ src/test/legal-content.test.ts (2 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  42 passed (42)
+   Start at  06:28:30
+   Duration  11.57s (transform 1.83s, setup 1.94s, import 3.16s, tests 927ms, environment 12.32s)
+

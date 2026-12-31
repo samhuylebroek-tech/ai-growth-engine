@@ -1,0 +1,72 @@
+[
+  {
+    "width": 1280,
+    "registration_validation": "passed",
+    "submitted": false
+  },
+  {
+    "width": 1280,
+    "route": "/app/onboarding",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 1280,
+    "route": "/app/growth-officer",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 1280,
+    "route": "/app/campaigns",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 1280,
+    "route": "/app/approvals",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 1280,
+    "route": "/app/performance",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 1280,
+    "route": "/app/integrations",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 390,
+    "registration_validation": "passed",
+    "submitted": false
+  },
+  {
+    "width": 390,
+    "route": "/app/onboarding",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 390,
+    "route": "/app/growth-officer",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 390,
+    "route": "/app/campaigns",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 390,
+    "route": "/app/approvals",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 390,
+    "route": "/app/performance",
+    "signed_out_gate": "passed"
+  },
+  {
+    "width": 390,
+    "route": "/app/integrations",
+    "signed_out_gate": "passed"
+  }
+]

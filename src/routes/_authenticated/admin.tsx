@@ -1,62 +1,166 @@
-import { pageHead } from "@/lib/page-head";
+import { localHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AccountSecurity } from "@/components/security/account-security";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
-import { toast } from "sonner";
 import { ArrowLeft } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { getOwnerOverview } from "@/lib/admin.functions";
-import { PageHeader, Panel, StatusChip } from "@/components/app/status";
+import { PageHeader } from "@/components/app/status";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useI18n } from "@/lib/i18n";
+import { CommandCenter } from "@/components/admin/command-center";
+import { MfaChallenge } from "@/components/security/mfa-challenge";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ ...pageHead("Owner center", "Restricted platform administration."), meta: [...pageHead("Owner center", "Restricted platform administration.").meta, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    ...localHead("owner"),
+    meta: [...localHead("owner").meta, { name: "robots", content: "noindex" }],
+  }),
   component: Admin,
 });
 
-const eur = (n: number) => `€${n.toFixed(n < 10 ? 2 : 0)}`;
-
 function Admin() {
-  const fn = useServerFn(getOwnerOverview); const qc = useQueryClient();
+  const fn = useServerFn(getOwnerOverview);
+  const qc = useQueryClient();
+  const { t } = useI18n();
   const q = useQuery({ queryKey: ["owner"], queryFn: () => fn() });
-  const [grant, setGrant] = useState<Record<string, string>>({});
-  if (q.isLoading) return <div className="p-10 text-sm text-muted-foreground">Loading…</div>;
-  if (!q.data?.ok) return <div className="p-10"><p className="text-sm">{q.data?.error ?? "This area requires Platform Owner access."}</p><Link to="/app" className="text-sm text-primary">Back to app</Link></div>;
-  const { rows, totals, plans } = q.data;
-
-  async function setPlan(orgId: string, planKey: string) {
-    const { error } = await supabase.from("subscriptions").update({ plan_key: planKey, status: planKey === "trial" ? "trialing" : "active" }).eq("org_id", orgId);
-    if (error) toast.error("Not allowed"); else { await supabase.rpc("log_audit", { _org: orgId, _action: "subscription.plan_changed", _target_type: "organization", _target_id: orgId, _metadata: { plan: planKey, manual: true } }); toast.success("Plan updated (no payment taken)"); qc.invalidateQueries({ queryKey: ["owner"] }); }
-  }
-  async function grantCredits(orgId: string) {
-    const n = parseInt(grant[orgId] ?? "", 10); if (!n) return;
-    const { error } = await supabase.rpc("admin_grant_credits", { _org: orgId, _amount: n, _note: "owner center" });
-    if (error) toast.error("Not allowed"); else { toast.success("Credits adjusted"); setGrant({ ...grant, [orgId]: "" }); }
-  }
-  return (
-    <div className="mx-auto max-w-7xl px-6 py-10">
-      <Link to="/app" className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Back to app</Link>
-      <PageHeader title="Owner control center" description="Platform-wide commercial overview. Revenue figures are configured plan prices, not collected payments — billing is not live." />
-      <div className="grid gap-4 md:grid-cols-5">
-        <Panel><div className="text-xs text-muted-foreground">Organizations</div><div className="mt-1 font-display text-2xl font-bold">{totals.orgs}</div></Panel>
-        <Panel><div className="text-xs text-muted-foreground">On trial</div><div className="mt-1 font-display text-2xl font-bold">{totals.trialing}</div></Panel>
-        <Panel><div className="text-xs text-muted-foreground">Active paid plans</div><div className="mt-1 font-display text-2xl font-bold">{totals.active}</div></Panel>
-        <Panel><div className="text-xs text-muted-foreground">Configured MRR (est.)</div><div className="mt-1 font-display text-2xl font-bold">{eur(totals.configuredMrr)}</div></Panel>
-        <Panel><div className="text-xs text-muted-foreground">AI cost, 30d (est.)</div><div className="mt-1 font-display text-2xl font-bold">{eur(totals.aiCost30d)}</div><div className="text-xs text-muted-foreground">{totals.aiCalls30d} calls</div></Panel>
+  if (q.isLoading)
+    return <div className="p-10 text-sm text-muted-foreground">{t("own.loading")}</div>;
+  if (q.data && !q.data.ok && q.data.error === "mfa_required")
+    return <MfaChallenge onVerified={() => qc.invalidateQueries({ queryKey: ["owner"] })} />;
+  // A failed read is not a refusal: say so and offer a retry instead of "no access".
+  if (q.isError)
+    return (
+      <div className="p-10" role="alert">
+        <p className="text-sm">{t("own.loadFailed")}</p>
+        <Button className="mt-3" size="sm" variant="outline" onClick={() => q.refetch()}>
+          {t("pg.retry")}
+        </Button>
       </div>
-      <h2 className="mb-3 mt-10 font-semibold">Organizations</h2>
-      <div className="overflow-x-auto rounded-xl border border-border"><table className="w-full text-sm"><thead className="bg-muted/50 text-left text-xs text-muted-foreground"><tr><th className="px-4 py-2">Organization</th><th className="px-4 py-2">Plan</th><th className="px-4 py-2">Status</th><th className="px-4 py-2 text-right">MRR</th><th className="px-4 py-2 text-right">AI cost 30d</th><th className="px-4 py-2 text-right">Margin</th><th className="px-4 py-2">Credits</th></tr></thead>
-        <tbody className="divide-y divide-border">{rows.map((r) => (
-          <tr key={r.id}><td className="px-4 py-2.5"><div className="font-medium">{r.name}</div><div className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleDateString()}</div></td>
-            <td className="px-4 py-2.5"><select className="rounded-md border border-input bg-background px-2 py-1 text-xs" value={r.plan ?? ""} onChange={(e) => setPlan(r.id, e.target.value)}>{plans.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select></td>
-            <td className="px-4 py-2.5">{r.subStatus && <StatusChip status={r.subStatus} />}</td>
-            <td className="px-4 py-2.5 text-right">{eur(r.configuredMrr)}</td><td className="px-4 py-2.5 text-right">{eur(r.aiCost30d)}</td>
-            <td className={`px-4 py-2.5 text-right ${r.margin30d < 0 ? "text-destructive" : ""}`}>{eur(r.margin30d)}</td>
-            <td className="px-4 py-2.5"><div className="flex gap-1"><Input className="h-8 w-20" type="number" placeholder="±" value={grant[r.id] ?? ""} onChange={(e) => setGrant({ ...grant, [r.id]: e.target.value })} /><Button size="sm" variant="outline" onClick={() => grantCredits(r.id)}>Apply</Button></div></td></tr>
-        ))}</tbody></table></div>
-      <p className="mt-4 text-xs text-muted-foreground">Margin = configured plan price − estimated AI provider cost. Platform cost allocation is not yet included.</p>
+    );
+  if (!q.data?.ok)
+    return (
+      <div className="mx-auto max-w-xl p-6 sm:p-10">
+        <OwnerSetup />
+        <Link to="/app" className="mt-6 inline-block text-sm text-primary">
+          {t("own.back")}
+        </Link>
+      </div>
+    );
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <Link
+        to="/app"
+        className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="h-4 w-4" /> {t("own.back")}
+      </Link>
+      <PageHeader title={t("cc.title")} description={t("cc.desc")} />
+      <CommandCenter data={q.data} onRefresh={() => q.refetch()} />
+    </div>
+  );
+}
+
+/** Before the one-time appointment: lets the signed-in account ask for it. Granting happens outside the app. */
+function OwnerSetup() {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const q = useQuery({
+    queryKey: ["owner-setup"],
+    // While the named account is switching two-step verification on in the card below, notice it without a reload.
+    refetchInterval: (query) =>
+      query.state.data?.eligible && !query.state.data.twoStep && !query.state.data.initialized
+        ? 4000
+        : false,
+    queryFn: async () => {
+      const [state, user] = await Promise.all([
+        supabase.rpc("platform_owner_setup_state"),
+        supabase.auth.getUser(),
+      ]);
+      if (state.error) throw state.error;
+      const s = state.data as {
+        initialized?: boolean;
+        requested?: boolean;
+        eligible?: boolean;
+        two_step?: boolean;
+      } | null;
+      return {
+        initialized: s?.initialized !== false,
+        requested: s?.requested === true,
+        eligible: s?.eligible === true,
+        twoStep: s?.two_step === true,
+        email: user.data.user?.email ?? "",
+      };
+    },
+  });
+  const request = useMutation({
+    mutationFn: async () => {
+      const r = await supabase.rpc("request_platform_owner_initialization");
+      if (r.error) throw r.error;
+      return (r.data as { completed?: boolean } | null)?.completed === true;
+    },
+    onSuccess: (completed) => {
+      // Confirmed in advance: the role is active now, so load the control center itself.
+      if (completed) window.location.reload();
+      else void qc.invalidateQueries({ queryKey: ["owner-setup"] });
+    },
+  });
+  if (q.isLoading)
+    return (
+      <p role="status" className="text-sm">
+        {t("own.loading")}
+      </p>
+    );
+  if (q.isError)
+    return (
+      <div role="alert">
+        <p className="text-sm">{t("own.loadFailed")}</p>
+        <Button variant="outline" className="mt-3" onClick={() => q.refetch()}>
+          {t("pg.retry")}
+        </Button>
+      </div>
+    );
+  // Only the one named account ever sees the request; the database refuses everyone else as well.
+  if (!q.data || q.data.initialized || !q.data.eligible)
+    return <p className="text-sm">{t("own.denied")}</p>;
+  if (!q.data.twoStep)
+    return (
+      <div className="rounded-lg border border-border bg-card p-5">
+        <h1 className="text-lg font-semibold">{t("own.setup.title")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("own.setup.need2fa")}</p>
+        <ol className="mt-4 space-y-2 text-sm">
+          <li>1. {t("own.setup.step1")}</li>
+          <li>2. {t("own.setup.step2")}</li>
+          <li>3. {t("own.setup.step3")}</li>
+        </ol>
+        <div className="mt-4">
+          <AccountSecurity />
+        </div>
+      </div>
+    );
+  return (
+    <div className="rounded-lg border border-border bg-card p-5">
+      <h1 className="text-lg font-semibold">{t("own.setup.title")}</h1>
+      {q.data.requested ? (
+        <p className="mt-2 text-sm" role="status">
+          {t("own.setup.requested", { email: q.data.email })}
+        </p>
+      ) : (
+        <>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {t("own.setup.desc", { email: q.data.email })}
+          </p>
+          <Button className="mt-4" disabled={request.isPending} onClick={() => request.mutate()}>
+            {t("own.setup.request")}
+          </Button>
+          {request.isError && (
+            <p role="alert" className="mt-3 text-sm text-destructive">
+              {t("own.setup.failed")}
+            </p>
+          )}
+        </>
+      )}
     </div>
   );
 }

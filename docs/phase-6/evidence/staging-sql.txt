@@ -1,0 +1,15 @@
+PASS sql/rls_isolation.sql: RLS_RESULT pass=39 fail=0 failures=[]
+PASS sql/storage_isolation.sql: STORAGE_RESULT pass=11 fail=0 failures=[]
+PASS sql/workspace_authorization.sql: WORKSPACE_RESULT pass=30 fail=0
+PASS sql/context_isolation.sql: CONTEXT_RESULT pass=13 fail=0
+PASS sql/growth_plans.sql: GROWTH_PLAN_RESULT pass=43 fail=0 failures=[]
+PASS sql/approval_policies.sql: APPROVAL_POLICY_RESULT pass=5 fail=0
+PASS sql/content_studio.sql: CONTENT_STUDIO_OK 14
+PASS sql/campaign_work_preparation.sql: CAMPAIGN_WORK_RESULT pass=8 fail=0
+PASS sql/performance_measurements.sql: PERFORMANCE_RESULT pass=39 fail=0 failures=[]
+PASS proposals/0091_business_answers.test.sql: BUSINESS_ANSWERS_RESULT pass=20 fail=0 failures=[]
+PASS proposals/0092_campaign_proposal_decisions.test.sql: CAMPAIGN_PROPOSAL_RESULT pass=13 fail=0 failures=[]
+PASS proposals/0096_initiative_campaign_work.test.sql: _RESULT pass=4 fail=0
+PASS proposals/0098_webhook_value_hardening.test.sql: _RESULT pass=18 fail=0
+PASS staging/phase6-commercial.sql: FIVE_SECTOR_RESULT pass=95 fail=0 (five synthetic persistence chains, not browser or AI validation)
+{"suites":14,"passed":14,"tablesChecked":145,"unchanged":true,"authMutations":0}

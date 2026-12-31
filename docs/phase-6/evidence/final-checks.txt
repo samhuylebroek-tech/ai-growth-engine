@@ -1,0 +1,9 @@
+Volledige testsuite: 166 bestanden, 1224 tests geslaagd, 0 mislukt.
+Build: bun run build geslaagd.
+Typecontrole: platform build OK na laatste bronwijzigingen; fase-5 oj typecheck geslaagd.
+Lint: bun run lint geslaagd, 0 errors en 59 bestaande warnings.
+Opmaak: scripts/ci/format-changed.sh geslaagd.
+Staging: 14/14 suites; 95 sectorcontroles; 145 tabeltellingen onveranderd; 0 auth-mutaties.
+Stripe sandbox: 8/8; database teruggedraaid.
+Browser: registratievalidatie + 6 afgemelde gates x 2 formaten; 0 pagina/consolefouten.
+Geen gedeelde databasewijziging, productiepublicatie, live betaling, advertentie of mail.

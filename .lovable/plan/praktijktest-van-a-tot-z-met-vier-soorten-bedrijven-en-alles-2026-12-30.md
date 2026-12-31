@@ -1,0 +1,127 @@
+# Praktijktest van A tot Z met vier soorten bedrijven, en alles herstellen wat eruit komt
+
+## Doel
+
+De tool testen zoals echte klanten ze gebruiken: van de website, over de eerste aanmelding, tot een ervaren gebruiker na een maand. Elke bevinding wordt daarna meteen hersteld. Toetssteen zijn je oorspronkelijke eisen: Upnova neemt de marketing in handen, kent het bedrijf, maakt een plan, bereidt werk voor dat een mens goedkeurt, meet resultaten en blijft daarbij supereenvoudig, in de juiste taal en zonder verzonnen cijfers.
+
+## De vier testbedrijven
+
+| Bedrijf | Wie | Taal en toestel | Wat het vooral test |
+|---|---|---|---|
+| Osteopathiepraktijk (lokaal, afspraken) | eigenaar van 60, weinig ervaring | Nederlands, gsm | eenvoud, grote knoppen, eerste "wauw", lokale vindbaarheid, aanvraagformulier |
+| Freelancer die events organiseert | 25 jaar, alleen, klein budget | Nederlands, gsm en computer | snel starten, content en social, offertes opvolgen |
+| B2B-softwarebedrijf (SaaS) | team: beheerder, bewerker, kijker | Engels, computer | rollen en rechten, uitnodigingen, pipeline, campagnes, budget, rapporten |
+| Restaurant | eigenaar met één medewerker | Frans, gsm en computer | volledig Frans, reserveringen als doel, nieuwsbrief, seizoensacties |
+
+Daarnaast één ervaren gebruiker: het softwarebedrijf groeit door naar meerdere bedrijven en gebruikt alle geavanceerde schermen.
+
+## De reis per bedrijf
+
+```text
+Website  ->  Registreren  ->  Instap  ->  Eerste plan  ->  Dag 1-3  ->  Week 1-2  ->  Week 4  ->  Ervaren
+```
+
+1. **Website**: alle pagina's in de taal van het bedrijf. Begrijpt deze persoon binnen tien seconden wat Upnova doet en kost?
+2. **Registreren en instap**: account, organisatie, doel, bedrijfsgegevens, eerste plan; klikken en minuten tot het eerste bruikbare resultaat.
+3. **Dag 1 tot 3**: Vandaag-dashboard, volgende stap, Nova een echte vraag stellen, Bedrijfsbrein aanvullen, een document opladen, kanalen bekijken.
+4. **Week 1 tot 2**: campagnes en taken uit het plan, voorstellen goedkeuren of weigeren, content laten voorbereiden, concurrenten, SEO-controle, aanvragen en pipeline, taken afvinken, terugkerende taken.
+5. **Week 4**: resultaten en omzet invoeren, maatstaven, budget, rapport, het plan bijsturen op basis van wat werkte, credits en formule bekijken, upgraden met een testkaart.
+6. **Ervaren gebruiker**: tweede bedrijf, werkruimtes, experimenten, verbeteringen, kosten, zoeken, meldingen, export, privacyverzoek.
+
+Elke stap krijgt een oordeel: werkt het, is het duidelijk, juiste taal, levert het iets op.
+
+## Hoe de periode van twee weken tot een maand wordt nagebootst
+
+- De reis loopt in rondes (dag 1, dag 3, week 1, week 2, week 4) via de gewone schermen; deadlines, resultaat- en omzetdatums worden over de maand gespreid.
+- Wat van de klok afhangt (einde proefperiode, nieuwe maandcredits, achterstallige en terugkerende taken) wordt gecontroleerd met databasecontroles die zichzelf terugdraaien. De klok kan niet echt een maand vooruit; het verslag vermeldt dat.
+
+## Werkwijze
+
+1. Tijdelijke testaccounts aanmaken (één per bedrijf, plus twee teamleden voor het softwarebedrijf) in de omgeving achter upnova.be. Je eigen account en de organisatie "Test" blijven onaangeroerd.
+2. De reizen doorlopen met een echte browser op gsm- en computerformaat. Nova en de AI-functies worden echt gebruikt, binnen de proefcredits van elk testbedrijf.
+3. Bevindingen in één lijst, gerangschikt van blokkerend tot schoonheidsfout.
+4. Herstellen, zwaarste eerst, en de getroffen stap opnieuw doorlopen.
+5. Afsluiten: de testgegevens veilig opruimen (zie aanvulling 3), alle tests draaien, en één verslag per bedrijf met wat werkte, wat hersteld is, de Nova-scores, de gemeten kosten en marges, en wat niet getest kon worden.
+
+## Aanvulling 1: kwaliteitstest van Nova
+
+Per testbedrijf minstens tien representatieve opdrachten, gespreid over de rondes:
+
+1. Wat weet je over mijn bedrijf?
+2. Wie is mijn doelgroep en in welke regio?
+3. Wie zijn mijn concurrenten?
+4. Wat weet je zeker en wat neem je aan?
+5. Maak een groeistrategie voor 90 dagen.
+6. Welke kanalen raad je aan en waarom?
+7. Welk budget is realistisch?
+8. Bereid een campagne voor (advertentie, nieuwsbrief of social).
+9. Wat leverde mijn marketing vorige maand op? (zonder cijfers mag Nova niets verzinnen)
+10. Na nieuwe resultaten in week 4: pas je aanbevelingen aan.
+
+Elke opdracht krijgt een score op juistheid, relevantie, bruikbaarheid, volledigheid en openheid over onzekerheden. Bij een fout (verzonnen cijfer, verkeerde regio of taal, aanname als feit) herstel ik de oorzaak en herhaal ik dezelfde opdracht. Concurrenten kan Nova alleen benoemen uit wat het bedrijf zelf opgaf of wat een echte websitecontrole opleverde; lukt die controle niet in mijn testomgeving, dan wordt dat punt als "niet volledig getest" gemeld en niet als geslaagd.
+
+## Aanvulling 2: commerciële rendabiliteit
+
+Tijdens de test wordt per testbedrijf gemeten:
+
+- verbruikte AI-credits per klant en per functie (Nova-vraag, strategie, marktonderzoek, documentanalyse, websiteanalyse, content, campagne);
+- de werkelijke kost bij de AI-leverancier per aanroep, uit het logboek van de AI-dienst;
+- de kostenraming die de app zelf per aanroep bewaart, naast de gemeten kost gelegd om te zien of de app juist rekent;
+- gemiddelde kost per actief testbedrijf over de nagebootste maand.
+
+Daaruit volgt per formule (Essential €19 · 75 credits, Growth €39 · 250, Pro €79 · 750, Business €149 · 1.750) de brutomarge in twee gevallen: bij het gemeten verbruik van de testbedrijven, en bij volledig opgebruikte maandcredits (het slechtste geval). Getoetst aan je doelen: streefwaarde 80–85%, minimum 75%, kritiek onder 65%. Ook de gratis proef (200 credits) wordt zo doorgerekend, en ik controleer of de limieten (credits, uploads, websitecontroles, aanvragen per uur) echt stoppen wanneer ze bereikt zijn.
+
+Het verslag scheidt strikt **gemeten** (logboeken van deze test) van **geraamd** (doorgerekend naar een volle maand of vol creditpakket); wat geen gemeten bedrag heeft, staat als "niet gemeten". Het zegt welke formules rendabel zijn, waar het risico zit en welke aanpassing ik voorstel. Prijzen, credits of limieten wijzig ik niet zelf; dat blijft jouw beslissing.
+
+## Aanvulling 3: veilige opruiming van de testgegevens
+
+**Vooraf**
+- Bij het aanmaken noteer ik elk testaccount en elke testorganisatie met hun unieke kenmerk; alleen wat op die lijst staat komt in aanmerking.
+- Vóór de opruiming maak ik een inventaris per testorganisatie: aantal rijen per tabel, bestanden in de opslag, uitnodigingen, sessies, tijdelijke tokens en aanvraagformulieren, en een telling van alle bestaande gegevens die moeten blijven (jouw account, organisatie "Test", beveiligingslogboek, formules).
+
+**Opruiming**
+- Uitsluitend rijen die via het organisatiekenmerk aantoonbaar bij een testorganisatie horen; testaccounts pas nadat ze geen enkele andere organisatie meer hebben.
+- Bestanden, tijdelijke opslag, uitnodigingen, sessies en tokens van de testaccounts mee opgeruimd.
+- Eén alles-of-niets-blok per testorganisatie: loopt er iets mis, dan wordt niets verwijderd.
+- Gedeelde gegevens (formules, platforminstellingen, beveiligingslogboek) blijven. Het logboek krijgt één regel over de opruiming.
+- Is van een rij niet zeker bij wie ze hoort, dan blijft ze staan en leg ik ze je voor.
+
+**Nadien**
+- Controle op verweesde rijen, achtergebleven bestanden en uitgeschakelde beveiligingsregels (alle drie moeten 0 zijn).
+- De telling van de bestaande gegevens moet exact gelijk zijn aan die van vooraf.
+- De vaste controle op gegevensscheiding en toegangsrechten draait opnieuw, en ik open de app om te zien dat de bestaande organisatie nog normaal werkt.
+- Het verslag vermeldt exact wat verwijderd is (aantallen per soort) en wat behouden bleef.
+
+## Aanpassingen die al vaststaan
+
+Deze worden sowieso meegenomen, los van wat de test nog oplevert:
+
+- De eerste website van een bedrijf kan alleen een beheerder instellen (mijn open voorstel uit de vorige beurt). Vraagt een kleine databasewijziging.
+- Aanmeldmails ook in het Frans en het Engels; nu bestaan ze alleen in het Nederlands.
+- Detailschermen van een campagne en een taak, en de tabbladen Winst, Maatstaven, Verkopen, Budget, Experimenten en Rapporten vereenvoudigen; die staan nog open van de beginnersronde.
+- Alles wat in een verkeerde taal staat, en wat je onderweg nog vraagt of goedkeurt.
+
+## Wat niet of maar gedeeltelijk getest kan worden
+
+- **Echte koppelingen** (Google Ads, Meta, nieuwsbriefdiensten): geen testaccounts gekoppeld. Alleen schermen en voorbereide voorstellen; niets wordt extern gepubliceerd of verstuurd.
+- **Website-analyse en concurrentcontrole**: mijn testomgeving kan geen externe websites opzoeken (vorige beurt vastgesteld). Ik probeer het via de gepubliceerde site; anders gaat de reis verder met handmatig ingevulde gegevens.
+- **E-mails**: het verzenddomein staat nog op "aandacht nodig"; uitnodigingen worden via de link getest.
+- **Betalingen**: alleen met een testkaart in testmodus.
+- **Controlecentrum**: gesloten tot jij 2FA aanzet en de aanvraag indient.
+- **De afzonderlijke testomgeving** is onbereikbaar; de test gebeurt daarom in de echte omgeving.
+
+## Waar je met dit plan mee instemt
+
+- Tijdelijke testaccounts en testbedrijven in de echte omgeving, na afloop gewist volgens aanvulling 3.
+- Echte AI-vragen binnen de gratis proefcredits van die testbedrijven.
+- Kleine databasewijzigingen uit de bevindingen, eerst getest als voorstel met terugdraaiscript. Wat gegevens verwijdert of bestaande klanten raakt, leg ik apart voor.
+- Publiceren naar upnova.be pas op je uitdrukkelijke vraag.
+
+## Technische details
+
+- Testgebruikers via de tijdelijke testsessie van het platform; rolaccounts via gewone registratie en uitnodigingslink, zonder rechtstreekse accountwijzigingen.
+- Browserscripts onder `/tmp/browser/journeys/`, 390x844 en 1280x1800, taalcookie `ago_lang`.
+- Klokregels (`org_plan_active`, maandcredits, `task_run_gate`, terugkerende taken) via zelf-terugdraaiende SQL.
+- Databasewijzigingen als `docs/proposals/01xx_*.sql` met rollback en asserties; daarna `tests/sql/rls_isolation.sql` en `bunx vitest run`.
+- Kosten: AI Gateway-logboek per aanroep naast `cost_estimate_eur` en de credit-ledger; marge met `src/lib/command-center/economics.ts`.
+- Verslag, Nova-scores en kostentabellen (gemeten of geraamd per rij) onder `docs/journeys/`; lijst in `roadmap.md`; per ronde format, commit en `bun scripts/ci/github-status.ts`.

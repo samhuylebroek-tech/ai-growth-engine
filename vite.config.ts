@@ -7,12 +7,37 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import path from "node:path";
+import { loadEnv, type ConfigEnv } from "vite";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig({
+const appConfig = defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    resolve: {
+      alias: [
+        {
+          find: "entities/lib/decode.js",
+          replacement: path.resolve(__dirname, "node_modules/entities/lib/decode.js"),
+        },
+        {
+          find: "entities/lib/encode.js",
+          replacement: path.resolve(__dirname, "node_modules/entities/lib/encode.js"),
+        },
+        { find: /^entities$/, replacement: path.resolve(__dirname, "node_modules/entities") },
+      ],
+    },
+  },
 });
+
+export default async (env: ConfigEnv) => {
+  // Server routes need non-VITE variables such as LOVABLE_API_KEY. The wrapper
+  // still handles VITE_* client variables separately; none of these are exposed to the browser.
+  const serverEnv = loadEnv(env.mode, process.cwd(), "");
+  Object.assign(process.env, serverEnv);
+  return appConfig(env);
+};

@@ -1,0 +1,126 @@
+{
+  "desktop": [
+    {
+      "path": "/",
+      "label": "desktop",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/pricing",
+      "label": "desktop",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/auth",
+      "label": "desktop",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/privacy",
+      "label": "desktop",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/cookies",
+      "label": "desktop",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/terms",
+      "label": "desktop",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    }
+  ],
+  "consent": [
+    {
+      "action": "reject",
+      "stored": {
+        "choice": "denied",
+        "at": 1796756367481
+      }
+    },
+    {
+      "action": "settings_save",
+      "stored": {
+        "choice": "granted",
+        "at": 1796756368538
+      }
+    },
+    {
+      "action": "accept",
+      "stored": {
+        "choice": "granted",
+        "at": 1796756369436
+      }
+    }
+  ],
+  "mobile": [
+    {
+      "path": "/",
+      "label": "mobile",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/pricing",
+      "label": "mobile",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/auth",
+      "label": "mobile",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/privacy",
+      "label": "mobile",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/cookies",
+      "label": "mobile",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    },
+    {
+      "path": "/terms",
+      "label": "mobile",
+      "main": 1,
+      "skip": 1,
+      "overflow_free": true,
+      "legal_links": 3
+    }
+  ],
+  "motion_ok": true
+}

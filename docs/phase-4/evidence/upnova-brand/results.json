@@ -1,0 +1,194 @@
+[
+  {
+    "locale": "nl",
+    "device": "desktop",
+    "route": "/",
+    "title": "Upnova",
+    "upnovaTextCount": 2,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "nl",
+    "device": "desktop",
+    "route": "/pricing",
+    "title": "Prijzen \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "nl",
+    "device": "desktop",
+    "route": "/auth",
+    "title": "Aanmelden \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "nl",
+    "device": "desktop",
+    "route": "/privacy",
+    "title": "Privacybeleid \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "nl",
+    "device": "desktop",
+    "route": "/cookies",
+    "title": "Cookie- en browseropslagverklaring \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "nl",
+    "device": "desktop",
+    "route": "/terms",
+    "title": "Gebruiksvoorwaarden \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "nl",
+    "device": "desktop",
+    "manifest": "Upnova",
+    "offline": "Upnova",
+    "favicon": 200,
+    "icon192": 200,
+    "consoleErrors": [],
+    "hostingTrace404": 6
+  },
+  {
+    "locale": "fr",
+    "device": "desktop",
+    "route": "/",
+    "title": "Upnova",
+    "upnovaTextCount": 2,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "fr",
+    "device": "desktop",
+    "route": "/pricing",
+    "title": "Tarifs \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "fr",
+    "device": "desktop",
+    "route": "/auth",
+    "title": "Connexion \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "fr",
+    "device": "desktop",
+    "route": "/privacy",
+    "title": "Politique de confidentialit\u00e9 \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "fr",
+    "device": "desktop",
+    "route": "/cookies",
+    "title": "Notice sur les cookies et le stockage \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "fr",
+    "device": "desktop",
+    "route": "/terms",
+    "title": "Conditions d\u2019utilisation \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "fr",
+    "device": "desktop",
+    "manifest": "Upnova",
+    "offline": "Upnova",
+    "favicon": 200,
+    "icon192": 200,
+    "consoleErrors": [],
+    "hostingTrace404": 6
+  },
+  {
+    "locale": "en",
+    "device": "mobile",
+    "route": "/",
+    "title": "Upnova",
+    "upnovaTextCount": 2,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "en",
+    "device": "mobile",
+    "route": "/pricing",
+    "title": "Pricing \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "en",
+    "device": "mobile",
+    "route": "/auth",
+    "title": "Sign in \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "en",
+    "device": "mobile",
+    "route": "/privacy",
+    "title": "Privacy policy \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "en",
+    "device": "mobile",
+    "route": "/cookies",
+    "title": "Cookie and browser-storage notice \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "en",
+    "device": "mobile",
+    "route": "/terms",
+    "title": "Terms of use \u2014 Upnova",
+    "upnovaTextCount": 1,
+    "status": 200,
+    "overflow": false
+  },
+  {
+    "locale": "en",
+    "device": "mobile",
+    "manifest": "Upnova",
+    "offline": "Upnova",
+    "favicon": 200,
+    "icon192": 200,
+    "consoleErrors": [],
+    "hostingTrace404": 6
+  }
+]
