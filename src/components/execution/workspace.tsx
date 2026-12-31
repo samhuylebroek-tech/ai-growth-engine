@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useOrg } from "@/lib/org-context";
+import type { HelpPage } from "@/lib/help";
 import { can } from "@/lib/permissions";
 import { supabase } from "@/integrations/supabase/client";
 import { growthDb, isNotInstalled, retryUnlessNotInstalled } from "@/lib/pending-schema";
@@ -161,6 +162,7 @@ function blockedTasks(
   );
 }
 
+const HELP_KIND: Partial<Record<WorkKind, HelpPage>> = { tasks: "tasks", campaigns: "campaigns" };
 /** One sentence on what each work page is for, shown under its title. */
 const PURPOSE = {
   tasks: "ph.task",
@@ -383,9 +385,11 @@ export function ExecutionWorkspace({
     d = addDays(d, 1)
   )
     dates.push(d);
+  const helpPage = HELP_KIND[kind];
   return (
     <>
       <PageHeader
+        {...(helpPage ? { help: helpPage } : {})}
         title={tx(`work.kind.${kind}`)}
         description={tx(PURPOSE[kind])}
         actions={

@@ -206,6 +206,7 @@ function Profile() {
   return (
     <>
       <PageHeader
+        help="profile"
         title={t("ux.brain.title")}
         description={t("ux.brain.intro")}
         actions={

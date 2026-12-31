@@ -52,6 +52,8 @@ import {
 import { localHead } from "@/lib/page-head";
 import { WorkspaceContext, WorkspaceTools } from "@/components/app/workspace-tools";
 import { searchWorkspace, type WorkspaceSearchHit } from "@/lib/workspace-search";
+import { HelpHint, saveHelp } from "@/components/app/help";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useI18n } from "@/lib/i18n";
 import { LOCALES, LOCALE_NAME, MESSAGES, isLocale, type MessageKey } from "@/lib/i18n/messages";
 import { browserEnvironment } from "@/lib/environment";
@@ -417,6 +419,7 @@ function CreateOrganization() {
   const [name, setName] = useState("");
   const [ws, setWs] = useState("");
   const [busy, setBusy] = useState(false);
+  const [guided, setGuided] = useState(true);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -431,6 +434,7 @@ function CreateOrganization() {
     }
     // Welcome e-mail and the notice to Upnova; never blocks the customer when it fails.
     void notifyCreated({ data: { orgId: data as string, locale } }).catch(() => undefined);
+    saveHelp(o.userId, (s) => ({ ...s, mode: guided ? "guided" : "self", cardHidden: false }));
     o.setOrgId(data as string);
     await o.refresh();
     navigate({ to: "/app/onboarding" });
@@ -441,8 +445,35 @@ function CreateOrganization() {
         <div className="text-xs font-medium uppercase tracking-wider text-primary">
           {t("pages.co.kicker")}
         </div>
-        <h1 className="mt-2 text-2xl font-bold">{t("pages.co.title")}</h1>
+        <ol
+          aria-label={t("help.co.steps")}
+          className="mt-4 grid grid-cols-3 gap-2 text-xs text-muted-foreground"
+        >
+          {([1, 2, 3] as const).map((n) => (
+            <li
+              key={n}
+              {...(n === 1 ? { "aria-current": "step" as const } : {})}
+              className={cn(
+                "border-t-2 border-border pt-2",
+                n === 1 && "border-primary text-foreground",
+              )}
+            >
+              <span className="font-semibold">{n}.</span> {t(`help.co.s${n}`)}
+            </li>
+          ))}
+        </ol>
+        <h1 className="mt-6 text-2xl font-bold">{t("pages.co.title")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{t("pages.co.sub")}</p>
+        <p className="mt-2 flex flex-wrap items-center gap-x-4 text-xs text-muted-foreground">
+          <span className="inline-flex items-center">
+            {t("help.co.trial")}
+            <HelpHint term="trial" />
+          </span>
+          <span className="inline-flex items-center">
+            {t("help.co.private")}
+            <HelpHint term="privacy" />
+          </span>
+        </p>
         <div className="mt-6 space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="org">{t("pages.co.org")}</Label>
@@ -472,6 +503,17 @@ function CreateOrganization() {
               />
             </div>
           </details>
+          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm">
+            <Checkbox
+              className="mt-0.5"
+              checked={guided}
+              onCheckedChange={(v) => setGuided(v === true)}
+            />
+            <span>
+              <span className="font-medium">{t("help.co.guide")}</span>
+              <span className="block text-xs text-muted-foreground">{t("help.co.guideHint")}</span>
+            </span>
+          </label>
           <Button className="min-h-12 w-full text-base" disabled={busy}>
             {busy ? t("pages.co.creating") : t("pages.co.continue")}
           </Button>

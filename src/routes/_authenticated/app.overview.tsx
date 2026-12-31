@@ -61,12 +61,12 @@ import { ExecutionTiles } from "@/components/app/execution-tiles";
 import { ExternalTiles } from "@/components/integrations/external-tiles";
 import { HomeBusinessSummary, HomeGrowthActions } from "@/components/bi/home-summary";
 import { useI18n } from "@/lib/i18n";
-import { NextStep } from "@/components/app/next-step";
+import { NextStep, activeGoalOptions, planStateOptions } from "@/components/app/next-step";
+import { StartCard } from "@/components/app/help";
 import { BusinessIdentity } from "@/components/app/business-identity";
 import { HomeThisWeek } from "@/components/app/home-this-week";
 import { GrowthJourney } from "@/components/growth/growth-journey";
-import { HowItWorks, useGuide } from "@/components/app/how-it-works";
-import { HelpCircle, BarChart3 } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 import { NovaWelcome } from "@/components/app/nova";
 import { HomeExtend } from "@/components/app/home-extend";
 
@@ -125,7 +125,6 @@ function Overview() {
   const [numbers, setNumbers] = useState(true);
   const [details, setDetails] = useState(false);
   const [expanded, setExpanded] = useState<Section[]>([]);
-  const [guide, setGuide] = useGuide(o.userId);
   const [filter, setFilter] = useState<ActivityKind | "all">("all");
   const [status, setStatus] = useState("all");
   const [limit, setLimit] = useState(8);
@@ -172,6 +171,9 @@ function Overview() {
       );
   }, [ready, prefKey, order, hidden, compact, numbers, details, expanded]);
   const d = q.data;
+  const setupDone = d ? !!d.profile?.onboarding_completed_at : null;
+  const startGoal = useQuery(activeGoalOptions(o.org?.id, o.workspace?.id));
+  const startPlan = useQuery(planStateOptions(o.org?.id, o.workspace?.id, setupDone === true));
   // Before the business is set up there is nothing to count yet: show the one next step, not empty panels.
   const fresh = !!d && !d.profile?.onboarding_completed_at;
   const w = work.data;
@@ -416,17 +418,12 @@ function Overview() {
   return (
     <>
       <PageHeader
+        help="overview"
         eyebrow={t("home.eyebrow")}
         title={t("home.title")}
         inline
         actions={
           <>
-            {guide === false && (
-              <Button variant="ghost" size="sm" onClick={() => setGuide(true)}>
-                <HelpCircle />
-                <span className="sr-only sm:not-sr-only">{t("gx.guide.open")}</span>
-              </Button>
-            )}
             <Button
               variant="ghost"
               size="icon"
@@ -537,6 +534,27 @@ function Overview() {
           <p className="mb-6 max-w-2xl text-sm text-muted-foreground sm:text-base">
             {t(fresh ? "home.dashboard.introFresh" : "home.dashboard.intro")}
           </p>
+          <StartCard
+            businessDone={setupDone}
+            hasGoal={startGoal.isSuccess ? startGoal.data : null}
+            hasPlan={
+              setupDone === false
+                ? false
+                : startPlan.isSuccess
+                  ? startPlan.data.strategies + startPlan.data.drafts + startPlan.data.approved > 0
+                  : null
+            }
+            tasksDone={
+              execution.isSuccess
+                ? execution.data.tasks.filter((task) => task.status === "done").length
+                : null
+            }
+            connected={
+              work.isSuccess
+                ? work.data.connections.filter((c) => c.status === "connected").length
+                : null
+            }
+          />
           <section
             aria-label={t("home.dashboard.overview")}
             className={cn("mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4", fresh && "hidden")}
@@ -863,9 +881,6 @@ function Overview() {
             )}
           </div>
           <HomeExtend />
-          <div className="mt-10">
-            <HowItWorks userId={o.userId} open={guide} onOpenChange={setGuide} />
-          </div>
           {
             <Button
               variant="outline"

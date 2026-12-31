@@ -64,6 +64,7 @@ import { legal } from "./legal";
 import { sectors } from "./sectors";
 import { web } from "./web";
 import { cc } from "./cc";
+import { help } from "./help";
 
 /** Every screen area; each keeps its own texts so areas can be translated independently. */
 export const AREAS = [
@@ -131,6 +132,7 @@ export const AREAS = [
   wh,
   legal,
   sectors,
+  help,
 ] as const;
 export const AREA_EN = {
   ...account.en,
@@ -199,6 +201,7 @@ export const AREA_EN = {
   ...sectors.en,
   ...web.en,
   ...cc.en,
+  ...help.en,
 };
 export const AREA_NL = {
   ...account.nl,
@@ -267,6 +270,7 @@ export const AREA_NL = {
   ...sectors.nl,
   ...web.nl,
   ...cc.nl,
+  ...help.nl,
 };
 export const AREA_FR = {
   ...account.fr,
@@ -335,4 +339,5 @@ export const AREA_FR = {
   ...sectors.fr,
   ...web.fr,
   ...cc.fr,
+  ...help.fr,
 };

@@ -104,6 +104,7 @@ function Approvals() {
   return (
     <>
       <PageHeader
+        help="approvals"
         title={t("apv.title")}
         description={t("apv.intro")}
         actions={

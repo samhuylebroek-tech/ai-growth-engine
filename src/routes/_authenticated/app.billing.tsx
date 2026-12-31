@@ -13,6 +13,7 @@ import { PageHeader, Panel, StatusChip } from "@/components/app/status";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { HelpHint } from "@/components/app/help";
 import {
   ManageSubscriptionButton,
   PaymentModeNote,
@@ -100,6 +101,7 @@ function Billing() {
   return (
     <>
       <PageHeader
+        help="billing"
         title={t("account.billing.title")}
         description={t("account.billing.description")}
       />
@@ -154,7 +156,10 @@ function Billing() {
               </div>
             </div>
             <div>
-              <div className="text-xs text-muted-foreground">{t("account.billing.last30")}</div>
+              <div className="flex items-center text-xs text-muted-foreground">
+                {t("account.billing.last30")}
+                <HelpHint term="credits" />
+              </div>
               <div className="mt-1 font-display text-xl font-bold">
                 {t("account.billing.credits", { count: d?.used30 ?? 0 })}
               </div>

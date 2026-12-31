@@ -3,6 +3,7 @@ import { caughtErrorText, serverErrorText } from "@/lib/server-error";
 import { SERVER_MESSAGES } from "@/lib/i18n/server-messages";
 import { parseRateLimit } from "@/lib/rate-limit";
 import { readLocale, useI18n } from "@/lib/i18n";
+import { HelpHint, PageHelp } from "@/components/app/help";
 import { translate } from "@/lib/i18n/messages";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -639,7 +640,10 @@ function BasicsFlow() {
             </span>{" "}
             · {t(`account.discovery.step${stepIndex + 1}` as "account.discovery.step1")}
           </span>
-          <span className="hidden sm:inline">{t("account.discovery.time")}</span>
+          <span className="flex items-center gap-1">
+            <span className="hidden sm:inline">{t("account.discovery.time")}</span>
+            <PageHelp page="onboarding" />
+          </span>
         </p>
         <div
           role="progressbar"
@@ -671,7 +675,9 @@ function BasicsFlow() {
       {step === "website" ? (
         <div className="max-w-2xl py-8">
           <Globe2 className="mb-6 h-10 w-10 text-primary" />
-          <h1 className="text-3xl font-semibold">{t("account.discovery.start")}</h1>
+          <h1 className="text-3xl font-semibold">
+            {t("account.discovery.start")} <HelpHint term="website" />
+          </h1>
           <p className="mt-3 max-w-lg text-muted-foreground">{t("account.discovery.intro")}</p>
           {!can(o.workspaceRole, "approvals.decide") && (
             <p className="mt-4 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
@@ -708,7 +714,8 @@ function BasicsFlow() {
               </Button>
             </div>
           </form>
-          <div className="mt-5 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+          <p className="mt-5 text-sm text-muted-foreground">{t("help.ob.noWebsite")}</p>
+          <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
             <span>{t("account.discovery.public")}</span>
             <Button
               variant="link"
@@ -735,7 +742,8 @@ function BasicsFlow() {
               facts.some((f) => f.source)
                 ? "account.discovery.confirmTitle"
                 : "account.discovery.tellTitle",
-            )}
+            )}{" "}
+            <HelpHint term="review" />
           </h1>
           <p className="mt-3 text-muted-foreground">
             {t(
@@ -933,7 +941,9 @@ function BasicsFlow() {
         </>
       ) : (
         <div className="max-w-2xl">
-          <h1 className="text-3xl font-semibold">{t("account.discovery.direction")}</h1>
+          <h1 className="text-3xl font-semibold">
+            {t("account.discovery.direction")} <HelpHint term="goal" />
+          </h1>
           <div className="mt-8 space-y-6">
             <div>
               <p className="text-sm text-muted-foreground">{t("gx.goal.pick")}</p>

@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { StatusChip } from "@/components/app/status";
 import { growthDb } from "@/lib/pending-schema";
 import { useI18n } from "@/lib/i18n";
+import { HelpHint } from "@/components/app/help";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { AD_PROVIDERS, type AdProvider } from "@/lib/ads/spec";
 import { adErrorText } from "@/lib/ads/error-text";
@@ -52,7 +53,7 @@ export function AdAccounts({
       aria-labelledby="integration-ads-title"
     >
       <h2 id="integration-ads-title" className="text-base font-semibold">
-        {t("ads.title")}
+        {t("ads.title")} <HelpHint term="paused" />
       </h2>
       <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("ads.desc")}</p>
       {hub.isError && (

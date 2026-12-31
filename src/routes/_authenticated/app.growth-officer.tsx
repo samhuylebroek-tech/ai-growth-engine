@@ -335,6 +335,7 @@ export function GrowthOfficer() {
   return (
     <div>
       <PageHeader
+        help="nova"
         eyebrow={t("officer.workspaceLabel", { name: o.workspace?.name ?? "" })}
         title={NOVA_NAME}
         description={t("ph.officer")}

@@ -189,6 +189,7 @@ function SettingsPage() {
   return (
     <>
       <PageHeader
+        help="settings"
         title={t("settings.title")}
         description={t("settings.yourRole", {
           org: o.org?.name ?? "",

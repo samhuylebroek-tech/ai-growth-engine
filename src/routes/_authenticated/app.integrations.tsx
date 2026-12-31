@@ -181,7 +181,7 @@ export function Integrations() {
 
   return (
     <>
-      <PageHeader title={tx("pages.int.title")} description={tx("pages.int.desc")} />
+      <PageHeader help="integrations" title={tx("pages.int.title")} description={tx("pages.int.desc")} />
       <IntegrationReadState
         loading={connections.isLoading}
         error={connections.isError}

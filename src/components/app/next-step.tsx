@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Compass } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,25 +25,78 @@ export type NextStepCounts = {
   overdueTasks: number;
 };
 
-/** One recommended action at the top of Home; same records and warnings as the rest of the page. */
-export function NextStep({ counts }: { counts: NextStepCounts }) {
-  const o = useOrg();
-  const { t } = useI18n();
-  const signals = useQuery(growthSignalsOptions(o.org?.id, o.workspace));
-  const goal = useQuery({
-    queryKey: ["next-step-goal", o.org?.id, o.workspace?.id],
-    enabled: !!o.org && !!o.workspace,
+/** Shared with the start checklist on Home, so both read the goal and plan once. */
+export const activeGoalOptions = (orgId: string | undefined, wsId: string | undefined) =>
+  queryOptions({
+    queryKey: ["next-step-goal", orgId, wsId],
+    enabled: !!orgId && !!wsId,
     queryFn: async () => {
       const r = await supabase
         .from("growth_goals")
         .select("id", { count: "exact", head: true })
-        .eq("org_id", o.org!.id)
-        .eq("workspace_id", o.workspace!.id)
+        .eq("org_id", orgId!)
+        .eq("workspace_id", wsId!)
         .eq("status", "active");
       if (r.error) throw r.error;
       return (r.count ?? 0) > 0;
     },
   });
+export const planStateOptions = (
+  orgId: string | undefined,
+  wsId: string | undefined,
+  onboardingDone: boolean,
+) =>
+  queryOptions({
+    queryKey: ["next-step-plan", orgId, wsId],
+    enabled: !!orgId && !!wsId && onboardingDone,
+    queryFn: async () => {
+      const [versions, strategies] = await Promise.all([
+        growthDb
+          .from("growth_plan_versions")
+          .select("id,status")
+          .eq("org_id", orgId!)
+          .eq("workspace_id", wsId!)
+          .in("status", ["draft", "approved"])
+          .limit(50),
+        growthDb
+          .from("growth_strategies")
+          .select("id", { count: "exact", head: true })
+          .eq("org_id", orgId!)
+          .eq("workspace_id", wsId!),
+      ]);
+      if (versions.error) throw versions.error;
+      if (strategies.error) throw strategies.error;
+      const approved = (versions.data ?? [])
+        .filter((v) => v.status === "approved")
+        .map((v) => v.id);
+      let unstarted = 0;
+      if (approved.length) {
+        const open = await growthDb
+          .from("growth_initiatives")
+          .select("id", { count: "exact", head: true })
+          .eq("org_id", orgId!)
+          .eq("workspace_id", wsId!)
+          .in("plan_version_id", approved)
+          .is("project_id", null)
+          .not("status", "in", "(completed,cancelled)");
+        if (open.error) throw open.error;
+        unstarted = open.count ?? 0;
+      }
+      return {
+        strategies: strategies.count ?? 0,
+        drafts: (versions.data ?? []).filter((v) => v.status === "draft").length,
+        approved: approved.length,
+        unstarted,
+      };
+    },
+  });
+
+/** One recommended action at the top of Home; same records and warnings as the rest of the page. */
+export function NextStep({ counts }: { counts: NextStepCounts }) {
+  const o = useOrg();
+  const { t } = useI18n();
+  const signals = useQuery(growthSignalsOptions(o.org?.id, o.workspace));
+  const goal = useQuery(activeGoalOptions(o.org?.id, o.workspace?.id));
   const answers = useQuery({
     queryKey: ["next-step-answers", o.org?.id, o.workspace?.id],
     enabled: !!o.org && !!o.workspace && counts.onboardingDone,
@@ -68,50 +121,7 @@ export function NextStep({ counts }: { counts: NextStepCounts }) {
       );
     },
   });
-  const plan = useQuery({
-    queryKey: ["next-step-plan", o.org?.id, o.workspace?.id],
-    enabled: !!o.org && !!o.workspace && counts.onboardingDone,
-    queryFn: async () => {
-      const [versions, strategies] = await Promise.all([
-        growthDb
-          .from("growth_plan_versions")
-          .select("id,status")
-          .eq("org_id", o.org!.id)
-          .eq("workspace_id", o.workspace!.id)
-          .in("status", ["draft", "approved"])
-          .limit(50),
-        growthDb
-          .from("growth_strategies")
-          .select("id", { count: "exact", head: true })
-          .eq("org_id", o.org!.id)
-          .eq("workspace_id", o.workspace!.id),
-      ]);
-      if (versions.error) throw versions.error;
-      if (strategies.error) throw strategies.error;
-      const approved = (versions.data ?? [])
-        .filter((v) => v.status === "approved")
-        .map((v) => v.id);
-      let unstarted = 0;
-      if (approved.length) {
-        const open = await growthDb
-          .from("growth_initiatives")
-          .select("id", { count: "exact", head: true })
-          .eq("org_id", o.org!.id)
-          .eq("workspace_id", o.workspace!.id)
-          .in("plan_version_id", approved)
-          .is("project_id", null)
-          .not("status", "in", "(completed,cancelled)");
-        if (open.error) throw open.error;
-        unstarted = open.count ?? 0;
-      }
-      return {
-        strategies: strategies.count ?? 0,
-        drafts: (versions.data ?? []).filter((v) => v.status === "draft").length,
-        approved: approved.length,
-        unstarted,
-      };
-    },
-  });
+  const plan = useQuery(planStateOptions(o.org?.id, o.workspace?.id, counts.onboardingDone));
   const firstTask = useQuery({
     queryKey: ["next-step-task", o.org?.id, o.workspace?.id],
     enabled: !!o.org && !!o.workspace && counts.onboardingDone,

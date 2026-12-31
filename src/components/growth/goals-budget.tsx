@@ -404,7 +404,7 @@ function Planner({
 
   return (
     <div className="max-w-6xl space-y-8">
-      <PageHeader title={tr("goals.title")} description={tr("goals.intro")} />
+      <PageHeader help="goals" title={tr("goals.title")} description={tr("goals.intro")} />
       <StrategyOverlap orgId={orgId} wsId={wsId} goals={goals.isSuccess ? goals.data : undefined} />
       {analysisMessageId && (
         <div className="rounded-xl border border-border bg-card p-4 text-sm" role="status">

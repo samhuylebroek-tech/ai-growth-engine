@@ -2,6 +2,8 @@ import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/i18n/messages";
+import type { HelpPage } from "@/lib/help";
+import { HelpIntro, PageHelp } from "@/components/app/help";
 
 const STYLES: Record<string, string> = {
   implemented: "border-success/30 bg-success/10 text-success",
@@ -71,6 +73,7 @@ export function PageHeader({
   back,
   meta,
   inline,
+  help,
 }: {
   title: ReactNode;
   description?: ReactNode;
@@ -81,39 +84,45 @@ export function PageHeader({
   meta?: ReactNode;
   /** Keep the actions beside the title on phones too. */
   inline?: boolean;
+  /** Adds the "?" explanation beside the title and, for people who asked for guidance, a first-visit tip. */
+  help?: HelpPage;
 }) {
   return (
-    <div
-      className={cn(
-        "mb-8 flex gap-5 sm:flex-row sm:items-start sm:justify-between",
-        inline ? "flex-row items-start justify-between" : "flex-col",
-      )}
-    >
-      <div className="min-w-0 flex-1">
-        {back && <div className="mb-2 text-xs text-muted-foreground">{back}</div>}
-        {eyebrow && <p className="section-label mb-2">{eyebrow}</p>}
-        <h1 className="flex min-w-0 items-center gap-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-          {icon}
-          <span className="min-w-0 break-words">{title}</span>
-        </h1>
-        {description && (
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {description}
-          </p>
+    <>
+      <div
+        className={cn(
+          "mb-8 flex gap-5 sm:flex-row sm:items-start sm:justify-between",
+          inline ? "flex-row items-start justify-between" : "flex-col",
         )}
-        {meta && <div className="mt-2 text-xs text-muted-foreground">{meta}</div>}
-      </div>
-      {actions && (
-        <div
-          className={cn(
-            "flex items-center gap-2 sm:shrink-0 sm:justify-end",
-            inline ? "shrink-0" : "flex-wrap",
+      >
+        <div className="min-w-0 flex-1">
+          {back && <div className="mb-2 text-xs text-muted-foreground">{back}</div>}
+          {eyebrow && <p className="section-label mb-2">{eyebrow}</p>}
+          <h1 className="flex min-w-0 items-center gap-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+            {icon}
+            <span className="min-w-0 break-words">{title}</span>
+            {help && <PageHelp page={help} />}
+          </h1>
+          {description && (
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {description}
+            </p>
           )}
-        >
-          {actions}
+          {meta && <div className="mt-2 text-xs text-muted-foreground">{meta}</div>}
         </div>
-      )}
-    </div>
+        {actions && (
+          <div
+            className={cn(
+              "flex items-center gap-2 sm:shrink-0 sm:justify-end",
+              inline ? "shrink-0" : "flex-wrap",
+            )}
+          >
+            {actions}
+          </div>
+        )}
+      </div>
+      {help && <HelpIntro page={help} />}
+    </>
   );
 }
 

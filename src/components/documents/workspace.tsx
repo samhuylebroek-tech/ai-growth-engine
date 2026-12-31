@@ -186,6 +186,7 @@ export function DocumentsWorkspace() {
   return (
     <>
       <PageHeader
+        help="documents"
         title={t("pg.doc.title")}
         description={t("pg.doc.intro")}
         actions={

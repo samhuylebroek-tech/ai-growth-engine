@@ -63,6 +63,7 @@ export function PerformanceShell({
   return (
     <div className="max-w-6xl space-y-6">
       <PageHeader
+        help="performance"
         back={
           back && (
             <Link to="/app/performance" className="hover:text-foreground">
