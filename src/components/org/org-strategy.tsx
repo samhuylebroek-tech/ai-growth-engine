@@ -16,7 +16,7 @@ import { can } from "@/lib/permissions";
 import { supabase } from "@/integrations/supabase/client";
 import { growthDb, type OrgStrategyRow } from "@/lib/pending-schema";
 import { orgStrategyBodySchema } from "@/lib/org/strategy";
-import { CREDIT_RULES } from "@/lib/credits";
+import { CREDIT_WEIGHTS } from "@/lib/credits";
 import { Section, sel, useFmt } from "@/components/bi/parts";
 import { Panel, StatusChip } from "@/components/app/status";
 import { Button } from "@/components/ui/button";
@@ -219,7 +219,7 @@ function Officer({ m }: { m: OrgModel }) {
         <p className="text-xs text-muted-foreground">
           {chosen.length < 2
             ? t("ogo.officer.needTwo")
-            : t("ogo.officer.cost", { n: String(CREDIT_RULES.reserveOrganization) })}
+            : t("ogo.officer.cost", { n: String(CREDIT_WEIGHTS.growthStrategy) })}
         </p>
       </div>
       <p className="mt-3 text-2xs text-muted-foreground">{t("ogo.officer.limits")}</p>

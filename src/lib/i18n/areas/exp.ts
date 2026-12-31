@@ -5,7 +5,7 @@ export const exp = defineArea("exp", {
   en: {
     "exp.ai.title": "Ask Nova to design experiments",
     "exp.ai.intro":
-      "One AI request (about {c} credits reserved, the actual use is charged). It reads this business's records and saves up to three designs as drafts; people review and approve them before anything runs.",
+      "One request to Nova, {c} credits. It reads this business's records and saves up to three designs as drafts; people review and approve them before anything runs.",
     "exp.ai.focus": "Focus (optional), for example a goal or channel",
     "exp.ai.run": "Design experiments",
     "exp.ai.done": "{n} draft(s) saved, {c} credits used. Review them below.",
@@ -120,7 +120,7 @@ export const exp = defineArea("exp", {
   nl: {
     "exp.ai.title": "Laat Nova experimenten ontwerpen",
     "exp.ai.intro":
-      "Eén AI-aanvraag (ongeveer {c} credits gereserveerd, het werkelijke gebruik wordt aangerekend). Nova leest de gegevens van dit bedrijf en bewaart tot drie ontwerpen als concept; mensen beoordelen en keuren ze goed voordat er iets loopt.",
+      "Eén aanvraag aan Nova, {c} credits. Nova leest de gegevens van dit bedrijf en bewaart tot drie ontwerpen als concept; mensen beoordelen en keuren ze goed voordat er iets loopt.",
     "exp.ai.focus": "Focus (optioneel), bijvoorbeeld een doel of kanaal",
     "exp.ai.run": "Experimenten ontwerpen",
     "exp.ai.done": "{n} concept(en) bewaard, {c} credits gebruikt. Beoordeel ze hieronder.",
@@ -238,7 +238,7 @@ export const exp = defineArea("exp", {
   fr: {
     "exp.ai.title": "Demander à Nova de concevoir des expériences",
     "exp.ai.intro":
-      "Une requête IA (environ {c} crédits réservés, l’usage réel est facturé). Elle lit les données de cette entreprise et enregistre jusqu’à trois conceptions comme brouillons ; des personnes les revoient et les approuvent avant toute exécution.",
+      "Une demande à Nova, {c} crédits. Elle lit les données de cette entreprise et enregistre jusqu’à trois conceptions comme brouillons ; des personnes les revoient et les approuvent avant toute exécution.",
     "exp.ai.focus": "Orientation (facultatif), par exemple un objectif ou un canal",
     "exp.ai.run": "Concevoir des expériences",
     "exp.ai.done": "{n} brouillon(s) enregistré(s), {c} crédits utilisés. Revoyez-les ci-dessous.",

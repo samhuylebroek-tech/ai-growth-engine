@@ -66,8 +66,9 @@ export function selectSpecialistsForRequest(request: string): [SpecialistKey, Sp
 export const COORDINATION_LIMITS = {
   specialists: 2,
   calls: 3,
-  reservePerCall: 50,
-  maxCredits: 150,
+  /** Fixed price of each of the three steps (CREDIT_WEIGHTS.coordinationStep); the database reserves the same. */
+  reservePerCall: 5,
+  maxCredits: 15,
 } as const;
 export const coordinationClaimSchema = z.object({
   claimed: z.boolean(),

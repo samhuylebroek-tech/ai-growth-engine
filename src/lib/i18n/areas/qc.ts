@@ -11,7 +11,7 @@ export const qc = defineArea("qc", {
       "Important result: an independent second review is required before it can be accepted.",
     "qc.reviewer": "Second reviewer (a different specialist)",
     "qc.suggested": "suggested",
-    "qc.request": "Request second review (uses AI credits, charged by actual use)",
+    "qc.request": "Request second review (3 credits)",
     "qc.requested": "Review saved: score {s}/100, {v}. {c} credits used.",
     "qc.unconfirmed":
       "The review could not be confirmed. Recover saved work before trying again; it will not be charged twice.",
@@ -66,7 +66,7 @@ export const qc = defineArea("qc", {
       "Belangrijk resultaat: een onafhankelijke tweede beoordeling is nodig voordat het aanvaard kan worden.",
     "qc.reviewer": "Tweede beoordelaar (een andere specialist)",
     "qc.suggested": "voorgesteld",
-    "qc.request": "Tweede beoordeling vragen (gebruikt AI-credits volgens het werkelijke verbruik)",
+    "qc.request": "Tweede beoordeling vragen (3 credits)",
     "qc.requested": "Beoordeling bewaard: score {s}/100, {v}. {c} credits gebruikt.",
     "qc.unconfirmed":
       "De beoordeling kon niet bevestigd worden. Herstel bewaard werk voordat je het opnieuw probeert; er wordt niet dubbel aangerekend.",
@@ -121,7 +121,7 @@ export const qc = defineArea("qc", {
       "Résultat important : une seconde revue indépendante est requise avant de pouvoir l’accepter.",
     "qc.reviewer": "Second relecteur (un autre spécialiste)",
     "qc.suggested": "suggéré",
-    "qc.request": "Demander une seconde revue (utilise des crédits IA selon l’usage réel)",
+    "qc.request": "Demander une seconde revue (3 crédits)",
     "qc.requested": "Revue enregistrée : score {s}/100, {v}. {c} crédits utilisés.",
     "qc.unconfirmed":
       "La revue n’a pas pu être confirmée. Récupérez le travail enregistré avant de réessayer ; rien ne sera facturé deux fois.",

@@ -31,6 +31,7 @@ import { useOrg } from "@/lib/org-context";
 import { can } from "@/lib/permissions";
 import { askGrowthOfficer, runCoordinatedAnalysis } from "@/lib/ai.functions";
 import { COORDINATION_LIMITS } from "@/lib/coordination";
+import { CREDIT_WEIGHTS } from "@/lib/credits";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -60,7 +61,8 @@ const conversationTitle = (title: string, t?: (key: MessageKey) => string) => {
   if (!t) return plain;
   if (plain.startsWith("Growth strategy: "))
     return `${t("officer.title.plan")}: ${plain.slice("Growth strategy: ".length)}`;
-  if (plain.startsWith("Task: ")) return `${t("officer.title.task")}: ${plain.slice("Task: ".length)}`;
+  if (plain.startsWith("Task: "))
+    return `${t("officer.title.task")}: ${plain.slice("Task: ".length)}`;
   return plain;
 };
 
@@ -661,7 +663,11 @@ export function GrowthOfficer() {
             <p className="mt-5 text-sm text-muted-foreground">{t("officer.viewerOnly")}</p>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            {t("officer.creditsApply")} ·{" "}
+            {t("officer.creditsApply", {
+              n: CREDIT_WEIGHTS.novaQuestion,
+              r: CREDIT_WEIGHTS.novaResearch,
+            })}{" "}
+            ·{" "}
             <Link to="/app/billing" className="underline">
               {t("officer.viewUsage")}
             </Link>{" "}

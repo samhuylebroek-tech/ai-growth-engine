@@ -61,7 +61,7 @@ export const ogo = defineArea("ogo", {
     "ogo.officer.run": "Draft organization strategy",
     "ogo.officer.running": "Drafting…",
     "ogo.officer.needTwo": "Select at least two businesses.",
-    "ogo.officer.cost": "Uses AI credits: {n} are reserved first and settled on actual use.",
+    "ogo.officer.cost": "Costs {n} credits.",
     "ogo.officer.limits":
       "It may analyse, compare, recommend and draft. It cannot move budgets or credits, change permissions, credit limits or autonomy settings, activate integrations, publish or contact anyone.",
     "ogo.officer.done":
@@ -590,8 +590,7 @@ export const ogo = defineArea("ogo", {
     "ogo.officer.run": "Organisatiestrategie opstellen",
     "ogo.officer.running": "Bezig met opstellen…",
     "ogo.officer.needTwo": "Kies minstens twee bedrijven.",
-    "ogo.officer.cost":
-      "Gebruikt AI-credits: eerst worden er {n} gereserveerd, daarna verrekend op het echte gebruik.",
+    "ogo.officer.cost": "Kost {n} credits.",
     "ogo.officer.limits":
       "Hij mag analyseren, vergelijken, aanbevelen en opstellen. Hij kan geen budgetten of credits verschuiven, geen rechten, creditlimieten of autonomie-instellingen wijzigen, geen koppelingen activeren, niets publiceren en niemand contacteren.",
     "ogo.officer.done":
@@ -1126,7 +1125,7 @@ export const ogo = defineArea("ogo", {
     "ogo.officer.run": "Rédiger la stratégie d’organisation",
     "ogo.officer.running": "Rédaction…",
     "ogo.officer.needTwo": "Choisissez au moins deux entreprises.",
-    "ogo.officer.cost": "Utilise des crédits IA : {n} sont réservés puis ajustés à l’usage réel.",
+    "ogo.officer.cost": "Coûte {n} crédits.",
     "ogo.officer.limits":
       "Il peut analyser, comparer, recommander et rédiger. Il ne peut pas déplacer de budgets ni de crédits, modifier les droits, limites de crédits ou réglages d’autonomie, activer des intégrations, publier ni contacter qui que ce soit.",
     "ogo.officer.done":

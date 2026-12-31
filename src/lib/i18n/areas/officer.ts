@@ -40,14 +40,14 @@ export const officer = defineArea("officer", {
     "officer.working": "Working on your question…",
     "officer.deepTitle": "Deep analysis",
     "officer.deepBody":
-      "Uses this conversation as context and saves the result in a separate analysis thread. Nova chooses the specialist team automatically. Reserves {n} credits across three bounded calls; actual usage is charged and unused credits are returned. No external action is performed.",
+      "Uses this conversation as context and saves the result in a separate analysis thread. Nova chooses the specialist team automatically. Costs {n} credits in three steps; a step that does not run is not charged. No external action is performed.",
     "officer.questionLabel": "Question for Nova",
     "officer.placeholder": "Ask a question or describe your next goal…",
     "officer.factsScoped": "{n} confirmed facts · this workspace only",
     "officer.send": "Send",
     "officer.sendTitle": "Send question",
     "officer.viewerOnly": "Viewer access · conversations are read-only.",
-    "officer.creditsApply": "AI credits apply",
+    "officer.creditsApply": "A question costs {n} credits ({r} with a web search)",
     "officer.viewUsage": "View usage",
     "officer.verify": "Verify important decisions.",
     "officer.contextFailed": "Context could not load.",
@@ -86,7 +86,7 @@ export const officer = defineArea("officer", {
     "officer.coordinating": "Coordinating…",
     "officer.coordinateBtn": "Coordinate specialists",
     "officer.coordNote":
-      "Two specialist analyses + Nova synthesis · maximum {n} credits reserved · unused credits returned · no external actions.",
+      "Two specialist analyses + Nova synthesis · {n} credits · a step that does not run is not charged · no external actions.",
     "officer.coordBusy": "Specialists are analyzing, then Nova compares their findings.",
     "officer.coordSaved": "Coordinated analysis saved",
     "officer.coordFailed":
@@ -223,14 +223,14 @@ export const officer = defineArea("officer", {
     "officer.working": "Bezig met je vraag…",
     "officer.deepTitle": "Diepgaande analyse",
     "officer.deepBody":
-      "Gebruikt dit gesprek als context en bewaart het resultaat in een aparte analyse. Nova kiest zelf het team van specialisten. Reserveert {n} credits over drie begrensde oproepen; alleen het werkelijke verbruik wordt aangerekend en ongebruikte credits komen terug. Er wordt geen externe actie uitgevoerd.",
+      "Gebruikt dit gesprek als achtergrond en bewaart het resultaat in een aparte analyse. Nova kiest zelf de specialisten. Kost {n} credits in drie stappen; een stap die niet loopt, wordt niet aangerekend. Er gebeurt niets buiten Upnova.",
     "officer.questionLabel": "Vraag voor Nova",
     "officer.placeholder": "Stel een vraag of beschrijf je volgende doel…",
     "officer.factsScoped": "{n} bevestigde feiten · alleen deze werkruimte",
     "officer.send": "Versturen",
     "officer.sendTitle": "Vraag versturen",
     "officer.viewerOnly": "Alleen-lezen toegang · gesprekken kun je enkel bekijken.",
-    "officer.creditsApply": "Gebruikt AI-credits",
+    "officer.creditsApply": "Een vraag kost {n} credits ({r} met zoeken op het web)",
     "officer.viewUsage": "Verbruik bekijken",
     "officer.verify": "Controleer belangrijke beslissingen.",
     "officer.contextFailed": "Context kon niet laden.",
@@ -270,7 +270,7 @@ export const officer = defineArea("officer", {
     "officer.coordinating": "Coördineren…",
     "officer.coordinateBtn": "Specialisten laten samenwerken",
     "officer.coordNote":
-      "Twee analyses van specialisten + samenvatting door Nova · maximaal {n} credits gereserveerd · ongebruikte credits komen terug · geen externe acties.",
+      "Twee analyses van specialisten + samenvatting door Nova · {n} credits · een stap die niet loopt, wordt niet aangerekend · geen externe acties.",
     "officer.coordBusy": "De specialisten analyseren, daarna vergelijkt Nova hun bevindingen.",
     "officer.coordSaved": "Gecoördineerde analyse bewaard",
     "officer.coordFailed":
@@ -411,14 +411,14 @@ export const officer = defineArea("officer", {
     "officer.working": "Traitement de votre question…",
     "officer.deepTitle": "Analyse approfondie",
     "officer.deepBody":
-      "Utilise cette conversation comme contexte et enregistre le résultat dans une analyse distincte. L’Nova choisit automatiquement l’équipe de spécialistes. Réserve {n} crédits sur trois appels limités ; seule la consommation réelle est facturée et les crédits non utilisés sont restitués. Aucune action externe n’est effectuée.",
+      "Utilise cette conversation comme contexte et enregistre le résultat dans une analyse séparée. Nova choisit elle-même les spécialistes. Coûte {n} crédits en trois étapes ; une étape qui ne s’exécute pas n’est pas facturée. Aucune action externe.",
     "officer.questionLabel": "Question pour Nova",
     "officer.placeholder": "Posez une question ou décrivez votre prochain objectif…",
     "officer.factsScoped": "{n} faits confirmés · cet espace uniquement",
     "officer.send": "Envoyer",
     "officer.sendTitle": "Envoyer la question",
     "officer.viewerOnly": "Accès en lecture · les conversations sont en lecture seule.",
-    "officer.creditsApply": "Des crédits IA s’appliquent",
+    "officer.creditsApply": "Une question coûte {n} crédits ({r} avec une recherche web)",
     "officer.viewUsage": "Voir la consommation",
     "officer.verify": "Vérifiez les décisions importantes.",
     "officer.contextFailed": "Le contexte n’a pas pu être chargé.",
@@ -458,7 +458,7 @@ export const officer = defineArea("officer", {
     "officer.coordinating": "Coordination…",
     "officer.coordinateBtn": "Faire collaborer les spécialistes",
     "officer.coordNote":
-      "Deux analyses de spécialistes + synthèse de Nova · {n} crédits réservés au maximum · crédits non utilisés restitués · aucune action externe.",
+      "Deux analyses de spécialistes + synthèse de Nova · {n} crédits · une étape non exécutée n’est pas facturée · aucune action externe.",
     "officer.coordBusy": "Les spécialistes analysent, puis Nova compare leurs conclusions.",
     "officer.coordSaved": "Analyse coordonnée enregistrée",
     "officer.coordFailed":

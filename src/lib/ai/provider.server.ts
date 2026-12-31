@@ -35,6 +35,8 @@ export interface AIProvider {
     instructions: string;
     input: AIMessage[];
     maxOutputTokens?: number;
+    /** Less thinking for simple questions: fewer tokens and a faster answer. Default: the model's own setting. */
+    reasoningEffort?: "low";
   }): Promise<AIResult>;
 }
 
@@ -44,7 +46,7 @@ const DEFAULT_MODEL = "openai/gpt-6-astra" as const;
 
 const lovableGateway: AIProvider = {
   name: "lovable-gateway",
-  async generate({ instructions, input, maxOutputTokens }) {
+  async generate({ instructions, input, maxOutputTokens, reasoningEffort }) {
     try {
       const r = await generateResponse({
         model: DEFAULT_MODEL,
@@ -64,6 +66,7 @@ const lovableGateway: AIProvider = {
             : { role: "user" as const, content: message.content },
         ),
         max_output_tokens: maxOutputTokens ?? 2000,
+        ...(reasoningEffort ? { reasoning: { effort: reasoningEffort } } : {}),
       });
       let text = "";
       for (const item of (r.output ?? []) as Array<{

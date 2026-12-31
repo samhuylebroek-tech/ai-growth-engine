@@ -862,6 +862,20 @@
       "when": 1798667800422,
       "tag": "0122_owner_preconfirmation_and_communication",
       "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1798701081795,
+      "tag": "0123_trial_credits_do_not_count",
+      "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1798701547077,
+      "tag": "0124_deep_analysis_fixed_price",
+      "breakpoints": true
     }
   ]
 }

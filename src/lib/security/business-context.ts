@@ -1170,7 +1170,10 @@ export function renderBusinessContext(
   d: BusinessDomains,
   now: Date = new Date(),
   focus: readonly string[] = [],
+  limit: number = BUSINESS_CONTEXT_LIMIT,
 ): string {
+  // A caller may ask for less than the hard cap (a short chat question), never for more.
+  const cap = Math.min(BUSINESS_CONTEXT_LIMIT, Math.max(2_000, limit));
   const today = now.toISOString().slice(0, 10);
   const factDate = (createdAt: string | null | undefined) => {
     if (!createdAt) return "";
@@ -1858,7 +1861,7 @@ export function renderBusinessContext(
     [essential, omit],
   ] as const)
     for (const victim of group) {
-      if (total() <= BUSINESS_CONTEXT_LIMIT) break;
+      if (total() <= cap) break;
       step(victim);
     }
   rendered = rendered.filter(Boolean);

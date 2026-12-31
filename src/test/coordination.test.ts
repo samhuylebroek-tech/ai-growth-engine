@@ -54,7 +54,7 @@ describe("bounded specialist coordination", () => {
       },
     );
     expect(order).toEqual(["strategy", "research", "synthesis"]);
-    expect(COORDINATION_LIMITS.maxCredits).toBe(150);
+    expect(COORDINATION_LIMITS.maxCredits).toBe(15);
     expect(COORDINATION_LIMITS.calls).toBe(3);
   });
   it("stops on failure without another call or an automatic retry", async () => {

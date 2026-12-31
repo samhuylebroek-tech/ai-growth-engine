@@ -14,8 +14,7 @@ begin
  if public.apply_stripe_payment_reversal('evt_r1','sandbox','charge.refunded','cus_rev','ch_1',1900,1900)='unknown_customer' then p:=p+1; else raise exception 'unknown customer handled'; end if;
  perform public.apply_stripe_subscription('evt_s1','sandbox','customer.subscription.created',now(),o,'essential','monthly','active','cus_rev','sub_rev',now(),now()+interval '1 month',null,false);
  b0:=(select coalesce(sum(delta),0)::int from public.credit_ledger where org_id=o);
- -- 2b. A plan whose payment added no credits (trial credits were higher) loses nothing.
- if public.apply_stripe_payment_reversal('evt_r1b','sandbox','charge.refunded','cus_rev','ch_0',1900,1900)='nothing_to_remove' and (select coalesce(sum(delta),0)::int from public.credit_ledger where org_id=o)=b0 then p:=p+1; else raise exception 'trial credits removed'; end if;
+ -- 2b. (0123) The first payment adds the plan's credits on top of the trial; the trial credits themselves are never taken back (step 9).
  perform public.apply_stripe_subscription('evt_s1b','sandbox','customer.subscription.updated',now()+interval '1 millisecond',o,'growth','monthly','active','cus_rev','sub_rev',now(),now()+interval '1 month',null,false);
  select coalesce(sum(delta),0)::int into credits from public.credit_ledger where org_id=o and reason='plan_grant' and ref like 'stripe:%';
  if credits>0 then p:=p+1; else raise exception 'fixture: payment added no credits'; end if;
@@ -41,7 +40,7 @@ begin
  if (select coalesce(sum(delta),0)::int from public.credit_ledger where org_id=o)=0 then p:=p+1; else raise exception 'below zero or not removed %',(select coalesce(sum(delta),0)::int from public.credit_ledger where org_id=o); end if;
  -- 10. Each reversal is in the change log.
  select count(*) into n from public.audit_logs where org_id=o and action='billing.payment_reversed';
- if n=5 then p:=p+1; else raise exception 'log count %',n; end if;
+ if n=4 then p:=p+1; else raise exception 'log count %',n; end if;
  -- 11. Invalid amounts are refused.
  begin perform public.apply_stripe_payment_reversal('evt_r7','sandbox','charge.refunded','cus_rev','ch_3',0,10); raise exception 'zero amount accepted';
  exception when others then if sqlerrm='invalid billing input' then p:=p+1; else raise; end if; end;

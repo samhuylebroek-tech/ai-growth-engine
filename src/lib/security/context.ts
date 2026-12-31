@@ -120,9 +120,14 @@ function analysisExcerpt(content: string) {
 export async function workspaceContext(
   sb: DB,
   scope: WorkspaceScope,
-  options: { now?: Date; focus?: readonly string[] } = {},
+  options: { now?: Date; focus?: readonly string[]; limit?: number } = {},
 ) {
   const workspace = await requireWorkspace(sb, scope);
   const domains = await readBusinessDomains(sb, scope, workspace);
-  return renderBusinessContext(domains, options.now ?? new Date(), options.focus ?? []);
+  return renderBusinessContext(
+    domains,
+    options.now ?? new Date(),
+    options.focus ?? [],
+    options.limit,
+  );
 }

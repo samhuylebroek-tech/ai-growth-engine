@@ -1,7 +1,15 @@
 import { describe, it, expect } from "vitest";
 import { can, assignableRoles } from "@/lib/permissions";
 import { canTransition } from "@/lib/approvals";
-import { creditsForTokens, withinLimit } from "@/lib/credits";
+import {
+  CREDIT_WEIGHTS,
+  actionMargin,
+  creditsForTokens,
+  lowestWeightForMargin,
+  withinLimit,
+} from "@/lib/credits";
+import { COORDINATION_LIMITS } from "@/lib/coordination";
+import { novaInstructions, wantsResearchRules } from "@/lib/ai/nova-instructions";
 import { validatePublicUrl } from "@/lib/security/url";
 import { validateUpload, quoteUntrusted } from "@/lib/security/upload";
 import { CAPABILITIES } from "@/lib/registry/capabilities";
@@ -40,6 +48,31 @@ describe("approvals", () => {
 });
 
 describe("credits", () => {
+  // Owner rule (31 Dec 2026): AI must be cheap and predictable for the customer; every action has one fixed price.
+  it("a question to Nova costs 2 credits, 3 with a web search", () => {
+    expect(CREDIT_WEIGHTS.novaQuestion).toBe(2);
+    expect(CREDIT_WEIGHTS.novaResearch).toBe(3);
+  });
+  it("a full growth strategy costs 20 credits and a deep analysis 15 in three steps", () => {
+    expect(CREDIT_WEIGHTS.growthStrategy).toBe(20);
+    expect(CREDIT_WEIGHTS.coordinationStep * COORDINATION_LIMITS.calls).toBe(15);
+    expect(COORDINATION_LIMITS.reservePerCall).toBe(CREDIT_WEIGHTS.coordinationStep);
+  });
+  it("finds the lowest price that keeps the 75% minimum margin", () => {
+    // Measured on 31 Dec 2026: a Nova question costs about EUR 0.0245; the cheapest credit sold is about EUR 0.071.
+    expect(lowestWeightForMargin(0.0245, 0.071, 0.75)).toBe(CREDIT_WEIGHTS.novaQuestion);
+    expect(actionMargin(CREDIT_WEIGHTS.novaQuestion, 0.0245, 0.071)).toBeGreaterThanOrEqual(0.75);
+    expect(actionMargin(1, 0.0245, 0.071)).toBeLessThan(0.75);
+    expect(actionMargin(0, 0.01, 0.071)).toBeNull();
+  });
+  it("sends the long research rules only with a research question", () => {
+    expect(wantsResearchRules("Wat doe ik deze week het best eerst?", false)).toBe(false);
+    expect(wantsResearchRules("Wie zijn mijn concurrenten in Gent?", false)).toBe(true);
+    expect(wantsResearchRules("Wat doe ik deze week?", true)).toBe(true);
+    expect(novaInstructions("Schrijf een post").length).toBeLessThan(
+      novaInstructions("Analyseer mijn markt").length,
+    );
+  });
   it("charges at least 1 credit per call", () => expect(creditsForTokens(10, 5)).toBe(1));
   it("charges 1 credit per started 1,000 tokens", () =>
     expect(creditsForTokens(1500, 600)).toBe(3));

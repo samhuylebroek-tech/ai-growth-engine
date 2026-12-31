@@ -9,7 +9,7 @@ import { useOrg } from "@/lib/org-context";
 import { useI18n } from "@/lib/i18n";
 import { designExperiments } from "@/lib/ai.functions";
 import { requestAttemptKey } from "@/lib/single-ai-request";
-import { CREDIT_RULES } from "@/lib/credits";
+import { CREDIT_WEIGHTS } from "@/lib/credits";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { biKey } from "./bi-data";
@@ -63,7 +63,7 @@ export function ExperimentAI() {
         {t("exp.ai.title")}
       </h2>
       <p className="mt-1 text-muted-foreground">
-        {t("exp.ai.intro", { c: CREDIT_RULES.reserveGrowthOfficer })}
+        {t("exp.ai.intro", { c: CREDIT_WEIGHTS.contentJob })}
       </p>
       <div className="mt-2 flex flex-col gap-2 sm:flex-row">
         <Input
