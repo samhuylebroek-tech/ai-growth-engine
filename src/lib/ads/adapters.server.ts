@@ -33,6 +33,38 @@ type Verify = {
   evidence: Record<string, unknown>;
 };
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
+/** What a verification looks up: the action, and the reference it recorded itself (null while uncertain). */
+export type AdCheck = {
+  type: string;
+  key: string;
+  payload: Record<string, unknown>;
+  /** The reference this action recorded, or for launch/pause/budget the campaign it changed. */
+  ref: string | null;
+};
+/** Provider state reduced to what an approval was about. */
+type Seen = { live: boolean; paused: boolean; budget: number | null };
+const notFound = (reason: string, extra: Record<string, unknown> = {}): Verify => ({
+  status: "failed",
+  found: false,
+  ref: null,
+  evidence: { reason, ...extra },
+});
+/**
+ * A launch, pause or budget change counts as done only when the provider shows the approved state; a campaign that
+ * merely exists proves nothing about the change.
+ */
+function matches(check: AdCheck, seen: Seen, wanted: number | null): string | null {
+  if (check.type === "ads.launch_campaign") return seen.live ? null : "The campaign is not live";
+  if (check.type === "ads.pause_campaign") return seen.paused ? null : "The campaign is not paused";
+  if (check.type === "ads.change_budget")
+    return wanted !== null && seen.budget === wanted ? null : "The daily budget was not changed";
+  return null;
+}
+const suffix = (key: string) => key.slice(0, 8);
+/** Currencies Meta counts in whole units; sending "amount × 100" there would spend a hundred times the approval. */
+const META_WHOLE_UNIT = new Set(
+  "CLP COP CRC HUF ISK IDR JPY KRW PYG TWD VND".split(" "),
+);
 
 class Refused extends Error {
   constructor(
@@ -116,11 +148,12 @@ const specOf = (provider: AdProvider, a: AdAction): AdSpec => {
   if (!parsed.ok) throw new Refused(`Details missing: ${parsed.problems.join(", ")}`);
   return parsed.spec;
 };
-const budgetOf = (a: AdAction) => {
-  const v = parseDailyBudget(a.payload);
+const budgetOfPayload = (payload: Record<string, unknown>) => {
+  const v = parseDailyBudget(payload);
   if (v === null) throw new Refused("Daily budget is not valid.");
   return v;
 };
+const budgetOf = (a: AdAction) => budgetOfPayload(a.payload);
 
 // ---------------------------------------------------------------- Google Ads
 async function googleToken(f: Fetch, c: AdCredential): Promise<string> {
@@ -313,26 +346,39 @@ async function googleExecute(f: Fetch, c: AdCredential, a: AdAction): Promise<st
   }
   throw new Refused("Google Ads does not support this action through Upnova.");
 }
-async function googleVerify(f: Fetch, c: AdCredential, ref: string): Promise<Verify> {
+async function googleVerify(f: Fetch, c: AdCredential, check: AdCheck): Promise<Verify> {
   const ctx = googleCtx(c, await googleToken(f, c));
-  if (!campaignName.test(ref)) return { status: "failed", found: false, ref: null, evidence: {} };
-  const rows = await googleSearch(
-    f,
-    ctx,
-    `SELECT campaign.resource_name, campaign.status, campaign_budget.amount_micros FROM campaign WHERE campaign.resource_name = '${ref}' LIMIT 1`,
-  );
+  const fields = "campaign.resource_name, campaign.status, campaign_budget.amount_micros";
+  let rows;
+  if (check.ref) {
+    if (!campaignName.test(check.ref)) return notFound("Reference is not valid");
+    rows = await googleSearch(
+      f,
+      ctx,
+      `SELECT ${fields} FROM campaign WHERE campaign.resource_name = '${check.ref}' LIMIT 1`,
+    );
+  } else {
+    // An unanswered create: the campaign name ends with this attempt's own key, so it identifies the attempt.
+    if (!/^[A-Za-z0-9-]{8}$/.test(suffix(check.key))) return notFound("Attempt key is not valid");
+    rows = await googleSearch(
+      f,
+      ctx,
+      `SELECT ${fields} FROM campaign WHERE campaign.name LIKE '% · ${suffix(check.key)}' AND campaign.status != 'REMOVED' LIMIT 1`,
+    );
+  }
   const row = rows[0];
-  return row
-    ? {
-        status: "verified",
-        found: true,
-        ref,
-        evidence: {
-          status: row["campaign"]?.["status"] ?? null,
-          daily_budget_micros: row["campaignBudget"]?.["amountMicros"] ?? null,
-        },
-      }
-    : { status: "failed", found: false, ref: null, evidence: { reason: "Campaign not found" } };
+  if (!row) return notFound("Campaign not found");
+  const status = String(row["campaign"]?.["status"] ?? "");
+  const micros = Number(row["campaignBudget"]?.["amountMicros"]);
+  const wanted = check.type === "ads.change_budget" ? toMicros(budgetOfPayload(check.payload)) : null;
+  const evidence = { status, daily_budget_micros: Number.isFinite(micros) ? micros : null };
+  const problem = matches(
+    check,
+    { live: status === "ENABLED", paused: status === "PAUSED", budget: Number.isFinite(micros) ? micros : null },
+    wanted,
+  );
+  if (problem) return notFound(problem, evidence);
+  return { status: "verified", found: true, ref: String(row["campaign"]?.["resourceName"] ?? check.ref), evidence };
 }
 
 // ---------------------------------------------------------------- Meta (Facebook and Instagram)
@@ -375,6 +421,9 @@ const metaId = (r: Record<string, unknown>) => {
 
 async function metaExecute(f: Fetch, c: AdCredential, a: AdAction): Promise<string> {
   const m = metaCtx(c);
+  const currency = String(c.config["currency"] ?? "").toUpperCase();
+  if (META_WHOLE_UNIT.has(currency))
+    throw new Refused(`Upnova cannot set budgets on Meta accounts in ${currency} yet.`);
   if (a.type === "ads.create_campaign_draft") {
     const s = specOf("meta_ads", a);
     const campaign = metaId(
@@ -465,22 +514,57 @@ async function metaExecute(f: Fetch, c: AdCredential, a: AdAction): Promise<stri
   }
   throw new Refused("Meta does not support this action through Upnova.");
 }
-async function metaVerify(f: Fetch, c: AdCredential, ref: string): Promise<Verify> {
+async function metaVerify(f: Fetch, c: AdCredential, check: AdCheck): Promise<Verify> {
   const m = metaCtx(c);
-  if (!/^\d{5,30}$/.test(ref)) return { status: "failed", found: false, ref: null, evidence: {} };
+  let ref = check.ref;
+  if (!ref) {
+    // An unanswered create: find this attempt's campaign by the key at the end of its name.
+    const key = suffix(check.key);
+    if (!/^[A-Za-z0-9-]{8}$/.test(key)) return notFound("Attempt key is not valid");
+    const list = await request(
+      f,
+      "Meta",
+      `${m.base}act_${m.account}/campaigns?${new URLSearchParams({
+        fields: "id,name",
+        limit: "25",
+        filtering: JSON.stringify([{ field: "name", operator: "CONTAIN", value: key }]),
+        access_token: c.secret,
+      })}`,
+      { method: "GET" },
+      false,
+    );
+    const hit = ((list["data"] as { id?: string; name?: string }[] | undefined) ?? []).find((x) =>
+      String(x.name ?? "").endsWith(` · ${key}`),
+    );
+    if (!hit?.id || !/^\d{5,30}$/.test(hit.id)) return notFound("Campaign not found");
+    // The campaign is made first and the advertisement last: without an advertisement the attempt did not finish.
+    const ads = await metaGet(f, c, m.base, `${hit.id}/ads`, "id");
+    if (!((ads["data"] as unknown[] | undefined) ?? []).length)
+      return notFound(
+        "An unfinished paused campaign from this attempt exists in Meta; remove it there before trying again",
+        { campaign: hit.id },
+      );
+    ref = hit.id;
+  }
+  if (!/^\d{5,30}$/.test(ref)) return notFound("Reference is not valid");
   const r = await metaGet(f, c, m.base, ref, "id,status,effective_status,daily_budget,account_id");
-  if (String(r["account_id"] ?? "") !== m.account)
-    return { status: "failed", found: false, ref: null, evidence: { reason: "Other account" } };
-  return {
-    status: "verified",
-    found: true,
-    ref,
-    evidence: {
-      status: r["status"] ?? null,
-      effective_status: r["effective_status"] ?? null,
-      daily_budget_minor: r["daily_budget"] ?? null,
-    },
+  if (String(r["account_id"] ?? "") !== m.account) return notFound("Other account");
+  const status = String(r["status"] ?? "");
+  const minor = Number(r["daily_budget"]);
+  const evidence = {
+    status,
+    effective_status: r["effective_status"] ?? null,
+    daily_budget_minor: Number.isFinite(minor) ? minor : null,
   };
+  const wanted =
+    check.type === "ads.change_budget" ? toMinorUnits(budgetOfPayload(check.payload)) : null;
+  const problem = matches(
+    check,
+    { live: status === "ACTIVE", paused: status === "PAUSED", budget: Number.isFinite(minor) ? minor : null },
+    wanted,
+  );
+  if (problem) return notFound(problem, evidence);
+  return { status: "verified", found: true, ref, evidence };
 }
 
 // ---------------------------------------------------------------- ChatGPT Ads (OpenAI)
@@ -534,7 +618,7 @@ async function openaiExecute(f: Fetch, c: AdCredential, a: AdAction): Promise<st
         "POST",
         "/campaigns",
         {
-          name: s.name,
+          name: `${s.name} · ${a.key.slice(0, 8)}`,
           status: "paused",
           bidding_type: "clicks",
           budget: { daily_spend_limit_micros: toMicros(s.dailyBudget) },
@@ -610,16 +694,36 @@ async function openaiExecute(f: Fetch, c: AdCredential, a: AdAction): Promise<st
   }
   throw new Refused("ChatGPT Ads does not support this action through Upnova.");
 }
-async function openaiVerify(f: Fetch, c: AdCredential, ref: string): Promise<Verify> {
-  const parts = OA_REF.exec(ref);
-  if (!parts) return { status: "failed", found: false, ref: null, evidence: {} };
+async function openaiVerify(f: Fetch, c: AdCredential, check: AdCheck): Promise<Verify> {
+  if (!check.ref) {
+    // An unanswered create is made in several steps, so a campaign found by this attempt's key may be unfinished:
+    // it is reported, never adopted. It was created paused, so it cannot spend.
+    const key = suffix(check.key);
+    const list = await oa(f, c, "GET", "/campaigns?limit=100");
+    const hit = ((list["data"] as { id?: string; name?: string }[] | undefined) ?? []).find((x) =>
+      String(x.name ?? "").endsWith(` · ${key}`),
+    );
+    return hit
+      ? notFound(
+          "An unfinished paused campaign from this attempt exists in ChatGPT Ads; remove it there before trying again",
+          { campaign: String(hit.id ?? "").slice(0, 80) },
+        )
+      : notFound("Campaign not found");
+  }
+  const parts = OA_REF.exec(check.ref);
+  if (!parts) return notFound("Reference is not valid");
   const r = await oa(f, c, "GET", `/campaigns/${parts[1]}`);
-  return {
-    status: "verified",
-    found: true,
-    ref,
-    evidence: { status: r["status"] ?? null, budget: (r["budget"] as object | undefined) ?? null },
-  };
+  const status = String(r["status"] ?? "");
+  const micros = Number((r["budget"] as Record<string, unknown> | undefined)?.["daily_spend_limit_micros"]);
+  const evidence = { status, daily_budget_micros: Number.isFinite(micros) ? micros : null };
+  const wanted = check.type === "ads.change_budget" ? toMicros(budgetOfPayload(check.payload)) : null;
+  const problem = matches(
+    check,
+    { live: status === "active", paused: status === "paused", budget: Number.isFinite(micros) ? micros : null },
+    wanted,
+  );
+  if (problem) return notFound(problem, evidence);
+  return { status: "verified", found: true, ref: check.ref, evidence };
 }
 
 /** Checks a pasted ChatGPT Ads key with one read; returns the account's name for the connection label. */
@@ -686,10 +790,10 @@ export async function verifyAdAction(
   f: Fetch,
   provider: AdProvider,
   c: AdCredential,
-  ref: string | null,
+  check: AdCheck,
 ): Promise<Verify> {
-  // Without a reference the provider has nothing to look up by; say so instead of guessing.
-  if (!ref)
+  // Only an unanswered create can be found without a reference (by its own key); a change needs its campaign.
+  if (!check.ref && check.type !== "ads.create_campaign_draft")
     return {
       status: "unavailable",
       found: false,
@@ -698,10 +802,10 @@ export async function verifyAdAction(
     };
   try {
     return provider === "google_ads"
-      ? await googleVerify(f, c, ref)
+      ? await googleVerify(f, c, check)
       : provider === "meta_ads"
-        ? await metaVerify(f, c, ref)
-        : await openaiVerify(f, c, ref);
+        ? await metaVerify(f, c, check)
+        : await openaiVerify(f, c, check);
   } catch (e) {
     return {
       status: "unavailable",

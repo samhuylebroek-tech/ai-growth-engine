@@ -165,11 +165,16 @@ export const executeExternalAction = createServerFn({ method: "POST" })
       });
       if (begun.error) return fail(begun.error);
       const b = begun.data as {
+        existing?: boolean;
         provider: string;
         connection_id: string;
         type: string;
         payload: Record<string, unknown>;
       };
+      // The same key a second time means the first request may still be writing: a real platform is never
+      // written to twice for one approval.
+      if (b.existing && isAdProvider(b.provider))
+        return { ok: false, error: "This action is already being carried out." };
       let out;
       try {
         if (b.provider.startsWith("sim."))
@@ -240,14 +245,18 @@ export const verifyExternalAction = createServerFn({ method: "POST" })
         : real
           ? await (async () => {
               const { verifyAdAction } = await import("@/lib/ads/adapters.server");
-              // A create action is looked up by its own reference; the others by the campaign they changed.
-              const ref = row.external_ref ?? (await campaignRef(sb, row));
-              return verifyAdAction(
-                fetch,
-                real,
-                await adCredential(sb, row.workspace_id, real),
+              // A create is looked up by its own reference, or by its attempt key while it is unanswered — never
+              // by another create's campaign. A change is checked against the campaign it changed.
+              const ref =
+                row.action_type === "ads.create_campaign_draft"
+                  ? row.external_ref
+                  : (row.external_ref ?? (await campaignRef(sb, row)));
+              return verifyAdAction(fetch, real, await adCredential(sb, row.workspace_id, real), {
+                type: row.action_type,
+                key: row.exec_key!,
+                payload: row.payload ?? {},
                 ref,
-              );
+              });
             })()
           : {
               status: "unavailable" as const,
