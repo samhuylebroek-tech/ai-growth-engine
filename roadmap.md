@@ -12,6 +12,7 @@ Plan: `.lovable/plan/plan-advertenties-echt-plaatsen-credits-bij-overstap-goedko
 - [ ] Meta koppelen met één klik: wacht op de goedgekeurde Meta-app van Upnova.
 - [ ] Eerste echte campagne met een echt advertentieaccount: wacht op een account van de eigenaar.
 - [ ] Advertentiecijfers per dag naar Resultaten halen.
+- [ ] Werkruimtes in uitvoeringsmodus 4: een echte campagne wordt daar automatisch "goedgekeurd door beleid" en daarna door de veiligheidsregel geweigerd, dus aanmaken lukt er niet. Oplossing (nog niet gebouwd): `submit_external_action` laat de beleidsgoedkeuring alleen toe voor testkoppelingen; echte koppelingen gaan altijd naar handmatige goedkeuring. Geparkeerd omdat de credits van de werkruimte bijna op zijn.
 
 ## Vorige ronde — praktijktest A–Z met vier bedrijven (30 dec 2026, plan goedgekeurd 20:3x UTC)
 

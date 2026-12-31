@@ -244,9 +244,28 @@ describe("advertising adapters", () => {
   });
   it("says a lookup is unavailable when no provider reference exists", async () => {
     const { f, calls } = fakeFetch(() => ({ json: {} }));
-    const v = await verifyAdAction(f, "meta_ads", { secret: "t", config: {} }, null);
+    const v = await verifyAdAction(
+      f,
+      "meta_ads",
+      { secret: "t", config: {} },
+      { type: "ads.pause_campaign", key: "k", payload: {}, ref: null },
+    );
     expect(v.status).toBe("unavailable");
     expect(calls).toHaveLength(0);
+  });
+  it("does not accept a pause as done while the platform still shows the campaign live", async () => {
+    const live = fakeFetch(() => ({ json: { status: "active", budget: {} } }));
+    const check = {
+      type: "ads.pause_campaign",
+      key: "k",
+      payload: {},
+      ref: "cmpn_abc|adgrp_abc|ad_abc",
+    };
+    const no = await verifyAdAction(live.f, "openai_ads", { secret: "t", config: {} }, check);
+    expect(no).toMatchObject({ status: "failed", found: false });
+    const paused = fakeFetch(() => ({ json: { status: "paused", budget: {} } }));
+    const yes = await verifyAdAction(paused.f, "openai_ads", { secret: "t", config: {} }, check);
+    expect(yes).toMatchObject({ status: "verified", found: true });
   });
 });
 
