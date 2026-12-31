@@ -1,6 +1,19 @@
 # Masterplan — actuele productafbouw volgens fasen 0–18 (10 dec 2026)
 
-## Actueel — praktijktest A–Z met vier bedrijven (30 dec 2026, plan goedgekeurd 20:3x UTC)
+## Actueel — advertenties echt plaatsen, credits bij overstap, goedkoper AI-verbruik (31 dec 2026)
+
+Plan: `.lovable/plan/plan-advertenties-echt-plaatsen-credits-bij-overstap-goedkop-2026-12-31.md`.
+
+- [x] Extra credits bij de overstap van proef naar betalend (0123).
+- [x] Vaste prijs per AI-actie, zuinigere Nova, diepe analyse 15 credits (0124).
+- [x] Echte advertentieacties voor Google Ads, Meta en ChatGPT Ads met goedkeuring en daglimiet (0125).
+- [x] Advertentieaccounts koppelen op het koppelscherm; Google toont "Wacht op goedkeuring".
+- [ ] Google Ads voor klanten: wacht op het ontwikkelaarstoken van Google (`GOOGLE_ADS_DEVELOPER_TOKEN`), aan te vragen door de eigenaar; zie `docs/ads/aanvragen-google-meta-openai.md`.
+- [ ] Meta koppelen met één klik: wacht op de goedgekeurde Meta-app van Upnova.
+- [ ] Eerste echte campagne met een echt advertentieaccount: wacht op een account van de eigenaar.
+- [ ] Advertentiecijfers per dag naar Resultaten halen.
+
+## Vorige ronde — praktijktest A–Z met vier bedrijven (30 dec 2026, plan goedgekeurd 20:3x UTC)
 
 Plan: `.lovable/plan/praktijktest-van-a-tot-z-met-vier-soorten-bedrijven-en-alles-2026-12-30.md`. Verslag komt onder `docs/journeys/`.
 
