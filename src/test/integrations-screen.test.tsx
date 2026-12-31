@@ -56,6 +56,7 @@ vi.mock("@/lib/pending-schema", () => ({
 }));
 vi.mock("@/components/integrations/integration-hub", () => ({ IntegrationHub: () => null }));
 vi.mock("@/components/integrations/channel-hub", () => ({ ChannelHub: () => null }));
+vi.mock("@/components/integrations/ad-accounts", () => ({ AdAccounts: () => null }));
 vi.mock("@/components/integrations/inbound-webhooks", () => ({ InboundWebhooks: () => null }));
 vi.mock("@/components/integrations/read-only-connection", () => ({
   ReadOnlyConnection: ({

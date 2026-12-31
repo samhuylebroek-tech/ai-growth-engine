@@ -45,6 +45,11 @@ export const SERVER_MESSAGES: Record<string, readonly [nl: string, fr: string]> 
     "Deze organisatie heeft al een abonnement. Gebruik ‘Abonnement beheren’ om van formule te wisselen.",
     "Cette organisation a déjà un abonnement. Utilisez « Gérer l’abonnement » pour changer de formule.",
   ],
+  "Action unavailable": ["Deze actie is niet beschikbaar.", "Cette action n’est pas disponible."],
+  "This provider cannot execute actions": [
+    "Deze koppeling kan geen acties uitvoeren.",
+    "Cette connexion ne peut pas exécuter d’actions.",
+  ],
   "This action has not been executed.": [
     "Deze actie is niet uitgevoerd.",
     "Cette action n’a pas été exécutée.",

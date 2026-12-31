@@ -3,6 +3,7 @@ import { collectPages } from "@/lib/pagination";
 import { supabase } from "@/integrations/supabase/client";
 import { growthDb, retryUnlessNotInstalled, type ExternalActionRow } from "@/lib/pending-schema";
 import type { HealthConnection } from "@/lib/integration-health";
+import { isAdProvider } from "@/lib/ads/spec";
 
 export type HubConnection = HealthConnection & {
   account_label: string | null;
@@ -10,6 +11,8 @@ export type HubConnection = HealthConnection & {
   connected_by: string | null;
   connected_at: string | null;
   last_checked_at: string | null;
+  /** Highest daily budget an advertising action on this connection may set; null until an administrator sets it. */
+  daily_budget_cap?: number | string | null;
 };
 export type HubTask = { id: string; title: string; specialist: string | null };
 export type HubData = {
@@ -37,7 +40,7 @@ export function hubOptions(orgId: string | undefined, wsId: string | undefined) 
           let q = growthDb
             .from("connector_connections")
             .select(
-              "id,connector_key,status,granted_levels,last_sync_at,last_error,expires_at,simulated,account_label,scopes,connected_by,connected_at,last_checked_at",
+              "id,connector_key,status,granted_levels,last_sync_at,last_error,expires_at,simulated,account_label,scopes,connected_by,connected_at,last_checked_at,daily_budget_cap",
             )
             .eq("org_id", orgId)
             .eq("workspace_id", wsId)
@@ -169,7 +172,16 @@ export function clientGate(
   if (c.status === "insufficient_scope") return "permission_missing";
   if (c.status !== "connected") return "connection_error";
   if (!c.granted_levels.includes(a.required_level)) return "level_not_granted";
-  if (!c.simulated) return "real_execution_disabled";
+  if (!c.simulated) {
+    if (!isAdProvider(c.connector_key)) return "real_execution_disabled";
+    if (a.approval_mode !== "manual") return "manual_approval_required";
+    if (c.daily_budget_cap == null) return "budget_cap_missing";
+    if (a.action_type === "ads.create_campaign_draft" || a.action_type === "ads.change_budget") {
+      const budget = Number((a.payload as Record<string, unknown> | null)?.["daily_budget"]);
+      if (!(budget > 0)) return "daily_budget_missing";
+      if (budget > Number(c.daily_budget_cap)) return "over_budget_cap";
+    }
+  }
   if (paused) return "paused";
   return null;
 }

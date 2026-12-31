@@ -20,6 +20,7 @@ import { IntegrationHub } from "@/components/integrations/integration-hub";
 import { IntegrationReadState } from "@/components/integrations/integration-read-state";
 import { ChannelHub } from "@/components/integrations/channel-hub";
 import { InboundWebhooks } from "@/components/integrations/inbound-webhooks";
+import { AdAccounts } from "@/components/integrations/ad-accounts";
 import {
   ReadOnlyConnection,
   type ConnectionInfo,
@@ -225,6 +226,9 @@ export function Integrations() {
           ))}
         </div>
       </section>
+      {o.org && o.workspace && (
+        <AdAccounts orgId={o.org.id} workspaceId={o.workspace.id} canManage={manage} />
+      )}
       <ChannelHub
         connectionsLoading={connections.isLoading}
         connectionsError={connections.isError}

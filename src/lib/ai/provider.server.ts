@@ -24,6 +24,8 @@ export interface AIMessage {
 export interface AIResult {
   text: string;
   inputTokens: number;
+  /** Part of inputTokens the provider had seen before and bills at its lower cached rate. */
+  cachedInputTokens: number;
   outputTokens: number;
   model: string;
   provider: string;
@@ -82,6 +84,9 @@ const lovableGateway: AIProvider = {
       return {
         text,
         inputTokens: r.usage.input_tokens,
+        cachedInputTokens:
+          (r.usage as { input_tokens_details?: { cached_tokens?: number } }).input_tokens_details
+            ?.cached_tokens ?? 0,
         outputTokens: r.usage.output_tokens,
         model: DEFAULT_MODEL,
         provider: "lovable-gateway",

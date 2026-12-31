@@ -56,6 +56,7 @@ import { ux } from "./ux";
 import { tl } from "./tl";
 import { st } from "./st";
 import { kh } from "./kh";
+import { ads } from "./ads";
 import { mp } from "./mp";
 import { nova } from "./nova";
 import { wh } from "./wh";
@@ -123,6 +124,7 @@ export const AREAS = [
   ux,
   tl,
   kh,
+  ads,
   st,
   mp,
   nova,
@@ -190,6 +192,7 @@ export const AREA_EN = {
   ...tl.en,
   ...st.en,
   ...kh.en,
+  ...ads.en,
   ...nova.en,
   ...wh.en,
   ...legal.en,
@@ -257,6 +260,7 @@ export const AREA_NL = {
   ...tl.nl,
   ...st.nl,
   ...kh.nl,
+  ...ads.nl,
   ...nova.nl,
   ...wh.nl,
   ...legal.nl,
@@ -324,6 +328,7 @@ export const AREA_FR = {
   ...tl.fr,
   ...st.fr,
   ...kh.fr,
+  ...ads.fr,
   ...nova.fr,
   ...wh.fr,
   ...legal.fr,

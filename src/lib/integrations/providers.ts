@@ -114,13 +114,35 @@ export async function googleAccessToken(
   return j.access_token;
 }
 
+/** Upnova's own Google Ads developer token and API version, read from the server environment by the caller. */
+export type GoogleAdsSettings = { developerToken: string; version: string };
+
 /** Lists actual accessible properties, never guesses from a URL or a typed property ID. */
 export async function listGoogleProperties(
   f: Fetch,
   accessToken: string,
   connector: GoogleConnector,
+  googleAds?: GoogleAdsSettings,
 ): Promise<GoogleProperty[]> {
   const headers = { authorization: `Bearer ${accessToken}` };
+  if (connector === "google_ads") {
+    // Only accounts this Google sign-in can really reach; the developer token is Upnova's own server setting.
+    if (!googleAds)
+      throw new ProviderError("error", "Google Ads is not available on this server yet.");
+    const { developerToken, version } = googleAds;
+    const list = (await call(
+      f,
+      `https://googleads.googleapis.com/${version}/customers:listAccessibleCustomers`,
+      { headers: { ...headers, "developer-token": developerToken } },
+      "Google Ads",
+    )) as { resourceNames?: string[] };
+    if (!Array.isArray(list.resourceNames) && list.resourceNames !== undefined)
+      throw new ProviderError("error", "Google Ads returned an unreadable response.");
+    return (list.resourceNames ?? [])
+      .map((n) => /^customers\/(\d{6,12})$/.exec(n)?.[1])
+      .filter((id): id is string => !!id)
+      .map((id) => ({ id, label: `${id.slice(0, 3)}-${id.slice(3, 6)}-${id.slice(6)}` }));
+  }
   if (connector === "search_console") {
     const sites = (await call(
       f,
@@ -189,8 +211,9 @@ export async function verifyGoogleProperty(
   accessToken: string,
   connector: GoogleConnector,
   property: string,
+  googleAds?: GoogleAdsSettings,
 ): Promise<void> {
-  const properties = await listGoogleProperties(f, accessToken, connector);
+  const properties = await listGoogleProperties(f, accessToken, connector, googleAds);
   if (!selectedGoogleProperty(properties, property))
     throw new ProviderError(
       "insufficient_scope",

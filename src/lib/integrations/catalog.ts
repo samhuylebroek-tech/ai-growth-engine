@@ -26,12 +26,19 @@ const p = (key: string, name: string, category: Category, levels: readonly Level
   simulated: key.startsWith("sim."),
 });
 
-/** Real providers are read-only in this phase; every write level exists only on simulated providers. */
+/**
+ * Real providers are read-only, except the three advertising accounts (proposal 0125): those can prepare paused
+ * campaigns, go live, pause and change a budget, each after a manual approval and within the customer's daily limit.
+ */
+const AD_LEVELS = ["read", "draft", "publish", "budget"] as const;
 export const PROVIDERS: readonly Provider[] = [
   p("google_analytics", "Google Analytics", "analytics", ["read"]),
   p("search_console", "Google Search Console", "analytics", ["read"]),
   p("hubspot", "HubSpot", "crm", ["read"]),
   p("stripe", "Stripe", "payments", ["read"]),
+  p("google_ads", "Google Ads", "advertising", AD_LEVELS),
+  p("meta_ads", "Meta Ads", "advertising", AD_LEVELS),
+  p("openai_ads", "ChatGPT Ads", "advertising", AD_LEVELS),
   p("sim.google_ads", "Google Ads", "advertising", [
     "read",
     "draft",
@@ -59,7 +66,7 @@ export const PROVIDERS: readonly Provider[] = [
 export const SIMULATED_PROVIDERS = PROVIDERS.filter((x) => x.simulated);
 export const providerByKey = (k: string) => PROVIDERS.find((x) => x.key === k);
 
-export type FieldKind = "text" | "textarea" | "url" | "money";
+export type FieldKind = "text" | "textarea" | "url" | "money" | "confirm";
 export type Field = { key: string; kind: FieldKind; required: boolean };
 export type ActionSpec = {
   type: string;
@@ -69,7 +76,7 @@ export type ActionSpec = {
   fields: readonly Field[];
 };
 const f = (key: string, kind: FieldKind, required = true): Field => ({ key, kind, required });
-const ADS = ["google_ads", "meta_ads", "linkedin_ads"] as const;
+const ADS = ["google_ads", "meta_ads", "linkedin_ads", "openai_ads"] as const;
 
 export const ACTIONS: readonly ActionSpec[] = [
   {
@@ -77,7 +84,22 @@ export const ACTIONS: readonly ActionSpec[] = [
     level: "draft",
     providers: ADS,
     state: "paused_draft",
-    fields: [f("name", "text"), f("audience", "textarea", false), f("message", "textarea", false)],
+    fields: [
+      f("name", "text"),
+      f("audience", "textarea", false),
+      f("message", "textarea", false),
+      // Needed by a real advertising account (src/lib/ads/spec.ts); a simulated one ignores them.
+      f("daily_budget", "money", false),
+      f("landing_url", "url", false),
+      f("location", "text", false),
+      f("headlines", "textarea", false),
+      f("descriptions", "textarea", false),
+      f("keywords", "textarea", false),
+      f("image_url", "url", false),
+      f("advertiser", "text", false),
+      f("max_cpc", "money", false),
+      f("not_restricted", "confirm", false),
+    ],
   },
   {
     type: "ads.launch_campaign",
@@ -92,6 +114,13 @@ export const ACTIONS: readonly ActionSpec[] = [
     providers: ADS,
     state: "budget_updated",
     fields: [f("name", "text"), f("daily_budget", "money")],
+  },
+  {
+    type: "ads.pause_campaign",
+    level: "publish",
+    providers: ADS,
+    state: "paused",
+    fields: [f("name", "text")],
   },
   {
     type: "crm.create_task",
@@ -157,19 +186,21 @@ export function payloadSchema(spec: ActionSpec) {
   const shape: Record<string, z.ZodTypeAny> = {};
   for (const x of spec.fields) {
     const base =
-      x.kind === "url"
-        ? z.string().trim().url().max(500)
-        : x.kind === "money"
-          ? z
-              .string()
-              .trim()
-              .regex(/^\d+(\.\d{1,2})?$/)
-              .refine((v) => Number(v) > 0 && Number(v) <= 100000)
-          : z
-              .string()
-              .trim()
-              .min(x.required ? 1 : 0)
-              .max(x.kind === "textarea" ? 4000 : 200);
+      x.kind === "confirm"
+        ? z.literal("yes")
+        : x.kind === "url"
+          ? z.string().trim().url().max(500)
+          : x.kind === "money"
+            ? z
+                .string()
+                .trim()
+                .regex(/^\d+(\.\d{1,2})?$/)
+                .refine((v) => Number(v) > 0 && Number(v) <= 100000)
+            : z
+                .string()
+                .trim()
+                .min(x.required ? 1 : 0)
+                .max(x.kind === "textarea" ? 4000 : 200);
     shape[x.key] = x.required ? base : base.optional();
   }
   return z.object(shape).strict();
@@ -236,7 +267,7 @@ export const SPECIALIST_INTEGRATIONS: Record<TaskSpecialist, SpecialistDeclarati
   advertising: S(
     ["profile", "facts", "budget", "analytics"],
     ["advertising", "analytics"],
-    ["ads.create_campaign_draft", "ads.launch_campaign", "ads.change_budget"],
+    ["ads.create_campaign_draft", "ads.launch_campaign", "ads.change_budget", "ads.pause_campaign"],
   ),
   linkedin: S(["profile", "facts", "content"], ["advertising"], ["ads.create_campaign_draft"]),
   sales: S(["profile", "facts", "crm"], ["crm"], ["crm.create_task"]),

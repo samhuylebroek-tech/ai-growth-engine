@@ -75,6 +75,113 @@ export const integrationsAvailability = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async (): Promise<{ google: boolean }> => ({ google: !!googleConfig() }));
 
+const AD_CONNECTOR = z.enum(["google_ads", "meta_ads", "openai_ads"]);
+/**
+ * Which advertising accounts a customer can link today. Google Ads needs Upnova's own developer token from Google;
+ * without it the screen says it is waiting for Google instead of offering a button that cannot work.
+ */
+export const adsAvailability = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async (): Promise<{ google_ads: boolean; meta_ads: boolean; openai_ads: boolean }> => ({
+    google_ads: !!googleConfig() && !!process.env["GOOGLE_ADS_DEVELOPER_TOKEN"],
+    meta_ads: true,
+    openai_ads: true,
+  }));
+
+/** Links a Meta (Facebook and Instagram) or ChatGPT Ads account from an access key the customer made themselves. */
+export const connectAdAccount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .discriminatedUnion("connector", [
+        z.object({
+          connector: z.literal("openai_ads"),
+          workspaceId: z.guid(),
+          token: z.string().trim().min(10).max(500),
+        }),
+        z.object({
+          connector: z.literal("meta_ads"),
+          workspaceId: z.guid(),
+          token: z.string().trim().min(20).max(600),
+          adAccountId: z
+            .string()
+            .trim()
+            .regex(/^(act_)?\d{5,20}$/),
+          pageId: z
+            .string()
+            .trim()
+            .regex(/^\d{5,20}$/),
+          instagramUserId: z
+            .string()
+            .trim()
+            .regex(/^\d{5,20}$/)
+            .optional(),
+        }),
+      ])
+      .parse(d),
+  )
+  .handler(async ({ data, context }): Promise<Result<{ status: string; missing: string[] }>> => {
+    try {
+      const sb = db(context.supabase);
+      const admin = await sb.rpc("has_workspace_role", {
+        _workspace: data.workspaceId,
+        _min: "admin",
+      });
+      if (admin.error || !admin.data) {
+        await noteFailure(sb, "connect", data.workspaceId);
+        return { ok: false, error: serverT("pages.int.g.adminOnly") };
+      }
+      const limited = await takeLimit(sb, "connect", data.workspaceId);
+      if (limited) return { ok: false, error: limited };
+      const { probeMetaAds, probeOpenAiAds } = await import("@/lib/ads/adapters.server");
+      let label: string, scopes: string[], config: Record<string, string>;
+      try {
+        if (data.connector === "openai_ads") {
+          const probed = await probeOpenAiAds(fetch, data.token);
+          label = probed.label;
+          scopes = ["ads_api_key"];
+          config = { currency: probed.currency };
+        } else {
+          const account = data.adAccountId.replace(/^act_/, "");
+          const version = process.env["META_GRAPH_VERSION"];
+          const probed = await probeMetaAds(
+            fetch,
+            data.token,
+            account,
+            data.pageId,
+            version && /^v\d{1,3}\.\d$/.test(version) ? version : undefined,
+          );
+          label = probed.label;
+          scopes = probed.scopes;
+          config = {
+            ad_account_id: account,
+            page_id: data.pageId,
+            currency: probed.currency,
+            ...(data.instagramUserId ? { instagram_user_id: data.instagramUserId } : {}),
+          };
+        }
+      } catch (e) {
+        await noteFailure(sb, "connect", data.workspaceId); // a refused key, not an outage of ours
+        return { ok: false, error: (e as Error).message.slice(0, 240) };
+      }
+      const r = await sb.rpc("store_connector_credential_verified", {
+        _workspace: data.workspaceId,
+        _connector: data.connector,
+        _secret: data.token,
+        _scopes: scopes,
+        _expires: null,
+        _account_label: label,
+        _config: config as Json,
+        _proof: proof(),
+      });
+      if (r.error) return fail(r.error);
+      const out = r.data as { status: string; missing_scopes: string[] };
+      return { ok: true, data: { status: out.status, missing: out.missing_scopes ?? [] } };
+    } catch (e) {
+      return fail(e);
+    }
+  });
+
 export const connectTokenIntegration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
@@ -158,6 +265,8 @@ export const startGoogleIntegration = createServerFn({ method: "POST" })
     try {
       const g = googleConfig();
       if (!g) return { ok: false, error: serverT("pages.int.googleNotConfigured") };
+      if (data.connector === "google_ads" && !process.env["GOOGLE_ADS_DEVELOPER_TOKEN"])
+        return { ok: false, error: serverT("ads.waiting.google_ads") };
       const sb = db(context.supabase);
       const admin = await sb.rpc("has_workspace_role", {
         _workspace: data.workspaceId,
@@ -494,7 +603,7 @@ export const syncIntegration = createServerFn({ method: "POST" })
 export const disconnectIntegration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
-    z.object({ workspaceId: z.guid(), connector: CONNECTOR }).parse(d),
+    z.object({ workspaceId: z.guid(), connector: CONNECTOR.or(AD_CONNECTOR) }).parse(d),
   )
   .handler(async ({ data, context }): Promise<Result<null>> => {
     try {

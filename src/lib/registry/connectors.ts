@@ -43,21 +43,23 @@ export const CONNECTORS = [
     key: "meta_ads",
     name: "Meta Ads",
     category: "Advertising",
-    description: "Facebook and Instagram campaigns.",
+    description:
+      "Facebook and Instagram campaigns: prepared paused, live only after an administrator's approval and within the daily limit.",
     auth: "oauth",
     capabilities: ["ads.adjust_budget"],
     status: "planned",
-    requires: "Meta app review",
+    requires: "Customer's own access key today; one-click sign-in needs Meta app review",
   }),
   defineConnector({
     key: "google_ads",
     name: "Google Ads",
     category: "Advertising",
-    description: "Search and display campaigns.",
+    description:
+      "Search campaigns: prepared paused, live only after an administrator's approval and within the daily limit.",
     auth: "oauth",
     capabilities: ["ads.adjust_budget"],
     status: "planned",
-    requires: "Google Ads developer token",
+    requires: "Google Ads developer token (GOOGLE_ADS_DEVELOPER_TOKEN)",
   }),
   defineConnector({
     key: "linkedin",

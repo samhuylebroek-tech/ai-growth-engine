@@ -14,13 +14,22 @@ import {
 import { SPECIALIST_KEYS } from "@/lib/task-execution";
 
 // The database enforces these rules (proposal 0065); the screens must offer exactly the same ones.
-const sql = readFileSync(
-  resolve(process.cwd(), "docs/proposals/0065_integration_hub_and_external_actions.sql"),
-  "utf8",
-);
+const read = (file: string) => readFileSync(resolve(process.cwd(), "docs/proposals", file), "utf8");
+// Proposal 0125 replaced four of these functions (real advertising accounts); the rest still come from 0065.
+const sources = [
+  read("0125_real_advertising_execution.sql"),
+  read("0065_integration_hub_and_external_actions.sql"),
+];
 const fn = (name: string) => {
-  const start = sql.indexOf(`FUNCTION public.${name}(`);
-  return sql.slice(start, sql.indexOf("$$;", start));
+  for (const sql of sources) {
+    const start = sql.indexOf(`FUNCTION public.${name}(`);
+    if (start >= 0)
+      return sql
+        .slice(start, start + 6000)
+        .split("$function$;")[0]!
+        .split("$$;")[0]!;
+  }
+  return "";
 };
 
 describe("integration catalogue matches the database rules", () => {
@@ -69,8 +78,17 @@ describe("integration catalogue matches the database rules", () => {
 });
 
 describe("permission rules", () => {
-  it("keeps every real provider read-only in this phase", () => {
-    for (const p of PROVIDERS.filter((x) => !x.simulated)) expect([...p.levels]).toEqual(["read"]);
+  it("keeps every real provider read-only, except the three advertising accounts", () => {
+    const ads = ["google_ads", "meta_ads", "openai_ads"];
+    for (const p of PROVIDERS.filter((x) => !x.simulated))
+      expect([...p.levels]).toEqual(
+        ads.includes(p.key) ? ["read", "draft", "publish", "budget"] : ["read"],
+      );
+    expect(
+      PROVIDERS.filter((x) => !x.simulated && x.levels.length > 1)
+        .map((x) => x.key)
+        .sort(),
+    ).toEqual(ads);
   });
   it("only lets the bounded-autonomy policy approve draft-level actions", () => {
     expect(approvalRequired("draft", 4)).toBe(false);

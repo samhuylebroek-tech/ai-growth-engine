@@ -5,6 +5,7 @@ import {
   CREDIT_WEIGHTS,
   actionMargin,
   creditsForTokens,
+  estimateCostEur,
   lowestWeightForMargin,
   withinLimit,
 } from "@/lib/credits";
@@ -64,6 +65,11 @@ describe("credits", () => {
     expect(actionMargin(CREDIT_WEIGHTS.novaQuestion, 0.0245, 0.071)).toBeGreaterThanOrEqual(0.75);
     expect(actionMargin(1, 0.0245, 0.071)).toBeLessThan(0.75);
     expect(actionMargin(0, 0.01, 0.071)).toBeNull();
+  });
+  it("counts input the provider has seen before at a tenth of the price", () => {
+    expect(estimateCostEur("openai/gpt-6-astra", 3000, 400)).toBe(0.027);
+    expect(estimateCostEur("openai/gpt-6-astra", 3000, 400, 2000)).toBe(0.018);
+    expect(estimateCostEur("openai/gpt-6-astra", 1000, 0, 5000)).toBe(0.0005);
   });
   it("sends the long research rules only with a research question", () => {
     expect(wantsResearchRules("Wat doe ik deze week het best eerst?", false)).toBe(false);

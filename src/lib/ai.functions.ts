@@ -233,7 +233,7 @@ async function meteredGenerate(
       _provider_request_id: r.providerRequestId ?? "",
       _input_tokens: r.inputTokens,
       _output_tokens: r.outputTokens,
-      _cost: estimateCostEur(r.model, r.inputTokens, r.outputTokens),
+      _cost: estimateCostEur(r.model, r.inputTokens, r.outputTokens, r.cachedInputTokens),
     });
     if (delivered.error) throw new AISettlementPendingError();
     const settled = await sb.rpc("reconcile_ai_receipt_verified", {
@@ -450,9 +450,9 @@ export const askGrowthOfficer = createServerFn({ method: "POST" })
             instructions: `${novaInstructions(data.message, !!data.publicResearchQuery)}\n${languageRule()}`,
             input,
             maxOutputTokens: 2500,
-            reasoningEffort: wantsResearchRules(data.message, !!data.publicResearchQuery)
-              ? undefined
-              : "low",
+            ...(wantsResearchRules(data.message, !!data.publicResearchQuery)
+              ? {}
+              : { reasoningEffort: "low" as const }),
           },
           research
             ? researchReceipt(research, {

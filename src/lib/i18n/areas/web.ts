@@ -149,7 +149,8 @@ export const web = defineArea("web", {
     "web.feat.not.d": "We would rather tell you now than have you find out later.",
     "web.feat.not.0":
       "It doesn't post to your social media for you. You copy the approved text into your own channel.",
-    "web.feat.not.1": "It doesn't start ads or spend your advertising budget.",
+    "web.feat.not.1":
+      "It never starts an ad on its own: each campaign waits for your approval and stays under the daily limit you set.",
     "web.feat.not.2": "It doesn't send email campaigns.",
     "web.feat.not.after":
       "Nova prepares; you put it live in your own tools. That way you never have to wonder what went out in your name.",
@@ -272,7 +273,7 @@ export const web = defineArea("web", {
     "web.price.no.2": "Viewing results and reports",
     "web.price.extra.t": "What isn't included",
     "web.price.extra.d":
-      "Your advertising budget, and the cost of other software you use. Upnova never spends that money for you.",
+      "Your advertising budget, and the cost of other software you use. You pay your advertising budget directly to Google, Meta or OpenAI, never through Upnova.",
     "web.price.rules.t": "The small print, in large print",
     "web.price.rules.0.t": "Cancelling",
     "web.price.rules.0.d":
@@ -384,7 +385,7 @@ export const web = defineArea("web", {
     "web.home.hub.goal": "Example goal · more enquiries for one offer",
     "web.home.hub.status": "Prepared example · not published or sent",
     "web.home.hub.note":
-      "Upnova prepares and organises the work. Publishing, sending and ad spend are separate steps through authorised connections; they are not automatic.",
+      "Upnova prepares the work and brings it together. Publishing, sending and putting an ad live are separate steps that wait for your approval; nothing happens automatically.",
     "web.home.hub.ads.t": "Ads",
     "web.home.hub.ads.d": "A campaign angle, ad copy and a proposed budget.",
     "web.home.hub.content.t": "Content & social",
@@ -546,7 +547,8 @@ export const web = defineArea("web", {
     "web.feat.not.d": "We zeggen het liever nu dan dat je het later ontdekt.",
     "web.feat.not.0":
       "Het post niet voor jou op je sociale media. Je zet de goedgekeurde tekst zelf in je kanaal.",
-    "web.feat.not.1": "Het start geen advertenties en geeft je advertentiebudget niet uit.",
+    "web.feat.not.1":
+      "Het start nooit zelf een advertentie: elke campagne wacht op jouw goedkeuring en blijft onder de daglimiet die jij instelt.",
     "web.feat.not.2": "Het verstuurt geen e-mailcampagnes.",
     "web.feat.not.after":
       "Nova bereidt voor; jij zet het live in je eigen tools. Zo hoef je je nooit af te vragen wat er in jouw naam is buitengegaan.",
@@ -669,7 +671,7 @@ export const web = defineArea("web", {
     "web.price.no.2": "Resultaten en rapporten bekijken",
     "web.price.extra.t": "Wat er niet in zit",
     "web.price.extra.d":
-      "Je advertentiebudget, en de kosten van andere software die je gebruikt. Upnova geeft dat geld nooit voor jou uit.",
+      "Je advertentiebudget, en de kosten van andere software die je gebruikt. Je advertentiebudget betaal je rechtstreeks aan Google, Meta of OpenAI, nooit via Upnova.",
     "web.price.rules.t": "De kleine lettertjes, in grote letters",
     "web.price.rules.0.t": "Opzeggen",
     "web.price.rules.0.d":
@@ -782,7 +784,7 @@ export const web = defineArea("web", {
     "web.home.hub.goal": "Voorbeelddoel · meer aanvragen voor één aanbod",
     "web.home.hub.status": "Voorbereid voorbeeld · niet gepubliceerd of verzonden",
     "web.home.hub.note":
-      "Upnova bereidt het werk voor en brengt het samen. Publiceren, verzenden en advertentiebudget uitgeven zijn aparte stappen via toegestane koppelingen; dat gebeurt niet automatisch.",
+      "Upnova bereidt het werk voor en brengt het samen. Publiceren, verzenden en een advertentie live zetten zijn aparte stappen die op jouw goedkeuring wachten; er gebeurt niets automatisch.",
     "web.home.hub.ads.t": "Advertenties",
     "web.home.hub.ads.d": "Een campagne-insteek, advertentieteksten en een budgetvoorstel.",
     "web.home.hub.content.t": "Content & sociale media",
@@ -949,7 +951,8 @@ export const web = defineArea("web", {
       "Nous préférons vous le dire maintenant plutôt que vous le découvriez plus tard.",
     "web.feat.not.0":
       "Il ne publie pas à votre place sur vos réseaux sociaux. Vous placez vous-même le texte approuvé dans votre canal.",
-    "web.feat.not.1": "Il ne lance pas de publicités et ne dépense pas votre budget publicitaire.",
+    "web.feat.not.1":
+      "Il ne lance jamais une publicité de lui-même : chaque campagne attend votre approbation et reste sous la limite quotidienne que vous fixez.",
     "web.feat.not.2": "Il n'envoie pas de campagnes e-mail.",
     "web.feat.not.after":
       "Nova prépare ; vous mettez en ligne dans vos propres outils. Vous n'avez ainsi jamais à vous demander ce qui est sorti en votre nom.",
@@ -1072,7 +1075,7 @@ export const web = defineArea("web", {
     "web.price.no.2": "Consulter les résultats et les rapports",
     "web.price.extra.t": "Ce qui n'est pas compris",
     "web.price.extra.d":
-      "Votre budget publicitaire et le coût des autres logiciels que vous utilisez. Upnova ne dépense jamais cet argent à votre place.",
+      "Votre budget publicitaire, et le coût des autres logiciels que vous utilisez. Vous payez votre budget publicitaire directement à Google, Meta ou OpenAI, jamais via Upnova.",
     "web.price.rules.t": "Les petites lignes, en grand",
     "web.price.rules.0.t": "Résilier",
     "web.price.rules.0.d":
@@ -1189,7 +1192,7 @@ export const web = defineArea("web", {
     "web.home.hub.goal": "Objectif illustratif · plus de demandes pour une offre",
     "web.home.hub.status": "Exemple préparé · ni publié ni envoyé",
     "web.home.hub.note":
-      "Upnova prépare et organise le travail. La publication, l’envoi et les dépenses publicitaires sont des étapes distinctes via des connexions autorisées ; rien n’est automatique.",
+      "Upnova prépare le travail et le rassemble. Publier, envoyer et lancer une publicité sont des étapes distinctes qui attendent votre approbation ; rien ne se fait automatiquement.",
     "web.home.hub.ads.t": "Publicités",
     "web.home.hub.ads.d": "Un angle de campagne, des textes publicitaires et un budget proposé.",
     "web.home.hub.content.t": "Contenus & réseaux sociaux",

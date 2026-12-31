@@ -2111,6 +2111,7 @@ export type Database = {
           connected_by: string | null
           connector_key: string
           created_at: string
+          daily_budget_cap: number | null
           expires_at: string | null
           granted_levels: string[]
           id: string
@@ -2131,6 +2132,7 @@ export type Database = {
           connected_by?: string | null
           connector_key: string
           created_at?: string
+          daily_budget_cap?: number | null
           expires_at?: string | null
           granted_levels?: string[]
           id?: string
@@ -2150,6 +2152,7 @@ export type Database = {
           connected_by?: string | null
           connector_key?: string
           created_at?: string
+          daily_budget_cap?: number | null
           expires_at?: string | null
           granted_levels?: string[]
           id?: string
@@ -9490,6 +9493,10 @@ export type Database = {
       session_mfa_verified: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      set_ad_budget_cap: {
+        Args: { _cap: number; _connection: string }
+        Returns: Json
       }
       set_business_check_frequency: {
         Args: { _frequency: string; _workspace: string }

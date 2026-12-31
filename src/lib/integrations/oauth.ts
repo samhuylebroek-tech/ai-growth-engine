@@ -77,7 +77,7 @@ export async function pkceChallenge(verifier: string): Promise<string> {
 export type GoogleState = {
   u: string;
   w: string;
-  c: "google_analytics" | "search_console";
+  c: "google_analytics" | "search_console" | "google_ads";
   p: string;
   r: string;
   e: number;
@@ -106,7 +106,7 @@ export async function verifyState(
       s.u.length > 0 &&
       typeof s.w === "string" &&
       s.w.length > 0 &&
-      (s.c === "google_analytics" || s.c === "search_console") &&
+      (s.c === "google_analytics" || s.c === "search_console" || s.c === "google_ads") &&
       typeof s.p === "string" &&
       typeof s.r === "string" &&
       typeof s.n === "string" &&

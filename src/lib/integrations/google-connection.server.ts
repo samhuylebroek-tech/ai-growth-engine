@@ -21,6 +21,13 @@ export function readGoogleConfig() {
     : null;
 }
 export type GoogleConfig = NonNullable<ReturnType<typeof readGoogleConfig>>;
+/** Upnova's Google Ads developer token; absent until Google approves it, and then Google Ads cannot be linked. */
+export function readGoogleAdsSettings() {
+  const developerToken = process.env["GOOGLE_ADS_DEVELOPER_TOKEN"];
+  return developerToken
+    ? { developerToken, version: process.env["GOOGLE_ADS_API_VERSION"] || "v26" }
+    : undefined;
+}
 export function googleCookieOptions(origin: string) {
   const secure = origin.startsWith("https://");
   return {
@@ -57,7 +64,12 @@ export async function googleSelection(
       "insufficient_scope",
       "Google did not grant the required read-only permission.",
     );
-  const properties = await listGoogleProperties(f, accessToken, pending.state.c);
+  const properties = await listGoogleProperties(
+    f,
+    accessToken,
+    pending.state.c,
+    readGoogleAdsSettings(),
+  );
   return {
     status: "selection_required",
     connector: pending.state.c,
@@ -74,7 +86,7 @@ export async function saveSelectedGoogleProperty(
   property: string,
   save: (
     secret: string,
-    config: { property_id: string } | { site_url: string },
+    config: { property_id: string } | { site_url: string } | { customer_id: string },
   ) => Promise<{ status: string }>,
 ) {
   if (!pending.scopes.includes(GOOGLE_READ_SCOPES[pending.state.c]))
@@ -83,9 +95,13 @@ export async function saveSelectedGoogleProperty(
       "Google did not grant the required read-only permission.",
     );
   const token = await googleAccessToken(f, pending.refreshToken, config.id, config.secret);
-  await verifyGoogleProperty(f, token, pending.state.c, property);
+  await verifyGoogleProperty(f, token, pending.state.c, property, readGoogleAdsSettings());
   return save(
     JSON.stringify({ refresh_token: pending.refreshToken }),
-    pending.state.c === "google_analytics" ? { property_id: property } : { site_url: property },
+    pending.state.c === "google_analytics"
+      ? { property_id: property }
+      : pending.state.c === "google_ads"
+        ? { customer_id: property }
+        : { site_url: property },
   );
 }

@@ -64,9 +64,22 @@ export const MODEL_RATES_EUR_PER_TOKEN: Record<string, { input: number; output: 
   "openai/gpt-6-astra": { input: 0.000005, output: 0.00003 },
 };
 
-export function estimateCostEur(model: string, inputTokens: number, outputTokens: number): number {
+/** Share of the normal input price the provider charges for input it has seen before (prompt caching). */
+export const CACHED_INPUT_PRICE_SHARE = 0.1;
+
+export function estimateCostEur(
+  model: string,
+  inputTokens: number,
+  outputTokens: number,
+  cachedInputTokens = 0,
+): number {
   const r = MODEL_RATES_EUR_PER_TOKEN[model] ?? { input: 0.00001, output: 0.00004 };
-  return +(inputTokens * r.input + outputTokens * r.output).toFixed(6);
+  const cached = Math.min(Math.max(0, cachedInputTokens), Math.max(0, inputTokens));
+  return +(
+    (inputTokens - cached) * r.input +
+    cached * r.input * CACHED_INPUT_PRICE_SHARE +
+    outputTokens * r.output
+  ).toFixed(6);
 }
 
 /** Entitlement check: null limit = unlimited, undefined = feature not in plan. */

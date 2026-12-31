@@ -11,6 +11,9 @@ import { useOrg } from "@/lib/org-context";
 import { useI18n } from "@/lib/i18n";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { can } from "@/lib/permissions";
+import { MESSAGES } from "@/lib/i18n/messages";
+import { isAdProvider, parseAdSpec } from "@/lib/ads/spec";
+import { adErrorText } from "@/lib/ads/error-text";
 import { growthDb, isNotInstalled, type ExternalActionRow } from "@/lib/pending-schema";
 import type { Json } from "@/integrations/supabase/types";
 import { supabase } from "@/integrations/supabase/client";
@@ -174,6 +177,13 @@ function Prepare({ data, initialTask }: { data: HubData; initialTask?: string | 
     setCost("");
     setKey(crypto.randomUUID());
   };
+  const adProblems = (list: string) =>
+    t("xa.adDetails", {
+      list: list
+        .split(",")
+        .map((k) => t(`xa.problem.${k}` as MessageKey))
+        .join(", "),
+    });
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!task || !spec || !conn || !o.workspace) return;
@@ -182,6 +192,20 @@ function Prepare({ data, initialTask }: { data: HubData; initialTask?: string | 
     if (!parsed.success) {
       toast.error(t("xa.invalidFields"));
       return;
+    }
+    // A real advertising account needs the full campaign; say what is missing before anything is saved.
+    const target = usable.find((c) => c.id === conn);
+    if (
+      target &&
+      !target.simulated &&
+      isAdProvider(target.connector_key) &&
+      spec.type === "ads.create_campaign_draft"
+    ) {
+      const checked = parseAdSpec(target.connector_key, parsed.data as Record<string, unknown>);
+      if (!checked.ok) {
+        toast.error(adProblems(checked.problems.join(",")));
+        return;
+      }
     }
     if (cost && !/^\d+(\.\d{1,2})?$/.test(cost)) {
       toast.error(t("xa.invalidCost"));
@@ -322,7 +346,24 @@ function Prepare({ data, initialTask }: { data: HubData; initialTask?: string | 
                       {t(`xa.field.${fd.key}` as MessageKey)}
                       {fd.required ? " *" : ""}
                     </span>
-                    {fd.kind === "textarea" ? (
+                    {`xa.hint.${fd.key}` in MESSAGES.en && (
+                      <span className="mb-1 block text-muted-foreground">
+                        {t(`xa.hint.${fd.key}` as MessageKey)}
+                      </span>
+                    )}
+                    {fd.kind === "confirm" ? (
+                      <span className="flex items-start gap-2">
+                        <input
+                          type="checkbox"
+                          className="mt-0.5 size-4"
+                          checked={fields[fd.key] === "yes"}
+                          onChange={(e) =>
+                            setFields((x) => ({ ...x, [fd.key]: e.target.checked ? "yes" : "" }))
+                          }
+                        />
+                        <span>{t("xa.confirm")}</span>
+                      </span>
+                    ) : fd.kind === "textarea" ? (
                       <Textarea
                         rows={3}
                         value={fields[fd.key] ?? ""}
@@ -393,8 +434,19 @@ function ActionCard({ a, data }: { a: ExternalActionRow; data: HubData }) {
     void qc.invalidateQueries({ queryKey: hubKey(o.org?.id, o.workspace?.id) });
     void qc.invalidateQueries({ queryKey: ["xa-history", a.id] });
   };
+  const tr = (key: string, vars?: Record<string, string>) => t(key as MessageKey, vars);
   const errText = (e: string) =>
-    e.startsWith("gate:") ? t(`xa.gate.${e.slice(5)}` as MessageKey) : e;
+    e.startsWith("gate:")
+      ? t(`xa.gate.${e.slice(5)}` as MessageKey)
+      : e.startsWith("ad_details:")
+        ? t("xa.adDetails", {
+            list: e
+              .slice(11)
+              .split(",")
+              .map((k) => t(`xa.problem.${k}` as MessageKey))
+              .join(", "),
+          })
+        : e;
   async function run(fn: () => PromiseLike<{ error: { message: string } | null }>, done: string) {
     setBusy(true);
     const r = await fn();
@@ -413,7 +465,7 @@ function ActionCard({ a, data }: { a: ExternalActionRow; data: HubData }) {
     else
       toast.warning(
         t(r.data.stage === "uncertain" ? "xa.uncertainToast" : "xa.failedToast", {
-          e: r.data.error ?? "",
+          e: adErrorText(r.data.error ?? "", tr),
         }),
       );
     refresh();
@@ -523,7 +575,9 @@ function ActionCard({ a, data }: { a: ExternalActionRow; data: HubData }) {
           </>
         )}
       </p>
-      {a.error && <p className="mt-1 break-words text-2xs text-destructive">{a.error}</p>}
+      {a.error && (
+        <p className="mt-1 break-words text-2xs text-destructive">{adErrorText(a.error, tr)}</p>
+      )}
       {gate && <p className="mt-1 text-2xs text-warning">{t(`xa.gate.${gate}` as MessageKey)}</p>}
       {a.stage === "executed" && (
         <p className="mt-1 text-2xs text-muted-foreground">{t("xa.businessImpact")}</p>
